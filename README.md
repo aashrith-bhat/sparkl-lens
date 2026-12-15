@@ -1,5 +1,12 @@
 # SparkL Lens
 
+> **Two versions live in this repository**
+>
+> - **v2 — SparkL DataHub (`datahub/`, current NGO focus):** a separate offline-first app for managing the six centres, children and educators, with optional Supabase sync. See [`datahub/README.md`](datahub/README.md).
+> - **v1 — Assessment app (this root app):** the earlier verbal + written assessment prototype, preserved here unchanged.
+>
+> Run v2 with `cd datahub && npm install && npm run dev` (port 5180). Run the assessment app below with `npm run dev` (port 5173).
+
 A local-first field assessment app for **Project SparkL**. It supports the existing verbal/reading assessment and adds a **paper-first written assessment** for Kannada, English and Maths.
 
 The field context is two NGO school visits a year, roughly eight hours of one-on-one time, one laptop, one phone and unreliable internet. SparkL Lens is therefore built to work offline first: the app shell is cached, written pages are photographed and stored on the device, and records upload to Supabase when a connection returns.

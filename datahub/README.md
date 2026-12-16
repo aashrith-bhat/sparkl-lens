@@ -37,7 +37,7 @@ This app lives in `datahub/` and implements the Task 2 scope only: **student dir
 - **Student profile** (`#/students/<UID>`)
   - Chosen personal fields: simulated name, UID, centre, current standard, home language and record type label.
   - Academic information grouped in separate cards for **2025–26, 2024–25 and 2023–24**.
-  - Each recorded subject shows its Skill grade as a **Rung 1–6** on SparkL’s existing subject ladder, the ladder level name, the benchmark for the student’s standard in that year, the gap to benchmark and the recorded date.
+  - Each recorded subject shows its Skill grade as a **Level 1–6** on SparkL’s existing subject ladder, the level name, the benchmark for the student’s standard in that year, the gap to benchmark and the recorded date.
   - Missing data is explicit: a missing subject shows **“No record”**, a missing academic year shows **“No record on file”** and missing home language shows **“Not recorded”**. Nothing is estimated.
   - Back button returns to the filtered directory results when the profile was opened from a search/filter.
 - **Data notes** (`#/about`)
@@ -69,7 +69,7 @@ Fields used:
 | Academic | `academicRecords` | One entry per academic year with a record on file |
 | Academic | `academicYear`, `standard` | Keeps each year distinct and records the standard for that year |
 | Academic | `subjects` | Kannada, English and Maths entries; `null` means no record for that subject |
-| Skill grade | `rung`, `level`, `assessedOn` | SparkL skill-grade rung (1–6), ladder level name and recorded date |
+| Skill grade | `level`, `levelName`, `assessedOn` | SparkL skill-grade level (1–6), level name and recorded date |
 
 **Not included:** photographs, guardian names, phone numbers, addresses, date of birth and case notes.
 
@@ -79,9 +79,9 @@ Approved real SparkL student records were not provided for this prototype, so al
 
 ## Skill-grade method
 
-The prototype **represents** SparkL’s existing skill-grade method instead of replacing it with letter grades or percentages. These are the six-rung subject ladders and benchmark standards from the earlier assessment prototype:
+The prototype **represents** SparkL’s existing skill-grade method instead of replacing it with letter grades or percentages. These are the six-level subject ladders and benchmark standards from the earlier assessment prototype:
 
-| Rung | Kannada | English | Maths | Benchmark standard |
+| Level | Kannada | English | Maths | Benchmark standard |
 |---:|---|---|---|---|
 | 1 | Akshara | Letters | Numbers to 9 | Std 1 |
 | 2 | Kagunita | Sounds | Numbers to 99 | Std 1 (Maths: Std 1) |
@@ -90,7 +90,7 @@ The prototype **represents** SparkL’s existing skill-grade method instead of r
 | 5 | Paragraph | Story | Multiplication | Std 2 for Kannada/English; Std 3 for Maths |
 | 6 | Story | Comprehension | Division | Std 3 for Kannada/English; Std 4 for Maths |
 
-The benchmark shown for a year is the highest rung whose benchmark standard is at or below the student’s standard in that academic year. The profile displays the rung, level name, benchmark, whether the student is at/below/above benchmark, and the assessment date. Missing subject entries are shown as missing and are never filled in.
+The benchmark shown for a year is the highest level whose benchmark standard is at or below the student’s standard in that academic year. The profile displays the level number, level name, benchmark, whether the student is at/below/above benchmark, and the assessment date. Missing subject entries are shown as missing and are never filled in.
 
 ---
 
@@ -146,7 +146,7 @@ datahub/
     lib/
       format.ts            date, academic-year and initials formatting
       router.ts            hash router + return-link helpers
-      skillGrades.ts       benchmark/rung calculation and per-year snapshots
+      skillGrades.ts       benchmark/level calculation and per-year snapshots
     components/
       AppShell.tsx         header, navigation, simulated-data labels, footer
       Icon.tsx             inline icon set

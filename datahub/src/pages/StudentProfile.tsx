@@ -142,7 +142,7 @@ export function StudentProfilePage({ uid }: { uid: string }) {
               <h2>Academic record by year</h2>
               <p className="section-sub">
                 Each academic year is shown separately. Skill grades use SparkL’s existing
-                six-rung subject ladders; missing entries are marked, not invented.
+                six-level subject ladders; missing entries are marked, not invented.
               </p>
             </div>
             <span className="year-count">
@@ -152,7 +152,7 @@ export function StudentProfilePage({ uid }: { uid: string }) {
 
           <div className="academic-legend" aria-label="Skill-grade legend">
             <span>
-              <span className="legend-step legend-step--filled" aria-hidden="true" /> Recorded rung
+              <span className="legend-step legend-step--filled" aria-hidden="true" /> Recorded level
             </span>
             <span>
               <span className="legend-step legend-step--benchmark" aria-hidden="true" /> Benchmark
@@ -252,14 +252,14 @@ function SubjectCard({
   standard: number;
   academicYear: string;
 }) {
-  const { label, ladder, grade, expectedRung, expectedLevel, gap } = snapshot;
+  const { label, ladder, grade, expectedLevel, expectedLevelName, gap } = snapshot;
 
   if (!grade) {
     return (
       <article className="subject-card subject-card--missing">
         <div className="subject-card-head">
           <h4>{label}</h4>
-          <span className="subject-rung subject-rung--missing">No record</span>
+          <span className="subject-level-badge subject-level-badge--missing">No record</span>
         </div>
         <p className="subject-missing-title">No {label} record</p>
         <p className="subject-missing-text">
@@ -274,35 +274,35 @@ function SubjectCard({
   const statusClass = safeGap > 0 ? "below" : safeGap === 0 ? "at" : "above";
   const statusLabel =
     safeGap > 0
-      ? `${plural(safeGap, "rung")} below Std ${standard} benchmark`
+      ? `${plural(safeGap, "level")} below Std ${standard} benchmark`
       : safeGap === 0
         ? `At Std ${standard} benchmark`
-        : `${plural(Math.abs(safeGap), "rung")} above Std ${standard} benchmark`;
+        : `${plural(Math.abs(safeGap), "level")} above Std ${standard} benchmark`;
 
   return (
     <article className={`subject-card subject-card--${statusClass}`}>
       <div className="subject-card-head">
         <h4>{label}</h4>
-        <span className="subject-rung">
-          Rung {grade.rung} of {ladder.rungs.length}
+        <span className="subject-level-badge">
+          Level {grade.level} of {ladder.levels.length}
         </span>
       </div>
 
-      <p className="subject-level">{grade.level}</p>
+      <p className="subject-level">{grade.levelName}</p>
 
-      <div className="rung-track" aria-hidden="true">
-        {ladder.rungs.map((rung) => (
+      <div className="level-track" aria-hidden="true">
+        {ladder.levels.map((levelItem) => (
           <span
-            key={rung.rung}
-            className={`rung-step ${rung.rung <= grade.rung ? "is-filled" : ""} ${
-              rung.rung === expectedRung ? "is-benchmark" : ""
+            key={levelItem.level}
+            className={`level-step ${levelItem.level <= grade.level ? "is-filled" : ""} ${
+              levelItem.level === expectedLevel ? "is-benchmark" : ""
             }`}
           />
         ))}
       </div>
 
       <p className="benchmark-line">
-        Std {standard} benchmark: <strong>{expectedLevel}</strong> (Rung {expectedRung})
+        Std {standard} benchmark: <strong>{expectedLevelName}</strong> (Level {expectedLevel})
       </p>
 
       <div className="subject-card-foot">

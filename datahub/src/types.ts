@@ -1,8 +1,8 @@
 export type SubjectId = "kannada" | "english" | "maths";
 
 export interface SubjectGrade {
-  rung: number;
-  level: string;
+  level: number;
+  levelName: string;
   assessedOn: string;
 }
 
@@ -30,8 +30,8 @@ export interface CentreInfo {
   area: string;
 }
 
-export interface RungDefinition {
-  rung: number;
+export interface LevelDefinition {
+  level: number;
   name: string;
   benchmarkStandard: number;
 }
@@ -39,7 +39,7 @@ export interface RungDefinition {
 export interface SubjectLadder {
   label: string;
   description: string;
-  rungs: RungDefinition[];
+  levels: LevelDefinition[];
 }
 
 export interface FieldDefinition {

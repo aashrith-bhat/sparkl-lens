@@ -6,37 +6,37 @@ export interface SubjectSnapshot {
   label: string;
   ladder: SubjectLadder;
   grade: SubjectGrade | null;
-  expectedRung: number;
-  expectedLevel: string;
-  /** Benchmark rung minus the recorded rung: positive means below benchmark. */
+  expectedLevel: number;
+  expectedLevelName: string;
+  /** Benchmark level minus the recorded level: positive means below benchmark. */
   gap: number | null;
 }
 
-export function expectedRungFor(ladder: SubjectLadder, standard: number): number {
+export function expectedLevelFor(ladder: SubjectLadder, standard: number): number {
   let expected = 1;
-  for (const rung of ladder.rungs) {
-    if (rung.benchmarkStandard <= standard) expected = rung.rung;
+  for (const level of ladder.levels) {
+    if (level.benchmarkStandard <= standard) expected = level.level;
   }
   return expected;
 }
 
-export function levelNameForRung(ladder: SubjectLadder, rung: number): string {
-  return ladder.rungs.find((item) => item.rung === rung)?.name ?? "";
+export function levelNameFor(ladder: SubjectLadder, level: number): string {
+  return ladder.levels.find((item) => item.level === level)?.name ?? "";
 }
 
 export function snapshotsForRecord(record: AcademicYearRecord): SubjectSnapshot[] {
   return SUBJECT_IDS.map((subject) => {
     const ladder = getLadder(subject);
     const grade = record.subjects[subject] ?? null;
-    const expectedRung = expectedRungFor(ladder, record.standard);
+    const expectedLevel = expectedLevelFor(ladder, record.standard);
     return {
       subject,
       label: ladder.label,
       ladder,
       grade,
-      expectedRung,
-      expectedLevel: levelNameForRung(ladder, expectedRung),
-      gap: grade ? expectedRung - grade.rung : null,
+      expectedLevel,
+      expectedLevelName: levelNameFor(ladder, expectedLevel),
+      gap: grade ? expectedLevel - grade.level : null,
     };
   });
 }

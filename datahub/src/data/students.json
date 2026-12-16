@@ -9,7 +9,7 @@
     "The team did not provide approved real student records for this prototype, so all student and academic records are simulated.",
     "Centre names and areas follow the six Need Base India homes recorded in the earlier SparkL Lens centre research; those centre facts are public organisational information, not child data.",
     "Field choices follow SparkL's earlier learner and assessment records: a stable UID, centre, enrolled standard, home language and subject learning levels recorded over time.",
-    "Subject skill grades use SparkL's existing six-rung ladder names and benchmark standards from the earlier assessment prototype. This prototype displays those skill grades and does not replace them with letter grades or percentages."
+    "Subject skill grades use SparkL's existing six-level ladder names and benchmark standards from the earlier assessment prototype. This prototype displays those skill grades and does not replace them with letter grades or percentages."
   ],
   "scope": "Student directory and profile only. No educator or donor portal is part of this prototype.",
   "academicYears": [
@@ -134,18 +134,18 @@
       "description": "Kannada, English and Maths skill-grade entries; null means no record for that subject in that year."
     },
     {
-      "key": "rung",
+      "key": "level",
       "group": "Skill grade",
       "type": "number (1–6)",
       "required": true,
-      "description": "Position on the subject's six-rung SparkL skill-grade ladder."
+      "description": "Position on the subject's six-level SparkL skill-grade ladder."
     },
     {
-      "key": "level",
+      "key": "levelName",
       "group": "Skill grade",
       "type": "string",
       "required": true,
-      "description": "Rung name from SparkL's skill-grade ladder."
+      "description": "Name of the recorded SparkL skill level for the subject (for example, Story)."
     },
     {
       "key": "assessedOn",
@@ -156,39 +156,39 @@
     }
   ],
   "skillGradeMethod": {
-    "summary": "Each subject uses SparkL's existing six-rung ladder. A rung name is shown with its rung number (1–6) and the benchmark rung for the student's standard in that academic year. Missing subject records are shown as missing and are never filled in.",
+    "summary": "Each subject uses SparkL's existing six-level ladder. A level name is shown with its level number (1–6) and the benchmark level for the student's standard in that academic year. Missing subject records are shown as missing and are never filled in.",
     "subjects": {
       "kannada": {
         "label": "Kannada",
         "description": "Akshara, kagunita, words, clusters, connected text and story.",
-        "rungs": [
+        "levels": [
           {
-            "rung": 1,
+            "level": 1,
             "name": "Akshara",
             "benchmarkStandard": 1
           },
           {
-            "rung": 2,
+            "level": 2,
             "name": "Kagunita",
             "benchmarkStandard": 1
           },
           {
-            "rung": 3,
+            "level": 3,
             "name": "Words",
             "benchmarkStandard": 1
           },
           {
-            "rung": 4,
+            "level": 4,
             "name": "Clusters",
             "benchmarkStandard": 2
           },
           {
-            "rung": 5,
+            "level": 5,
             "name": "Paragraph",
             "benchmarkStandard": 2
           },
           {
-            "rung": 6,
+            "level": 6,
             "name": "Story",
             "benchmarkStandard": 3
           }
@@ -197,34 +197,34 @@
       "english": {
         "label": "English",
         "description": "Letters, sounds, words, paragraph, story and comprehension.",
-        "rungs": [
+        "levels": [
           {
-            "rung": 1,
+            "level": 1,
             "name": "Letters",
             "benchmarkStandard": 1
           },
           {
-            "rung": 2,
+            "level": 2,
             "name": "Sounds",
             "benchmarkStandard": 1
           },
           {
-            "rung": 3,
+            "level": 3,
             "name": "Words",
             "benchmarkStandard": 1
           },
           {
-            "rung": 4,
+            "level": 4,
             "name": "Paragraph",
             "benchmarkStandard": 2
           },
           {
-            "rung": 5,
+            "level": 5,
             "name": "Story",
             "benchmarkStandard": 2
           },
           {
-            "rung": 6,
+            "level": 6,
             "name": "Comprehension",
             "benchmarkStandard": 3
           }
@@ -233,34 +233,34 @@
       "maths": {
         "label": "Maths",
         "description": "Number sense, two-digit numbers, operations, tables and division.",
-        "rungs": [
+        "levels": [
           {
-            "rung": 1,
+            "level": 1,
             "name": "Numbers to 9",
             "benchmarkStandard": 1
           },
           {
-            "rung": 2,
+            "level": 2,
             "name": "Numbers to 99",
             "benchmarkStandard": 1
           },
           {
-            "rung": 3,
+            "level": 3,
             "name": "Add & subtract",
             "benchmarkStandard": 2
           },
           {
-            "rung": 4,
+            "level": 4,
             "name": "Borrowing",
             "benchmarkStandard": 2
           },
           {
-            "rung": 5,
+            "level": 5,
             "name": "Multiplication",
             "benchmarkStandard": 3
           },
           {
-            "rung": 6,
+            "level": 6,
             "name": "Division",
             "benchmarkStandard": 4
           }
@@ -283,18 +283,18 @@
           "standard": 3,
           "subjects": {
             "kannada": {
-              "rung": 6,
-              "level": "Story",
+              "level": 6,
+              "levelName": "Story",
               "assessedOn": "2024-02-16"
             },
             "english": {
-              "rung": 5,
-              "level": "Story",
+              "level": 5,
+              "levelName": "Story",
               "assessedOn": "2024-02-19"
             },
             "maths": {
-              "rung": 5,
-              "level": "Multiplication",
+              "level": 5,
+              "levelName": "Multiplication",
               "assessedOn": "2024-09-20"
             }
           }
@@ -304,18 +304,18 @@
           "standard": 4,
           "subjects": {
             "kannada": {
-              "rung": 6,
-              "level": "Story",
+              "level": 6,
+              "levelName": "Story",
               "assessedOn": "2025-02-16"
             },
             "english": {
-              "rung": 5,
-              "level": "Story",
+              "level": 5,
+              "levelName": "Story",
               "assessedOn": "2025-02-19"
             },
             "maths": {
-              "rung": 6,
-              "level": "Division",
+              "level": 6,
+              "levelName": "Division",
               "assessedOn": "2025-09-20"
             }
           }
@@ -325,18 +325,18 @@
           "standard": 5,
           "subjects": {
             "kannada": {
-              "rung": 6,
-              "level": "Story",
+              "level": 6,
+              "levelName": "Story",
               "assessedOn": "2026-02-16"
             },
             "english": {
-              "rung": 5,
-              "level": "Story",
+              "level": 5,
+              "levelName": "Story",
               "assessedOn": "2026-02-19"
             },
             "maths": {
-              "rung": 6,
-              "level": "Division",
+              "level": 6,
+              "levelName": "Division",
               "assessedOn": "2026-09-20"
             }
           }
@@ -357,18 +357,18 @@
           "standard": 2,
           "subjects": {
             "kannada": {
-              "rung": 4,
-              "level": "Clusters",
+              "level": 4,
+              "levelName": "Clusters",
               "assessedOn": "2024-02-19"
             },
             "english": {
-              "rung": 3,
-              "level": "Words",
+              "level": 3,
+              "levelName": "Words",
               "assessedOn": "2024-09-22"
             },
             "maths": {
-              "rung": 3,
-              "level": "Add & subtract",
+              "level": 3,
+              "levelName": "Add & subtract",
               "assessedOn": "2024-02-23"
             }
           }
@@ -378,14 +378,14 @@
           "standard": 3,
           "subjects": {
             "kannada": {
-              "rung": 5,
-              "level": "Paragraph",
+              "level": 5,
+              "levelName": "Paragraph",
               "assessedOn": "2025-02-19"
             },
             "english": null,
             "maths": {
-              "rung": 4,
-              "level": "Borrowing",
+              "level": 4,
+              "levelName": "Borrowing",
               "assessedOn": "2025-02-23"
             }
           }
@@ -395,18 +395,18 @@
           "standard": 4,
           "subjects": {
             "kannada": {
-              "rung": 5,
-              "level": "Paragraph",
+              "level": 5,
+              "levelName": "Paragraph",
               "assessedOn": "2026-02-19"
             },
             "english": {
-              "rung": 4,
-              "level": "Paragraph",
+              "level": 4,
+              "levelName": "Paragraph",
               "assessedOn": "2026-09-22"
             },
             "maths": {
-              "rung": 5,
-              "level": "Multiplication",
+              "level": 5,
+              "levelName": "Multiplication",
               "assessedOn": "2026-02-23"
             }
           }
@@ -427,18 +427,18 @@
           "standard": 4,
           "subjects": {
             "kannada": {
-              "rung": 6,
-              "level": "Story",
+              "level": 6,
+              "levelName": "Story",
               "assessedOn": "2024-09-22"
             },
             "english": {
-              "rung": 6,
-              "level": "Comprehension",
+              "level": 6,
+              "levelName": "Comprehension",
               "assessedOn": "2024-02-06"
             },
             "maths": {
-              "rung": 5,
-              "level": "Multiplication",
+              "level": 5,
+              "levelName": "Multiplication",
               "assessedOn": "2024-02-07"
             }
           }
@@ -448,18 +448,18 @@
           "standard": 5,
           "subjects": {
             "kannada": {
-              "rung": 6,
-              "level": "Story",
+              "level": 6,
+              "levelName": "Story",
               "assessedOn": "2025-09-22"
             },
             "english": {
-              "rung": 6,
-              "level": "Comprehension",
+              "level": 6,
+              "levelName": "Comprehension",
               "assessedOn": "2025-02-06"
             },
             "maths": {
-              "rung": 5,
-              "level": "Multiplication",
+              "level": 5,
+              "levelName": "Multiplication",
               "assessedOn": "2025-02-07"
             }
           }
@@ -469,18 +469,18 @@
           "standard": 6,
           "subjects": {
             "kannada": {
-              "rung": 6,
-              "level": "Story",
+              "level": 6,
+              "levelName": "Story",
               "assessedOn": "2026-09-22"
             },
             "english": {
-              "rung": 6,
-              "level": "Comprehension",
+              "level": 6,
+              "levelName": "Comprehension",
               "assessedOn": "2026-02-06"
             },
             "maths": {
-              "rung": 5,
-              "level": "Multiplication",
+              "level": 5,
+              "levelName": "Multiplication",
               "assessedOn": "2026-02-07"
             }
           }
@@ -501,18 +501,18 @@
           "standard": 2,
           "subjects": {
             "kannada": {
-              "rung": 4,
-              "level": "Clusters",
+              "level": 4,
+              "levelName": "Clusters",
               "assessedOn": "2025-02-06"
             },
             "english": {
-              "rung": 4,
-              "level": "Paragraph",
+              "level": 4,
+              "levelName": "Paragraph",
               "assessedOn": "2025-02-09"
             },
             "maths": {
-              "rung": 4,
-              "level": "Borrowing",
+              "level": 4,
+              "levelName": "Borrowing",
               "assessedOn": "2025-09-10"
             }
           }
@@ -522,18 +522,18 @@
           "standard": 3,
           "subjects": {
             "kannada": {
-              "rung": 5,
-              "level": "Paragraph",
+              "level": 5,
+              "levelName": "Paragraph",
               "assessedOn": "2026-02-06"
             },
             "english": {
-              "rung": 5,
-              "level": "Story",
+              "level": 5,
+              "levelName": "Story",
               "assessedOn": "2026-02-09"
             },
             "maths": {
-              "rung": 5,
-              "level": "Multiplication",
+              "level": 5,
+              "levelName": "Multiplication",
               "assessedOn": "2026-09-10"
             }
           }
@@ -554,18 +554,18 @@
           "standard": 5,
           "subjects": {
             "kannada": {
-              "rung": 6,
-              "level": "Story",
+              "level": 6,
+              "levelName": "Story",
               "assessedOn": "2024-02-09"
             },
             "english": {
-              "rung": 5,
-              "level": "Story",
+              "level": 5,
+              "levelName": "Story",
               "assessedOn": "2024-09-12"
             },
             "maths": {
-              "rung": 6,
-              "level": "Division",
+              "level": 6,
+              "levelName": "Division",
               "assessedOn": "2024-02-13"
             }
           }
@@ -575,18 +575,18 @@
           "standard": 6,
           "subjects": {
             "kannada": {
-              "rung": 6,
-              "level": "Story",
+              "level": 6,
+              "levelName": "Story",
               "assessedOn": "2025-02-09"
             },
             "english": {
-              "rung": 5,
-              "level": "Story",
+              "level": 5,
+              "levelName": "Story",
               "assessedOn": "2025-09-12"
             },
             "maths": {
-              "rung": 6,
-              "level": "Division",
+              "level": 6,
+              "levelName": "Division",
               "assessedOn": "2025-02-13"
             }
           }
@@ -596,18 +596,18 @@
           "standard": 7,
           "subjects": {
             "kannada": {
-              "rung": 6,
-              "level": "Story",
+              "level": 6,
+              "levelName": "Story",
               "assessedOn": "2026-02-09"
             },
             "english": {
-              "rung": 5,
-              "level": "Story",
+              "level": 5,
+              "levelName": "Story",
               "assessedOn": "2026-09-12"
             },
             "maths": {
-              "rung": 6,
-              "level": "Division",
+              "level": 6,
+              "levelName": "Division",
               "assessedOn": "2026-02-13"
             }
           }
@@ -628,13 +628,13 @@
           "standard": 1,
           "subjects": {
             "kannada": {
-              "rung": 2,
-              "level": "Kagunita",
+              "level": 2,
+              "levelName": "Kagunita",
               "assessedOn": "2025-09-12"
             },
             "english": {
-              "rung": 3,
-              "level": "Words",
+              "level": 3,
+              "levelName": "Words",
               "assessedOn": "2025-02-15"
             },
             "maths": null
@@ -645,18 +645,18 @@
           "standard": 2,
           "subjects": {
             "kannada": {
-              "rung": 4,
-              "level": "Clusters",
+              "level": 4,
+              "levelName": "Clusters",
               "assessedOn": "2026-09-12"
             },
             "english": {
-              "rung": 5,
-              "level": "Story",
+              "level": 5,
+              "levelName": "Story",
               "assessedOn": "2026-02-15"
             },
             "maths": {
-              "rung": 3,
-              "level": "Add & subtract",
+              "level": 3,
+              "levelName": "Add & subtract",
               "assessedOn": "2026-02-16"
             }
           }
@@ -677,18 +677,18 @@
           "standard": 3,
           "subjects": {
             "kannada": {
-              "rung": 5,
-              "level": "Paragraph",
+              "level": 5,
+              "levelName": "Paragraph",
               "assessedOn": "2024-02-15"
             },
             "english": {
-              "rung": 6,
-              "level": "Comprehension",
+              "level": 6,
+              "levelName": "Comprehension",
               "assessedOn": "2024-02-18"
             },
             "maths": {
-              "rung": 5,
-              "level": "Multiplication",
+              "level": 5,
+              "levelName": "Multiplication",
               "assessedOn": "2024-09-19"
             }
           }
@@ -698,18 +698,18 @@
           "standard": 4,
           "subjects": {
             "kannada": {
-              "rung": 5,
-              "level": "Paragraph",
+              "level": 5,
+              "levelName": "Paragraph",
               "assessedOn": "2025-02-15"
             },
             "english": {
-              "rung": 6,
-              "level": "Comprehension",
+              "level": 6,
+              "levelName": "Comprehension",
               "assessedOn": "2025-02-18"
             },
             "maths": {
-              "rung": 6,
-              "level": "Division",
+              "level": 6,
+              "levelName": "Division",
               "assessedOn": "2025-09-19"
             }
           }
@@ -719,18 +719,18 @@
           "standard": 5,
           "subjects": {
             "kannada": {
-              "rung": 5,
-              "level": "Paragraph",
+              "level": 5,
+              "levelName": "Paragraph",
               "assessedOn": "2026-02-15"
             },
             "english": {
-              "rung": 6,
-              "level": "Comprehension",
+              "level": 6,
+              "levelName": "Comprehension",
               "assessedOn": "2026-02-18"
             },
             "maths": {
-              "rung": 6,
-              "level": "Division",
+              "level": 6,
+              "levelName": "Division",
               "assessedOn": "2026-09-19"
             }
           }
@@ -751,18 +751,18 @@
           "standard": 2,
           "subjects": {
             "kannada": {
-              "rung": 5,
-              "level": "Paragraph",
+              "level": 5,
+              "levelName": "Paragraph",
               "assessedOn": "2025-02-18"
             },
             "english": {
-              "rung": 4,
-              "level": "Paragraph",
+              "level": 4,
+              "levelName": "Paragraph",
               "assessedOn": "2025-09-21"
             },
             "maths": {
-              "rung": 2,
-              "level": "Numbers to 99",
+              "level": 2,
+              "levelName": "Numbers to 99",
               "assessedOn": "2025-02-22"
             }
           }
@@ -773,13 +773,13 @@
           "subjects": {
             "kannada": null,
             "english": {
-              "rung": 5,
-              "level": "Story",
+              "level": 5,
+              "levelName": "Story",
               "assessedOn": "2026-09-21"
             },
             "maths": {
-              "rung": 3,
-              "level": "Add & subtract",
+              "level": 3,
+              "levelName": "Add & subtract",
               "assessedOn": "2026-02-22"
             }
           }
@@ -800,18 +800,18 @@
           "standard": 4,
           "subjects": {
             "kannada": {
-              "rung": 6,
-              "level": "Story",
+              "level": 6,
+              "levelName": "Story",
               "assessedOn": "2024-09-21"
             },
             "english": {
-              "rung": 6,
-              "level": "Comprehension",
+              "level": 6,
+              "levelName": "Comprehension",
               "assessedOn": "2024-02-24"
             },
             "maths": {
-              "rung": 6,
-              "level": "Division",
+              "level": 6,
+              "levelName": "Division",
               "assessedOn": "2024-02-06"
             }
           }
@@ -821,18 +821,18 @@
           "standard": 5,
           "subjects": {
             "kannada": {
-              "rung": 6,
-              "level": "Story",
+              "level": 6,
+              "levelName": "Story",
               "assessedOn": "2025-09-21"
             },
             "english": {
-              "rung": 6,
-              "level": "Comprehension",
+              "level": 6,
+              "levelName": "Comprehension",
               "assessedOn": "2025-02-24"
             },
             "maths": {
-              "rung": 6,
-              "level": "Division",
+              "level": 6,
+              "levelName": "Division",
               "assessedOn": "2025-02-06"
             }
           }
@@ -842,18 +842,18 @@
           "standard": 6,
           "subjects": {
             "kannada": {
-              "rung": 6,
-              "level": "Story",
+              "level": 6,
+              "levelName": "Story",
               "assessedOn": "2026-09-21"
             },
             "english": {
-              "rung": 6,
-              "level": "Comprehension",
+              "level": 6,
+              "levelName": "Comprehension",
               "assessedOn": "2026-02-24"
             },
             "maths": {
-              "rung": 6,
-              "level": "Division",
+              "level": 6,
+              "levelName": "Division",
               "assessedOn": "2026-02-06"
             }
           }
@@ -874,13 +874,13 @@
           "standard": 2,
           "subjects": {
             "kannada": {
-              "rung": 4,
-              "level": "Clusters",
+              "level": 4,
+              "levelName": "Clusters",
               "assessedOn": "2024-02-24"
             },
             "english": {
-              "rung": 5,
-              "level": "Story",
+              "level": 5,
+              "levelName": "Story",
               "assessedOn": "2024-02-08"
             },
             "maths": null
@@ -891,18 +891,18 @@
           "standard": 3,
           "subjects": {
             "kannada": {
-              "rung": 5,
-              "level": "Paragraph",
+              "level": 5,
+              "levelName": "Paragraph",
               "assessedOn": "2025-02-24"
             },
             "english": {
-              "rung": 6,
-              "level": "Comprehension",
+              "level": 6,
+              "levelName": "Comprehension",
               "assessedOn": "2025-02-08"
             },
             "maths": {
-              "rung": 4,
-              "level": "Borrowing",
+              "level": 4,
+              "levelName": "Borrowing",
               "assessedOn": "2025-09-09"
             }
           }
@@ -912,18 +912,18 @@
           "standard": 4,
           "subjects": {
             "kannada": {
-              "rung": 5,
-              "level": "Paragraph",
+              "level": 5,
+              "levelName": "Paragraph",
               "assessedOn": "2026-02-24"
             },
             "english": {
-              "rung": 6,
-              "level": "Comprehension",
+              "level": 6,
+              "levelName": "Comprehension",
               "assessedOn": "2026-02-08"
             },
             "maths": {
-              "rung": 5,
-              "level": "Multiplication",
+              "level": 5,
+              "levelName": "Multiplication",
               "assessedOn": "2026-09-09"
             }
           }
@@ -944,18 +944,18 @@
           "standard": 3,
           "subjects": {
             "kannada": {
-              "rung": 6,
-              "level": "Story",
+              "level": 6,
+              "levelName": "Story",
               "assessedOn": "2024-02-08"
             },
             "english": {
-              "rung": 5,
-              "level": "Story",
+              "level": 5,
+              "levelName": "Story",
               "assessedOn": "2024-09-11"
             },
             "maths": {
-              "rung": 5,
-              "level": "Multiplication",
+              "level": 5,
+              "levelName": "Multiplication",
               "assessedOn": "2024-02-12"
             }
           }
@@ -965,18 +965,18 @@
           "standard": 4,
           "subjects": {
             "kannada": {
-              "rung": 6,
-              "level": "Story",
+              "level": 6,
+              "levelName": "Story",
               "assessedOn": "2025-02-08"
             },
             "english": {
-              "rung": 5,
-              "level": "Story",
+              "level": 5,
+              "levelName": "Story",
               "assessedOn": "2025-09-11"
             },
             "maths": {
-              "rung": 6,
-              "level": "Division",
+              "level": 6,
+              "levelName": "Division",
               "assessedOn": "2025-02-12"
             }
           }
@@ -986,18 +986,18 @@
           "standard": 5,
           "subjects": {
             "kannada": {
-              "rung": 6,
-              "level": "Story",
+              "level": 6,
+              "levelName": "Story",
               "assessedOn": "2026-02-08"
             },
             "english": {
-              "rung": 5,
-              "level": "Story",
+              "level": 5,
+              "levelName": "Story",
               "assessedOn": "2026-09-11"
             },
             "maths": {
-              "rung": 6,
-              "level": "Division",
+              "level": 6,
+              "levelName": "Division",
               "assessedOn": "2026-02-12"
             }
           }
@@ -1018,18 +1018,18 @@
           "standard": 2,
           "subjects": {
             "kannada": {
-              "rung": 4,
-              "level": "Clusters",
+              "level": 4,
+              "levelName": "Clusters",
               "assessedOn": "2025-09-11"
             },
             "english": {
-              "rung": 4,
-              "level": "Paragraph",
+              "level": 4,
+              "levelName": "Paragraph",
               "assessedOn": "2025-02-14"
             },
             "maths": {
-              "rung": 4,
-              "level": "Borrowing",
+              "level": 4,
+              "levelName": "Borrowing",
               "assessedOn": "2025-02-15"
             }
           }
@@ -1039,18 +1039,18 @@
           "standard": 3,
           "subjects": {
             "kannada": {
-              "rung": 5,
-              "level": "Paragraph",
+              "level": 5,
+              "levelName": "Paragraph",
               "assessedOn": "2026-09-11"
             },
             "english": {
-              "rung": 5,
-              "level": "Story",
+              "level": 5,
+              "levelName": "Story",
               "assessedOn": "2026-02-14"
             },
             "maths": {
-              "rung": 5,
-              "level": "Multiplication",
+              "level": 5,
+              "levelName": "Multiplication",
               "assessedOn": "2026-02-15"
             }
           }

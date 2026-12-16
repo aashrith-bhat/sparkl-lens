@@ -89,7 +89,7 @@ export function DataNotesPage() {
               <div>
                 <h2 id="method-title">Skill-grade method</h2>
                 <p className="section-sub">
-                  SparkL’s six-rung subject ladders, kept as the method used to record learning
+                  SparkL’s six-level subject ladders, kept as the method used to record learning
                   levels in each academic year.
                 </p>
               </div>
@@ -102,12 +102,14 @@ export function DataNotesPage() {
                   <article className="ladder-card" key={subject}>
                     <h3>{ladder.label}</h3>
                     <p>{ladder.description}</p>
-                    <ol className="ladder-rungs">
-                      {ladder.rungs.map((rung) => (
-                        <li key={rung.rung}>
-                          <span className="ladder-rung-number">Rung {rung.rung}</span>
-                          <strong>{rung.name}</strong>
-                          <span className="ladder-benchmark">Std {rung.benchmarkStandard} benchmark</span>
+                    <ol className="ladder-levels">
+                      {ladder.levels.map((levelItem) => (
+                        <li key={levelItem.level}>
+                          <span className="ladder-level-number">Level {levelItem.level}</span>
+                          <strong>{levelItem.name}</strong>
+                          <span className="ladder-benchmark">
+                            Std {levelItem.benchmarkStandard} benchmark
+                          </span>
                         </li>
                       ))}
                     </ol>
@@ -116,8 +118,8 @@ export function DataNotesPage() {
               })}
             </div>
             <p className="source-foot">
-              Benchmark for a year is the highest rung whose benchmark standard is at or below the
-              student’s standard in that academic year. When a subject has no recorded rung, the
+              Benchmark for a year is the highest level whose benchmark standard is at or below the
+              student’s standard in that academic year. When a subject has no recorded level, the
               profile shows “No record” and does not estimate a level.
             </p>
           </section>

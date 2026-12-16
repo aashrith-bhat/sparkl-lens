@@ -11,6 +11,7 @@ import { EducatorsPage } from "./pages/Educators";
 import { EducatorDetailPage } from "./pages/EducatorDetail";
 import { EducatorFormPage } from "./pages/EducatorForm";
 import { SettingsPage } from "./pages/Settings";
+import { SearchPage } from "./pages/Search";
 
 export default function App() {
   const route = useHashRoute();
@@ -40,13 +41,16 @@ export default function App() {
     case "settings":
       page = <SettingsPage />;
       break;
+    case "search":
+      page = <SearchPage />;
+      break;
     default:
       page = (
         <div className="panel">
           <EmptyState
             icon="search"
             title="This page does not exist"
-            body="Use the navigation to return to the DataHub."
+            body="Use the navigation or search to return to the SparkL Lens workspace."
             action={
               <a className="btn btn-primary" href="#/overview">
                 Back to overview

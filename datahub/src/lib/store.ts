@@ -16,6 +16,7 @@ import type {
   TeachingAssignment,
 } from "../types";
 
+// Legacy storage key kept so existing local records survive the SparkL Lens rename.
 const KEY = "sparkl-datahub-v1";
 const VERSION = 1;
 

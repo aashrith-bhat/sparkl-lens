@@ -44,6 +44,9 @@ export function OverviewPage() {
         subline="A shared, offline-ready view of children, educators and the six Need Base India homes where SparkL works across Bengaluru."
         actions={
           <>
+            <a className="btn" href="#/search">
+              <Icon name="search" size={14} /> Search records
+            </a>
             <a className="btn" href="#/educators/new">
               <Icon name="plus" size={14} /> Add educator
             </a>

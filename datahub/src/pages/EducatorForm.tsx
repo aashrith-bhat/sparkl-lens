@@ -13,7 +13,7 @@ import {
   updateEducator,
   useDB,
 } from "../lib/store";
-import { navigate, useHashRoute } from "../lib/router";
+import { navigate, safeFromPath, useHashRoute } from "../lib/router";
 import { todayInput } from "../lib/format";
 import { LEVEL_OPTIONS, SUBJECT_OPTIONS } from "../lib/analytics";
 import { Icon } from "../components/Icon";
@@ -71,6 +71,11 @@ export function EducatorFormPage() {
       </>
     );
   }
+
+  const from = safeFromPath(route.query.get("from"));
+  const recordPath = (id: string) =>
+    from ? `/educators/${id}?from=${encodeURIComponent(from)}` : `/educators/${id}`;
+  const cancelHref = existing ? `#${recordPath(existing.id)}` : "#/educators";
 
   const set = <K extends keyof EducatorInput>(key: K, value: EducatorInput[K]) => {
     setForm((current) => ({ ...current, [key]: value }));
@@ -152,12 +157,12 @@ export function EducatorFormPage() {
       const created = addEducator(cleaned);
       if (validTeaching.length) setEducatorTeaching(created.id, validTeaching);
       toast(`${created.name} added`, "positive");
-      navigate(`/educators/${created.id}`);
+      navigate(recordPath(created.id));
     } else if (existing) {
       updateEducator(existing.id, cleaned);
       setEducatorTeaching(existing.id, validTeaching);
       toast("Educator record updated", "positive");
-      navigate(`/educators/${existing.id}`);
+      navigate(recordPath(existing.id));
     }
   };
 
@@ -166,7 +171,7 @@ export function EducatorFormPage() {
       <div className="crumb">
         <a href="#/educators">Educators</a>
         <span>/</span>
-        <a href={existing ? `#/educators/${existing.id}` : "#/educators"}>
+        <a href={existing ? `#${recordPath(existing.id)}` : cancelHref}>
           {existing?.name ?? "New educator"}
         </a>
         <span>/</span>
@@ -178,7 +183,7 @@ export function EducatorFormPage() {
         title={isNew ? "Add an educator" : "Edit educator record"}
         subline="Role, centres, what they have taught and the basics of their SparkL journey."
         actions={
-          <a className="btn" href={existing ? `#/educators/${existing.id}` : "#/educators"}>
+          <a className="btn" href={cancelHref}>
             <Icon name="arrow-left" size={14} /> Cancel
           </a>
         }
@@ -413,7 +418,7 @@ export function EducatorFormPage() {
         {error ? <p className="form-error">{error}</p> : null}
 
         <div className="form-actions">
-          <a className="btn" href={existing ? `#/educators/${existing.id}` : "#/educators"}>
+          <a className="btn" href={cancelHref}>
             Cancel
           </a>
           <button type="submit" className="btn btn-primary btn-lg">

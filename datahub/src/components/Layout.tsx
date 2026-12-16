@@ -7,6 +7,7 @@ import { useOnline } from "../lib/useOnline";
 import { useHashRoute } from "../lib/router";
 import { isSyncConfigured } from "../lib/sync";
 import { Icon, type IconName } from "./Icon";
+import { GlobalSearch } from "./GlobalSearch";
 import { SyncManager } from "./SyncManager";
 
 interface NavItem {
@@ -27,6 +28,7 @@ function titleFor(segments: string[]): { title: string; eyebrow: string } {
   if (root === "educators" && second && third === "edit") return { title: "Edit educator record", eyebrow: "Educators" };
   if (root === "educators" && second) return { title: "Educator profile", eyebrow: "Educators" };
   if (root === "settings") return { title: "Sync & settings", eyebrow: "System" };
+  if (root === "search") return { title: "Search records", eyebrow: "Workspace" };
   if (root === "centres") return { title: "Centres", eyebrow: "Programme" };
   if (root === "children") return { title: "Children", eyebrow: "Database" };
   if (root === "educators") return { title: "Educators", eyebrow: "Database" };
@@ -45,7 +47,7 @@ export function Layout({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
-    document.title = `${title.title} · SparkL DataHub`;
+    document.title = `${title.title} · SparkL Lens`;
   }, [route.path, title.title]);
 
   const navMain: NavItem[] = [
@@ -98,12 +100,12 @@ export function Layout({ children }: { children: ReactNode }) {
     <div className="app-shell">
       <SyncManager />
       <aside className="sidebar">
-        <a className="brand" href="#/overview" aria-label="SparkL DataHub overview">
+        <a className="brand" href="#/overview" aria-label="SparkL Lens overview">
           <span className="brand-mark">
             <Icon name="spark" size={24} />
           </span>
           <span className="brand-copy">
-            <span className="brand-name">SparkL DataHub</span>
+            <span className="brand-name">SparkL Lens</span>
             <span className="brand-sub">Project SparkL · Bengaluru</span>
           </span>
         </a>
@@ -156,6 +158,7 @@ export function Layout({ children }: { children: ReactNode }) {
             <span className="topbar-sep">/</span>
             <span className="topbar-title">{title.title}</span>
           </div>
+          <GlobalSearch />
           <div className="topbar-right">
             <span className={`sync-pill sync-pill--${syncTone}`}>
               <span className={`sync-dot sync-dot--${syncTone}`} />

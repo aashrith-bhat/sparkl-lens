@@ -9,8 +9,8 @@ export default defineConfig({
       registerType: "autoUpdate",
       includeAssets: ["icon-180.png", "icon-192.png", "icon-512.png", "icon-512-maskable.png"],
       manifest: {
-        name: "SparkL DataHub",
-        short_name: "SparkL DataHub",
+        name: "SparkL Lens",
+        short_name: "SparkL Lens",
         description:
           "Offline-first centre, child and educator data management for Project SparkL.",
         theme_color: "#17352B",

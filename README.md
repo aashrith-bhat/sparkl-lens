@@ -2,8 +2,8 @@
 
 > **Two versions live in this repository**
 >
-> - **v2 — SparkL DataHub (`datahub/`, current NGO focus):** a separate offline-first app for managing the six centres, children and educators, with optional Supabase sync. See [`datahub/README.md`](datahub/README.md).
-> - **v1 — Assessment app (this root app):** the earlier verbal + written assessment prototype, preserved here unchanged.
+> - **v2 — SparkL Lens data manager (`datahub/`, current NGO focus):** a separate offline-first app for managing the six centres, children and educators, with global search, connected records and optional Supabase sync. See [`datahub/README.md`](datahub/README.md).
+> - **v1 — SparkL Lens assessment app (this root app):** the earlier verbal + written assessment prototype, preserved here unchanged.
 >
 > Run v2 with `cd datahub && npm install && npm run dev` (port 5180). Run the assessment app below with `npm run dev` (port 5173).
 

@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CENTRES, CENTRE_BY_ID } from "../data/centres";
 import type { CentreId } from "../types";
 import { exportEducatorsCsv } from "../lib/export";
 import { relativeDate, tenureLabel } from "../lib/format";
-import { useHashRoute } from "../lib/router";
+import { navigate, useHashRoute, withFrom } from "../lib/router";
 import { useDB } from "../lib/store";
 import { Icon } from "../components/Icon";
 import { Avatar, EmptyState, PageHeader, StatusPill } from "../components/ui";
@@ -11,18 +11,35 @@ import { Avatar, EmptyState, PageHeader, StatusPill } from "../components/ui";
 export function EducatorsPage() {
   const db = useDB();
   const route = useHashRoute();
-  const [search, setSearch] = useState("");
-  const [centre, setCentre] = useState<"all" | CentreId>("all");
-  const [role, setRole] = useState("all");
-  const [subject, setSubject] = useState("all");
-  const [status, setStatus] = useState("all");
+  const [search, setSearch] = useState(() => route.query.get("q") ?? "");
+  const [centre, setCentre] = useState<"all" | CentreId>(() => {
+    const value = route.query.get("centre");
+    return value && CENTRE_BY_ID[value as CentreId] ? (value as CentreId) : "all";
+  });
+  const [role, setRole] = useState(() => route.query.get("role") ?? "all");
+  const [subject, setSubject] = useState(() => {
+    const value = route.query.get("subject");
+    return value === "Kannada" || value === "English" || value === "Maths" ? value : "all";
+  });
+  const [status, setStatus] = useState(() => {
+    const value = route.query.get("status");
+    return value === "active" || value === "on-leave" || value === "archived" ? value : "all";
+  });
 
   useEffect(() => {
-    const nextCentre = route.query.get("centre") as CentreId | null;
-    if (nextCentre && CENTRE_BY_ID[nextCentre]) {
-      setCentre(nextCentre);
-      setSearch("");
-    }
+    const query = route.query;
+    setSearch(query.get("q") ?? "");
+    const nextCentre = query.get("centre");
+    setCentre(nextCentre && CENTRE_BY_ID[nextCentre as CentreId] ? (nextCentre as CentreId) : "all");
+    setRole(query.get("role") ?? "all");
+    const nextSubject = query.get("subject");
+    setSubject(nextSubject === "Kannada" || nextSubject === "English" || nextSubject === "Maths" ? nextSubject : "all");
+    const nextStatus = query.get("status");
+    setStatus(
+      nextStatus === "active" || nextStatus === "on-leave" || nextStatus === "archived"
+        ? nextStatus
+        : "all",
+    );
   }, [route.hash]);
 
   const roles = useMemo(
@@ -30,6 +47,27 @@ export function EducatorsPage() {
     [db.educators],
   );
   const subjects = ["Kannada", "English", "Maths"];
+
+  const queryString = useMemo(() => {
+    const params = new URLSearchParams();
+    if (search) params.set("q", search);
+    if (centre !== "all") params.set("centre", centre);
+    if (role !== "all") params.set("role", role);
+    if (subject !== "all") params.set("subject", subject);
+    if (status !== "all") params.set("status", status);
+    return params.toString();
+  }, [search, centre, role, subject, status]);
+
+  const lastQueryRef = useRef(queryString);
+  useEffect(() => {
+    if (lastQueryRef.current === queryString) return;
+    lastQueryRef.current = queryString;
+    const current = new URLSearchParams(route.query.toString());
+    current.delete("from");
+    if (current.toString() !== queryString) {
+      navigate(`/educators${queryString ? `?${queryString}` : ""}`, { replace: true });
+    }
+  }, [queryString]);
 
   const filtered = useMemo(() => {
     const needle = search.trim().toLowerCase();
@@ -60,6 +98,8 @@ export function EducatorsPage() {
   const programmeTeam = active.filter((educator) => educator.centreIds.length > 1).length;
   const onLeave = active.filter((educator) => educator.status === "on-leave").length;
   const hasFilters = Boolean(search || centre !== "all" || role !== "all" || subject !== "all" || status !== "all");
+  const listPath = `/educators${queryString ? `?${queryString}` : ""}`;
+  const educatorHref = (educatorId: string) => withFrom(`#/educators/${educatorId}`, listPath);
 
   const clearFilters = () => {
     setSearch("");
@@ -200,11 +240,13 @@ export function EducatorsPage() {
             const subjectsTaught = Array.from(new Set(educator.teaching.map((entry) => entry.subject)));
             const centres = educator.centreIds.map((id) => CENTRE_BY_ID[id]).filter(Boolean);
             return (
-              <a className="educator-card" href={`#/educators/${educator.id}`} key={educator.id}>
+              <article className="educator-card" key={educator.id}>
                 <div className="educator-card-top">
                   <Avatar name={educator.name} size={46} />
                   <div className="educator-card-title">
-                    <strong>{educator.name}</strong>
+                    <strong>
+                      <a href={educatorHref(educator.id)}>{educator.name}</a>
+                    </strong>
                     <span>{educator.role}</span>
                   </div>
                   <StatusPill status={educator.status} />
@@ -220,19 +262,29 @@ export function EducatorsPage() {
                     <span className="centre-chip">All six centres</span>
                   ) : (
                     centres.map((centre) => (
-                      <span className="centre-chip" key={centre!.id}>
+                      <a
+                        className="centre-chip centre-chip--link"
+                        href={`#/centres/${centre!.id}`}
+                        key={centre!.id}
+                        title={`Open ${centre!.name}`}
+                      >
                         <span className="centre-chip-dot" style={{ background: centre!.accent }} />
                         {centre!.shortName}
-                      </span>
+                      </a>
                     ))
                   )}
                 </div>
                 <div className="educator-card-subjects">
                   {subjectsTaught.length ? (
                     subjectsTaught.map((item) => (
-                      <span className="tag-chip" key={item}>
+                      <a
+                        className="tag-chip tag-chip--link"
+                        href={`#/educators?subject=${encodeURIComponent(item)}`}
+                        key={item}
+                        title={`Show educators teaching ${item}`}
+                      >
                         {item}
-                      </span>
+                      </a>
                     ))
                   ) : (
                     <span className="muted small">No teaching areas recorded</span>
@@ -247,7 +299,7 @@ export function EducatorsPage() {
                     View journey <Icon name="arrow-right" size={12} />
                   </span>
                 </div>
-              </a>
+              </article>
             );
           })}
         </div>

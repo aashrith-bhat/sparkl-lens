@@ -1,4 +1,4 @@
--- SparkL DataHub — shared online database (prototype)
+-- SparkL Lens — shared online database (prototype)
 -- Run this in a new Supabase project's SQL editor before connecting the app.
 --
 -- IMPORTANT: the policies below are permissive for a college prototype. Anyone

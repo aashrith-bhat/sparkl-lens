@@ -1,10 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CENTRES, CENTRE_BY_ID } from "../data/centres";
 import type { CentreId, Child, ChildStatus } from "../types";
 import { childCompleteness } from "../lib/analytics";
 import { exportChildrenCsv } from "../lib/export";
 import { ageFromDob, relativeDate } from "../lib/format";
-import { navigate, useHashRoute } from "../lib/router";
+import { navigate, useHashRoute, withFrom } from "../lib/router";
 import { useDB } from "../lib/store";
 import { Icon } from "../components/Icon";
 import { Avatar, CompletenessBar, EmptyState, PageHeader, StatusPill } from "../components/ui";
@@ -18,22 +18,59 @@ type StatusFilter = "all" | ChildStatus;
 export function ChildrenPage() {
   const db = useDB();
   const route = useHashRoute();
-  const [search, setSearch] = useState(route.query.get("q") ?? "");
-  const [centre, setCentre] = useState<CentreFilter>(
-    (route.query.get("centre") as CentreFilter) || "all",
-  );
-  const [standard, setStandard] = useState<StandardFilter>("all");
-  const [status, setStatus] = useState<StatusFilter>("all");
-  const [reviewOnly, setReviewOnly] = useState(route.query.get("review") === "1");
+  const [search, setSearch] = useState(() => route.query.get("q") ?? "");
+  const [centre, setCentre] = useState<CentreFilter>(() => {
+    const value = route.query.get("centre");
+    return value && CENTRE_BY_ID[value as CentreId] ? (value as CentreId) : "all";
+  });
+  const [standard, setStandard] = useState<StandardFilter>(() => {
+    const value = route.query.get("standard");
+    return value && !Number.isNaN(Number(value)) ? value : "all";
+  });
+  const [status, setStatus] = useState<StatusFilter>(() => {
+    const value = route.query.get("status");
+    return value === "active" || value === "follow-up" || value === "archived" ? value : "all";
+  });
+  const [reviewOnly, setReviewOnly] = useState(() => route.query.get("review") === "1");
   const [page, setPage] = useState(1);
 
   useEffect(() => {
-    setSearch(route.query.get("q") ?? "");
-    const nextCentre = (route.query.get("centre") as CentreFilter) || "all";
-    setCentre(CENTRE_BY_ID[nextCentre as CentreId] ? nextCentre : "all");
-    setReviewOnly(route.query.get("review") === "1");
+    const query = route.query;
+    setSearch(query.get("q") ?? "");
+    const nextCentre = query.get("centre");
+    setCentre(nextCentre && CENTRE_BY_ID[nextCentre as CentreId] ? (nextCentre as CentreId) : "all");
+    const nextStandard = query.get("standard");
+    setStandard(nextStandard && !Number.isNaN(Number(nextStandard)) ? nextStandard : "all");
+    const nextStatus = query.get("status");
+    setStatus(
+      nextStatus === "active" || nextStatus === "follow-up" || nextStatus === "archived"
+        ? nextStatus
+        : "all",
+    );
+    setReviewOnly(query.get("review") === "1");
     setPage(1);
   }, [route.hash]);
+
+  const queryString = useMemo(() => {
+    const params = new URLSearchParams();
+    if (search) params.set("q", search);
+    if (centre !== "all") params.set("centre", centre);
+    if (standard !== "all") params.set("standard", standard);
+    if (status !== "all") params.set("status", status);
+    if (reviewOnly) params.set("review", "1");
+    return params.toString();
+  }, [search, centre, standard, status, reviewOnly]);
+
+  const lastQueryRef = useRef(queryString);
+  useEffect(() => {
+    if (lastQueryRef.current === queryString) return;
+    lastQueryRef.current = queryString;
+    const current = new URLSearchParams(route.query.toString());
+    current.delete("from");
+    if (current.toString() !== queryString) {
+      navigate(`/children${queryString ? `?${queryString}` : ""}`, { replace: true });
+    }
+  }, [queryString]);
 
   const filtered = useMemo(() => {
     const needle = search.trim().toLowerCase();
@@ -68,6 +105,8 @@ export function ChildrenPage() {
   const activeCount = filtered.filter((child) => child.status === "active").length;
   const archivedCount = filtered.filter((child) => child.status === "archived").length;
   const hasFilters = Boolean(search || centre !== "all" || standard !== "all" || status !== "all" || reviewOnly);
+  const listPath = `/children${queryString ? `?${queryString}` : ""}`;
+  const childHref = (childId: string) => withFrom(`#/children/${childId}`, listPath);
 
   const resetFilters = () => {
     setSearch("");
@@ -76,7 +115,6 @@ export function ChildrenPage() {
     setStatus("all");
     setReviewOnly(false);
     setPage(1);
-    if (route.query.toString()) navigate("/children", { replace: true });
   };
 
   const updateFilter = (setter: () => void) => {
@@ -206,7 +244,7 @@ export function ChildrenPage() {
                 </thead>
                 <tbody>
                   {visible.map((child) => (
-                    <ChildRow child={child} key={child.id} />
+                    <ChildRow child={child} href={childHref(child.id)} key={child.id} />
                   ))}
                 </tbody>
               </table>
@@ -215,7 +253,7 @@ export function ChildrenPage() {
 
           <div className="child-cards">
             {visible.map((child) => (
-              <ChildCard child={child} key={child.id} />
+              <ChildCard child={child} href={childHref(child.id)} key={child.id} />
             ))}
           </div>
 
@@ -261,14 +299,14 @@ export function ChildrenPage() {
   );
 }
 
-function ChildRow({ child }: { child: Child }) {
+function ChildRow({ child, href }: { child: Child; href: string }) {
   const centre = CENTRE_BY_ID[child.centreId];
   const completeness = childCompleteness(child);
   const age = ageFromDob(child.dateOfBirth);
   return (
     <tr>
       <td>
-        <a className="table-person" href={`#/children/${child.id}`}>
+        <a className="table-person" href={href}>
           <Avatar name={child.name} size={30} />
           <span>
             <span className="cell-main">{child.name}</span>
@@ -279,10 +317,14 @@ function ChildRow({ child }: { child: Child }) {
         </a>
       </td>
       <td>
-        <span className="centre-chip">
+        <a
+          className="centre-chip centre-chip--link"
+          href={`#/centres/${child.centreId}`}
+          title={`Open ${centre?.name ?? "centre"}`}
+        >
           <span className="centre-chip-dot" style={{ background: centre?.accent }} />
           {centre?.shortName ?? child.centreId}
-        </span>
+        </a>
       </td>
       <td>
         <span className="cell-main">Std {child.standard}</span>
@@ -304,16 +346,18 @@ function ChildRow({ child }: { child: Child }) {
   );
 }
 
-function ChildCard({ child }: { child: Child }) {
+function ChildCard({ child, href }: { child: Child; href: string }) {
   const centre = CENTRE_BY_ID[child.centreId];
   const completeness = childCompleteness(child);
   const age = ageFromDob(child.dateOfBirth);
   return (
-    <a className="child-card" href={`#/children/${child.id}`}>
+    <article className="child-card">
       <div className="child-card-head">
         <Avatar name={child.name} size={38} />
         <div className="child-card-title">
-          <strong>{child.name}</strong>
+          <strong>
+            <a href={href}>{child.name}</a>
+          </strong>
           <span>
             {child.code} · Std {child.standard}
             {age !== null ? ` · Age ${age}` : ""}
@@ -322,10 +366,14 @@ function ChildCard({ child }: { child: Child }) {
         <StatusPill status={child.status} />
       </div>
       <div className="child-card-meta">
-        <span>
+        <a
+          className="centre-chip centre-chip--link"
+          href={`#/centres/${child.centreId}`}
+          title={`Open ${centre?.name ?? "centre"}`}
+        >
           <span className="centre-chip-dot" style={{ background: centre?.accent }} />
           {centre?.shortName}
-        </span>
+        </a>
         <span>{child.homeLanguage || "Language not set"}</span>
       </div>
       <div className="child-card-foot">
@@ -334,6 +382,6 @@ function ChildCard({ child }: { child: Child }) {
           Open <Icon name="arrow-right" size={12} />
         </span>
       </div>
-    </a>
+    </article>
   );
 }

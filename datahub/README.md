@@ -1,15 +1,19 @@
-# SparkL DataHub — version 2
+# SparkL Lens — data manager
 
 An offline-first **data management app** for Project SparkL, built around the six Need Base India shelter homes where SparkL runs its foundational learning programme in Bengaluru.
 
-This is a separate app in `datahub/`. The earlier assessment app (SparkL Lens) remains untouched at the repository root.
+This is a separate app in `datahub/`. The earlier assessment app remains untouched at the repository root.
 
 ---
 
 ## Screens
 
 <p align="center">
-  <img src="docs/screens/overview.png" alt="SparkL DataHub overview: six centres, 152 children and 18 educators" width="920" />
+  <img src="docs/screens/overview.png" alt="SparkL Lens overview: six centres, 152 children and 18 educators, with global search in the top bar" width="920" />
+</p>
+
+<p align="center">
+  <img src="docs/screens/search.png" alt="SparkL Lens global search showing grouped results for Snehghar across centres, children and educators" width="920" />
 </p>
 
 | | |
@@ -18,7 +22,7 @@ This is a separate app in `datahub/`. The earlier assessment app (SparkL Lens) r
 | <img src="docs/screens/educator.png" alt="Educator profile with tenure, subjects taught and SparkL journey" width="440" /> | <img src="docs/screens/settings.png" alt="Supabase sync, exports and offline behaviour" width="440" /> |
 
 <p align="center">
-  <img src="docs/screens/overview-mobile.png" alt="DataHub overview on a phone" width="250" />
+  <img src="docs/screens/overview-mobile.png" alt="SparkL Lens overview on a phone" width="250" />
   <img src="docs/screens/children-mobile.png" alt="Children list on a phone" width="250" />
 </p>
 
@@ -27,11 +31,26 @@ This is a separate app in `datahub/`. The earlier assessment app (SparkL Lens) r
 ## What it does
 
 - **Overview** — active children, centres, educators, profile completeness, children by centre, data health, recent updates and programme context.
-- **Centres** — the six SparkL centres with researched names, addresses, schools, collaboration years and milestones.
+- **Global search** — search every child, educator, centre and section from the top bar (press `/` or `Ctrl/Cmd+K`), or open the full search page. Results are grouped and link straight to profiles.
+- **Centres** — searchable directory of the six SparkL centres with researched names, addresses, schools, collaboration years and milestones, plus direct links to each centre's children and educators.
 - **Children** — searchable, filterable database of simulated child records; add, edit, archive, restore and export.
 - **Educators** — simulated educator records with role, centres, tenure, subjects and levels taught, training and a journey timeline.
+- **Connected records** — child profiles link to their centre and centre educators; centres link to children and educators; educator profiles link to centres, centre children and educator peers. Filters stay in the URL so Back restores the list.
 - **Sync & settings** — optional Supabase database sync, offline behaviour, CSV/JSON export, demo reset and data sources.
 - **Offline PWA** — installable build with a cached app shell and local data. Changes queue and sync when a connection returns.
+
+---
+
+## Search and connected records
+
+SparkL Lens treats records as a connected graph rather than isolated tables:
+
+- Press **`/`** anywhere outside a text field, or **`Ctrl/Cmd+K`**, to open the global search dialog. Results are grouped into Centres, Children, Educators and Sections; use **↑/↓** and **Enter**, or click a result. The **Search all results** link opens `#/search?q=…` with the complete list.
+- Children can be searched by name, record code, standard, school, guardian, language, area, status or notes. Educators match name, code, role, qualification, languages, centres, subjects/levels/focus and journey entries. Centres match name, code, area, address, school, partner, focus, history and milestones.
+- From a **child profile**, open the centre, its educators, other children at the centre, or the filtered Children/Educators lists.
+- From a **centre profile**, open any child or educator while keeping a **Back to centre** return link.
+- From an **educator profile**, open their centre(s), children at their centre (or a per-centre breakdown for the programme team), and other educators they work with.
+- The Children, Educators and Centres lists keep their search/filter query in the URL, so returning from a profile restores the same view.
 
 ---
 
@@ -97,7 +116,7 @@ Open **http://localhost:4180**, load once online, then reload so the service wor
 
 ## Online sync (Supabase)
 
-The app is local-first. Until sync is configured, everything stays in the browser and is stored under `sparkl-datahub-v1`.
+The app is local-first. Until sync is configured, everything stays in the browser and is stored under the legacy key `sparkl-datahub-v1`, kept so existing local records survive the SparkL Lens rename.
 
 To connect the shared database:
 
@@ -145,13 +164,14 @@ datahub/
       analytics.ts   completeness, centre stats, recent activity
       export.ts      CSV and JSON export
       format.ts      dates, tenure, age
-      router.ts      hash router
+      router.ts      hash router and return-link helpers
+      search.ts      cross-record search across children, educators, centres, sections
       store.ts       localStorage store and actions
       sync.ts        Supabase push/pull
       useOnline.ts   online/offline hook
-    components/      layout, icons, sync manager, toasts, UI primitives
+    components/      layout, global search dialog, icons, sync manager, toasts, UI primitives
     pages/           Overview, Centres, CentreDetail, Children, ChildDetail,
-                     ChildForm, Educators, EducatorDetail, EducatorForm, Settings
+                     ChildForm, Educators, EducatorDetail, EducatorForm, Settings, Search
     styles.css
   public/            fonts and PWA icons
   sql/schema.sql     Supabase schema and prototype RLS
@@ -166,4 +186,4 @@ datahub/
 - Pull is full-table merge (newer `updatedAt` wins); no field-level conflict resolution or deletion tombstones.
 - The data is simulated, not real NGO data.
 - Centre facts can change; re-check the public Project SparkL pages before presenting them as current.
-- This app deliberately does **not** include assessment scoring. That remains in the root SparkL Lens app.
+- This app deliberately does **not** include assessment scoring. That remains in the root SparkL Lens assessment app.

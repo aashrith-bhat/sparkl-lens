@@ -9,7 +9,7 @@ import {
 import { exportChildrenCsv } from "../lib/export";
 import { ageFromDob, formatDate, tenureLabel } from "../lib/format";
 import { useDB } from "../lib/store";
-import { useHashRoute } from "../lib/router";
+import { returnLink, useHashRoute, withFrom } from "../lib/router";
 import { Icon } from "../components/Icon";
 import { Avatar, CompletenessBar, EmptyState, PageHeader, StatusPill } from "../components/ui";
 
@@ -43,11 +43,15 @@ export function CentreDetailPage() {
   const centreTeam = educators.filter((educator) => educator.centreIds.length === 1);
   const programmeTeam = educators.filter((educator) => educator.centreIds.length > 1);
   const nextCentre = CENTRES[(CENTRES.findIndex((item) => item.id === centre.id) + 1) % CENTRES.length];
+  const back = returnLink(route, "/centres", "Centres");
+  const centrePath = `/centres/${centre.id}`;
+  const childHref = (childId: string) => withFrom(`#/children/${childId}`, centrePath);
+  const educatorHref = (educatorId: string) => withFrom(`#/educators/${educatorId}`, centrePath);
 
   return (
     <>
       <div className="crumb">
-        <a href="#/centres">Centres</a>
+        <a href={back.href}>{back.label}</a>
         <span>/</span>
         <span>{centre.shortName}</span>
       </div>
@@ -161,10 +165,13 @@ export function CentreDetailPage() {
                       return (
                         <tr
                           key={child.id}
-                          onClick={() => (window.location.hash = `#/children/${child.id}`)}
+                          onClick={(event) => {
+                            if ((event.target as HTMLElement).closest("a, button")) return;
+                            window.location.hash = childHref(child.id);
+                          }}
                         >
                           <td>
-                            <a className="table-person" href={`#/children/${child.id}`}>
+                            <a className="table-person" href={childHref(child.id)}>
                               <Avatar name={child.name} size={28} />
                               <span>
                                 <span className="cell-main">{child.name}</span>
@@ -247,7 +254,7 @@ export function CentreDetailPage() {
             {centreTeam.length ? (
               <div className="people-list">
                 {centreTeam.map((educator) => (
-                  <a className="person-row" href={`#/educators/${educator.id}`} key={educator.id}>
+                  <a className="person-row" href={educatorHref(educator.id)} key={educator.id}>
                     <Avatar name={educator.name} size={34} />
                     <span className="person-copy">
                       <span className="person-name">{educator.name}</span>
@@ -267,7 +274,7 @@ export function CentreDetailPage() {
                 <p className="side-section-label">Programme support</p>
                 <div className="people-list">
                   {programmeTeam.map((educator) => (
-                    <a className="person-row" href={`#/educators/${educator.id}`} key={educator.id}>
+                    <a className="person-row" href={educatorHref(educator.id)} key={educator.id}>
                       <Avatar name={educator.name} size={30} />
                       <span className="person-copy">
                         <span className="person-name">{educator.name}</span>

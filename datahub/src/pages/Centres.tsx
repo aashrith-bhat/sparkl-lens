@@ -1,13 +1,64 @@
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CENTRES, CENTRE_FACTS_SOURCE } from "../data/centres";
 import { allCentreStats } from "../lib/analytics";
 import { exportCentresCsv } from "../lib/export";
+import { navigate, useHashRoute, withFrom } from "../lib/router";
 import { useDB } from "../lib/store";
 import { Icon } from "../components/Icon";
-import { CompletenessBar, PageHeader } from "../components/ui";
+import { CompletenessBar, EmptyState, PageHeader } from "../components/ui";
 
 export function CentresPage() {
   const db = useDB();
+  const route = useHashRoute();
+  const [search, setSearch] = useState(() => route.query.get("q") ?? "");
   const stats = allCentreStats(db.children, db.educators);
+
+  useEffect(() => {
+    setSearch(route.query.get("q") ?? "");
+  }, [route.hash]);
+
+  const queryString = useMemo(() => {
+    const params = new URLSearchParams();
+    if (search) params.set("q", search);
+    return params.toString();
+  }, [search]);
+
+  const lastQueryRef = useRef(queryString);
+  useEffect(() => {
+    if (lastQueryRef.current === queryString) return;
+    lastQueryRef.current = queryString;
+    const current = new URLSearchParams(route.query.toString());
+    current.delete("from");
+    if (current.toString() !== queryString) {
+      navigate(`/centres${queryString ? `?${queryString}` : ""}`, { replace: true });
+    }
+  }, [queryString]);
+
+  const filtered = useMemo(() => {
+    const tokens = search.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (!tokens.length) return CENTRES;
+    return CENTRES.filter((centre) => {
+      const haystack = [
+        centre.name,
+        centre.shortName,
+        centre.code,
+        centre.partner,
+        centre.area,
+        centre.address,
+        centre.school,
+        centre.focus,
+        centre.description,
+        String(centre.collaborationSince),
+        ...centre.milestones.map((item) => `${item.year} ${item.label} ${item.detail}`),
+      ]
+        .join(" ")
+        .toLowerCase();
+      return tokens.every((token) => haystack.includes(token));
+    });
+  }, [search]);
+
+  const listPath = `/centres${queryString ? `?${queryString}` : ""}`;
+  const centreHref = (centreId: string) => withFrom(`#/centres/${centreId}`, listPath);
   const totalChildren = stats.reduce((sum, item) => sum + item.totalChildren, 0);
   const totalEducators = db.educators.filter(
     (educator) => educator.centreIds.length === 1 && educator.status !== "archived",
@@ -56,49 +107,93 @@ export function CentresPage() {
         </div>
       </div>
 
+      <div className="filter-bar">
+        <label className="search-field">
+          <Icon name="search" size={15} />
+          <input
+            type="search"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder="Search centres by name, area, school or focus"
+            aria-label="Search centres"
+          />
+        </label>
+        {search ? (
+          <button type="button" className="btn btn-ghost btn-sm" onClick={() => setSearch("")}>
+            Clear
+          </button>
+        ) : null}
+      </div>
+
+      <div className="list-summary">
+        <span>
+          <strong>{filtered.length}</strong> of {CENTRES.length} centres
+          {search.trim() ? ` matching “${search.trim()}”` : ""}
+        </span>
+        <span className="list-summary-split">
+          Open a centre or jump straight to its children and educators
+        </span>
+      </div>
+
       <div className="grid-12 centres-layout">
         <div className="col-8 centre-list">
-          {CENTRES.map((centre) => {
-            const stat = stats.find((item) => item.centreId === centre.id)!;
-            return (
-              <a
-                className="centre-row-card"
-                href={`#/centres/${centre.id}`}
-                key={centre.id}
-                style={{ ["--centre-accent" as string]: centre.accent }}
-              >
-                <div className="centre-row-head">
-                  <span className="centre-monogram centre-monogram--lg">{centre.code}</span>
-                  <div className="centre-row-title">
-                    <h2>{centre.name}</h2>
-                    <p>
-                      <Icon name="pin" size={13} /> {centre.area} · Since {centre.collaborationSince}
-                    </p>
+          {filtered.length ? (
+            filtered.map((centre) => {
+              const stat = stats.find((item) => item.centreId === centre.id)!;
+              return (
+                <article
+                  className="centre-row-card"
+                  key={centre.id}
+                  style={{ ["--centre-accent" as string]: centre.accent }}
+                >
+                  <div className="centre-row-head">
+                    <span className="centre-monogram centre-monogram--lg">{centre.code}</span>
+                    <div className="centre-row-title">
+                      <h2>
+                        <a href={centreHref(centre.id)}>{centre.name}</a>
+                      </h2>
+                      <p>
+                        <Icon name="pin" size={13} /> {centre.area} · Since {centre.collaborationSince}
+                      </p>
+                    </div>
+                    <span className="centre-row-open">
+                      Open <Icon name="arrow-right" size={13} />
+                    </span>
                   </div>
-                  <span className="centre-row-open">
-                    Open <Icon name="arrow-right" size={13} />
-                  </span>
-                </div>
-                <p className="centre-row-desc">{centre.description}</p>
-                <div className="centre-row-meta">
-                  <span>
-                    <strong className="num">{stat.totalChildren}</strong> children
-                  </span>
-                  <span>
-                    <strong className="num">{stat.centreEducators}</strong> centre educators
-                  </span>
-                  <span>
-                    <strong className="num">{stat.followUpChildren}</strong>{" "}
-                    {stat.followUpChildren === 1 ? "follow-up" : "follow-ups"}
-                  </span>
-                  <span className="centre-row-complete">
-                    <CompletenessBar percent={stat.averageCompleteness} compact showLabel={false} />
-                    <span>{stat.averageCompleteness}% complete</span>
-                  </span>
-                </div>
-              </a>
-            );
-          })}
+                  <p className="centre-row-desc">{centre.description}</p>
+                  <div className="centre-row-meta">
+                    <a className="centre-row-link" href={`#/children?centre=${centre.id}`}>
+                      <strong className="num">{stat.totalChildren}</strong> children
+                    </a>
+                    <a className="centre-row-link" href={`#/educators?centre=${centre.id}`}>
+                      <strong className="num">{stat.centreEducators}</strong> centre educators
+                    </a>
+                    <span>
+                      <strong className="num">{stat.followUpChildren}</strong>{" "}
+                      {stat.followUpChildren === 1 ? "follow-up" : "follow-ups"}
+                    </span>
+                    <span className="centre-row-complete">
+                      <CompletenessBar percent={stat.averageCompleteness} compact showLabel={false} />
+                      <span>{stat.averageCompleteness}% complete</span>
+                    </span>
+                  </div>
+                </article>
+              );
+            })
+          ) : (
+            <div className="panel">
+              <EmptyState
+                icon="centres"
+                title="No centres match this search"
+                body="Try an area, school, collaboration year or centre name, or clear the search."
+                action={
+                  <button type="button" className="btn" onClick={() => setSearch("")}>
+                    Clear search
+                  </button>
+                }
+              />
+            </div>
+          )}
         </div>
 
         <aside className="col-4 centres-side">

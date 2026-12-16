@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { CENTRE_BY_ID } from "../data/centres";
-import { childCompleteness } from "../lib/analytics";
+import { centreEducators, childCompleteness } from "../lib/analytics";
 import { ageFromDob, formatDate, relativeDate } from "../lib/format";
 import { setChildStatus, useDB } from "../lib/store";
-import { navigate, useHashRoute } from "../lib/router";
+import { returnLink, useHashRoute, withFrom } from "../lib/router";
 import { Icon } from "../components/Icon";
 import {
   Avatar,
@@ -48,6 +48,17 @@ export function ChildDetailPage() {
   const age = ageFromDob(child.dateOfBirth);
   const completeness = childCompleteness(child);
   const archived = child.status === "archived";
+  const back = returnLink(route, "/children", "All children");
+  const editHref = back.from
+    ? withFrom(`#/children/${child.id}/edit`, back.from)
+    : `#/children/${child.id}/edit`;
+  const team = centreEducators(db.educators, child.centreId).filter(
+    (educator) => educator.status !== "archived",
+  );
+  const otherChildrenCount = db.children.filter(
+    (item) =>
+      item.centreId === child.centreId && item.status !== "archived" && item.id !== child.id,
+  ).length;
 
   const changeStatus = (next: "active" | "follow-up" | "archived") => {
     setChildStatus(child.id, next);
@@ -74,13 +85,13 @@ export function ChildDetailPage() {
         }
         actions={
           <>
-            <a className="btn" href="#/children">
-              <Icon name="arrow-left" size={14} /> All children
+            <a className="btn" href={back.href}>
+              <Icon name="arrow-left" size={14} /> {back.label}
             </a>
             <button type="button" className="btn" onClick={() => setArchiveOpen(true)}>
               <Icon name={archived ? "refresh" : "archive"} size={14} /> {archived ? "Restore" : "Archive"}
             </button>
-            <a className="btn btn-primary" href={`#/children/${child.id}/edit`}>
+            <a className="btn btn-primary" href={editHref}>
               <Icon name="edit" size={14} /> Edit record
             </a>
           </>
@@ -107,7 +118,14 @@ export function ChildDetailPage() {
                 <div className="profile-tags">
                   <StatusPill status={child.status} />
                   <span className="code-chip">{child.code}</span>
-                  <span className="tag-chip">{centre?.shortName}</span>
+                  <a
+                    className="tag-chip tag-chip--link"
+                    href={`#/centres/${child.centreId}`}
+                    title={`Open ${centre?.name ?? "centre"}`}
+                  >
+                    <span className="centre-chip-dot" style={{ background: centre?.accent }} />
+                    {centre?.shortName}
+                  </a>
                 </div>
               </div>
               <div className="profile-score">
@@ -136,7 +154,11 @@ export function ChildDetailPage() {
               </div>
               <div>
                 <dt>Centre</dt>
-                <dd>{centre?.name}</dd>
+                <dd>
+                  <a className="inline-link" href={`#/centres/${child.centreId}`}>
+                    {centre?.name}
+                  </a>
+                </dd>
               </div>
               <div>
                 <dt>School</dt>
@@ -188,7 +210,7 @@ export function ChildDetailPage() {
                     Fill these before the next visit so the record is usable offline and online.
                   </p>
                 </div>
-                <a className="section-action" href={`#/children/${child.id}/edit`}>
+                <a className="section-action" href={editHref}>
                   Edit record <Icon name="arrow-right" size={13} />
                 </a>
               </div>
@@ -239,6 +261,45 @@ export function ChildDetailPage() {
             </a>
           </section>
 
+          <section className="panel" aria-labelledby="child-team-title">
+            <div className="section-head">
+              <div>
+                <h2 id="child-team-title">Educators at {centre?.shortName}</h2>
+                <p className="section-sub">{team.length} connected to this centre</p>
+              </div>
+              <a className="section-action" href={`#/educators?centre=${child.centreId}`}>
+                All <Icon name="arrow-right" size={12} />
+              </a>
+            </div>
+            {team.length ? (
+              <div className="people-list">
+                {team.slice(0, 4).map((educator) => (
+                  <a
+                    className="person-row"
+                    href={withFrom(`#/educators/${educator.id}`, `/children/${child.id}`)}
+                    key={educator.id}
+                  >
+                    <Avatar name={educator.name} size={30} />
+                    <span className="person-copy">
+                      <span className="person-name">{educator.name}</span>
+                      <span className="person-sub">
+                        {educator.role}
+                        {educator.centreIds.length > 1 ? " · Programme team" : ""}
+                      </span>
+                    </span>
+                    <Icon name="chevron-right" size={14} />
+                  </a>
+                ))}
+              </div>
+            ) : (
+              <p className="small muted">No educators recorded for this centre yet.</p>
+            )}
+            <a className="text-link mt-12" href={`#/children?centre=${child.centreId}`}>
+              {otherChildrenCount} other {otherChildrenCount === 1 ? "child" : "children"} at{" "}
+              {centre?.shortName} <Icon name="arrow-right" size={13} />
+            </a>
+          </section>
+
           <section className="panel" aria-labelledby="child-record-title">
             <h2 id="child-record-title" className="aside-title">
               Record details
@@ -265,15 +326,21 @@ export function ChildDetailPage() {
           <section className="panel panel--tint">
             <h2 className="aside-title">Quick actions</h2>
             <div className="quick-links">
-              <a href={`#/children/${child.id}/edit`}>
+              <a href={editHref}>
                 <Icon name="edit" size={14} /> Edit this record
               </a>
               <a href={`#/children/new?centre=${child.centreId}`}>
                 <Icon name="plus" size={14} /> Add another child at {centre?.shortName}
               </a>
-              <button type="button" onClick={() => navigate(`/centres/${child.centreId}`)}>
+              <a href={`#/children?centre=${child.centreId}`}>
+                <Icon name="children" size={14} /> Children at {centre?.shortName}
+              </a>
+              <a href={`#/educators?centre=${child.centreId}`}>
+                <Icon name="educators" size={14} /> Educators at {centre?.shortName}
+              </a>
+              <a href={`#/centres/${child.centreId}`}>
                 <Icon name="centres" size={14} /> View {centre?.shortName} centre
-              </button>
+              </a>
             </div>
           </section>
         </aside>

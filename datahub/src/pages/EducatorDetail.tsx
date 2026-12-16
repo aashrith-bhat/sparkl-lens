@@ -1,14 +1,18 @@
 import { useState, type FormEvent } from "react";
 import { CENTRE_BY_ID } from "../data/centres";
 import type { JourneyType } from "../types";
-import { educatorCompleteness } from "../lib/analytics";
+import {
+  centreChildren,
+  centreEducators,
+  educatorCompleteness,
+} from "../lib/analytics";
 import { formatDate, relativeDate, tenureLabel, todayInput } from "../lib/format";
 import {
   addJourneyEvent,
   setEducatorStatus,
   useDB,
 } from "../lib/store";
-import { useHashRoute } from "../lib/router";
+import { returnLink, useHashRoute, withFrom } from "../lib/router";
 import { Icon } from "../components/Icon";
 import {
   Avatar,
@@ -67,6 +71,25 @@ export function EducatorDetailPage() {
   const completeness = educatorCompleteness(educator);
   const archived = educator.status === "archived";
   const subjects = Array.from(new Set(educator.teaching.map((entry) => entry.subject)));
+  const back = returnLink(route, "/educators", "All educators");
+  const editHref = back.from
+    ? withFrom(`#/educators/${educator.id}/edit`, back.from)
+    : `#/educators/${educator.id}/edit`;
+  const educatorPath = `/educators/${educator.id}`;
+  const homeCentreId = !isProgrammeTeam && educator.centreIds[0] ? educator.centreIds[0] : null;
+  const homeCentre = homeCentreId ? CENTRE_BY_ID[homeCentreId] : null;
+  const homeChildren = homeCentreId ? centreChildren(db.children, homeCentreId) : [];
+  const activeHomeChildren = homeChildren.filter((child) => child.status !== "archived");
+  const peers = db.educators
+    .filter((item) => {
+      if (item.id === educator.id || item.status === "archived") return false;
+      return isProgrammeTeam ? item.centreIds.length > 1 : homeCentreId ? item.centreIds.includes(homeCentreId) : false;
+    })
+    .sort((a, b) => {
+      const aHome = a.centreIds.length === 1 ? 0 : 1;
+      const bHome = b.centreIds.length === 1 ? 0 : 1;
+      return aHome - bHome || a.name.localeCompare(b.name);
+    });
 
   const openJourneyModal = () => {
     setJourneyDate(todayInput());
@@ -123,13 +146,13 @@ export function EducatorDetailPage() {
         }
         actions={
           <>
-            <a className="btn" href="#/educators">
-              <Icon name="arrow-left" size={14} /> All educators
+            <a className="btn" href={back.href}>
+              <Icon name="arrow-left" size={14} /> {back.label}
             </a>
             <button type="button" className="btn" onClick={() => setArchiveOpen(true)}>
               <Icon name={archived ? "refresh" : "archive"} size={14} /> {archived ? "Restore" : "Archive"}
             </button>
-            <a className="btn btn-primary" href={`#/educators/${educator.id}/edit`}>
+            <a className="btn btn-primary" href={editHref}>
               <Icon name="edit" size={14} /> Edit record
             </a>
           </>
@@ -155,7 +178,22 @@ export function EducatorDetailPage() {
                 <div className="profile-tags">
                   <StatusPill status={educator.status} />
                   <span className="tag-chip">{educator.role}</span>
-                  <span className="tag-chip">{isProgrammeTeam ? "All six centres" : centres[0]?.shortName}</span>
+                  {isProgrammeTeam ? (
+                    <a className="tag-chip tag-chip--link" href="#/centres">
+                      All six centres
+                    </a>
+                  ) : homeCentre ? (
+                    <a
+                      className="tag-chip tag-chip--link"
+                      href={`#/centres/${homeCentre.id}`}
+                      title={`Open ${homeCentre.name}`}
+                    >
+                      <span className="centre-chip-dot" style={{ background: homeCentre.accent }} />
+                      {homeCentre.shortName}
+                    </a>
+                  ) : (
+                    <span className="tag-chip">Centre not set</span>
+                  )}
                 </div>
               </div>
               <div className="tenure-hero">
@@ -170,8 +208,10 @@ export function EducatorDetailPage() {
                 <span className="fact-value">
                   {isProgrammeTeam ? (
                     "Programme team · supports all six centres"
+                  ) : homeCentre ? (
+                    <a href={`#/centres/${homeCentre.id}`}>{homeCentre.name}</a>
                   ) : (
-                    <a href={`#/centres/${centres[0]?.id}`}>{centres[0]?.name}</a>
+                    <span className="missing-value">Centre not recorded</span>
                   )}
                 </span>
               </div>
@@ -243,11 +283,112 @@ export function EducatorDetailPage() {
             ) : (
               <p className="small muted">
                 No teaching areas recorded yet.{" "}
-                <a className="text-link" href={`#/educators/${educator.id}/edit`}>
+                <a className="text-link" href={editHref}>
                   Add them in Edit record
                 </a>
                 .
               </p>
+            )}
+          </section>
+
+          <section className="panel" aria-labelledby="educator-children-title">
+            {homeCentre && homeCentreId ? (
+              <>
+                <div className="section-head">
+                  <div>
+                    <h2 id="educator-children-title">Children at {homeCentre.shortName}</h2>
+                    <p className="section-sub">
+                      {activeHomeChildren.length} active · {homeChildren.length} on record at this centre.
+                    </p>
+                  </div>
+                  <a className="section-action" href={`#/children?centre=${homeCentreId}`}>
+                    Open in Children <Icon name="arrow-right" size={13} />
+                  </a>
+                </div>
+                {activeHomeChildren.length ? (
+                  <>
+                    <div className="related-children-grid">
+                      {activeHomeChildren.slice(0, 6).map((child) => (
+                        <a
+                          className="related-child"
+                          href={withFrom(`#/children/${child.id}`, educatorPath)}
+                          key={child.id}
+                        >
+                          <Avatar name={child.name} size={32} />
+                          <span className="related-child-copy">
+                            <strong>{child.name}</strong>
+                            <span>
+                              {child.code} · Std {child.standard}
+                              {child.status === "follow-up" ? " · Follow up" : ""}
+                            </span>
+                          </span>
+                          <Icon name="chevron-right" size={13} />
+                        </a>
+                      ))}
+                    </div>
+                    {activeHomeChildren.length > 6 ? (
+                      <a className="text-link mt-12" href={`#/children?centre=${homeCentreId}`}>
+                        View all {activeHomeChildren.length} children at {homeCentre.shortName}{" "}
+                        <Icon name="arrow-right" size={13} />
+                      </a>
+                    ) : null}
+                  </>
+                ) : (
+                  <p className="small muted">No active children recorded at this centre yet.</p>
+                )}
+                <p className="source-foot">
+                  Children shown are linked to {homeCentre.name}. Open a child profile to see their
+                  centre and record details.
+                </p>
+              </>
+            ) : (
+              <>
+                <div className="section-head">
+                  <div>
+                    <h2 id="educator-children-title">Children across the six centres</h2>
+                    <p className="section-sub">
+                      As programme team, {educator.name.split(" ")[0]} supports children and centre
+                      teams in every home.
+                    </p>
+                  </div>
+                  <a className="section-action" href="#/children">
+                    All children <Icon name="arrow-right" size={13} />
+                  </a>
+                </div>
+                <div className="people-list">
+                  {centres.map((centre) => {
+                    const activeCount = centreChildren(db.children, centre.id).length;
+                    const totalCount = db.children.filter((child) => child.centreId === centre.id).length;
+                    const activeTeam = centreEducators(db.educators, centre.id).filter(
+                      (item) => item.status !== "archived" && item.centreIds.length === 1,
+                    ).length;
+                    return (
+                      <a
+                        className="person-row"
+                        href={`#/centres/${centre.id}`}
+                        key={centre.id}
+                      >
+                        <span
+                          className="centre-monogram"
+                          style={{ background: centre.accent, color: "#fff" }}
+                        >
+                          {centre.code}
+                        </span>
+                        <span className="person-copy">
+                          <span className="person-name">{centre.name}</span>
+                          <span className="person-sub">
+                            {activeCount} active of {totalCount} children · {activeTeam} educators
+                          </span>
+                        </span>
+                        <Icon name="chevron-right" size={14} />
+                      </a>
+                    );
+                  })}
+                </div>
+                <a className="text-link mt-12" href="#/children">
+                  Browse all children <Icon name="arrow-right" size={13} />
+                </a>
+              </>
             )}
           </section>
 
@@ -333,6 +474,48 @@ export function EducatorDetailPage() {
             </p>
           </section>
 
+          <section className="panel" aria-labelledby="educator-peers-title">
+            <div className="section-head">
+              <div>
+                <h2 id="educator-peers-title">
+                  {isProgrammeTeam ? "Programme team" : `At ${homeCentre?.shortName ?? "centre"}`}
+                </h2>
+                <p className="section-sub">
+                  {peers.length} other {isProgrammeTeam ? "programme team members" : "educators connected here"}
+                </p>
+              </div>
+              <a
+                className="section-action"
+                href={homeCentreId ? `#/educators?centre=${homeCentreId}` : "#/educators"}
+              >
+                All <Icon name="arrow-right" size={12} />
+              </a>
+            </div>
+            {peers.length ? (
+              <div className="people-list">
+                {peers.slice(0, 4).map((peer) => (
+                  <a
+                    className="person-row"
+                    href={withFrom(`#/educators/${peer.id}`, educatorPath)}
+                    key={peer.id}
+                  >
+                    <Avatar name={peer.name} size={30} />
+                    <span className="person-copy">
+                      <span className="person-name">{peer.name}</span>
+                      <span className="person-sub">
+                        {peer.role}
+                        {peer.centreIds.length > 1 ? " · Programme team" : ""}
+                      </span>
+                    </span>
+                    <Icon name="chevron-right" size={14} />
+                  </a>
+                ))}
+              </div>
+            ) : (
+              <p className="small muted">No other educators recorded here yet.</p>
+            )}
+          </section>
+
           <section className="panel" aria-labelledby="educator-record-title">
             <h2 id="educator-record-title" className="aside-title">
               Record details
@@ -363,17 +546,26 @@ export function EducatorDetailPage() {
           <section className="panel panel--tint">
             <h2 className="aside-title">Quick actions</h2>
             <div className="quick-links">
-              <a href={`#/educators/${educator.id}/edit`}>
+              <a href={editHref}>
                 <Icon name="edit" size={14} /> Edit profile or teaching areas
               </a>
               <button type="button" onClick={openJourneyModal}>
                 <Icon name="plus" size={14} /> Add a journey entry
               </button>
-              {!isProgrammeTeam && centres[0] ? (
-                <a href={`#/centres/${centres[0].id}`}>
-                  <Icon name="centres" size={14} /> View {centres[0].shortName} centre
+              {homeCentre && homeCentreId ? (
+                <>
+                  <a href={`#/children?centre=${homeCentreId}`}>
+                    <Icon name="children" size={14} /> Children at {homeCentre.shortName}
+                  </a>
+                  <a href={`#/centres/${homeCentreId}`}>
+                    <Icon name="centres" size={14} /> View {homeCentre.shortName} centre
+                  </a>
+                </>
+              ) : (
+                <a href="#/centres">
+                  <Icon name="centres" size={14} /> Browse all six centres
                 </a>
-              ) : null}
+              )}
             </div>
           </section>
         </aside>

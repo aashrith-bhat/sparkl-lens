@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { CENTRES, CENTRE_BY_ID } from "../data/centres";
 import type { CentreId, ChildInput, ChildStatus, Gender } from "../types";
 import { addChild, updateChild, useDB } from "../lib/store";
-import { navigate, useHashRoute } from "../lib/router";
+import { navigate, safeFromPath, useHashRoute } from "../lib/router";
 import { todayInput } from "../lib/format";
 import { Icon } from "../components/Icon";
 import { InfoNote, PageHeader } from "../components/ui";
@@ -84,6 +84,10 @@ export function ChildFormPage() {
   }
 
   const centre = CENTRE_BY_ID[form.centreId];
+  const from = safeFromPath(route.query.get("from"));
+  const recordPath = (id: string) =>
+    from ? `/children/${id}?from=${encodeURIComponent(from)}` : `/children/${id}`;
+  const cancelHref = existing ? `#${recordPath(existing.id)}` : "#/children";
 
   const set = <K extends keyof ChildInput>(key: K, value: ChildInput[K]) => {
     setForm((current) => ({ ...current, [key]: value }));
@@ -125,11 +129,11 @@ export function ChildFormPage() {
     if (isNew) {
       const created = addChild(cleaned);
       toast(`${created.name} added to ${CENTRE_BY_ID[created.centreId]?.shortName}`, "positive");
-      navigate(`/children/${created.id}`);
+      navigate(recordPath(created.id));
     } else if (existing) {
       updateChild(existing.id, cleaned);
       toast("Child record updated", "positive");
-      navigate(`/children/${existing.id}`);
+      navigate(recordPath(existing.id));
     }
   };
 
@@ -138,7 +142,7 @@ export function ChildFormPage() {
       <div className="crumb">
         <a href="#/children">Children</a>
         <span>/</span>
-        <a href={existing ? `#/children/${existing.id}` : "#/children"}>{existing?.name ?? "New child"}</a>
+        <a href={existing ? `#${recordPath(existing.id)}` : cancelHref}>{existing?.name ?? "New child"}</a>
         <span>/</span>
         <span>{isNew ? "Add" : "Edit"}</span>
       </div>
@@ -148,7 +152,7 @@ export function ChildFormPage() {
         title={isNew ? "Add a child" : "Edit child record"}
         subline="Basic profile, centre and guardian details. Fields without a value are shown as gaps in data health."
         actions={
-          <a className="btn" href={existing ? `#/children/${existing.id}` : "#/children"}>
+          <a className="btn" href={cancelHref}>
             <Icon name="arrow-left" size={14} /> Cancel
           </a>
         }
@@ -355,7 +359,7 @@ export function ChildFormPage() {
         {error ? <p className="form-error">{error}</p> : null}
 
         <div className="form-actions">
-          <a className="btn" href={existing ? `#/children/${existing.id}` : "#/children"}>
+          <a className="btn" href={cancelHref}>
             Cancel
           </a>
           <button type="submit" className="btn btn-primary btn-lg">

@@ -97,13 +97,13 @@ export function exportCentresCsv(): void {
 
 export function exportJson(db: Database): void {
   const payload = {
-    product: "SparkL DataHub",
+    product: "SparkL Lens",
     exportedAt: new Date().toISOString(),
     note: "Fictional demo records unless edited by the NGO.",
     data: db,
   };
   downloadFile(
-    `sparkl-datahub-backup-${safeDate()}.json`,
+    `sparkl-lens-backup-${safeDate()}.json`,
     JSON.stringify(payload, null, 2),
     "application/json",
   );

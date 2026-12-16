@@ -1,17 +1,17 @@
 {
-  "schemaVersion": "1.0",
-  "title": "SparkL Lens simulated student directory records",
-  "task": "Task 2 — Build the student directory and profile",
+  "schemaVersion": "2.0",
+  "title": "SparkL Lens simulated student records",
+  "task": "Task 2 student directory & profile + Task 3 attendance and learning records",
   "generatedOn": "2026-12-16",
   "dataStatus": "SIMULATED",
   "notice": "All student records in this file are fictional simulated data created for prototype testing. They do not describe real children. No real names, photographs, contact details or other identifying information are included.",
   "sourceNotes": [
-    "The team did not provide approved real student records for this prototype, so all student and academic records are simulated.",
+    "The team did not provide approved real student records for this prototype, so all student, attendance, assessment and observation records are simulated.",
     "Centre names and areas follow the six Need Base India homes recorded in the earlier SparkL Lens centre research; those centre facts are public organisational information, not child data.",
-    "Field choices follow SparkL's earlier learner and assessment records: a stable UID, centre, enrolled standard, home language and subject learning levels recorded over time.",
-    "Subject skill grades use SparkL's existing six-level ladder names and benchmark standards from the earlier assessment prototype. This prototype displays those skill grades and does not replace them with letter grades or percentages."
+    "Field choices follow SparkL's earlier learner and assessment records: a stable UID, centre, enrolled standard, home language and subject learning levels recorded over time. Task 3 adds attendance sessions, explicit starting/ending levels, periodic assessment results and structured observations.",
+    "Subject skill grades use the six-level ladder names and benchmark standards from the earlier assessment prototype. For Task 3, level labels, starting/ending capture and Period 1/2/3 assessment periods are clearly marked as placeholders pending confirmation from SparkL staff. The prototype does not calculate or invent a new skill grade."
   ],
-  "scope": "Student directory and profile only. No educator or donor portal is part of this prototype.",
+  "scope": "Student directory, profile, attendance, learning progress and educator observations. No educator portal or donor portal is part of this prototype.",
   "academicYears": [
     "2025-26",
     "2024-25",
@@ -153,10 +153,101 @@
       "type": "date (YYYY-MM-DD)",
       "required": true,
       "description": "Date of the simulated assessment record."
+    },
+    {
+      "key": "attendanceSessions",
+      "group": "Attendance",
+      "type": "array",
+      "required": false,
+      "description": "Simulated attendance session entries; an empty array means no attendance is recorded, not that the student was absent."
+    },
+    {
+      "key": "attendanceSessions[].date",
+      "group": "Attendance",
+      "type": "date (YYYY-MM-DD)",
+      "required": true,
+      "description": "Date of one scheduled session; grouped by calendar month and academic year (June–April)."
+    },
+    {
+      "key": "attendanceSessions[].status",
+      "group": "Attendance",
+      "type": "\"attended\" | \"missed\"",
+      "required": true,
+      "description": "Session outcome represented as attended or missed."
+    },
+    {
+      "key": "learningProgress",
+      "group": "Learning",
+      "type": "array",
+      "required": false,
+      "description": "Explicit starting/ending levels and periodic assessment results per academic year; missing records are not inferred."
+    },
+    {
+      "key": "learningProgress[].startingLevels",
+      "group": "Learning",
+      "type": "object",
+      "required": true,
+      "description": "Stored starting level per subject for that academic year; null means not recorded."
+    },
+    {
+      "key": "learningProgress[].endingLevels",
+      "group": "Learning",
+      "type": "object",
+      "required": true,
+      "description": "Stored ending level per subject for that academic year; null means not recorded."
+    },
+    {
+      "key": "learningProgress[].periodicAssessments[].periodLabel",
+      "group": "Assessment",
+      "type": "string",
+      "required": true,
+      "description": "Placeholder period label (Period 1, Period 2, Period 3) pending confirmation from SparkL."
+    },
+    {
+      "key": "learningProgress[].periodicAssessments[].assessedOn",
+      "group": "Assessment",
+      "type": "date (YYYY-MM-DD)",
+      "required": true,
+      "description": "Recorded date for that periodic assessment (within its sample window)."
+    },
+    {
+      "key": "learningProgress[].periodicAssessments[].results",
+      "group": "Assessment",
+      "type": "object",
+      "required": true,
+      "description": "Explicit level result per subject for the period; null means no result recorded."
+    },
+    {
+      "key": "observations",
+      "group": "Observations",
+      "type": "array",
+      "required": false,
+      "description": "Structured simulated educator observations; additional observations can be saved locally in the prototype."
+    },
+    {
+      "key": "observations[].date",
+      "group": "Observations",
+      "type": "date (YYYY-MM-DD)",
+      "required": true,
+      "description": "Date the observation applies to."
+    },
+    {
+      "key": "observations[].category",
+      "group": "Observations",
+      "type": "category id",
+      "required": true,
+      "description": "One of the six brief categories: general development, behaviour, memory, language proficiency, comprehension or conceptual understanding."
+    },
+    {
+      "key": "observations[].note",
+      "group": "Observations",
+      "type": "string",
+      "required": true,
+      "description": "Plain-language observation note with no identifying or sensitive details."
     }
   ],
   "skillGradeMethod": {
-    "summary": "Each subject uses SparkL's existing six-level ladder. A level name is shown with its level number (1–6) and the benchmark level for the student's standard in that academic year. Missing subject records are shown as missing and are never filled in.",
+    "summary": "Each subject uses the six-level ladder from the earlier prototype. A level name is shown with its level number (1–6) and the benchmark level for the student's standard in that academic year. Missing subject records are shown as missing and are never filled in. Confirm current SparkL level labels and capture rules with staff.",
     "subjects": {
       "kannada": {
         "label": "Kannada",
@@ -268,6 +359,40 @@
       }
     }
   },
+  "observationCategories": [
+    {
+      "id": "general-development",
+      "label": "General development"
+    },
+    {
+      "id": "behaviour",
+      "label": "Behaviour"
+    },
+    {
+      "id": "memory",
+      "label": "Memory"
+    },
+    {
+      "id": "language-proficiency",
+      "label": "Language proficiency"
+    },
+    {
+      "id": "comprehension",
+      "label": "Comprehension"
+    },
+    {
+      "id": "conceptual-understanding",
+      "label": "Conceptual understanding"
+    }
+  ],
+  "task3Assumptions": {
+    "status": "SIMULATED_PLACEHOLDERS_PENDING_CONFIRMATION",
+    "attendance": "Sample attendance is stored as one entry per scheduled session with status attended or missed. Monthly totals group entries by calendar month; yearly totals group entries by academic year (June to April). Periods with no entries are shown as not recorded and are never treated as absence.",
+    "learningLevels": "Starting and ending subject levels are stored sample fields, not calculated. Level numbers and names follow the six-level ladder labels from the earlier SparkL Lens prototype and are clearly marked as placeholders pending confirmation of current SparkL materials, terminology and capture rules.",
+    "periodicAssessments": "Period 1, Period 2 and Period 3 are placeholder sample period labels with explicit dates; they are not presented as confirmed SparkL assessment periods. Results are stored explicitly per subject and are not inferred from starting/ending levels or attendance.",
+    "observations": "Observation categories are exactly the six categories named in the Task 3 brief. Sample notes are fictional, plain-language examples with no identifying or sensitive details. Observations added in the prototype are stored only in this browser's localStorage.",
+    "schoolStandard": "The enrolled school standard (Std 1–8) is shown only as school-grade context; it is never used as a learning level or to calculate a skill grade."
+  },
   "students": [
     {
       "uid": "SPK-SN-001",
@@ -341,6 +466,246 @@
             }
           }
         }
+      ],
+      "attendanceSessions": [
+        {
+          "date": "2024-06-03",
+          "status": "attended"
+        },
+        {
+          "date": "2024-06-10",
+          "status": "attended"
+        },
+        {
+          "date": "2024-06-17",
+          "status": "attended"
+        },
+        {
+          "date": "2024-06-24",
+          "status": "attended"
+        },
+        {
+          "date": "2024-08-03",
+          "status": "attended"
+        },
+        {
+          "date": "2024-08-10",
+          "status": "attended"
+        },
+        {
+          "date": "2024-08-17",
+          "status": "missed"
+        },
+        {
+          "date": "2024-08-24",
+          "status": "attended"
+        },
+        {
+          "date": "2024-08-28",
+          "status": "attended"
+        },
+        {
+          "date": "2024-10-03",
+          "status": "missed"
+        },
+        {
+          "date": "2024-10-10",
+          "status": "attended"
+        },
+        {
+          "date": "2024-10-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-06-03",
+          "status": "missed"
+        },
+        {
+          "date": "2025-06-10",
+          "status": "attended"
+        },
+        {
+          "date": "2025-06-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-07-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-07-10",
+          "status": "attended"
+        },
+        {
+          "date": "2025-07-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-07-24",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-10",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-24",
+          "status": "missed"
+        },
+        {
+          "date": "2025-09-28",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-10",
+          "status": "missed"
+        },
+        {
+          "date": "2025-10-17",
+          "status": "attended"
+        }
+      ],
+      "learningProgress": [
+        {
+          "academicYear": "2025-26",
+          "startingLevels": {
+            "kannada": {
+              "level": 6,
+              "levelName": "Story",
+              "recordedOn": "2025-06-20"
+            },
+            "english": {
+              "level": 4,
+              "levelName": "Paragraph",
+              "recordedOn": "2025-06-20"
+            },
+            "maths": {
+              "level": 5,
+              "levelName": "Multiplication",
+              "recordedOn": "2025-06-20"
+            }
+          },
+          "endingLevels": {
+            "kannada": {
+              "level": 6,
+              "levelName": "Story",
+              "recordedOn": "2026-04-10"
+            },
+            "english": {
+              "level": 5,
+              "levelName": "Story",
+              "recordedOn": "2026-04-10"
+            },
+            "maths": {
+              "level": 6,
+              "levelName": "Division",
+              "recordedOn": "2026-04-10"
+            }
+          },
+          "periodicAssessments": [
+            {
+              "periodId": "period-1",
+              "periodLabel": "Period 1",
+              "windowStart": "2025-06-16",
+              "windowEnd": "2025-06-27",
+              "assessedOn": "2025-06-24",
+              "placeholder": true,
+              "results": {
+                "kannada": {
+                  "level": 6,
+                  "levelName": "Story"
+                },
+                "english": {
+                  "level": 4,
+                  "levelName": "Paragraph"
+                },
+                "maths": {
+                  "level": 5,
+                  "levelName": "Multiplication"
+                }
+              }
+            },
+            {
+              "periodId": "period-2",
+              "periodLabel": "Period 2",
+              "windowStart": "2025-10-06",
+              "windowEnd": "2025-10-17",
+              "assessedOn": "2025-10-14",
+              "placeholder": true,
+              "results": {
+                "kannada": {
+                  "level": 6,
+                  "levelName": "Story"
+                },
+                "english": {
+                  "level": 4,
+                  "levelName": "Paragraph"
+                },
+                "maths": {
+                  "level": 6,
+                  "levelName": "Division"
+                }
+              }
+            },
+            {
+              "periodId": "period-3",
+              "periodLabel": "Period 3",
+              "windowStart": "2026-02-02",
+              "windowEnd": "2026-02-13",
+              "assessedOn": "2026-02-10",
+              "placeholder": true,
+              "results": {
+                "kannada": {
+                  "level": 6,
+                  "levelName": "Story"
+                },
+                "english": {
+                  "level": 5,
+                  "levelName": "Story"
+                },
+                "maths": {
+                  "level": 6,
+                  "levelName": "Division"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "id": "obs-spk-sn-001-1",
+          "date": "2025-07-17",
+          "category": "behaviour",
+          "note": "Takes turns during group reading and shares materials with the group.",
+          "recordedBy": "Simulated educator"
+        },
+        {
+          "id": "obs-spk-sn-001-2",
+          "date": "2025-09-25",
+          "category": "language-proficiency",
+          "note": "Answers simple questions in Kannada and is beginning to use English phrases during word games.",
+          "recordedBy": "Simulated educator"
+        },
+        {
+          "id": "obs-spk-sn-001-3",
+          "date": "2025-11-06",
+          "category": "conceptual-understanding",
+          "note": "Sorts pictures by the first sound and explains why two words belong together.",
+          "recordedBy": "Simulated educator"
+        }
       ]
     },
     {
@@ -410,6 +775,240 @@
               "assessedOn": "2026-02-23"
             }
           }
+        }
+      ],
+      "attendanceSessions": [
+        {
+          "date": "2024-06-03",
+          "status": "attended"
+        },
+        {
+          "date": "2024-06-10",
+          "status": "attended"
+        },
+        {
+          "date": "2024-06-17",
+          "status": "attended"
+        },
+        {
+          "date": "2024-06-24",
+          "status": "attended"
+        },
+        {
+          "date": "2024-06-28",
+          "status": "attended"
+        },
+        {
+          "date": "2024-08-03",
+          "status": "attended"
+        },
+        {
+          "date": "2024-08-10",
+          "status": "missed"
+        },
+        {
+          "date": "2024-08-17",
+          "status": "attended"
+        },
+        {
+          "date": "2024-10-03",
+          "status": "attended"
+        },
+        {
+          "date": "2024-10-10",
+          "status": "missed"
+        },
+        {
+          "date": "2024-10-17",
+          "status": "attended"
+        },
+        {
+          "date": "2024-10-24",
+          "status": "attended"
+        },
+        {
+          "date": "2025-06-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-06-10",
+          "status": "missed"
+        },
+        {
+          "date": "2025-06-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-06-24",
+          "status": "attended"
+        },
+        {
+          "date": "2025-07-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-07-10",
+          "status": "missed"
+        },
+        {
+          "date": "2025-07-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-07-24",
+          "status": "attended"
+        },
+        {
+          "date": "2025-07-28",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-10",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-10",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-17",
+          "status": "missed"
+        },
+        {
+          "date": "2025-10-24",
+          "status": "attended"
+        }
+      ],
+      "learningProgress": [
+        {
+          "academicYear": "2025-26",
+          "startingLevels": {
+            "kannada": {
+              "level": 4,
+              "levelName": "Clusters",
+              "recordedOn": "2025-06-20"
+            },
+            "english": {
+              "level": 3,
+              "levelName": "Words",
+              "recordedOn": "2025-06-20"
+            },
+            "maths": {
+              "level": 4,
+              "levelName": "Borrowing",
+              "recordedOn": "2025-06-20"
+            }
+          },
+          "endingLevels": {
+            "kannada": {
+              "level": 5,
+              "levelName": "Paragraph",
+              "recordedOn": "2026-04-10"
+            },
+            "english": {
+              "level": 4,
+              "levelName": "Paragraph",
+              "recordedOn": "2026-04-10"
+            },
+            "maths": {
+              "level": 5,
+              "levelName": "Multiplication",
+              "recordedOn": "2026-04-10"
+            }
+          },
+          "periodicAssessments": [
+            {
+              "periodId": "period-1",
+              "periodLabel": "Period 1",
+              "windowStart": "2025-06-16",
+              "windowEnd": "2025-06-27",
+              "assessedOn": "2025-06-24",
+              "placeholder": true,
+              "results": {
+                "kannada": {
+                  "level": 4,
+                  "levelName": "Clusters"
+                },
+                "english": {
+                  "level": 3,
+                  "levelName": "Words"
+                },
+                "maths": {
+                  "level": 4,
+                  "levelName": "Borrowing"
+                }
+              }
+            },
+            {
+              "periodId": "period-2",
+              "periodLabel": "Period 2",
+              "windowStart": "2025-10-06",
+              "windowEnd": "2025-10-17",
+              "assessedOn": "2025-10-14",
+              "placeholder": true,
+              "results": {
+                "kannada": {
+                  "level": 4,
+                  "levelName": "Clusters"
+                },
+                "english": null,
+                "maths": {
+                  "level": 4,
+                  "levelName": "Borrowing"
+                }
+              }
+            },
+            {
+              "periodId": "period-3",
+              "periodLabel": "Period 3",
+              "windowStart": "2026-02-02",
+              "windowEnd": "2026-02-13",
+              "assessedOn": "2026-02-10",
+              "placeholder": true,
+              "results": {
+                "kannada": {
+                  "level": 5,
+                  "levelName": "Paragraph"
+                },
+                "english": {
+                  "level": 4,
+                  "levelName": "Paragraph"
+                },
+                "maths": {
+                  "level": 5,
+                  "levelName": "Multiplication"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "id": "obs-spk-sn-002-1",
+          "date": "2025-09-11",
+          "category": "memory",
+          "note": "Remembers familiar number facts from the last session and uses a quick prompt to get started.",
+          "recordedBy": "Simulated educator"
+        },
+        {
+          "id": "obs-spk-sn-002-2",
+          "date": "2025-12-04",
+          "category": "comprehension",
+          "note": "Follows a two-step instruction and points to the part of a short story that answers a who question.",
+          "recordedBy": "Simulated educator"
         }
       ]
     },
@@ -485,7 +1084,233 @@
             }
           }
         }
-      ]
+      ],
+      "attendanceSessions": [
+        {
+          "date": "2024-06-03",
+          "status": "attended"
+        },
+        {
+          "date": "2024-06-10",
+          "status": "attended"
+        },
+        {
+          "date": "2024-06-17",
+          "status": "attended"
+        },
+        {
+          "date": "2024-08-03",
+          "status": "attended"
+        },
+        {
+          "date": "2024-08-10",
+          "status": "attended"
+        },
+        {
+          "date": "2024-08-17",
+          "status": "attended"
+        },
+        {
+          "date": "2024-08-24",
+          "status": "attended"
+        },
+        {
+          "date": "2024-10-03",
+          "status": "attended"
+        },
+        {
+          "date": "2024-10-10",
+          "status": "attended"
+        },
+        {
+          "date": "2024-10-17",
+          "status": "missed"
+        },
+        {
+          "date": "2024-10-24",
+          "status": "attended"
+        },
+        {
+          "date": "2024-10-28",
+          "status": "attended"
+        },
+        {
+          "date": "2025-06-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-06-10",
+          "status": "attended"
+        },
+        {
+          "date": "2025-06-17",
+          "status": "missed"
+        },
+        {
+          "date": "2025-06-24",
+          "status": "attended"
+        },
+        {
+          "date": "2025-06-28",
+          "status": "attended"
+        },
+        {
+          "date": "2025-07-03",
+          "status": "missed"
+        },
+        {
+          "date": "2025-07-10",
+          "status": "attended"
+        },
+        {
+          "date": "2025-07-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-10",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-24",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-10",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-24",
+          "status": "missed"
+        },
+        {
+          "date": "2025-10-28",
+          "status": "attended"
+        }
+      ],
+      "learningProgress": [
+        {
+          "academicYear": "2025-26",
+          "startingLevels": {
+            "kannada": {
+              "level": 5,
+              "levelName": "Paragraph",
+              "recordedOn": "2025-06-20"
+            },
+            "english": {
+              "level": 5,
+              "levelName": "Story",
+              "recordedOn": "2025-06-20"
+            },
+            "maths": {
+              "level": 5,
+              "levelName": "Multiplication",
+              "recordedOn": "2025-06-20"
+            }
+          },
+          "endingLevels": {
+            "kannada": {
+              "level": 6,
+              "levelName": "Story",
+              "recordedOn": "2026-04-10"
+            },
+            "english": {
+              "level": 6,
+              "levelName": "Comprehension",
+              "recordedOn": "2026-04-10"
+            },
+            "maths": {
+              "level": 5,
+              "levelName": "Multiplication",
+              "recordedOn": "2026-04-10"
+            }
+          },
+          "periodicAssessments": [
+            {
+              "periodId": "period-1",
+              "periodLabel": "Period 1",
+              "windowStart": "2025-06-16",
+              "windowEnd": "2025-06-27",
+              "assessedOn": "2025-06-24",
+              "placeholder": true,
+              "results": {
+                "kannada": {
+                  "level": 5,
+                  "levelName": "Paragraph"
+                },
+                "english": {
+                  "level": 5,
+                  "levelName": "Story"
+                },
+                "maths": {
+                  "level": 5,
+                  "levelName": "Multiplication"
+                }
+              }
+            },
+            {
+              "periodId": "period-2",
+              "periodLabel": "Period 2",
+              "windowStart": "2025-10-06",
+              "windowEnd": "2025-10-17",
+              "assessedOn": "2025-10-14",
+              "placeholder": true,
+              "results": {
+                "kannada": {
+                  "level": 6,
+                  "levelName": "Story"
+                },
+                "english": {
+                  "level": 5,
+                  "levelName": "Story"
+                },
+                "maths": {
+                  "level": 5,
+                  "levelName": "Multiplication"
+                }
+              }
+            },
+            {
+              "periodId": "period-3",
+              "periodLabel": "Period 3",
+              "windowStart": "2026-02-02",
+              "windowEnd": "2026-02-13",
+              "assessedOn": "2026-02-10",
+              "placeholder": true,
+              "results": {
+                "kannada": {
+                  "level": 6,
+                  "levelName": "Story"
+                },
+                "english": {
+                  "level": 6,
+                  "levelName": "Comprehension"
+                },
+                "maths": {
+                  "level": 5,
+                  "levelName": "Multiplication"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "observations": []
     },
     {
       "uid": "SPK-SK-002",
@@ -537,6 +1362,172 @@
               "assessedOn": "2026-09-10"
             }
           }
+        }
+      ],
+      "attendanceSessions": [
+        {
+          "date": "2024-06-03",
+          "status": "missed"
+        },
+        {
+          "date": "2024-06-10",
+          "status": "attended"
+        },
+        {
+          "date": "2024-06-17",
+          "status": "attended"
+        },
+        {
+          "date": "2024-06-24",
+          "status": "attended"
+        },
+        {
+          "date": "2024-08-03",
+          "status": "attended"
+        },
+        {
+          "date": "2024-08-10",
+          "status": "attended"
+        },
+        {
+          "date": "2024-08-17",
+          "status": "attended"
+        },
+        {
+          "date": "2024-08-24",
+          "status": "attended"
+        },
+        {
+          "date": "2024-08-28",
+          "status": "attended"
+        },
+        {
+          "date": "2024-10-03",
+          "status": "attended"
+        },
+        {
+          "date": "2024-10-10",
+          "status": "attended"
+        },
+        {
+          "date": "2024-10-17",
+          "status": "attended"
+        }
+      ],
+      "learningProgress": [
+        {
+          "academicYear": "2025-26",
+          "startingLevels": {
+            "kannada": {
+              "level": 4,
+              "levelName": "Clusters",
+              "recordedOn": "2025-06-20"
+            },
+            "english": {
+              "level": 5,
+              "levelName": "Story",
+              "recordedOn": "2025-06-20"
+            },
+            "maths": {
+              "level": 4,
+              "levelName": "Borrowing",
+              "recordedOn": "2025-06-20"
+            }
+          },
+          "endingLevels": {
+            "kannada": {
+              "level": 5,
+              "levelName": "Paragraph",
+              "recordedOn": "2026-04-10"
+            },
+            "english": {
+              "level": 5,
+              "levelName": "Story",
+              "recordedOn": "2026-04-10"
+            },
+            "maths": {
+              "level": 5,
+              "levelName": "Multiplication",
+              "recordedOn": "2026-04-10"
+            }
+          },
+          "periodicAssessments": [
+            {
+              "periodId": "period-1",
+              "periodLabel": "Period 1",
+              "windowStart": "2025-06-16",
+              "windowEnd": "2025-06-27",
+              "assessedOn": "2025-06-24",
+              "placeholder": true,
+              "results": {
+                "kannada": {
+                  "level": 4,
+                  "levelName": "Clusters"
+                },
+                "english": {
+                  "level": 5,
+                  "levelName": "Story"
+                },
+                "maths": {
+                  "level": 4,
+                  "levelName": "Borrowing"
+                }
+              }
+            },
+            {
+              "periodId": "period-2",
+              "periodLabel": "Period 2",
+              "windowStart": "2025-10-06",
+              "windowEnd": "2025-10-17",
+              "assessedOn": "2025-10-14",
+              "placeholder": true,
+              "results": {
+                "kannada": {
+                  "level": 4,
+                  "levelName": "Clusters"
+                },
+                "english": {
+                  "level": 5,
+                  "levelName": "Story"
+                },
+                "maths": {
+                  "level": 4,
+                  "levelName": "Borrowing"
+                }
+              }
+            },
+            {
+              "periodId": "period-3",
+              "periodLabel": "Period 3",
+              "windowStart": "2026-02-02",
+              "windowEnd": "2026-02-13",
+              "assessedOn": "2026-02-10",
+              "placeholder": true,
+              "results": {
+                "kannada": {
+                  "level": 5,
+                  "levelName": "Paragraph"
+                },
+                "english": {
+                  "level": 5,
+                  "levelName": "Story"
+                },
+                "maths": {
+                  "level": 5,
+                  "levelName": "Multiplication"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "id": "obs-spk-sk-002-1",
+          "date": "2025-09-04",
+          "category": "behaviour",
+          "note": "Follows the group routine well and responds calmly when a task changes.",
+          "recordedBy": "Simulated educator"
         }
       ]
     },
@@ -612,6 +1603,236 @@
             }
           }
         }
+      ],
+      "attendanceSessions": [
+        {
+          "date": "2024-06-03",
+          "status": "attended"
+        },
+        {
+          "date": "2024-06-10",
+          "status": "missed"
+        },
+        {
+          "date": "2024-06-17",
+          "status": "attended"
+        },
+        {
+          "date": "2024-06-24",
+          "status": "attended"
+        },
+        {
+          "date": "2024-06-28",
+          "status": "attended"
+        },
+        {
+          "date": "2024-08-03",
+          "status": "attended"
+        },
+        {
+          "date": "2024-08-10",
+          "status": "attended"
+        },
+        {
+          "date": "2024-08-17",
+          "status": "attended"
+        },
+        {
+          "date": "2024-10-03",
+          "status": "attended"
+        },
+        {
+          "date": "2024-10-10",
+          "status": "attended"
+        },
+        {
+          "date": "2024-10-17",
+          "status": "attended"
+        },
+        {
+          "date": "2024-10-24",
+          "status": "attended"
+        },
+        {
+          "date": "2025-06-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-06-10",
+          "status": "attended"
+        },
+        {
+          "date": "2025-06-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-06-24",
+          "status": "attended"
+        },
+        {
+          "date": "2025-07-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-07-10",
+          "status": "attended"
+        },
+        {
+          "date": "2025-07-17",
+          "status": "missed"
+        },
+        {
+          "date": "2025-07-24",
+          "status": "attended"
+        },
+        {
+          "date": "2025-07-28",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-03",
+          "status": "missed"
+        },
+        {
+          "date": "2025-09-10",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-10",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-24",
+          "status": "attended"
+        }
+      ],
+      "learningProgress": [
+        {
+          "academicYear": "2025-26",
+          "startingLevels": {
+            "kannada": {
+              "level": 6,
+              "levelName": "Story",
+              "recordedOn": "2025-06-20"
+            },
+            "english": {
+              "level": 4,
+              "levelName": "Paragraph",
+              "recordedOn": "2025-06-20"
+            },
+            "maths": {
+              "level": 5,
+              "levelName": "Multiplication",
+              "recordedOn": "2025-06-20"
+            }
+          },
+          "endingLevels": {
+            "kannada": {
+              "level": 6,
+              "levelName": "Story",
+              "recordedOn": "2026-04-10"
+            },
+            "english": {
+              "level": 5,
+              "levelName": "Story",
+              "recordedOn": "2026-04-10"
+            },
+            "maths": {
+              "level": 6,
+              "levelName": "Division",
+              "recordedOn": "2026-04-10"
+            }
+          },
+          "periodicAssessments": [
+            {
+              "periodId": "period-1",
+              "periodLabel": "Period 1",
+              "windowStart": "2025-06-16",
+              "windowEnd": "2025-06-27",
+              "assessedOn": "2025-06-24",
+              "placeholder": true,
+              "results": {
+                "kannada": {
+                  "level": 6,
+                  "levelName": "Story"
+                },
+                "english": {
+                  "level": 4,
+                  "levelName": "Paragraph"
+                },
+                "maths": {
+                  "level": 5,
+                  "levelName": "Multiplication"
+                }
+              }
+            },
+            {
+              "periodId": "period-2",
+              "periodLabel": "Period 2",
+              "windowStart": "2025-10-06",
+              "windowEnd": "2025-10-17",
+              "assessedOn": "2025-10-14",
+              "placeholder": true,
+              "results": {
+                "kannada": {
+                  "level": 6,
+                  "levelName": "Story"
+                },
+                "english": {
+                  "level": 4,
+                  "levelName": "Paragraph"
+                },
+                "maths": {
+                  "level": 6,
+                  "levelName": "Division"
+                }
+              }
+            },
+            {
+              "periodId": "period-3",
+              "periodLabel": "Period 3",
+              "windowStart": "2026-02-02",
+              "windowEnd": "2026-02-13",
+              "assessedOn": "2026-02-10",
+              "placeholder": true,
+              "results": {
+                "kannada": {
+                  "level": 6,
+                  "levelName": "Story"
+                },
+                "english": {
+                  "level": 5,
+                  "levelName": "Story"
+                },
+                "maths": {
+                  "level": 6,
+                  "levelName": "Division"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "id": "obs-spk-lu-001-1",
+          "date": "2025-07-24",
+          "category": "general-development",
+          "note": "Settles into the after-school routine and joins group activities with a little encouragement.",
+          "recordedBy": "Simulated educator"
+        }
       ]
     },
     {
@@ -660,6 +1881,189 @@
               "assessedOn": "2026-02-16"
             }
           }
+        }
+      ],
+      "attendanceSessions": [
+        {
+          "date": "2025-06-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-06-10",
+          "status": "attended"
+        },
+        {
+          "date": "2025-06-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-06-24",
+          "status": "attended"
+        },
+        {
+          "date": "2025-06-28",
+          "status": "attended"
+        },
+        {
+          "date": "2025-07-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-07-10",
+          "status": "missed"
+        },
+        {
+          "date": "2025-07-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-10",
+          "status": "missed"
+        },
+        {
+          "date": "2025-09-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-24",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-10",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-24",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-28",
+          "status": "attended"
+        }
+      ],
+      "learningProgress": [
+        {
+          "academicYear": "2025-26",
+          "startingLevels": {
+            "kannada": {
+              "level": 3,
+              "levelName": "Words",
+              "recordedOn": "2025-06-20"
+            },
+            "english": {
+              "level": 4,
+              "levelName": "Paragraph",
+              "recordedOn": "2025-06-20"
+            },
+            "maths": {
+              "level": 2,
+              "levelName": "Numbers to 99",
+              "recordedOn": "2025-06-20"
+            }
+          },
+          "endingLevels": {
+            "kannada": {
+              "level": 4,
+              "levelName": "Clusters",
+              "recordedOn": "2026-04-10"
+            },
+            "english": {
+              "level": 5,
+              "levelName": "Story",
+              "recordedOn": "2026-04-10"
+            },
+            "maths": {
+              "level": 3,
+              "levelName": "Add & subtract",
+              "recordedOn": "2026-04-10"
+            }
+          },
+          "periodicAssessments": [
+            {
+              "periodId": "period-1",
+              "periodLabel": "Period 1",
+              "windowStart": "2025-06-16",
+              "windowEnd": "2025-06-27",
+              "assessedOn": "2025-06-24",
+              "placeholder": true,
+              "results": {
+                "kannada": {
+                  "level": 3,
+                  "levelName": "Words"
+                },
+                "english": {
+                  "level": 4,
+                  "levelName": "Paragraph"
+                },
+                "maths": {
+                  "level": 2,
+                  "levelName": "Numbers to 99"
+                }
+              }
+            },
+            {
+              "periodId": "period-2",
+              "periodLabel": "Period 2",
+              "windowStart": "2025-10-06",
+              "windowEnd": "2025-10-17",
+              "assessedOn": "2025-10-14",
+              "placeholder": true,
+              "results": {
+                "kannada": {
+                  "level": 3,
+                  "levelName": "Words"
+                },
+                "english": {
+                  "level": 5,
+                  "levelName": "Story"
+                },
+                "maths": {
+                  "level": 2,
+                  "levelName": "Numbers to 99"
+                }
+              }
+            },
+            {
+              "periodId": "period-3",
+              "periodLabel": "Period 3",
+              "windowStart": "2026-02-02",
+              "windowEnd": "2026-02-13",
+              "assessedOn": "2026-02-10",
+              "placeholder": true,
+              "results": {
+                "kannada": {
+                  "level": 4,
+                  "levelName": "Clusters"
+                },
+                "english": {
+                  "level": 5,
+                  "levelName": "Story"
+                },
+                "maths": null
+              }
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "id": "obs-spk-lu-002-1",
+          "date": "2025-11-13",
+          "category": "language-proficiency",
+          "note": "Answers simple questions in Kannada and is beginning to use English phrases during word games.",
+          "recordedBy": "Simulated educator"
         }
       ]
     },
@@ -735,6 +2139,239 @@
             }
           }
         }
+      ],
+      "attendanceSessions": [
+        {
+          "date": "2024-06-03",
+          "status": "attended"
+        },
+        {
+          "date": "2024-06-10",
+          "status": "attended"
+        },
+        {
+          "date": "2024-06-17",
+          "status": "attended"
+        },
+        {
+          "date": "2024-06-24",
+          "status": "missed"
+        },
+        {
+          "date": "2024-08-03",
+          "status": "attended"
+        },
+        {
+          "date": "2024-08-10",
+          "status": "missed"
+        },
+        {
+          "date": "2024-08-17",
+          "status": "attended"
+        },
+        {
+          "date": "2024-08-24",
+          "status": "attended"
+        },
+        {
+          "date": "2024-08-28",
+          "status": "attended"
+        },
+        {
+          "date": "2024-10-03",
+          "status": "attended"
+        },
+        {
+          "date": "2024-10-10",
+          "status": "attended"
+        },
+        {
+          "date": "2024-10-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-06-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-06-10",
+          "status": "attended"
+        },
+        {
+          "date": "2025-06-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-07-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-07-10",
+          "status": "attended"
+        },
+        {
+          "date": "2025-07-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-07-24",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-10",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-17",
+          "status": "missed"
+        },
+        {
+          "date": "2025-09-24",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-28",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-03",
+          "status": "missed"
+        },
+        {
+          "date": "2025-10-10",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-17",
+          "status": "attended"
+        }
+      ],
+      "learningProgress": [
+        {
+          "academicYear": "2025-26",
+          "startingLevels": {
+            "kannada": {
+              "level": 4,
+              "levelName": "Clusters",
+              "recordedOn": "2025-06-20"
+            },
+            "english": {
+              "level": 5,
+              "levelName": "Story",
+              "recordedOn": "2025-06-20"
+            },
+            "maths": {
+              "level": 6,
+              "levelName": "Division",
+              "recordedOn": "2025-06-20"
+            }
+          },
+          "endingLevels": {
+            "kannada": {
+              "level": 5,
+              "levelName": "Paragraph",
+              "recordedOn": "2026-04-10"
+            },
+            "english": {
+              "level": 6,
+              "levelName": "Comprehension",
+              "recordedOn": "2026-04-10"
+            },
+            "maths": {
+              "level": 6,
+              "levelName": "Division",
+              "recordedOn": "2026-04-10"
+            }
+          },
+          "periodicAssessments": [
+            {
+              "periodId": "period-1",
+              "periodLabel": "Period 1",
+              "windowStart": "2025-06-16",
+              "windowEnd": "2025-06-27",
+              "assessedOn": "2025-06-24",
+              "placeholder": true,
+              "results": {
+                "kannada": {
+                  "level": 4,
+                  "levelName": "Clusters"
+                },
+                "english": {
+                  "level": 5,
+                  "levelName": "Story"
+                },
+                "maths": {
+                  "level": 6,
+                  "levelName": "Division"
+                }
+              }
+            },
+            {
+              "periodId": "period-2",
+              "periodLabel": "Period 2",
+              "windowStart": "2025-10-06",
+              "windowEnd": "2025-10-17",
+              "assessedOn": "2025-10-14",
+              "placeholder": true,
+              "results": {
+                "kannada": {
+                  "level": 5,
+                  "levelName": "Paragraph"
+                },
+                "english": {
+                  "level": 5,
+                  "levelName": "Story"
+                },
+                "maths": {
+                  "level": 6,
+                  "levelName": "Division"
+                }
+              }
+            },
+            {
+              "periodId": "period-3",
+              "periodLabel": "Period 3",
+              "windowStart": "2026-02-02",
+              "windowEnd": "2026-02-13",
+              "assessedOn": "2026-02-10",
+              "placeholder": true,
+              "results": {
+                "kannada": {
+                  "level": 5,
+                  "levelName": "Paragraph"
+                },
+                "english": {
+                  "level": 6,
+                  "levelName": "Comprehension"
+                },
+                "maths": {
+                  "level": 6,
+                  "levelName": "Division"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "id": "obs-spk-ch-001-1",
+          "date": "2025-08-21",
+          "category": "general-development",
+          "note": "Shows increasing confidence when starting a new classroom task and asks for help when needed.",
+          "recordedBy": "Simulated educator"
+        },
+        {
+          "id": "obs-spk-ch-001-2",
+          "date": "2025-10-30",
+          "category": "language-proficiency",
+          "note": "Uses short sentences in the home language and joins in choral English reading with support.",
+          "recordedBy": "Simulated educator"
+        }
       ]
     },
     {
@@ -783,6 +2420,171 @@
               "assessedOn": "2026-02-22"
             }
           }
+        }
+      ],
+      "attendanceSessions": [
+        {
+          "date": "2025-06-03",
+          "status": "missed"
+        },
+        {
+          "date": "2025-06-10",
+          "status": "attended"
+        },
+        {
+          "date": "2025-06-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-06-24",
+          "status": "attended"
+        },
+        {
+          "date": "2025-07-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-07-10",
+          "status": "attended"
+        },
+        {
+          "date": "2025-07-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-07-24",
+          "status": "attended"
+        },
+        {
+          "date": "2025-07-28",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-10",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-10",
+          "status": "missed"
+        },
+        {
+          "date": "2025-10-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-24",
+          "status": "attended"
+        }
+      ],
+      "learningProgress": [
+        {
+          "academicYear": "2025-26",
+          "startingLevels": {
+            "kannada": null,
+            "english": {
+              "level": 5,
+              "levelName": "Story",
+              "recordedOn": "2025-06-20"
+            },
+            "maths": {
+              "level": 2,
+              "levelName": "Numbers to 99",
+              "recordedOn": "2025-06-20"
+            }
+          },
+          "endingLevels": {
+            "kannada": null,
+            "english": {
+              "level": 5,
+              "levelName": "Story",
+              "recordedOn": "2026-04-10"
+            },
+            "maths": {
+              "level": 3,
+              "levelName": "Add & subtract",
+              "recordedOn": "2026-04-10"
+            }
+          },
+          "periodicAssessments": [
+            {
+              "periodId": "period-1",
+              "periodLabel": "Period 1",
+              "windowStart": "2025-06-16",
+              "windowEnd": "2025-06-27",
+              "assessedOn": "2025-06-24",
+              "placeholder": true,
+              "results": {
+                "kannada": null,
+                "english": {
+                  "level": 5,
+                  "levelName": "Story"
+                },
+                "maths": {
+                  "level": 2,
+                  "levelName": "Numbers to 99"
+                }
+              }
+            },
+            {
+              "periodId": "period-2",
+              "periodLabel": "Period 2",
+              "windowStart": "2025-10-06",
+              "windowEnd": "2025-10-17",
+              "assessedOn": "2025-10-14",
+              "placeholder": true,
+              "results": {
+                "kannada": null,
+                "english": {
+                  "level": 5,
+                  "levelName": "Story"
+                },
+                "maths": {
+                  "level": 2,
+                  "levelName": "Numbers to 99"
+                }
+              }
+            },
+            {
+              "periodId": "period-3",
+              "periodLabel": "Period 3",
+              "windowStart": "2026-02-02",
+              "windowEnd": "2026-02-13",
+              "assessedOn": "2026-02-10",
+              "placeholder": true,
+              "results": {
+                "kannada": null,
+                "english": {
+                  "level": 5,
+                  "levelName": "Story"
+                },
+                "maths": {
+                  "level": 3,
+                  "levelName": "Add & subtract"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "id": "obs-spk-ch-002-1",
+          "date": "2025-09-18",
+          "category": "behaviour",
+          "note": "Takes turns during group reading and shares materials with the group.",
+          "recordedBy": "Simulated educator"
         }
       ]
     },
@@ -858,6 +2660,254 @@
             }
           }
         }
+      ],
+      "attendanceSessions": [
+        {
+          "date": "2024-06-03",
+          "status": "attended"
+        },
+        {
+          "date": "2024-06-10",
+          "status": "attended"
+        },
+        {
+          "date": "2024-06-17",
+          "status": "attended"
+        },
+        {
+          "date": "2024-08-03",
+          "status": "attended"
+        },
+        {
+          "date": "2024-08-10",
+          "status": "attended"
+        },
+        {
+          "date": "2024-08-17",
+          "status": "attended"
+        },
+        {
+          "date": "2024-08-24",
+          "status": "missed"
+        },
+        {
+          "date": "2024-10-03",
+          "status": "attended"
+        },
+        {
+          "date": "2024-10-10",
+          "status": "missed"
+        },
+        {
+          "date": "2024-10-17",
+          "status": "attended"
+        },
+        {
+          "date": "2024-10-24",
+          "status": "attended"
+        },
+        {
+          "date": "2024-10-28",
+          "status": "attended"
+        },
+        {
+          "date": "2025-06-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-06-10",
+          "status": "missed"
+        },
+        {
+          "date": "2025-06-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-06-24",
+          "status": "attended"
+        },
+        {
+          "date": "2025-06-28",
+          "status": "attended"
+        },
+        {
+          "date": "2025-07-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-07-10",
+          "status": "attended"
+        },
+        {
+          "date": "2025-07-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-10",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-24",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-10",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-17",
+          "status": "missed"
+        },
+        {
+          "date": "2025-10-24",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-28",
+          "status": "attended"
+        }
+      ],
+      "learningProgress": [
+        {
+          "academicYear": "2025-26",
+          "startingLevels": {
+            "kannada": {
+              "level": 6,
+              "levelName": "Story",
+              "recordedOn": "2025-06-20"
+            },
+            "english": {
+              "level": 5,
+              "levelName": "Story",
+              "recordedOn": "2025-06-20"
+            },
+            "maths": {
+              "level": 5,
+              "levelName": "Multiplication",
+              "recordedOn": "2025-06-20"
+            }
+          },
+          "endingLevels": {
+            "kannada": {
+              "level": 6,
+              "levelName": "Story",
+              "recordedOn": "2026-04-10"
+            },
+            "english": {
+              "level": 6,
+              "levelName": "Comprehension",
+              "recordedOn": "2026-04-10"
+            },
+            "maths": {
+              "level": 6,
+              "levelName": "Division",
+              "recordedOn": "2026-04-10"
+            }
+          },
+          "periodicAssessments": [
+            {
+              "periodId": "period-1",
+              "periodLabel": "Period 1",
+              "windowStart": "2025-06-16",
+              "windowEnd": "2025-06-27",
+              "assessedOn": "2025-06-24",
+              "placeholder": true,
+              "results": {
+                "kannada": {
+                  "level": 6,
+                  "levelName": "Story"
+                },
+                "english": {
+                  "level": 5,
+                  "levelName": "Story"
+                },
+                "maths": {
+                  "level": 5,
+                  "levelName": "Multiplication"
+                }
+              }
+            },
+            {
+              "periodId": "period-2",
+              "periodLabel": "Period 2",
+              "windowStart": "2025-10-06",
+              "windowEnd": "2025-10-17",
+              "assessedOn": "2025-10-14",
+              "placeholder": true,
+              "results": {
+                "kannada": {
+                  "level": 6,
+                  "levelName": "Story"
+                },
+                "english": {
+                  "level": 5,
+                  "levelName": "Story"
+                },
+                "maths": {
+                  "level": 6,
+                  "levelName": "Division"
+                }
+              }
+            },
+            {
+              "periodId": "period-3",
+              "periodLabel": "Period 3",
+              "windowStart": "2026-02-02",
+              "windowEnd": "2026-02-13",
+              "assessedOn": "2026-02-10",
+              "placeholder": true,
+              "results": {
+                "kannada": {
+                  "level": 6,
+                  "levelName": "Story"
+                },
+                "english": {
+                  "level": 6,
+                  "levelName": "Comprehension"
+                },
+                "maths": {
+                  "level": 6,
+                  "levelName": "Division"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "id": "obs-spk-rb-001-1",
+          "date": "2025-09-18",
+          "category": "general-development",
+          "note": "Settles into the after-school routine and joins group activities with a little encouragement.",
+          "recordedBy": "Simulated educator"
+        },
+        {
+          "id": "obs-spk-rb-001-2",
+          "date": "2025-10-09",
+          "category": "memory",
+          "note": "Recalls letter sounds practised in the previous session; needs a second prompt for newer words.",
+          "recordedBy": "Simulated educator"
+        },
+        {
+          "id": "obs-spk-rb-001-3",
+          "date": "2026-02-12",
+          "category": "comprehension",
+          "note": "Follows a two-step instruction and points to the part of a short story that answers a who question.",
+          "recordedBy": "Simulated educator"
+        }
       ]
     },
     {
@@ -928,7 +2978,225 @@
             }
           }
         }
-      ]
+      ],
+      "attendanceSessions": [
+        {
+          "date": "2024-06-03",
+          "status": "attended"
+        },
+        {
+          "date": "2024-06-10",
+          "status": "attended"
+        },
+        {
+          "date": "2024-06-17",
+          "status": "attended"
+        },
+        {
+          "date": "2024-06-24",
+          "status": "attended"
+        },
+        {
+          "date": "2024-08-03",
+          "status": "attended"
+        },
+        {
+          "date": "2024-08-10",
+          "status": "missed"
+        },
+        {
+          "date": "2024-08-17",
+          "status": "attended"
+        },
+        {
+          "date": "2024-08-24",
+          "status": "attended"
+        },
+        {
+          "date": "2024-08-28",
+          "status": "missed"
+        },
+        {
+          "date": "2024-10-03",
+          "status": "attended"
+        },
+        {
+          "date": "2024-10-10",
+          "status": "attended"
+        },
+        {
+          "date": "2024-10-17",
+          "status": "missed"
+        },
+        {
+          "date": "2025-06-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-06-10",
+          "status": "attended"
+        },
+        {
+          "date": "2025-06-17",
+          "status": "missed"
+        },
+        {
+          "date": "2025-07-03",
+          "status": "missed"
+        },
+        {
+          "date": "2025-07-10",
+          "status": "missed"
+        },
+        {
+          "date": "2025-07-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-07-24",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-10",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-24",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-28",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-10",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-17",
+          "status": "attended"
+        }
+      ],
+      "learningProgress": [
+        {
+          "academicYear": "2025-26",
+          "startingLevels": {
+            "kannada": {
+              "level": 4,
+              "levelName": "Clusters",
+              "recordedOn": "2025-06-20"
+            },
+            "english": {
+              "level": 5,
+              "levelName": "Story",
+              "recordedOn": "2025-06-20"
+            },
+            "maths": {
+              "level": 4,
+              "levelName": "Borrowing",
+              "recordedOn": "2025-06-20"
+            }
+          },
+          "endingLevels": {
+            "kannada": {
+              "level": 5,
+              "levelName": "Paragraph",
+              "recordedOn": "2026-04-10"
+            },
+            "english": {
+              "level": 6,
+              "levelName": "Comprehension",
+              "recordedOn": "2026-04-10"
+            },
+            "maths": {
+              "level": 5,
+              "levelName": "Multiplication",
+              "recordedOn": "2026-04-10"
+            }
+          },
+          "periodicAssessments": [
+            {
+              "periodId": "period-1",
+              "periodLabel": "Period 1",
+              "windowStart": "2025-06-16",
+              "windowEnd": "2025-06-27",
+              "assessedOn": "2025-06-24",
+              "placeholder": true,
+              "results": {
+                "kannada": {
+                  "level": 4,
+                  "levelName": "Clusters"
+                },
+                "english": {
+                  "level": 5,
+                  "levelName": "Story"
+                },
+                "maths": {
+                  "level": 4,
+                  "levelName": "Borrowing"
+                }
+              }
+            },
+            {
+              "periodId": "period-2",
+              "periodLabel": "Period 2",
+              "windowStart": "2025-10-06",
+              "windowEnd": "2025-10-17",
+              "assessedOn": "2025-10-14",
+              "placeholder": true,
+              "results": {
+                "kannada": {
+                  "level": 4,
+                  "levelName": "Clusters"
+                },
+                "english": {
+                  "level": 6,
+                  "levelName": "Comprehension"
+                },
+                "maths": {
+                  "level": 4,
+                  "levelName": "Borrowing"
+                }
+              }
+            },
+            {
+              "periodId": "period-3",
+              "periodLabel": "Period 3",
+              "windowStart": "2026-02-02",
+              "windowEnd": "2026-02-13",
+              "assessedOn": "2026-02-10",
+              "placeholder": true,
+              "results": {
+                "kannada": {
+                  "level": 5,
+                  "levelName": "Paragraph"
+                },
+                "english": {
+                  "level": 6,
+                  "levelName": "Comprehension"
+                },
+                "maths": {
+                  "level": 5,
+                  "levelName": "Multiplication"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "observations": []
     },
     {
       "uid": "SPK-FB-001",
@@ -1002,6 +3270,195 @@
             }
           }
         }
+      ],
+      "attendanceSessions": [
+        {
+          "date": "2025-06-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-06-10",
+          "status": "attended"
+        },
+        {
+          "date": "2025-06-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-06-24",
+          "status": "missed"
+        },
+        {
+          "date": "2025-07-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-07-10",
+          "status": "missed"
+        },
+        {
+          "date": "2025-07-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-07-24",
+          "status": "attended"
+        },
+        {
+          "date": "2025-07-28",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-10",
+          "status": "attended"
+        },
+        {
+          "date": "2025-09-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-03",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-10",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-17",
+          "status": "attended"
+        },
+        {
+          "date": "2025-10-24",
+          "status": "attended"
+        }
+      ],
+      "learningProgress": [
+        {
+          "academicYear": "2025-26",
+          "startingLevels": {
+            "kannada": {
+              "level": 5,
+              "levelName": "Paragraph",
+              "recordedOn": "2025-06-20"
+            },
+            "english": {
+              "level": 4,
+              "levelName": "Paragraph",
+              "recordedOn": "2025-06-20"
+            },
+            "maths": {
+              "level": 6,
+              "levelName": "Division",
+              "recordedOn": "2025-06-20"
+            }
+          },
+          "endingLevels": {
+            "kannada": {
+              "level": 6,
+              "levelName": "Story",
+              "recordedOn": "2026-04-10"
+            },
+            "english": {
+              "level": 5,
+              "levelName": "Story",
+              "recordedOn": "2026-04-10"
+            },
+            "maths": {
+              "level": 6,
+              "levelName": "Division",
+              "recordedOn": "2026-04-10"
+            }
+          },
+          "periodicAssessments": [
+            {
+              "periodId": "period-1",
+              "periodLabel": "Period 1",
+              "windowStart": "2025-06-16",
+              "windowEnd": "2025-06-27",
+              "assessedOn": "2025-06-24",
+              "placeholder": true,
+              "results": {
+                "kannada": {
+                  "level": 5,
+                  "levelName": "Paragraph"
+                },
+                "english": {
+                  "level": 4,
+                  "levelName": "Paragraph"
+                },
+                "maths": {
+                  "level": 6,
+                  "levelName": "Division"
+                }
+              }
+            },
+            {
+              "periodId": "period-2",
+              "periodLabel": "Period 2",
+              "windowStart": "2025-10-06",
+              "windowEnd": "2025-10-17",
+              "assessedOn": "2025-10-14",
+              "placeholder": true,
+              "results": {
+                "kannada": {
+                  "level": 6,
+                  "levelName": "Story"
+                },
+                "english": {
+                  "level": 4,
+                  "levelName": "Paragraph"
+                },
+                "maths": {
+                  "level": 6,
+                  "levelName": "Division"
+                }
+              }
+            },
+            {
+              "periodId": "period-3",
+              "periodLabel": "Period 3",
+              "windowStart": "2026-02-02",
+              "windowEnd": "2026-02-13",
+              "assessedOn": "2026-02-10",
+              "placeholder": true,
+              "results": {
+                "kannada": {
+                  "level": 6,
+                  "levelName": "Story"
+                },
+                "english": {
+                  "level": 5,
+                  "levelName": "Story"
+                },
+                "maths": {
+                  "level": 6,
+                  "levelName": "Division"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "observations": [
+        {
+          "id": "obs-spk-fb-001-1",
+          "date": "2025-10-16",
+          "category": "conceptual-understanding",
+          "note": "Groups objects to show tens and ones and explains the count in own words.",
+          "recordedBy": "Simulated educator"
+        },
+        {
+          "id": "obs-spk-fb-001-2",
+          "date": "2026-01-22",
+          "category": "comprehension",
+          "note": "Retells the main event of a short shared story and needs one prompt for the ending.",
+          "recordedBy": "Simulated educator"
+        }
       ]
     },
     {
@@ -1055,7 +3512,10 @@
             }
           }
         }
-      ]
+      ],
+      "attendanceSessions": [],
+      "learningProgress": [],
+      "observations": []
     }
   ]
 }

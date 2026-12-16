@@ -1,4 +1,13 @@
-import { ACADEMIC_YEARS, CENTRES, STUDENT_DATA, STUDENTS, SUBJECT_IDS, getLadder } from "../data/students";
+import {
+  ACADEMIC_YEARS,
+  CENTRES,
+  OBSERVATION_CATEGORIES,
+  STUDENT_DATA,
+  STUDENTS,
+  SUBJECT_IDS,
+  TASK3_ASSUMPTIONS,
+  getLadder,
+} from "../data/students";
 import { formatAcademicYear } from "../lib/format";
 import { Icon } from "../components/Icon";
 import { PageHeader, SimulatedBanner } from "../components/ui";
@@ -11,7 +20,7 @@ export function DataNotesPage() {
       <PageHeader
         eyebrow="Prototype notes"
         title="Data notes & field list"
-        subline="How the simulated records are structured, why these fields were chosen, how SparkL’s skill-grade method is shown and what remains limited in this prototype."
+        subline="How the simulated directory, attendance, learning and observation records are structured; which labels are placeholders; and what still needs confirmation before real use."
         actions={
           <a className="btn" href="#/students">
             <Icon name="arrow-left" size={14} /> Back to directory
@@ -49,7 +58,8 @@ export function DataNotesPage() {
               <div>
                 <h2 id="fields-title">Chosen fields</h2>
                 <p className="section-sub">
-                  A small set of personal and academic fields needed for this directory and profile.
+                  Personal, academic, attendance, learning-progress and observation fields used by
+                  the prototype views.
                 </p>
               </div>
             </div>
@@ -124,6 +134,53 @@ export function DataNotesPage() {
             </p>
           </section>
 
+          <section className="panel" aria-labelledby="task3-notes-title">
+            <div className="section-head">
+              <div>
+                <h2 id="task3-notes-title">Task 3 · Attendance, learning levels and observations</h2>
+                <p className="section-sub">
+                  Sample record structure, clearly marked placeholder labels and assumptions that
+                  still need confirmation from SparkL or staff.
+                </p>
+              </div>
+              <span className="sim-chip">Task 3</span>
+            </div>
+            <ul className="note-list">
+              <li>
+                <strong>Attendance:</strong> {TASK3_ASSUMPTIONS.attendance}
+              </li>
+              <li>
+                <strong>Starting and ending levels:</strong> {TASK3_ASSUMPTIONS.learningLevels}
+              </li>
+              <li>
+                <strong>Periodic assessments:</strong> {TASK3_ASSUMPTIONS.periodicAssessments}
+              </li>
+              <li>
+                <strong>Observations:</strong> {TASK3_ASSUMPTIONS.observations}
+              </li>
+              <li>
+                <strong>School standard vs learning level:</strong> {TASK3_ASSUMPTIONS.schoolStandard}
+              </li>
+            </ul>
+            <h3 className="notes-subtitle">Observation categories (from the brief)</h3>
+            <div className="category-chip-list">
+              {OBSERVATION_CATEGORIES.map((category) => (
+                <span className="category-pill" key={category.id}>
+                  {category.label}
+                </span>
+              ))}
+            </div>
+            <p className="source-foot">
+              Sample coverage: {STUDENTS.filter((student) => student.attendanceSessions.length > 0).length}{" "}
+              of {STUDENTS.length} students have attendance entries,{" "}
+              {STUDENTS.filter((student) => student.learningProgress.length > 0).length} have a
+              learning-progress record and{" "}
+              {STUDENTS.filter((student) => student.observations.length > 0).length} have sample
+              observations. Records without entries show explicit not-recorded states rather than
+              blank results or invented levels.
+            </p>
+          </section>
+
           <section className="panel" aria-labelledby="limitations-title">
             <div className="section-head">
               <div>
@@ -133,12 +190,14 @@ export function DataNotesPage() {
             </div>
             <ul className="note-list">
               <li>
-                Scope is limited to the student directory, search, centre filter and multi-year
-                student profile. There is no educator portal or donor portal here.
+                Scope is limited to the student directory, profile, attendance views, learning
+                progress/assessments and structured educator observations. There is no separate
+                educator portal or donor portal here.
               </li>
               <li>
-                Records are read-only simulated samples: the prototype does not add, edit or import
-                student records, and it does not run assessments.
+                Simulated sample records are read-only except for adding observations, which are
+                stored only in this browser’s localStorage. The prototype does not edit attendance
+                or learning records, import files or run assessments.
               </li>
               <li>
                 Authentication is not implemented. The “Authorised staff view” badge marks the
@@ -150,8 +209,10 @@ export function DataNotesPage() {
                 estimated; real data would need an agreed validation and review process.
               </li>
               <li>
-                The prototype displays SparkL’s existing skill-grade ladder names and benchmark
-                standards; it does not replace the skill-grade assessment method.
+                The prototype displays the earlier six-level ladder labels and benchmark standards
+                as placeholders and does not calculate a skill grade from attendance, observations
+                or other subjects. Confirm current SparkL ladder labels, starting/ending capture
+                rules and periodic assessment formats with staff before real use.
               </li>
             </ul>
             <div className="notes-actions">

@@ -9,6 +9,16 @@ import {
 } from "../lib/skillGrades";
 import { Icon } from "../components/Icon";
 import { MissingValue, PageHeader, SimulatedBanner } from "../components/ui";
+import { AttendanceSection } from "../components/AttendanceSection";
+import { LearningSection } from "../components/LearningSection";
+import { ObservationsSection } from "../components/ObservationsSection";
+
+function scrollToSection(id: string): void {
+  const target = document.getElementById(id);
+  if (!target) return;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+}
 
 export function StudentProfilePage({ uid }: { uid: string }) {
   const route = useHashRoute();
@@ -78,10 +88,25 @@ export function StudentProfilePage({ uid }: { uid: string }) {
       />
 
       <SimulatedBanner>
-        Simulated student record — this fictional profile stores only the chosen directory and
-        profile fields. It contains no photograph, guardian contact details, address or real
-        child’s information.
+        Simulated student record — this fictional profile stores only the chosen directory,
+        attendance, learning and observation fields. It contains no photograph, guardian contact
+        details, address or real child’s information.
       </SimulatedBanner>
+
+      <nav className="record-jump" aria-label="Student record sections">
+        <button type="button" onClick={() => scrollToSection("academic-years")}>
+          Academic years
+        </button>
+        <button type="button" onClick={() => scrollToSection("attendance")}>
+          Attendance
+        </button>
+        <button type="button" onClick={() => scrollToSection("learning-progress")}>
+          Learning &amp; assessments
+        </button>
+        <button type="button" onClick={() => scrollToSection("observations")}>
+          Observations
+        </button>
+      </nav>
 
       <div className="profile-layout">
         <aside className="profile-personal" aria-label="Personal details">
@@ -129,14 +154,20 @@ export function StudentProfilePage({ uid }: { uid: string }) {
             <p className="privacy-note">
               <Icon name="alert" size={13} />
               <span>
-                Prototype scope: directory and profile only. No real child records, photographs,
-                contact details or identifying information are stored here.
+                Prototype scope: student directory, profile, attendance, learning progress and
+                educator observations. No real child records, photographs, contact details or
+                identifying information are stored here.
               </span>
             </p>
           </section>
         </aside>
 
-        <main className="profile-academic" aria-label="Academic record by year">
+        <div
+          className="profile-academic"
+          id="academic-years"
+          role="region"
+          aria-label="Academic record by year"
+        >
           <div className="section-head academic-head">
             <div>
               <h2>Academic record by year</h2>
@@ -174,7 +205,13 @@ export function StudentProfilePage({ uid }: { uid: string }) {
               );
             })}
           </div>
-        </main>
+        </div>
+      </div>
+
+      <div className="task3-stack">
+        <AttendanceSection student={student} />
+        <LearningSection student={student} />
+        <ObservationsSection student={student} />
       </div>
     </>
   );

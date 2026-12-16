@@ -2,7 +2,7 @@
 
 > **Two versions live in this repository**
 >
-> - **v2 — SparkL Lens student directory & profile (`datahub/`, current NGO focus):** a separate offline-ready Task 2 prototype where authorised staff search simulated students by name or UID, filter by centre, and view personal and academic-year skill-grade records. See [`datahub/README.md`](datahub/README.md).
+> - **v2 — SparkL Lens student directory, profile & learning records (`datahub/`, current NGO focus):** a separate offline-ready prototype covering Task 2 (student directory and multi-year profile) and Task 3 (monthly/yearly attendance, starting/ending levels, periodic assessments and structured educator observations) using simulated records. See [`datahub/README.md`](datahub/README.md).
 > - **v1 — SparkL Lens assessment app (this root app):** the earlier verbal + written assessment prototype, preserved here unchanged.
 >
 > Run v2 with `cd datahub && npm install && npm run dev` (port 5180). Run the assessment app below with `npm run dev` (port 5173).

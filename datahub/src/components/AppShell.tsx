@@ -54,9 +54,9 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <footer className="site-footer">
         <div className="site-footer-inner">
-          <span>Project SparkL · Task 2 student directory and profile prototype</span>
+          <span>Project SparkL · Student directory, profile &amp; learning records prototype</span>
           <span>
-            All student records are simulated · <a href="#/about">Data notes &amp; limitations</a>
+            All student records are simulated · <a href="#/about">Data notes &amp; assumptions</a>
           </span>
         </div>
       </footer>

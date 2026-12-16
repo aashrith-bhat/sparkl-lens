@@ -12,7 +12,7 @@ export default defineConfig({
         name: "SparkL Lens — Student Directory",
         short_name: "SparkL Lens",
         description:
-          "Student directory and multi-year profile prototype for Project SparkL using simulated records.",
+          "Student directory, profile, attendance, learning records and observations prototype for Project SparkL using simulated records.",
         theme_color: "#17352B",
         background_color: "#F6F3EC",
         display: "standalone",

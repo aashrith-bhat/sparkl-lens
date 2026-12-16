@@ -77,11 +77,11 @@ export function ObservationsSection({ student }: { student: Student }) {
     >
       <div className="section-head">
         <div>
-          <p className="section-kicker">Task 3 · Educator observations</p>
+          <p className="section-kicker">Observations</p>
           <h2 id="observations-title">Structured observations</h2>
           <p className="section-sub">
-            Observations are tied to a date, this simulated student and one of the six categories
-            named in the brief. Use plain language and no identifying or sensitive details.
+            Observations are tied to a date, this simulated student and one of six categories. Use
+            plain language and no identifying or sensitive details.
           </p>
         </div>
         <span className="sample-pill">Simulated sample</span>

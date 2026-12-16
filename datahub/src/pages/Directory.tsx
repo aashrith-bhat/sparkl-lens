@@ -76,7 +76,7 @@ export function DirectoryPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Task 2 · Authorised staff prototype"
+        eyebrow="Authorised staff prototype"
         title="Student directory"
         subline="Find a student by name or UID, narrow the list by centre, then open their profile to see personal information and academic records grouped by academic year."
         actions={

@@ -101,7 +101,7 @@ export function StudentProfilePage({ uid }: { uid: string }) {
           Attendance
         </button>
         <button type="button" onClick={() => scrollToSection("learning-progress")}>
-          Learning &amp; assessments
+          Learning levels
         </button>
         <button type="button" onClick={() => scrollToSection("observations")}>
           Observations

@@ -66,7 +66,7 @@ export function AttendanceSection({ student }: { student: Student }) {
     >
       <div className="section-head">
         <div>
-          <p className="section-kicker">Task 3 · Attendance</p>
+          <p className="section-kicker">Attendance</p>
           <h2 id="attendance-title">Monthly and yearly attendance</h2>
           <p className="section-sub">
             Simulated session entries for this student. Choose an academic year, then switch

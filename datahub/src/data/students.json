@@ -1,15 +1,15 @@
 {
   "schemaVersion": "2.0",
   "title": "SparkL Lens simulated student records",
-  "task": "Task 2 student directory & profile + Task 3 attendance and learning records",
+  "task": "Student directory, profile, attendance, learning records and observations",
   "generatedOn": "2026-12-16",
   "dataStatus": "SIMULATED",
   "notice": "All student records in this file are fictional simulated data created for prototype testing. They do not describe real children. No real names, photographs, contact details or other identifying information are included.",
   "sourceNotes": [
     "The team did not provide approved real student records for this prototype, so all student, attendance, assessment and observation records are simulated.",
     "Centre names and areas follow the six Need Base India homes recorded in the earlier SparkL Lens centre research; those centre facts are public organisational information, not child data.",
-    "Field choices follow SparkL's earlier learner and assessment records: a stable UID, centre, enrolled standard, home language and subject learning levels recorded over time. Task 3 adds attendance sessions, explicit starting/ending levels, periodic assessment results and structured observations.",
-    "Subject skill grades use the six-level ladder names and benchmark standards from the earlier assessment prototype. For Task 3, level labels, starting/ending capture and Period 1/2/3 assessment periods are clearly marked as placeholders pending confirmation from SparkL staff. The prototype does not calculate or invent a new skill grade."
+    "Field choices follow SparkL's earlier learner and assessment records: a stable UID, centre, enrolled standard, home language and subject learning levels recorded over time. The record also includes attendance sessions, explicit starting/ending levels, periodic assessment results and structured observations.",
+    "Subject skill grades use the six-level ladder names and benchmark standards from the earlier assessment prototype. Level labels, starting/ending capture and Period 1/2/3 assessment periods are clearly marked as placeholders pending confirmation from SparkL staff. The prototype does not calculate or invent a new skill grade."
   ],
   "scope": "Student directory, profile, attendance, learning progress and educator observations. No educator portal or donor portal is part of this prototype.",
   "academicYears": [
@@ -236,7 +236,7 @@
       "group": "Observations",
       "type": "category id",
       "required": true,
-      "description": "One of the six brief categories: general development, behaviour, memory, language proficiency, comprehension or conceptual understanding."
+      "description": "One of the six observation categories: general development, behaviour, memory, language proficiency, comprehension or conceptual understanding."
     },
     {
       "key": "observations[].note",
@@ -390,7 +390,7 @@
     "attendance": "Sample attendance is stored as one entry per scheduled session with status attended or missed. Monthly totals group entries by calendar month; yearly totals group entries by academic year (June to April). Periods with no entries are shown as not recorded and are never treated as absence.",
     "learningLevels": "Starting and ending subject levels are stored sample fields, not calculated. Level numbers and names follow the six-level ladder labels from the earlier SparkL Lens prototype and are clearly marked as placeholders pending confirmation of current SparkL materials, terminology and capture rules.",
     "periodicAssessments": "Period 1, Period 2 and Period 3 are placeholder sample period labels with explicit dates; they are not presented as confirmed SparkL assessment periods. Results are stored explicitly per subject and are not inferred from starting/ending levels or attendance.",
-    "observations": "Observation categories are exactly the six categories named in the Task 3 brief. Sample notes are fictional, plain-language examples with no identifying or sensitive details. Observations added in the prototype are stored only in this browser's localStorage.",
+    "observations": "Observation categories are exactly the six categories shown in this prototype. Sample notes are fictional, plain-language examples with no identifying or sensitive details. Observations added in the prototype are stored only in this browser's localStorage.",
     "schoolStandard": "The enrolled school standard (Std 1–8) is shown only as school-grade context; it is never used as a learning level or to calculate a skill grade."
   },
   "students": [

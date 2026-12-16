@@ -20,7 +20,7 @@ export function DataNotesPage() {
       <PageHeader
         eyebrow="Prototype notes"
         title="Data notes & field list"
-        subline="How the simulated directory, attendance, learning and observation records are structured; which labels are placeholders; and what still needs confirmation before real use."
+        subline="How the simulated directory, profile, attendance, learning and observation records are structured; which labels are placeholders; and what still needs confirmation before real use."
         actions={
           <a className="btn" href="#/students">
             <Icon name="arrow-left" size={14} /> Back to directory
@@ -137,13 +137,13 @@ export function DataNotesPage() {
           <section className="panel" aria-labelledby="task3-notes-title">
             <div className="section-head">
               <div>
-                <h2 id="task3-notes-title">Task 3 · Attendance, learning levels and observations</h2>
+                <h2 id="task3-notes-title">Attendance, learning levels and observations</h2>
                 <p className="section-sub">
                   Sample record structure, clearly marked placeholder labels and assumptions that
                   still need confirmation from SparkL or staff.
                 </p>
               </div>
-              <span className="sim-chip">Task 3</span>
+              <span className="sim-chip">Record notes</span>
             </div>
             <ul className="note-list">
               <li>
@@ -162,7 +162,7 @@ export function DataNotesPage() {
                 <strong>School standard vs learning level:</strong> {TASK3_ASSUMPTIONS.schoolStandard}
               </li>
             </ul>
-            <h3 className="notes-subtitle">Observation categories (from the brief)</h3>
+            <h3 className="notes-subtitle">Observation categories</h3>
             <div className="category-chip-list">
               {OBSERVATION_CATEGORIES.map((category) => (
                 <span className="category-pill" key={category.id}>

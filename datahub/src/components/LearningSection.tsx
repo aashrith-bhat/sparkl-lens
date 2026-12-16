@@ -29,7 +29,7 @@ export function LearningSection({ student }: { student: Student }) {
     >
       <div className="section-head">
         <div>
-          <p className="section-kicker">Task 3 · Learning progress</p>
+          <p className="section-kicker">Learning levels</p>
           <h2 id="learning-progress-title">Starting/ending levels and periodic assessments</h2>
           <p className="section-sub">
             Kannada, English and Maths are shown separately. Starting and ending levels are stored

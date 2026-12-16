@@ -1,95 +1,96 @@
-# SparkL Lens — data manager
+# SparkL Lens — Student Directory & Profile (Task 2)
 
-An offline-first **data management app** for Project SparkL, built around the six Need Base India shelter homes where SparkL runs its foundational learning programme in Bengaluru.
+An offline-ready web prototype where an **authorised staff user** can find a student by name or UID, filter by centre, and open a profile showing personal information and academic records grouped by **academic year**.
 
-This is a separate app in `datahub/`. The earlier assessment app remains untouched at the repository root.
+This app lives in `datahub/` and implements the Task 2 scope only: **student directory and profile**. It does not include educator or donor portals. The earlier assessment app remains untouched at the repository root.
+
+> **All student records are simulated.** No real child names, photographs, contact details or identifying information are used. The “Authorised staff view” badge marks the intended audience; authentication is not implemented in this prototype and is listed as a remaining limitation.
 
 ---
 
 ## Screens
 
 <p align="center">
-  <img src="docs/screens/overview.png" alt="SparkL Lens overview: six centres, 152 children and 18 educators, with global search in the top bar" width="920" />
-</p>
-
-<p align="center">
-  <img src="docs/screens/search.png" alt="SparkL Lens global search showing grouped results for Snehghar across centres, children and educators" width="920" />
+  <img src="docs/screens/directory.png" alt="SparkL Lens student directory with name or UID search, centre filter and simulated student rows" width="920" />
 </p>
 
 | | |
 |:---:|:---:|
-| <img src="docs/screens/centres.png" alt="Six centres with collaboration timeline" width="440" /> | <img src="docs/screens/children.png" alt="Searchable children database" width="440" /> |
-| <img src="docs/screens/educator.png" alt="Educator profile with tenure, subjects taught and SparkL journey" width="440" /> | <img src="docs/screens/settings.png" alt="Supabase sync, exports and offline behaviour" width="440" /> |
+| <img src="docs/screens/profile.png" alt="Simulated student profile grouped by academic year with SparkL skill-grade subject ladders" width="440" /> | <img src="docs/screens/profile-missing.png" alt="Profile showing a missing subject record clearly marked" width="440" /> |
+| <img src="docs/screens/directory-filtered.png" alt="Directory filtered by centre and name search" width="440" /> | <img src="docs/screens/data-notes.png" alt="Data notes page listing chosen fields, skill-grade ladders and limitations" width="440" /> |
 
 <p align="center">
-  <img src="docs/screens/overview-mobile.png" alt="SparkL Lens overview on a phone" width="250" />
-  <img src="docs/screens/children-mobile.png" alt="Children list on a phone" width="250" />
+  <img src="docs/screens/directory-mobile.png" alt="Student directory on a phone" width="230" />
+  <img src="docs/screens/profile-mobile.png" alt="Student profile on a phone" width="230" />
 </p>
 
 ---
 
 ## What it does
 
-- **Overview** — active children, centres, educators, profile completeness, children by centre, data health, recent updates and programme context.
-- **Global search** — search every child, educator, centre and section from the top bar (press `/` or `Ctrl/Cmd+K`), or open the full search page. Results are grouped and link straight to profiles.
-- **Centres** — searchable directory of the six SparkL centres with researched names, addresses, schools, collaboration years and milestones, plus direct links to each centre's children and educators.
-- **Children** — searchable, filterable database of simulated child records; add, edit, archive, restore and export.
-- **Educators** — simulated educator records with role, centres, tenure, subjects and levels taught, training and a journey timeline.
-- **Connected records** — child profiles link to their centre and centre educators; centres link to children and educators; educator profiles link to centres, centre children and educator peers. Filters stay in the URL so Back restores the list.
-- **Sync & settings** — optional Supabase database sync, offline behaviour, CSV/JSON export, demo reset and data sources.
-- **Offline PWA** — installable build with a cached app shell and local data. Changes queue and sync when a connection returns.
+- **Student directory** (`#/students`)
+  - Live search by **name or UID** (partial and case-insensitive matches work).
+  - **Centre selector** built from the centres represented in the simulated records.
+  - Search and centre filter combine with AND logic; clearing the centre filter restores the matching records and **Clear filters** resets both controls.
+  - Clear labels, a result count, active-filter summary and a no-match empty state with recovery buttons.
+  - Filters and search are kept in the URL (`#/students?q=…&centre=…`) so Back from a profile restores the directory view.
+- **Student profile** (`#/students/<UID>`)
+  - Chosen personal fields: simulated name, UID, centre, current standard, home language and record type label.
+  - Academic information grouped in separate cards for **2025–26, 2024–25 and 2023–24**.
+  - Each recorded subject shows its Skill grade as a **Rung 1–6** on SparkL’s existing subject ladder, the ladder level name, the benchmark for the student’s standard in that year, the gap to benchmark and the recorded date.
+  - Missing data is explicit: a missing subject shows **“No record”**, a missing academic year shows **“No record on file”** and missing home language shows **“Not recorded”**. Nothing is estimated.
+  - Back button returns to the filtered directory results when the profile was opened from a search/filter.
+- **Data notes** (`#/about`)
+  - Summary of the simulated data, source notes, field list, full skill-grade ladders, scope and remaining limitations.
+- **Offline-ready PWA**
+  - The production build is installable and caches the app shell and bundled simulated record file.
 
 ---
 
-## Search and connected records
+## Simulated data and chosen fields
 
-SparkL Lens treats records as a connected graph rather than isolated tables:
+The single source of truth for the prototype is [`src/data/students.json`](src/data/students.json). It is imported directly by the app and contains the field list, skill-grade ladders and:
 
-- Press **`/`** anywhere outside a text field, or **`Ctrl/Cmd+K`**, to open the global search dialog. Results are grouped into Centres, Children, Educators and Sections; use **↑/↓** and **Enter**, or click a result. The **Search all results** link opens `#/search?q=…` with the complete list.
-- Children can be searched by name, record code, standard, school, guardian, language, area, status or notes. Educators match name, code, role, qualification, languages, centres, subjects/levels/focus and journey entries. Centres match name, code, area, address, school, partner, focus, history and milestones.
-- From a **child profile**, open the centre, its educators, other children at the centre, or the filtered Children/Educators lists.
-- From a **centre profile**, open any child or educator while keeping a **Back to centre** return link.
-- From an **educator profile**, open their centre(s), children at their centre (or a per-centre breakdown for the programme team), and other educators they work with.
-- The Children, Educators and Centres lists keep their search/filter query in the URL, so returning from a profile restores the same view.
+- **12 simulated students** across **6 Need Base India centres** in Bengaluru (2 per centre).
+- **3 academic years** on record: **2025–26, 2024–25 and 2023–24** (32 academic-year records in total).
+- **3 subjects** with skill-grade records: **Kannada, English and Maths**.
+- Deliberate gaps to exercise missing-data handling: one student has no home language recorded, several have a subject with no record in a specific year, and newer students have no record for 2023–24.
 
----
+Fields used:
 
-## The six centres (researched)
+| Group | Field | Why it is included |
+|---|---|---|
+| Personal | `uid` | Stable anonymous identifier for UID search and profile links |
+| Personal | `displayName` | Fictional name shown in the directory and profile |
+| Personal | `recordType` | Explicit `simulated` label on every record |
+| Personal | `centreId`, `centreName` | Centre filter and profile display |
+| Personal | `homeLanguage` | Learning-context field; `null` shown as “Not recorded” |
+| Personal | `currentStandard` | Standard shown in the directory and profile summary |
+| Academic | `academicRecords` | One entry per academic year with a record on file |
+| Academic | `academicYear`, `standard` | Keeps each year distinct and records the standard for that year |
+| Academic | `subjects` | Kannada, English and Maths entries; `null` means no record for that subject |
+| Skill grade | `rung`, `level`, `assessedOn` | SparkL skill-grade rung (1–6), ladder level name and recorded date |
 
-All six are operated by **Need Base India**. SparkL works in 6 of its 10 Bengaluru shelter homes. Centre facts were researched from [projectsparkl.org/centres](https://www.projectsparkl.org/centres) and the individual centre pages, accessed **December 2026**.
+**Not included:** photographs, guardian names, phone numbers, addresses, date of birth and case notes.
 
-| Centre | SparkL since | Area | School |
-|---|---:|---|---|
-| Snehghar Home | 2020 | Shanthinagar | Akkithimmanahalli Government Higher Primary School |
-| Shankara Build Pro Boys Home | 2022 | Shanthinagar | Government Higher Primary School, Shanthinagar |
-| Lakshya Udaan Home | 2023 | Siddhapura | Government Higher Primary School, Siddhapura |
-| Champion Boys Home | 2024 | Koramangala | Government Primary School, KSRP Police Ground |
-| Rainbow Home for Girls | 2024 | Jalahalli | Government Higher Primary School, Jalahalli village |
-| Free Basics Girls Home | 2024 | S.R. Puram | Government Primary Girls School, S.R. Puram |
-
-The app also records centre history from the public pages, for example:
-
-- Snehghar began with online sessions in 2021; one Skills Educator was deployed in 2022 with a 27-child pilot.
-- Lakshya Udaan began after-school classes in 2023 with 40 children and two Skills Educators.
-- Rainbow Home focuses on bridging three-to-four-year functional grade gaps for secondary readiness.
-- Free Basics Girls Home is the newest centre and uses community Skills Educators for maths and language fluency.
-
-Programme context on the Overview page — GLAD/NIMHANS diagnosis, weekly educator interactions, twice-yearly intensive training and FLN in Kannada, English and Maths — comes from [The Program](https://www.projectsparkl.org/program/module) and [Our Approach](https://www.projectsparkl.org/about/approach).
+Approved real SparkL student records were not provided for this prototype, so all student records are fictional. Public centre names and areas follow the earlier SparkL Lens centre research; they are organisational facts, not child data.
 
 ---
 
-## Simulated data
+## Skill-grade method
 
-All child and educator records are **fictional demo data** and are labelled as such throughout the app.
+The prototype **represents** SparkL’s existing skill-grade method instead of replacing it with letter grades or percentages. These are the six-rung subject ladders and benchmark standards from the earlier assessment prototype:
 
-- **152 children** across the six homes (27, 24, 38, 22, 23, 18).
-- **18 educators**: 16 centre-based plus a Programme Lead and Training Coordinator.
-- Child profiles include name, code, gender, date of birth, standard, school, centre, join date, home language, guardian details, area, status and notes.
-- A small number of fields are deliberately blank to demonstrate data-health checks and the "needs review" filters.
-- Educator profiles include role, centres, join date, status, qualification, languages, contact details, subjects/levels/focus taught, and a generated journey of join date, trainings, milestones and role changes.
-- Phone numbers are masked demo values and emails use the reserved `.example` domain.
+| Rung | Kannada | English | Maths | Benchmark standard |
+|---:|---|---|---|---|
+| 1 | Akshara | Letters | Numbers to 9 | Std 1 |
+| 2 | Kagunita | Sounds | Numbers to 99 | Std 1 (Maths: Std 1) |
+| 3 | Words | Words | Add & subtract | Std 1 for Kannada/English; Std 2 for Maths |
+| 4 | Clusters | Paragraph | Borrowing | Std 2 |
+| 5 | Paragraph | Story | Multiplication | Std 2 for Kannada/English; Std 3 for Maths |
+| 6 | Story | Comprehension | Division | Std 3 for Kannada/English; Std 4 for Maths |
 
-Reset the demo data any time from **Sync & settings → Restore demo records**.
+The benchmark shown for a year is the highest rung whose benchmark standard is at or below the student’s standard in that academic year. The profile displays the rung, level name, benchmark, whether the student is at/below/above benchmark, and the assessment date. Missing subject entries are shown as missing and are never filled in.
 
 ---
 
@@ -103,87 +104,71 @@ npm run dev
 
 Open **http://localhost:5180**.
 
-Production build and offline preview:
+Production build and preview:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-Open **http://localhost:4180**, load once online, then reload so the service worker controls the page. After that the app shell and data work offline.
+Open **http://localhost:4180**. Load once online to register the service worker, then the app shell and simulated records work offline.
 
 ---
 
-## Online sync (Supabase)
+## Tested journeys
 
-The app is local-first. Until sync is configured, everything stays in the browser and is stored under the legacy key `sparkl-datahub-v1`, kept so existing local records survive the SparkL Lens rename.
+The prototype was checked against the sample records with an automated browser test and manual screenshot review:
 
-To connect the shared database:
+- Name search (`Ananya` → 1 result) and UID search (`SPK-LU-002`, lowercase and partial UID) open the correct student profile.
+- A search with no match shows a clear empty state with **Clear search** and **Show all 12 students** recovery actions.
+- Centre filter (`Rainbow Home for Girls` → 2 students) updates the directory; choosing **All centres** restores all 12 records.
+- Combined centre + search works with AND logic and neither control overrides the other; clearing one keeps the other.
+- Opening a profile from filtered results shows the correct simulated student, returns to the filtered results, and shows three clearly separated academic-year sections.
+- Missing data states (missing subject, missing academic year, missing home language) render clearly without invented values.
+- Desktop and mobile layouts have no horizontal overflow; mobile uses student cards and the desktop table is hidden.
 
-1. Create a Supabase project and note the project URL and anon public key.
-2. Run [`sql/schema.sql`](sql/schema.sql) in the Supabase SQL editor. It creates:
-   - `centres` (seeded with the six researched centres)
-   - `children` and `educators` (JSONB payload + `updated_at`)
-   - read-friendly `children_directory` and `educators_directory` views
-   - prototype RLS policies for the anon key
-3. Open **Sync & settings** in the app, paste the URL and key, and choose **Save & test connection**.
-4. The app uploads local changes in batches, then pulls remote updates. It syncs automatically after changes, on reconnect, and refreshes from the server every 60 seconds while online.
-
-### Sync behaviour
-
-- **Local-first:** every add/edit sets the record to "Local" and writes to `localStorage`.
-- **Push then pull:** pending children and educators upload first; remote rows then merge by `updatedAt` (newer wins).
-- **Offline:** edits stay local; the offline banner appears and changes sync when the connection returns.
-- **Manual controls:** **Sync now** retries immediately; connection and sync errors are shown in Settings.
-
-### Prototype security boundary
-
-The anon key is public in the browser. The included RLS policies allow anyone with the key to read and write child and educator rows. Add Supabase Auth, per-centre access rules, backups and a retention policy before storing real child data.
-
----
-
-## Data and privacy
-
-- Demo records are fictional; replace them with consented NGO records before real use.
-- Real child records are sensitive. Use a dedicated device profile, export backups, and clear local data when a device changes hands.
-- The app does not store photographs, audio or assessment scores.
-- If sync is configured, the selected records are stored in the NGO's Supabase project.
-- Only administrative fields are collected. Avoid case notes or sensitive details in the notes field.
+The full task report, completed test checklist and limitations note are supplied with the Task 2 submission files.
 
 ---
 
 ## Project structure
 
-```
+```text
 datahub/
+  index.html
+  package.json
+  vite.config.ts
+  public/                  fonts and PWA icons
   src/
     data/
-      centres.ts     six researched centres + programme notes
-      seed.ts        deterministic simulated children and educators
+      students.json        field list, skill-grade ladders and 12 simulated students
+      students.ts          typed access helpers
     lib/
-      analytics.ts   completeness, centre stats, recent activity
-      export.ts      CSV and JSON export
-      format.ts      dates, tenure, age
-      router.ts      hash router and return-link helpers
-      search.ts      cross-record search across children, educators, centres, sections
-      store.ts       localStorage store and actions
-      sync.ts        Supabase push/pull
-      useOnline.ts   online/offline hook
-    components/      layout, global search dialog, icons, sync manager, toasts, UI primitives
-    pages/           Overview, Centres, CentreDetail, Children, ChildDetail,
-                     ChildForm, Educators, EducatorDetail, EducatorForm, Settings, Search
+      format.ts            date, academic-year and initials formatting
+      router.ts            hash router + return-link helpers
+      skillGrades.ts       benchmark/rung calculation and per-year snapshots
+    components/
+      AppShell.tsx         header, navigation, simulated-data labels, footer
+      Icon.tsx             inline icon set
+      ui.tsx               page header, avatar, simulated banner, missing value
+    pages/
+      Directory.tsx        search, centre filter, table + mobile cards, empty state
+      StudentProfile.tsx   personal fields and academic records by year
+      DataNotes.tsx        field list, skill-grade method, scope and limitations
+      NotFound.tsx         unknown-route recovery
+    App.tsx
+    main.tsx
     styles.css
-  public/            fonts and PWA icons
-  sql/schema.sql     Supabase schema and prototype RLS
+    types.ts
+  docs/screens/            updated Task 2 screenshots
 ```
 
 ---
 
 ## Prototype limits
 
-- No authentication or role-based access; the Supabase policies are permissive.
-- No CSV import yet (export only); records are added through the forms.
-- Pull is full-table merge (newer `updatedAt` wins); no field-level conflict resolution or deletion tombstones.
-- The data is simulated, not real NGO data.
-- Centre facts can change; re-check the public Project SparkL pages before presenting them as current.
-- This app deliberately does **not** include assessment scoring. That remains in the root SparkL Lens assessment app.
+- Authentication and role-based access are not implemented; the “Authorised staff view” badge marks the intended audience only. Add staff sign-in, consent handling, audit logging and access controls before storing real child data.
+- Records are read-only simulated samples; there is no add/edit/import workflow or live assessment capture in this Task 2 scope.
+- The sample contains 12 simulated students across three academic years; production use needs approved real records, validation rules and a larger dataset.
+- SparkL's skill-grade ladders and benchmark standards are represented from the earlier prototype; confirm any future ladder changes with the programme team before real use.
+- Scope is intentionally limited to the student directory and profile — no educator portal or donor portal is included.

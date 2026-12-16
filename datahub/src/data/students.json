@@ -1,0 +1,1061 @@
+{
+  "schemaVersion": "1.0",
+  "title": "SparkL Lens simulated student directory records",
+  "task": "Task 2 — Build the student directory and profile",
+  "generatedOn": "2026-12-16",
+  "dataStatus": "SIMULATED",
+  "notice": "All student records in this file are fictional simulated data created for prototype testing. They do not describe real children. No real names, photographs, contact details or other identifying information are included.",
+  "sourceNotes": [
+    "The team did not provide approved real student records for this prototype, so all student and academic records are simulated.",
+    "Centre names and areas follow the six Need Base India homes recorded in the earlier SparkL Lens centre research; those centre facts are public organisational information, not child data.",
+    "Field choices follow SparkL's earlier learner and assessment records: a stable UID, centre, enrolled standard, home language and subject learning levels recorded over time.",
+    "Subject skill grades use SparkL's existing six-rung ladder names and benchmark standards from the earlier assessment prototype. This prototype displays those skill grades and does not replace them with letter grades or percentages."
+  ],
+  "scope": "Student directory and profile only. No educator or donor portal is part of this prototype.",
+  "academicYears": [
+    "2025-26",
+    "2024-25",
+    "2023-24"
+  ],
+  "centres": [
+    {
+      "id": "snehghar",
+      "name": "Snehghar Home",
+      "shortName": "Snehghar",
+      "area": "Shanthinagar"
+    },
+    {
+      "id": "shankara",
+      "name": "Shankara Build Pro Boys Home",
+      "shortName": "Shankara",
+      "area": "Shanthinagar"
+    },
+    {
+      "id": "lakshya",
+      "name": "Lakshya Udaan Home",
+      "shortName": "Lakshya Udaan",
+      "area": "Siddhapura"
+    },
+    {
+      "id": "champion",
+      "name": "Champion Boys Home",
+      "shortName": "Champion",
+      "area": "Koramangala"
+    },
+    {
+      "id": "rainbow",
+      "name": "Rainbow Home for Girls",
+      "shortName": "Rainbow",
+      "area": "Jalahalli"
+    },
+    {
+      "id": "free-basics",
+      "name": "Free Basics Girls Home",
+      "shortName": "Free Basics",
+      "area": "S.R. Puram"
+    }
+  ],
+  "fieldList": [
+    {
+      "key": "uid",
+      "group": "Personal",
+      "type": "string",
+      "required": true,
+      "description": "Stable anonymous student identifier used for UID search and profile links."
+    },
+    {
+      "key": "displayName",
+      "group": "Personal",
+      "type": "string",
+      "required": true,
+      "description": "Fictional display name for simulated records; never a real child's name."
+    },
+    {
+      "key": "recordType",
+      "group": "Personal",
+      "type": "literal \"simulated\"",
+      "required": true,
+      "description": "Explicit label showing the record is simulated demo data."
+    },
+    {
+      "key": "centreId",
+      "group": "Personal",
+      "type": "string",
+      "required": true,
+      "description": "Centre identifier used by the centre filter."
+    },
+    {
+      "key": "centreName",
+      "group": "Personal",
+      "type": "string",
+      "required": true,
+      "description": "Need Base India centre name shown in the directory and profile."
+    },
+    {
+      "key": "homeLanguage",
+      "group": "Personal",
+      "type": "string | null",
+      "required": false,
+      "description": "Home language recorded for learning context; null is shown as 'Not recorded'."
+    },
+    {
+      "key": "currentStandard",
+      "group": "Personal",
+      "type": "number",
+      "required": true,
+      "description": "Current enrolled standard (1–8) for directory context."
+    },
+    {
+      "key": "academicRecords",
+      "group": "Academic",
+      "type": "array",
+      "required": true,
+      "description": "One entry for each academic year with a record on file; missing years are not invented."
+    },
+    {
+      "key": "academicYear",
+      "group": "Academic",
+      "type": "string",
+      "required": true,
+      "description": "Academic year label such as 2025-26."
+    },
+    {
+      "key": "standard",
+      "group": "Academic",
+      "type": "number",
+      "required": true,
+      "description": "Enrolled standard during that academic year."
+    },
+    {
+      "key": "subjects",
+      "group": "Academic",
+      "type": "object",
+      "required": true,
+      "description": "Kannada, English and Maths skill-grade entries; null means no record for that subject in that year."
+    },
+    {
+      "key": "rung",
+      "group": "Skill grade",
+      "type": "number (1–6)",
+      "required": true,
+      "description": "Position on the subject's six-rung SparkL skill-grade ladder."
+    },
+    {
+      "key": "level",
+      "group": "Skill grade",
+      "type": "string",
+      "required": true,
+      "description": "Rung name from SparkL's skill-grade ladder."
+    },
+    {
+      "key": "assessedOn",
+      "group": "Skill grade",
+      "type": "date (YYYY-MM-DD)",
+      "required": true,
+      "description": "Date of the simulated assessment record."
+    }
+  ],
+  "skillGradeMethod": {
+    "summary": "Each subject uses SparkL's existing six-rung ladder. A rung name is shown with its rung number (1–6) and the benchmark rung for the student's standard in that academic year. Missing subject records are shown as missing and are never filled in.",
+    "subjects": {
+      "kannada": {
+        "label": "Kannada",
+        "description": "Akshara, kagunita, words, clusters, connected text and story.",
+        "rungs": [
+          {
+            "rung": 1,
+            "name": "Akshara",
+            "benchmarkStandard": 1
+          },
+          {
+            "rung": 2,
+            "name": "Kagunita",
+            "benchmarkStandard": 1
+          },
+          {
+            "rung": 3,
+            "name": "Words",
+            "benchmarkStandard": 1
+          },
+          {
+            "rung": 4,
+            "name": "Clusters",
+            "benchmarkStandard": 2
+          },
+          {
+            "rung": 5,
+            "name": "Paragraph",
+            "benchmarkStandard": 2
+          },
+          {
+            "rung": 6,
+            "name": "Story",
+            "benchmarkStandard": 3
+          }
+        ]
+      },
+      "english": {
+        "label": "English",
+        "description": "Letters, sounds, words, paragraph, story and comprehension.",
+        "rungs": [
+          {
+            "rung": 1,
+            "name": "Letters",
+            "benchmarkStandard": 1
+          },
+          {
+            "rung": 2,
+            "name": "Sounds",
+            "benchmarkStandard": 1
+          },
+          {
+            "rung": 3,
+            "name": "Words",
+            "benchmarkStandard": 1
+          },
+          {
+            "rung": 4,
+            "name": "Paragraph",
+            "benchmarkStandard": 2
+          },
+          {
+            "rung": 5,
+            "name": "Story",
+            "benchmarkStandard": 2
+          },
+          {
+            "rung": 6,
+            "name": "Comprehension",
+            "benchmarkStandard": 3
+          }
+        ]
+      },
+      "maths": {
+        "label": "Maths",
+        "description": "Number sense, two-digit numbers, operations, tables and division.",
+        "rungs": [
+          {
+            "rung": 1,
+            "name": "Numbers to 9",
+            "benchmarkStandard": 1
+          },
+          {
+            "rung": 2,
+            "name": "Numbers to 99",
+            "benchmarkStandard": 1
+          },
+          {
+            "rung": 3,
+            "name": "Add & subtract",
+            "benchmarkStandard": 2
+          },
+          {
+            "rung": 4,
+            "name": "Borrowing",
+            "benchmarkStandard": 2
+          },
+          {
+            "rung": 5,
+            "name": "Multiplication",
+            "benchmarkStandard": 3
+          },
+          {
+            "rung": 6,
+            "name": "Division",
+            "benchmarkStandard": 4
+          }
+        ]
+      }
+    }
+  },
+  "students": [
+    {
+      "uid": "SPK-SN-001",
+      "displayName": "Aarav Rao",
+      "recordType": "simulated",
+      "centreId": "snehghar",
+      "centreName": "Snehghar Home",
+      "homeLanguage": "Kannada",
+      "currentStandard": 5,
+      "academicRecords": [
+        {
+          "academicYear": "2023-24",
+          "standard": 3,
+          "subjects": {
+            "kannada": {
+              "rung": 6,
+              "level": "Story",
+              "assessedOn": "2024-02-16"
+            },
+            "english": {
+              "rung": 5,
+              "level": "Story",
+              "assessedOn": "2024-02-19"
+            },
+            "maths": {
+              "rung": 5,
+              "level": "Multiplication",
+              "assessedOn": "2024-09-20"
+            }
+          }
+        },
+        {
+          "academicYear": "2024-25",
+          "standard": 4,
+          "subjects": {
+            "kannada": {
+              "rung": 6,
+              "level": "Story",
+              "assessedOn": "2025-02-16"
+            },
+            "english": {
+              "rung": 5,
+              "level": "Story",
+              "assessedOn": "2025-02-19"
+            },
+            "maths": {
+              "rung": 6,
+              "level": "Division",
+              "assessedOn": "2025-09-20"
+            }
+          }
+        },
+        {
+          "academicYear": "2025-26",
+          "standard": 5,
+          "subjects": {
+            "kannada": {
+              "rung": 6,
+              "level": "Story",
+              "assessedOn": "2026-02-16"
+            },
+            "english": {
+              "rung": 5,
+              "level": "Story",
+              "assessedOn": "2026-02-19"
+            },
+            "maths": {
+              "rung": 6,
+              "level": "Division",
+              "assessedOn": "2026-09-20"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "uid": "SPK-SN-002",
+      "displayName": "Rohan Verma",
+      "recordType": "simulated",
+      "centreId": "snehghar",
+      "centreName": "Snehghar Home",
+      "homeLanguage": "Hindi",
+      "currentStandard": 4,
+      "academicRecords": [
+        {
+          "academicYear": "2023-24",
+          "standard": 2,
+          "subjects": {
+            "kannada": {
+              "rung": 4,
+              "level": "Clusters",
+              "assessedOn": "2024-02-19"
+            },
+            "english": {
+              "rung": 3,
+              "level": "Words",
+              "assessedOn": "2024-09-22"
+            },
+            "maths": {
+              "rung": 3,
+              "level": "Add & subtract",
+              "assessedOn": "2024-02-23"
+            }
+          }
+        },
+        {
+          "academicYear": "2024-25",
+          "standard": 3,
+          "subjects": {
+            "kannada": {
+              "rung": 5,
+              "level": "Paragraph",
+              "assessedOn": "2025-02-19"
+            },
+            "english": null,
+            "maths": {
+              "rung": 4,
+              "level": "Borrowing",
+              "assessedOn": "2025-02-23"
+            }
+          }
+        },
+        {
+          "academicYear": "2025-26",
+          "standard": 4,
+          "subjects": {
+            "kannada": {
+              "rung": 5,
+              "level": "Paragraph",
+              "assessedOn": "2026-02-19"
+            },
+            "english": {
+              "rung": 4,
+              "level": "Paragraph",
+              "assessedOn": "2026-09-22"
+            },
+            "maths": {
+              "rung": 5,
+              "level": "Multiplication",
+              "assessedOn": "2026-02-23"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "uid": "SPK-SK-001",
+      "displayName": "Kiran Gowda",
+      "recordType": "simulated",
+      "centreId": "shankara",
+      "centreName": "Shankara Build Pro Boys Home",
+      "homeLanguage": "Kannada",
+      "currentStandard": 6,
+      "academicRecords": [
+        {
+          "academicYear": "2023-24",
+          "standard": 4,
+          "subjects": {
+            "kannada": {
+              "rung": 6,
+              "level": "Story",
+              "assessedOn": "2024-09-22"
+            },
+            "english": {
+              "rung": 6,
+              "level": "Comprehension",
+              "assessedOn": "2024-02-06"
+            },
+            "maths": {
+              "rung": 5,
+              "level": "Multiplication",
+              "assessedOn": "2024-02-07"
+            }
+          }
+        },
+        {
+          "academicYear": "2024-25",
+          "standard": 5,
+          "subjects": {
+            "kannada": {
+              "rung": 6,
+              "level": "Story",
+              "assessedOn": "2025-09-22"
+            },
+            "english": {
+              "rung": 6,
+              "level": "Comprehension",
+              "assessedOn": "2025-02-06"
+            },
+            "maths": {
+              "rung": 5,
+              "level": "Multiplication",
+              "assessedOn": "2025-02-07"
+            }
+          }
+        },
+        {
+          "academicYear": "2025-26",
+          "standard": 6,
+          "subjects": {
+            "kannada": {
+              "rung": 6,
+              "level": "Story",
+              "assessedOn": "2026-09-22"
+            },
+            "english": {
+              "rung": 6,
+              "level": "Comprehension",
+              "assessedOn": "2026-02-06"
+            },
+            "maths": {
+              "rung": 5,
+              "level": "Multiplication",
+              "assessedOn": "2026-02-07"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "uid": "SPK-SK-002",
+      "displayName": "Imran Pasha",
+      "recordType": "simulated",
+      "centreId": "shankara",
+      "centreName": "Shankara Build Pro Boys Home",
+      "homeLanguage": "Urdu",
+      "currentStandard": 3,
+      "academicRecords": [
+        {
+          "academicYear": "2024-25",
+          "standard": 2,
+          "subjects": {
+            "kannada": {
+              "rung": 4,
+              "level": "Clusters",
+              "assessedOn": "2025-02-06"
+            },
+            "english": {
+              "rung": 4,
+              "level": "Paragraph",
+              "assessedOn": "2025-02-09"
+            },
+            "maths": {
+              "rung": 4,
+              "level": "Borrowing",
+              "assessedOn": "2025-09-10"
+            }
+          }
+        },
+        {
+          "academicYear": "2025-26",
+          "standard": 3,
+          "subjects": {
+            "kannada": {
+              "rung": 5,
+              "level": "Paragraph",
+              "assessedOn": "2026-02-06"
+            },
+            "english": {
+              "rung": 5,
+              "level": "Story",
+              "assessedOn": "2026-02-09"
+            },
+            "maths": {
+              "rung": 5,
+              "level": "Multiplication",
+              "assessedOn": "2026-09-10"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "uid": "SPK-LU-001",
+      "displayName": "Darshan Naik",
+      "recordType": "simulated",
+      "centreId": "lakshya",
+      "centreName": "Lakshya Udaan Home",
+      "homeLanguage": "Kannada",
+      "currentStandard": 7,
+      "academicRecords": [
+        {
+          "academicYear": "2023-24",
+          "standard": 5,
+          "subjects": {
+            "kannada": {
+              "rung": 6,
+              "level": "Story",
+              "assessedOn": "2024-02-09"
+            },
+            "english": {
+              "rung": 5,
+              "level": "Story",
+              "assessedOn": "2024-09-12"
+            },
+            "maths": {
+              "rung": 6,
+              "level": "Division",
+              "assessedOn": "2024-02-13"
+            }
+          }
+        },
+        {
+          "academicYear": "2024-25",
+          "standard": 6,
+          "subjects": {
+            "kannada": {
+              "rung": 6,
+              "level": "Story",
+              "assessedOn": "2025-02-09"
+            },
+            "english": {
+              "rung": 5,
+              "level": "Story",
+              "assessedOn": "2025-09-12"
+            },
+            "maths": {
+              "rung": 6,
+              "level": "Division",
+              "assessedOn": "2025-02-13"
+            }
+          }
+        },
+        {
+          "academicYear": "2025-26",
+          "standard": 7,
+          "subjects": {
+            "kannada": {
+              "rung": 6,
+              "level": "Story",
+              "assessedOn": "2026-02-09"
+            },
+            "english": {
+              "rung": 5,
+              "level": "Story",
+              "assessedOn": "2026-09-12"
+            },
+            "maths": {
+              "rung": 6,
+              "level": "Division",
+              "assessedOn": "2026-02-13"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "uid": "SPK-LU-002",
+      "displayName": "Naveen Patil",
+      "recordType": "simulated",
+      "centreId": "lakshya",
+      "centreName": "Lakshya Udaan Home",
+      "homeLanguage": "Telugu",
+      "currentStandard": 2,
+      "academicRecords": [
+        {
+          "academicYear": "2024-25",
+          "standard": 1,
+          "subjects": {
+            "kannada": {
+              "rung": 2,
+              "level": "Kagunita",
+              "assessedOn": "2025-09-12"
+            },
+            "english": {
+              "rung": 3,
+              "level": "Words",
+              "assessedOn": "2025-02-15"
+            },
+            "maths": null
+          }
+        },
+        {
+          "academicYear": "2025-26",
+          "standard": 2,
+          "subjects": {
+            "kannada": {
+              "rung": 4,
+              "level": "Clusters",
+              "assessedOn": "2026-09-12"
+            },
+            "english": {
+              "rung": 5,
+              "level": "Story",
+              "assessedOn": "2026-02-15"
+            },
+            "maths": {
+              "rung": 3,
+              "level": "Add & subtract",
+              "assessedOn": "2026-02-16"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "uid": "SPK-CH-001",
+      "displayName": "Chetan Patil",
+      "recordType": "simulated",
+      "centreId": "champion",
+      "centreName": "Champion Boys Home",
+      "homeLanguage": null,
+      "currentStandard": 5,
+      "academicRecords": [
+        {
+          "academicYear": "2023-24",
+          "standard": 3,
+          "subjects": {
+            "kannada": {
+              "rung": 5,
+              "level": "Paragraph",
+              "assessedOn": "2024-02-15"
+            },
+            "english": {
+              "rung": 6,
+              "level": "Comprehension",
+              "assessedOn": "2024-02-18"
+            },
+            "maths": {
+              "rung": 5,
+              "level": "Multiplication",
+              "assessedOn": "2024-09-19"
+            }
+          }
+        },
+        {
+          "academicYear": "2024-25",
+          "standard": 4,
+          "subjects": {
+            "kannada": {
+              "rung": 5,
+              "level": "Paragraph",
+              "assessedOn": "2025-02-15"
+            },
+            "english": {
+              "rung": 6,
+              "level": "Comprehension",
+              "assessedOn": "2025-02-18"
+            },
+            "maths": {
+              "rung": 6,
+              "level": "Division",
+              "assessedOn": "2025-09-19"
+            }
+          }
+        },
+        {
+          "academicYear": "2025-26",
+          "standard": 5,
+          "subjects": {
+            "kannada": {
+              "rung": 5,
+              "level": "Paragraph",
+              "assessedOn": "2026-02-15"
+            },
+            "english": {
+              "rung": 6,
+              "level": "Comprehension",
+              "assessedOn": "2026-02-18"
+            },
+            "maths": {
+              "rung": 6,
+              "level": "Division",
+              "assessedOn": "2026-09-19"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "uid": "SPK-CH-002",
+      "displayName": "Sagar Kumar",
+      "recordType": "simulated",
+      "centreId": "champion",
+      "centreName": "Champion Boys Home",
+      "homeLanguage": "Tamil",
+      "currentStandard": 3,
+      "academicRecords": [
+        {
+          "academicYear": "2024-25",
+          "standard": 2,
+          "subjects": {
+            "kannada": {
+              "rung": 5,
+              "level": "Paragraph",
+              "assessedOn": "2025-02-18"
+            },
+            "english": {
+              "rung": 4,
+              "level": "Paragraph",
+              "assessedOn": "2025-09-21"
+            },
+            "maths": {
+              "rung": 2,
+              "level": "Numbers to 99",
+              "assessedOn": "2025-02-22"
+            }
+          }
+        },
+        {
+          "academicYear": "2025-26",
+          "standard": 3,
+          "subjects": {
+            "kannada": null,
+            "english": {
+              "rung": 5,
+              "level": "Story",
+              "assessedOn": "2026-09-21"
+            },
+            "maths": {
+              "rung": 3,
+              "level": "Add & subtract",
+              "assessedOn": "2026-02-22"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "uid": "SPK-RB-001",
+      "displayName": "Ananya Rao",
+      "recordType": "simulated",
+      "centreId": "rainbow",
+      "centreName": "Rainbow Home for Girls",
+      "homeLanguage": "Kannada",
+      "currentStandard": 6,
+      "academicRecords": [
+        {
+          "academicYear": "2023-24",
+          "standard": 4,
+          "subjects": {
+            "kannada": {
+              "rung": 6,
+              "level": "Story",
+              "assessedOn": "2024-09-21"
+            },
+            "english": {
+              "rung": 6,
+              "level": "Comprehension",
+              "assessedOn": "2024-02-24"
+            },
+            "maths": {
+              "rung": 6,
+              "level": "Division",
+              "assessedOn": "2024-02-06"
+            }
+          }
+        },
+        {
+          "academicYear": "2024-25",
+          "standard": 5,
+          "subjects": {
+            "kannada": {
+              "rung": 6,
+              "level": "Story",
+              "assessedOn": "2025-09-21"
+            },
+            "english": {
+              "rung": 6,
+              "level": "Comprehension",
+              "assessedOn": "2025-02-24"
+            },
+            "maths": {
+              "rung": 6,
+              "level": "Division",
+              "assessedOn": "2025-02-06"
+            }
+          }
+        },
+        {
+          "academicYear": "2025-26",
+          "standard": 6,
+          "subjects": {
+            "kannada": {
+              "rung": 6,
+              "level": "Story",
+              "assessedOn": "2026-09-21"
+            },
+            "english": {
+              "rung": 6,
+              "level": "Comprehension",
+              "assessedOn": "2026-02-24"
+            },
+            "maths": {
+              "rung": 6,
+              "level": "Division",
+              "assessedOn": "2026-02-06"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "uid": "SPK-RB-002",
+      "displayName": "Bhavana Shetty",
+      "recordType": "simulated",
+      "centreId": "rainbow",
+      "centreName": "Rainbow Home for Girls",
+      "homeLanguage": "English",
+      "currentStandard": 4,
+      "academicRecords": [
+        {
+          "academicYear": "2023-24",
+          "standard": 2,
+          "subjects": {
+            "kannada": {
+              "rung": 4,
+              "level": "Clusters",
+              "assessedOn": "2024-02-24"
+            },
+            "english": {
+              "rung": 5,
+              "level": "Story",
+              "assessedOn": "2024-02-08"
+            },
+            "maths": null
+          }
+        },
+        {
+          "academicYear": "2024-25",
+          "standard": 3,
+          "subjects": {
+            "kannada": {
+              "rung": 5,
+              "level": "Paragraph",
+              "assessedOn": "2025-02-24"
+            },
+            "english": {
+              "rung": 6,
+              "level": "Comprehension",
+              "assessedOn": "2025-02-08"
+            },
+            "maths": {
+              "rung": 4,
+              "level": "Borrowing",
+              "assessedOn": "2025-09-09"
+            }
+          }
+        },
+        {
+          "academicYear": "2025-26",
+          "standard": 4,
+          "subjects": {
+            "kannada": {
+              "rung": 5,
+              "level": "Paragraph",
+              "assessedOn": "2026-02-24"
+            },
+            "english": {
+              "rung": 6,
+              "level": "Comprehension",
+              "assessedOn": "2026-02-08"
+            },
+            "maths": {
+              "rung": 5,
+              "level": "Multiplication",
+              "assessedOn": "2026-09-09"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "uid": "SPK-FB-001",
+      "displayName": "Aisha Khan",
+      "recordType": "simulated",
+      "centreId": "free-basics",
+      "centreName": "Free Basics Girls Home",
+      "homeLanguage": "Urdu",
+      "currentStandard": 5,
+      "academicRecords": [
+        {
+          "academicYear": "2023-24",
+          "standard": 3,
+          "subjects": {
+            "kannada": {
+              "rung": 6,
+              "level": "Story",
+              "assessedOn": "2024-02-08"
+            },
+            "english": {
+              "rung": 5,
+              "level": "Story",
+              "assessedOn": "2024-09-11"
+            },
+            "maths": {
+              "rung": 5,
+              "level": "Multiplication",
+              "assessedOn": "2024-02-12"
+            }
+          }
+        },
+        {
+          "academicYear": "2024-25",
+          "standard": 4,
+          "subjects": {
+            "kannada": {
+              "rung": 6,
+              "level": "Story",
+              "assessedOn": "2025-02-08"
+            },
+            "english": {
+              "rung": 5,
+              "level": "Story",
+              "assessedOn": "2025-09-11"
+            },
+            "maths": {
+              "rung": 6,
+              "level": "Division",
+              "assessedOn": "2025-02-12"
+            }
+          }
+        },
+        {
+          "academicYear": "2025-26",
+          "standard": 5,
+          "subjects": {
+            "kannada": {
+              "rung": 6,
+              "level": "Story",
+              "assessedOn": "2026-02-08"
+            },
+            "english": {
+              "rung": 5,
+              "level": "Story",
+              "assessedOn": "2026-09-11"
+            },
+            "maths": {
+              "rung": 6,
+              "level": "Division",
+              "assessedOn": "2026-02-12"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "uid": "SPK-FB-002",
+      "displayName": "Deepa Nair",
+      "recordType": "simulated",
+      "centreId": "free-basics",
+      "centreName": "Free Basics Girls Home",
+      "homeLanguage": "Malayalam",
+      "currentStandard": 3,
+      "academicRecords": [
+        {
+          "academicYear": "2024-25",
+          "standard": 2,
+          "subjects": {
+            "kannada": {
+              "rung": 4,
+              "level": "Clusters",
+              "assessedOn": "2025-09-11"
+            },
+            "english": {
+              "rung": 4,
+              "level": "Paragraph",
+              "assessedOn": "2025-02-14"
+            },
+            "maths": {
+              "rung": 4,
+              "level": "Borrowing",
+              "assessedOn": "2025-02-15"
+            }
+          }
+        },
+        {
+          "academicYear": "2025-26",
+          "standard": 3,
+          "subjects": {
+            "kannada": {
+              "rung": 5,
+              "level": "Paragraph",
+              "assessedOn": "2026-09-11"
+            },
+            "english": {
+              "rung": 5,
+              "level": "Story",
+              "assessedOn": "2026-02-14"
+            },
+            "maths": {
+              "rung": 5,
+              "level": "Multiplication",
+              "assessedOn": "2026-02-15"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

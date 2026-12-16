@@ -1,0 +1,65 @@
+import type { ReactNode } from "react";
+import { useHashRoute } from "../lib/router";
+import { Icon } from "./Icon";
+
+export function AppShell({ children }: { children: ReactNode }) {
+  const route = useHashRoute();
+  const section = route.segments[0] === "about" ? "about" : "directory";
+
+  return (
+    <div className="app-frame">
+      <header className="site-header">
+        <div className="site-header-inner">
+          <a className="brand" href="#/students" aria-label="SparkL Lens student directory home">
+            <span className="brand-mark">
+              <Icon name="spark" size={22} />
+            </span>
+            <span className="brand-copy">
+              <span className="brand-name">SparkL Lens</span>
+              <span className="brand-sub">Student directory &amp; profile</span>
+            </span>
+          </a>
+
+          <nav className="site-nav" aria-label="Primary navigation">
+            <a
+              href="#/students"
+              className={section === "directory" ? "is-active" : ""}
+              aria-current={section === "directory" ? "page" : undefined}
+            >
+              Directory
+            </a>
+            <a
+              href="#/about"
+              className={section === "about" ? "is-active" : ""}
+              aria-current={section === "about" ? "page" : undefined}
+            >
+              Data notes
+            </a>
+          </nav>
+
+          <div className="site-badges">
+            <span className="staff-badge">
+              <Icon name="check" size={12} />
+              <span className="staff-long">Authorised staff view</span>
+              <span className="staff-short">Staff view</span>
+            </span>
+            <span className="sim-badge">Simulated records</span>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" className="site-main">
+        {children}
+      </main>
+
+      <footer className="site-footer">
+        <div className="site-footer-inner">
+          <span>Project SparkL · Task 2 student directory and profile prototype</span>
+          <span>
+            All student records are simulated · <a href="#/about">Data notes &amp; limitations</a>
+          </span>
+        </div>
+      </footer>
+    </div>
+  );
+}

@@ -1,0 +1,15 @@
+SparkL Lens — Task 2: Student Directory and Profile
+Remaining limitations note (16 December 2026)
+
+Prototype: datahub/ (SparkL Lens student directory and multi-year profile)
+Data status: All student records are simulated; no real child data is used.
+
+Remaining limitations
+1. Authentication and role-based access are not implemented. The "Authorised staff view" badge marks the intended audience, but a real deployment needs staff sign-in, role-based permissions, consent handling, audit logging and secure hosting before any real child data is stored.
+2. Records are read-only simulated samples. Adding, editing or importing records and capturing live assessments were outside this Task 2 scope (student directory and profile only).
+3. The sample contains 12 simulated students across six centres and three academic years (2025-26, 2024-25, 2023-24). Production use needs approved real records, validation rules, archive/retention rules and a larger dataset.
+4. Subject level names and benchmark standards follow the earlier SparkL Lens skill-grade prototype. Any changes to the programme's ladders or benchmark policy should be confirmed with the programme team before real use.
+5. No approved real SparkL student records were provided for this prototype, so fields and academic histories are simulated; centre names and areas follow the earlier public centre research only.
+6. Scope intentionally excludes educator and donor portals. Any future expansion should be reviewed against the Task 2 scope and data-protection requirements.
+
+No open blocking defects remain for the required journeys: name search, UID search, no-match state, centre filter, combined filter + search, opening the correct profile, and clearly separated academic years.

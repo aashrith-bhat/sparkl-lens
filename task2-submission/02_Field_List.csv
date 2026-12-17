@@ -1,0 +1,15 @@
+﻿Field,Group,Type,Required,Why it is included
+uid,Personal,string,Yes,Stable anonymous student identifier used for UID search and profile links.
+displayName,Personal,string,Yes,Fictional display name for simulated records; never a real child's name.
+recordType,Personal,"literal ""simulated""",Yes,Explicit label showing the record is simulated demo data.
+centreId,Personal,string,Yes,Centre identifier used by the centre filter.
+centreName,Personal,string,Yes,Need Base India centre name shown in the directory and profile.
+homeLanguage,Personal,string | null,Optional / nullable,Home language recorded for learning context; null is shown as 'Not recorded'.
+currentStandard,Personal,number,Yes,Current enrolled standard (1–8) for directory context.
+academicRecords,Academic,array,Yes,One entry for each academic year with a record on file; missing years are not invented.
+academicYear,Academic,string,Yes,Academic year label such as 2025-26.
+standard,Academic,number,Yes,Enrolled standard during that academic year.
+subjects,Academic,object,Yes,"Kannada, English and Maths skill-grade entries; null means no record for that subject in that year."
+level,Skill grade,number (1–6),Yes,Position on the subject's six-level SparkL skill-grade ladder.
+levelName,Skill grade,string,Yes,"Name of the recorded SparkL skill level for the subject (for example, Story)."
+assessedOn,Skill grade,date (YYYY-MM-DD),Yes,Date of the simulated assessment record.

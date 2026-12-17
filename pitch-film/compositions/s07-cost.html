@@ -1,0 +1,196 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Instrument Sans";
+      src: url("assets/fonts/instrument-sans.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Literata";
+      src: url("assets/fonts/literata.woff2") format("woff2");
+      font-weight: 200 900;
+      font-style: normal;
+      font-display: block;
+    }
+    #root { position: absolute; inset: 0; }
+    .stage {
+      position: absolute; inset: 0; overflow: hidden;
+      background: #f4f0e6; color: #17150f;
+      font-family: "Instrument Sans", sans-serif;
+    }
+    .grid {
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(to right, rgba(23,21,15,0.045) 0 1px, transparent 1px 120px);
+    }
+    .mono { font-size: 14px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+    .top { position: absolute; left: 96px; right: 96px; top: 54px; display: flex; justify-content: space-between; color: rgba(23,21,15,0.55); }
+    .top strong { color: #17150f; font-weight: 600; letter-spacing: 0.16em; }
+    .foot { position: absolute; left: 96px; right: 96px; bottom: 52px; display: flex; justify-content: space-between; color: rgba(23,21,15,0.45); }
+    .kicker { position: absolute; left: 100px; top: 144px; color: #a86209; }
+
+    .a-num { position: absolute; left: 92px; top: 178px; font-size: 310px; font-weight: 600; letter-spacing: -0.085em; line-height: 0.82; color: #a86209; }
+    .a-words { position: absolute; left: 640px; top: 262px; width: 980px; font-size: 66px; font-weight: 500; letter-spacing: -0.04em; line-height: 1.08; }
+    .a-words span { color: rgba(23,21,15,0.45); }
+    .a-afford { position: absolute; left: 640px; top: 470px; width: 940px; font-size: 34px; line-height: 1.4; color: #555041; }
+    .a-afford strong { color: #17150f; font-weight: 600; }
+
+    .year { position: absolute; left: 100px; top: 700px; width: 1720px; height: 190px; opacity: 0; }
+    .year-line { position: absolute; left: 0; top: 34px; width: 100%; height: 1px; background: rgba(23,21,15,0.28); transform-origin: left; }
+    .tick { position: absolute; top: 34px; height: 12px; width: 1px; background: rgba(23,21,15,0.35); }
+    .tick-label { position: absolute; top: 58px; font-size: 11px; letter-spacing: 0.16em; color: rgba(23,21,15,0.42); }
+    .burst { position: absolute; top: 0; width: 34px; height: 34px; background: #a86209; transform-origin: bottom; opacity: 0; }
+    .burst-label { position: absolute; top: 100px; font-size: 12px; letter-spacing: 0.14em; color: #a86209; opacity: 0; }
+    .year-cap { position: absolute; right: 0; top: 0; color: rgba(23,21,15,0.4); }
+
+    .b-big { position: absolute; left: 100px; top: 190px; font-size: 370px; font-weight: 600; letter-spacing: -0.09em; line-height: 0.82; color: #17150f; opacity: 0; }
+    .b-per { position: absolute; left: 590px; top: 330px; font-size: 46px; color: rgba(23,21,15,0.45); opacity: 0; }
+    .b-right { position: absolute; left: 1030px; top: 214px; width: 780px; opacity: 0; }
+    .b-right .free { font-size: 64px; font-weight: 600; letter-spacing: -0.04em; color: #a86209; }
+    .b-right .line { height: 1px; background: rgba(23,21,15,0.22); margin: 26px 0; }
+    .b-right .row { display: flex; justify-content: space-between; font-size: 26px; color: #555041; line-height: 1.4; padding: 12px 0; border-bottom: 1px solid rgba(23,21,15,0.12); }
+    .b-right .row b { color: #17150f; font-weight: 600; }
+    .b-note { position: absolute; left: 104px; top: 700px; width: 780px; font-size: 26px; line-height: 1.5; color: rgba(23,21,15,0.5); opacity: 0; }
+    .b-rule { position: absolute; left: 104px; top: 600px; width: 760px; height: 1px; background: #a86209; transform-origin: left; }
+
+    .card { position: absolute; top: 188px; width: 800px; height: 590px; padding: 44px 46px; opacity: 0; }
+    .card-free { left: 96px; border: 1px solid rgba(23,21,15,0.25); background: rgba(255,253,248,0.5); }
+    .card-pro { left: 1024px; background: #a86209; color: #f7f2e7; }
+    .card .tag { font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase; }
+    .card-free .tag { color: rgba(23,21,15,0.5); }
+    .card-pro .tag { color: rgba(247,242,231,0.7); }
+    .card .price { margin-top: 26px; font-size: 132px; font-weight: 600; letter-spacing: -0.07em; line-height: 1; white-space: nowrap; }
+    .card .price small { font-size: 26px; font-weight: 400; letter-spacing: 0; opacity: 0.6; }
+    .card .feat { margin-top: 38px; }
+    .card .feat-row { display: flex; align-items: center; gap: 16px; font-size: 27px; padding: 14px 0; border-top: 1px solid rgba(23,21,15,0.14); }
+    .card-pro .feat-row { opacity: 0; }
+    .card-pro .feat-row { border-top-color: rgba(247,242,231,0.24); }
+    .card .check { width: 24px; height: 24px; border-radius: 50%; border: 1px solid currentColor; display: flex; align-items: center; justify-content: center; flex: none; }
+    .card .check svg { width: 12px; height: 12px; }
+    .stamp { position: absolute; left: 206px; top: 414px; width: 500px; padding: 18px 22px; border: 3px solid #a86209; color: #a86209; font-size: 19px; font-weight: 600; letter-spacing: 0.14em; text-align: center; text-transform: uppercase; opacity: 0; background: rgba(244,240,230,0.85); }
+    .pro-note { position: absolute; left: 1024px; top: 812px; width: 800px; font-size: 26px; color: rgba(23,21,15,0.55); opacity: 0; }
+    .c-kicker { position: absolute; left: 100px; top: 132px; color: #a86209; }
+
+    .end-line { position: absolute; left: 100px; top: 900px; width: 1600px; font-size: 40px; letter-spacing: -0.03em; color: #17150f; opacity: 0; }
+  </style>
+
+  <div id="root" data-composition-id="s07-cost" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div class="grid"></div>
+      <div class="top">
+        <div class="mono"><strong>SPARKL LENS</strong> &nbsp; Affordable by design</div>
+        <div class="mono">06 / Sustainability</div>
+      </div>
+
+      <div id="c-a" class="clip" data-start="0" data-duration="7.6" data-track-index="1">
+        <div class="kicker mono">The cost driver</div>
+        <div class="a-num" id="a-num">2&times;</div>
+        <div class="a-words">focused assessment<br/><span>bursts a year.</span></div>
+        <div class="a-afford" id="a-afford"><strong>Supabase keeps it affordable.</strong><br/>No always-on content load. No monthly media bill.</div>
+
+        <div class="year" id="year">
+          <div class="year-line" id="year-line"></div>
+          <div class="tick" style="left: 0%;"></div><div class="tick-label" style="left: 0%;">JAN</div>
+          <div class="tick" style="left: 9.09%;"></div><div class="tick-label" style="left: 9.09%;">FEB</div>
+          <div class="tick" style="left: 18.18%;"></div><div class="tick-label" style="left: 18.18%;">MAR</div>
+          <div class="tick" style="left: 27.27%;"></div><div class="tick-label" style="left: 27.27%;">APR</div>
+          <div class="tick" style="left: 36.36%;"></div><div class="tick-label" style="left: 36.36%;">MAY</div>
+          <div class="tick" style="left: 45.45%;"></div><div class="tick-label" style="left: 45.45%;">JUN</div>
+          <div class="tick" style="left: 54.54%;"></div><div class="tick-label" style="left: 54.54%;">JUL</div>
+          <div class="tick" style="left: 63.63%;"></div><div class="tick-label" style="left: 63.63%;">AUG</div>
+          <div class="tick" style="left: 72.72%;"></div><div class="tick-label" style="left: 72.72%;">SEP</div>
+          <div class="tick" style="left: 81.81%;"></div><div class="tick-label" style="left: 81.81%;">OCT</div>
+          <div class="tick" style="left: 90.9%;"></div><div class="tick-label" style="left: 90.9%;">NOV</div>
+          <div class="tick" style="left: 99.9%;"></div><div class="tick-label" style="left: 99.9%;">DEC</div>
+          <div class="burst" id="burst-1" style="left: 18.9%;"></div>
+          <div class="burst" id="burst-2" style="left: 73.4%;"></div>
+          <div class="burst-label" id="burst-label-1" style="left: 16.2%;">BURST 01</div>
+          <div class="burst-label" id="burst-label-2" style="left: 70.8%;">BURST 02</div>
+          <div class="year-cap mono">One school year</div>
+        </div>
+      </div>
+
+      <div id="c-b" class="clip" data-start="7.6" data-duration="5.3" data-track-index="2">
+        <div class="kicker mono">The free tier</div>
+        <div class="b-big" id="b-big">$0</div>
+        <div class="b-per" id="b-per">/ month</div>
+        <div class="b-right" id="b-right">
+          <div class="free">Free.</div>
+          <div class="line"></div>
+          <div class="row"><span>Free projects</span><b>2</b></div>
+          <div class="row"><span>Fits two assessment bursts</span><b>Yes</b></div>
+          <div class="row"><span>Card required</span><b>No</b></div>
+        </div>
+        <div class="b-rule" id="b-rule"></div>
+        <div class="b-note" id="b-note">For a two-visit pilot, the free tier covers it.</div>
+      </div>
+
+      <div id="c-c" class="clip" data-start="12.9" data-duration="12.5" data-track-index="3">
+        <div class="c-kicker mono">Supabase &mdash; two ways to run it</div>
+
+        <div class="card card-free" id="card-free">
+          <div class="tag">Free</div>
+          <div class="price">$0 <small>/ month</small></div>
+          <div class="feat">
+            <div class="feat-row"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12 L10 18 L20 5" stroke="currentColor" stroke-width="2.6"/></svg></span>2 free projects</div>
+            <div class="feat-row"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12 L10 18 L20 5" stroke="currentColor" stroke-width="2.6"/></svg></span>No card needed</div>
+            <div class="feat-row"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12 L10 18 L20 5" stroke="currentColor" stroke-width="2.6"/></svg></span>Storage for the pilot</div>
+          </div>
+          <div class="stamp" id="pause-stamp">Pauses after 7 days idle</div>
+        </div>
+
+        <div class="card card-pro" id="card-pro">
+          <div class="tag">Pro</div>
+          <div class="price">$25 <small>/ month</small></div>
+          <div class="feat">
+            <div class="feat-row"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12 L10 18 L20 5" stroke="currentColor" stroke-width="2.6"/></svg></span>Never pauses</div>
+            <div class="feat-row"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12 L10 18 L20 5" stroke="currentColor" stroke-width="2.6"/></svg></span>Daily backups</div>
+            <div class="feat-row"><span class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12 L10 18 L20 5" stroke="currentColor" stroke-width="2.6"/></svg></span>Generous storage</div>
+          </div>
+        </div>
+
+        <div class="pro-note" id="pro-note">For an always-on pilot, $25 a month removes the pause risk and keeps a daily backup.</div>
+        <div class="end-line" id="end-line">The free tier is the pilot. The Pro tier is the guarantee.</div>
+      </div>
+
+      <div class="foot mono">
+        <span>Project SparkL &times; Team Syndicate</span>
+        <span>$0 to start &middot; $25 / month to stay on</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#c-a .kicker", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, 0.1);
+    tl.fromTo("#a-num", { opacity: 0, y: 30, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.65, ease: "power4.out" }, 0.15);
+    tl.fromTo("#c-a .a-words", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.35);
+    tl.fromTo("#year", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.6);
+    tl.fromTo("#year-line", { scaleX: 0 }, { scaleX: 1, duration: 1.1, ease: "power2.inOut" }, 0.7);
+    tl.fromTo(".tick, .tick-label", { opacity: 0 }, { opacity: 1, duration: 0.3, stagger: 0.035 }, 0.9);
+    tl.fromTo("#burst-1", { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: 0.45, ease: "power2.out", transformOrigin: "bottom" }, 1.5);
+    tl.fromTo("#burst-2", { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: 0.45, ease: "power2.out", transformOrigin: "bottom" }, 1.8);
+    tl.fromTo("#burst-label-1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 1.7);
+    tl.fromTo("#burst-label-2", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.0);
+    tl.fromTo("#a-afford", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 3.9);
+
+    tl.fromTo("#b-big", { opacity: 0, y: 34, filter: "blur(9px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "power4.out" }, 7.78);
+    tl.fromTo("#b-per", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.5 }, 8.1);
+    tl.fromTo("#b-right", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 8.2);
+    tl.fromTo("#b-note", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5 }, 9.0);
+    tl.set("#b-rule", { scaleX: 0 }, 7.6);
+    tl.to("#b-rule", { scaleX: 1, duration: 0.6, ease: "power2.out" }, 10.5);
+
+    tl.fromTo("#c-c .c-kicker", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35 }, 13.0);
+    tl.fromTo("#card-free", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 13.05);
+    tl.fromTo("#pause-stamp", { opacity: 0, rotation: -3, scale: 0.94 }, { opacity: 1, rotation: -7, scale: 1, duration: 0.4, ease: "back.out(1.4)" }, 13.25);
+    tl.fromTo("#card-pro", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 16.7);
+    tl.fromTo("#card-pro .feat-row", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.55 }, 17.2);
+    tl.fromTo("#pro-note", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45 }, 21.0);
+    tl.fromTo("#end-line", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 21.9);
+
+    window.__timelines["s07-cost"] = tl;
+  </script>
+</template>

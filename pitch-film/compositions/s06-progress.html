@@ -1,0 +1,167 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Instrument Sans";
+      src: url("assets/fonts/instrument-sans.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    #root { position: absolute; inset: 0; }
+    .stage {
+      position: absolute; inset: 0; overflow: hidden;
+      background: #17150f; color: #f7f2e7;
+      font-family: "Instrument Sans", sans-serif;
+    }
+    .grid {
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(to right, rgba(247,242,231,0.055) 0 1px, transparent 1px 120px);
+    }
+    .mono { font-size: 14px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+    .top { position: absolute; left: 96px; right: 96px; top: 54px; display: flex; justify-content: space-between; color: rgba(247,242,231,0.55); }
+    .top strong { color: #f7f2e7; font-weight: 600; letter-spacing: 0.16em; }
+    .foot { position: absolute; left: 96px; right: 96px; bottom: 52px; display: flex; justify-content: space-between; color: rgba(247,242,231,0.4); }
+    .kicker { position: absolute; left: 120px; top: 150px; color: #d9812a; }
+
+    .a-title { position: absolute; left: 120px; top: 206px; font-size: 112px; font-weight: 600; letter-spacing: -0.055em; line-height: 0.98; }
+    .a-sub { position: absolute; left: 124px; top: 514px; width: 780px; font-size: 30px; line-height: 1.5; color: rgba(247,242,231,0.65); }
+    .a-rule { position: absolute; left: 124px; top: 474px; width: 520px; height: 1px; background: rgba(247,242,231,0.25); transform-origin: left; }
+    .devices { position: absolute; right: 96px; top: 300px; display: flex; align-items: flex-end; gap: 110px; }
+
+    .b-title { position: absolute; left: 120px; top: 206px; font-size: 102px; font-weight: 600; letter-spacing: -0.055em; line-height: 1.02; }
+    .b-title .accent { color: #d9812a; }
+    .b-sub { position: absolute; left: 124px; top: 462px; width: 800px; font-size: 28px; line-height: 1.5; color: rgba(247,242,231,0.6); }
+
+    .c-title { position: absolute; left: 120px; top: 206px; font-size: 92px; font-weight: 600; letter-spacing: -0.055em; line-height: 1.02; }
+    .c-sub { position: absolute; left: 124px; top: 428px; font-size: 40px; font-weight: 500; color: #d9812a; letter-spacing: -0.02em; }
+    .c-note { position: absolute; left: 124px; top: 510px; width: 780px; font-size: 24px; line-height: 1.5; color: rgba(247,242,231,0.55); }
+
+    .phone-wrap {
+      position: absolute; right: 140px; top: 112px; width: 380px; height: 822px;
+      border: 1px solid rgba(247,242,231,0.25); border-radius: 28px; overflow: hidden;
+      background: #0f0e0b; opacity: 0; box-shadow: 0 40px 90px rgba(0,0,0,0.4);
+    }
+    .phone-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .phone-cap { position: absolute; right: 140px; top: 952px; color: rgba(247,242,231,0.45); }
+
+    .timeline { position: absolute; left: 120px; top: 720px; width: 1080px; height: 220px; opacity: 0; }
+    .tl-line { position: absolute; left: 44px; top: 80px; width: 1000px; height: 1px; background: rgba(247,242,231,0.25); transform-origin: left; }
+    .dot { position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #f7f2e7; margin-left: -9px; margin-top: -9px; opacity: 0; }
+    .dot-base { left: 240px; top: 80px; }
+    .dot-check { left: 860px; top: 80px; }
+    .dot-check { background: #d9812a; }
+    .tl-label { position: absolute; top: 106px; font-size: 12px; letter-spacing: 0.18em; color: rgba(247,242,231,0.5); opacity: 0; }
+    .tl-base { left: 164px; }
+    .tl-check { left: 780px; }
+    .trend { position: absolute; left: 0; top: 0; width: 1080px; height: 220px; opacity: 0; }
+    .guide { position: absolute; left: 860px; top: 0; width: 1px; height: 80px; border-left: 1px dashed rgba(247,242,231,0.28); opacity: 0; }
+    .progress-label { position: absolute; left: 780px; top: 6px; color: #d9812a; opacity: 0; }
+    .c-close { position: absolute; left: 120px; top: 948px; font-size: 18px; letter-spacing: 0.16em; color: rgba(247,242,231,0.62); opacity: 0; }
+  </style>
+
+  <div id="root" data-composition-id="s06-progress" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div class="grid"></div>
+      <div class="top">
+        <div class="mono"><strong>SPARKL LENS</strong> &nbsp; Progress you can see</div>
+        <div class="mono">05 / Reports</div>
+      </div>
+
+      <div id="r-a" class="clip" data-start="0" data-duration="3.6" data-track-index="1">
+        <div class="kicker mono">The devices</div>
+        <div class="a-title">No new<br/>hardware.</div>
+        <div class="a-rule"></div>
+        <div class="a-sub">Your existing laptop and smartphone. The field kit you already carry.</div>
+
+        <div class="devices">
+          <svg width="330" height="200" viewBox="0 0 330 200" fill="none">
+            <rect x="42" y="16" width="246" height="150" rx="4" stroke="#f7f2e7" stroke-width="2.5"/>
+            <path d="M18 180 H312" stroke="#f7f2e7" stroke-width="2.5"/>
+            <path d="M36 180 L52 155 M294 180 L278 155" stroke="#f7f2e7" stroke-width="2.5"/>
+            <circle cx="165" cy="180" r="4" fill="#d9812a"/>
+          </svg>
+          <svg width="150" height="210" viewBox="0 0 150 210" fill="none">
+            <rect x="26" y="10" width="98" height="184" rx="13" stroke="#f7f2e7" stroke-width="2.5"/>
+            <path d="M64 24 H86" stroke="#f7f2e7" stroke-width="2.5"/>
+            <circle cx="75" cy="176" r="5" stroke="#f7f2e7" stroke-width="2.5"/>
+          </svg>
+        </div>
+      </div>
+
+      <div id="r-b" class="clip" data-start="3.6" data-duration="4.6" data-track-index="2">
+        <div class="kicker mono">The report</div>
+        <div class="b-title">Reported<br/><span class="accent">twice a year.</span></div>
+        <div class="b-sub">A baseline at the start. A check six months later. Both arrive as a report, not a stack of paper.</div>
+      </div>
+
+      <div id="r-c" class="clip" data-start="8.2" data-duration="5.74" data-track-index="3">
+        <div class="kicker mono">The progress</div>
+        <div class="c-title">Measurable<br/>progress.</div>
+        <div class="c-sub">Without adding extra hours.</div>
+        <div class="c-note">The same evidence, read twice a year, turns a single visit into a line you can follow.</div>
+      </div>
+
+      <div class="phone-wrap" id="phone">
+        <img src="assets/screens/report-mobile.png" alt="SparkL Lens mobile report" />
+      </div>
+      <div class="phone-cap mono" id="phone-cap">A real report, on the phone</div>
+
+      <div class="timeline" id="timeline">
+        <div class="tl-line" id="tl-line"></div>
+        <div class="guide" id="guide"></div>
+        <svg class="trend" id="trend" viewBox="0 0 1080 220" fill="none">
+          <path id="trend-path" d="M240 80 L860 6" stroke="#d9812a" stroke-width="3"/>
+        </svg>
+        <div class="dot dot-base" id="dot-base"></div>
+        <div class="dot dot-check" id="dot-check"></div>
+        <div class="tl-label tl-base mono" id="label-base">Baseline &middot; month 0</div>
+        <div class="tl-label tl-check mono" id="label-check">6-month check</div>
+        <div class="progress-label mono" id="progress-label">Progress</div>
+      </div>
+
+      <div class="c-close mono" id="c-close">A line you can follow.</div>
+
+      <div class="foot mono">
+        <span>Project SparkL &times; Team Syndicate</span>
+        <span>Baseline &rarr; six months &rarr; baseline</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#r-a .kicker", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, 0.12);
+    tl.fromTo("#r-a .a-title", { opacity: 0, y: 38, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "power4.out" }, 0.18);
+    tl.fromTo("#r-a .a-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.65, ease: "power2.out" }, 0.55);
+    tl.fromTo("#r-a .a-sub", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 0.7);
+    tl.fromTo("#r-a .devices", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 0.6);
+
+    tl.fromTo("#phone", { opacity: 0, x: 50, filter: "blur(6px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.7, ease: "power4.out" }, 3.72);
+    tl.fromTo("#phone-cap", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 4.3);
+    tl.fromTo("#r-b .kicker", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, 3.78);
+    tl.fromTo("#r-b .b-title", { opacity: 0, y: 30, filter: "blur(7px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power4.out" }, 3.85);
+    tl.fromTo("#r-b .b-sub", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5 }, 4.2);
+
+    tl.fromTo("#timeline", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 4.1);
+    tl.fromTo("#tl-line", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power2.inOut" }, 4.2);
+    tl.fromTo("#dot-base", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 4.55);
+    tl.fromTo("#dot-check", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 4.8);
+    tl.fromTo("#label-base", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.65);
+    tl.fromTo("#label-check", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.9);
+
+    tl.fromTo("#r-c .kicker", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, 8.32);
+    tl.fromTo("#r-c .c-title", { opacity: 0, y: 28, filter: "blur(7px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power4.out" }, 8.38);
+    tl.fromTo("#r-c .c-sub", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5 }, 8.7);
+    tl.fromTo("#r-c .c-note", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5 }, 9.05);
+
+    tl.fromTo("#guide", { opacity: 0, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: 0.4, ease: "power2.out", transformOrigin: "bottom" }, 9.0);
+    tl.to("#dot-check", { y: -74, duration: 0.9, ease: "power3.inOut" }, 9.1);
+    tl.fromTo("#trend", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 9.15);
+    tl.fromTo("#trend-path", { strokeDasharray: 700, strokeDashoffset: 700 }, { strokeDashoffset: 0, duration: 1.0, ease: "power2.inOut" }, 9.2);
+    tl.fromTo("#progress-label", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4 }, 9.9);
+    tl.fromTo("#c-close", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.45 }, 10.9);
+
+    window.__timelines["s06-progress"] = tl;
+  </script>
+</template>

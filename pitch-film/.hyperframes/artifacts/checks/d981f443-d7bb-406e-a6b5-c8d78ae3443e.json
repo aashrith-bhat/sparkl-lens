@@ -1,0 +1,4864 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 4 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Home\\Downloads\\Syndicate\\pitch-film\\compositions\\s02-problem.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 4 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Home\\Downloads\\Syndicate\\pitch-film\\compositions\\s04-solution.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 4 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Home\\Downloads\\Syndicate\\pitch-film\\compositions\\s05-written.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 5 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Home\\Downloads\\Syndicate\\pitch-film\\compositions\\s09-choice.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      }
+    ],
+    "filesScanned": 11
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 8,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "text_not_painted",
+        "severity": "error",
+        "time": 11.233,
+        "selector": "#m-inner-0 > div:nth-of-type(4)",
+        "message": "Text paints with an effectively transparent fill (-webkit-text-fill-color / color), so its glyphs are invisible.",
+        "rect": {
+          "left": 103,
+          "top": 717,
+          "right": 262.11,
+          "bottom": 922,
+          "width": 159.11,
+          "height": 205
+        },
+        "text": "01",
+        "fixHint": "Set an explicit, opaque `color` on the text — and an explicit `-webkit-text-fill-color` if an ancestor makes the fill transparent. If the transparency is intentional gradient text, add `background-clip: text`.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s01-meet.html",
+        "bbox": {
+          "x": 103,
+          "y": 717,
+          "width": 159.11,
+          "height": 205
+        },
+        "firstSeen": 11.233,
+        "lastSeen": 11.233,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.233
+        ]
+      },
+      {
+        "code": "text_not_painted",
+        "severity": "error",
+        "time": 11.233,
+        "selector": "#m-inner-1 > div:nth-of-type(4)",
+        "message": "Text paints with an effectively transparent fill (-webkit-text-fill-color / color), so its glyphs are invisible.",
+        "rect": {
+          "left": 535,
+          "top": 717,
+          "right": 722.83,
+          "bottom": 922,
+          "width": 187.83,
+          "height": 205
+        },
+        "text": "02",
+        "fixHint": "Set an explicit, opaque `color` on the text — and an explicit `-webkit-text-fill-color` if an ancestor makes the fill transparent. If the transparency is intentional gradient text, add `background-clip: text`.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s01-meet.html",
+        "bbox": {
+          "x": 535,
+          "y": 717,
+          "width": 187.83,
+          "height": 205
+        },
+        "firstSeen": 11.233,
+        "lastSeen": 11.233,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.233
+        ]
+      },
+      {
+        "code": "text_not_painted",
+        "severity": "error",
+        "time": 11.233,
+        "selector": "#m-inner-2 > div:nth-of-type(4)",
+        "message": "Text paints with an effectively transparent fill (-webkit-text-fill-color / color), so its glyphs are invisible.",
+        "rect": {
+          "left": 967,
+          "top": 717,
+          "right": 1158.19,
+          "bottom": 922,
+          "width": 191.19,
+          "height": 205
+        },
+        "text": "03",
+        "fixHint": "Set an explicit, opaque `color` on the text — and an explicit `-webkit-text-fill-color` if an ancestor makes the fill transparent. If the transparency is intentional gradient text, add `background-clip: text`.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s01-meet.html",
+        "bbox": {
+          "x": 967,
+          "y": 717,
+          "width": 191.19,
+          "height": 205
+        },
+        "firstSeen": 11.233,
+        "lastSeen": 11.233,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.233
+        ]
+      },
+      {
+        "code": "text_not_painted",
+        "severity": "error",
+        "time": 11.233,
+        "selector": "#m-inner-3 > div:nth-of-type(4)",
+        "message": "Text paints with an effectively transparent fill (-webkit-text-fill-color / color), so its glyphs are invisible.",
+        "rect": {
+          "left": 1399,
+          "top": 717,
+          "right": 1597.25,
+          "bottom": 922,
+          "width": 198.25,
+          "height": 205
+        },
+        "text": "04",
+        "fixHint": "Set an explicit, opaque `color` on the text — and an explicit `-webkit-text-fill-color` if an ancestor makes the fill transparent. If the transparency is intentional gradient text, add `background-clip: text`.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s01-meet.html",
+        "bbox": {
+          "x": 1399,
+          "y": 717,
+          "width": 198.25,
+          "height": 205
+        },
+        "firstSeen": 11.233,
+        "lastSeen": 11.233,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.233
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 47.444,
+        "selector": "div.sheet.sheet-0 > div:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1178.14,
+          "top": 271.61,
+          "right": 1478.79,
+          "bottom": 333.18,
+          "width": 300.65,
+          "height": 61.57
+        },
+        "containerSelector": "div.sheet.sheet-1 > div:nth-of-type(2)",
+        "text": "ಅ ಆ ಇ ಈ ಉ ಊ",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s02-problem.html",
+        "bbox": {
+          "x": 1178.14,
+          "y": 271.61,
+          "width": 300.65,
+          "height": 61.57
+        },
+        "firstSeen": 47.444,
+        "lastSeen": 48.573,
+        "occurrences": 3,
+        "heldMs": 1128.9999999999977,
+        "times": [
+          47.444,
+          47.944,
+          48.573
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 47.444,
+        "selector": "div.sheet.sheet-1 > div:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1197.92,
+          "top": 269.34,
+          "right": 1460.18,
+          "bottom": 328.9,
+          "width": 262.26,
+          "height": 59.56
+        },
+        "containerSelector": "div.sheet.sheet-2 > div:nth-of-type(2)",
+        "text": "kat · mat · sat",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s02-problem.html",
+        "bbox": {
+          "x": 1197.92,
+          "y": 269.34,
+          "width": 262.26,
+          "height": 59.56
+        },
+        "firstSeen": 47.444,
+        "lastSeen": 48.573,
+        "occurrences": 3,
+        "heldMs": 1128.9999999999977,
+        "times": [
+          47.444,
+          47.944,
+          48.573
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 47.944,
+        "selector": "div.sheet.sheet-2 > div:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1189,
+          "top": 278,
+          "right": 1355.22,
+          "bottom": 397.09,
+          "width": 166.22,
+          "height": 119.09
+        },
+        "containerSelector": "div.sheet.sheet-3 > div:nth-of-type(2)",
+        "text": "2 + 3 = 5 7 - 4 = 3",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s02-problem.html",
+        "bbox": {
+          "x": 1189,
+          "y": 278,
+          "width": 166.22,
+          "height": 119.09
+        },
+        "firstSeen": 47.944,
+        "lastSeen": 48.573,
+        "occurrences": 2,
+        "heldMs": 628.9999999999977,
+        "times": [
+          47.944,
+          48.573
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 109.572,
+        "selector": "#year > div:nth-of-type(23)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1663.47,
+          "top": 758,
+          "right": 1693.08,
+          "bottom": 772,
+          "width": 29.61,
+          "height": 14
+        },
+        "containerSelector": "div.year-cap.mono",
+        "text": "NOV",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s07-cost.html",
+        "bbox": {
+          "x": 1663.47,
+          "y": 758,
+          "width": 29.61,
+          "height": 14
+        },
+        "firstSeen": 109.572,
+        "lastSeen": 114.091,
+        "occurrences": 6,
+        "heldMs": 1129.9999999999955,
+        "times": [
+          109.572,
+          110.072,
+          110.702,
+          111.831,
+          112.961,
+          114.091
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 64.388,
+        "selector": "#status-off",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 1529.31,
+          "top": 746.5,
+          "right": 1742.69,
+          "bottom": 761.5,
+          "width": 213.38,
+          "height": 15
+        },
+        "containerSelector": "#status-on",
+        "text": "○ OFFLINE — SAVED LOCALLY",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s04-solution.html",
+        "bbox": {
+          "x": 1529.31,
+          "y": 746.5,
+          "width": 213.38,
+          "height": 15
+        },
+        "firstSeen": 64.388,
+        "lastSeen": 64.388,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          64.388
+        ]
+      }
+    ],
+    "duration": 202.2,
+    "samples": [
+      11.233,
+      33.7,
+      56.167,
+      78.633,
+      101.1,
+      123.567,
+      146.033,
+      168.5,
+      190.967
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 9,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 47,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.89:1; WCAG AA requires 4.5:1.",
+        "text": "SPARKL LENS   Field assessment prototype",
+        "fg": "rgb(122,120,112)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 3.89,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(111,110,102)",
+        "large": false,
+        "selector": "div > div:nth-of-type(1) > div > div > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s01-meet.html",
+        "bbox": {
+          "x": 96,
+          "y": 54,
+          "width": 432,
+          "height": 18
+        },
+        "time": 11.233,
+        "times": [
+          11.233
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.89:1; WCAG AA requires 4.5:1.",
+        "text": "01 / The team",
+        "fg": "rgb(122,120,112)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 3.89,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(111,110,102)",
+        "large": false,
+        "selector": "div > div:nth-of-type(1) > div > div > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s01-meet.html",
+        "bbox": {
+          "x": 1689.375,
+          "y": 54,
+          "width": 134.625,
+          "height": 18
+        },
+        "time": 11.233,
+        "times": [
+          11.233
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.66:1; WCAG AA requires 4.5:1.",
+        "text": "01",
+        "fg": "rgb(151,148,140)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 2.66,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(111,109,103)",
+        "large": false,
+        "selector": "div > div:nth-of-type(1) > div > div > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s01-meet.html",
+        "bbox": {
+          "x": 97,
+          "y": 272,
+          "width": 397,
+          "height": 18
+        },
+        "time": 11.233,
+        "times": [
+          11.233
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.09:1; WCAG AA requires 3:1.",
+        "text": "01",
+        "fg": "rgb(234,231,221)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 1.09,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(140,139,133)",
+        "large": true,
+        "selector": "div > div:nth-of-type(1) > div > div > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s01-meet.html",
+        "bbox": {
+          "x": 103,
+          "y": 736,
+          "width": 159.109375,
+          "height": 168
+        },
+        "time": 11.233,
+        "times": [
+          11.233
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.66:1; WCAG AA requires 4.5:1.",
+        "text": "02",
+        "fg": "rgb(151,148,140)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 2.66,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(111,109,103)",
+        "large": false,
+        "selector": "div > div:nth-of-type(1) > div > div > div:nth-of-type(3) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s01-meet.html",
+        "bbox": {
+          "x": 529,
+          "y": 272,
+          "width": 397,
+          "height": 18
+        },
+        "time": 11.233,
+        "times": [
+          11.233
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.09:1; WCAG AA requires 3:1.",
+        "text": "02",
+        "fg": "rgb(234,231,221)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 1.09,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(140,139,133)",
+        "large": true,
+        "selector": "div > div:nth-of-type(1) > div > div > div:nth-of-type(3) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s01-meet.html",
+        "bbox": {
+          "x": 535,
+          "y": 736,
+          "width": 187.828125,
+          "height": 168
+        },
+        "time": 11.233,
+        "times": [
+          11.233
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.66:1; WCAG AA requires 4.5:1.",
+        "text": "03",
+        "fg": "rgb(151,148,140)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 2.66,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(111,109,103)",
+        "large": false,
+        "selector": "div > div:nth-of-type(1) > div > div > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s01-meet.html",
+        "bbox": {
+          "x": 961,
+          "y": 272,
+          "width": 397,
+          "height": 18
+        },
+        "time": 11.233,
+        "times": [
+          11.233
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.09:1; WCAG AA requires 3:1.",
+        "text": "03",
+        "fg": "rgb(234,231,221)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 1.09,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(140,139,133)",
+        "large": true,
+        "selector": "div > div:nth-of-type(1) > div > div > div:nth-of-type(3) > div:nth-of-type(4) > div:nth-of-type(2) > div:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s01-meet.html",
+        "bbox": {
+          "x": 967,
+          "y": 736,
+          "width": 191.1875,
+          "height": 168
+        },
+        "time": 11.233,
+        "times": [
+          11.233
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.66:1; WCAG AA requires 4.5:1.",
+        "text": "04",
+        "fg": "rgb(151,148,140)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 2.66,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(111,109,103)",
+        "large": false,
+        "selector": "div > div:nth-of-type(1) > div > div > div:nth-of-type(3) > div:nth-of-type(5) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s01-meet.html",
+        "bbox": {
+          "x": 1393,
+          "y": 272,
+          "width": 397,
+          "height": 18
+        },
+        "time": 11.233,
+        "times": [
+          11.233
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.09:1; WCAG AA requires 3:1.",
+        "text": "04",
+        "fg": "rgb(234,231,221)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 1.09,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(140,139,133)",
+        "large": true,
+        "selector": "div > div:nth-of-type(1) > div > div > div:nth-of-type(3) > div:nth-of-type(5) > div:nth-of-type(2) > div:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s01-meet.html",
+        "bbox": {
+          "x": 1399,
+          "y": 736,
+          "width": 198.25,
+          "height": 168
+        },
+        "time": 11.233,
+        "times": [
+          11.233
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.33:1; WCAG AA requires 4.5:1.",
+        "text": "Karnataka pilot · 3 centres",
+        "fg": "rgb(134,131,123)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 3.33,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(112,109,103)",
+        "large": false,
+        "selector": "div > div:nth-of-type(1) > div > div > div:nth-of-type(3) > div:nth-of-type(6) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s01-meet.html",
+        "bbox": {
+          "x": 96,
+          "y": 914,
+          "width": 287.875,
+          "height": 18
+        },
+        "time": 11.233,
+        "times": [
+          11.233
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.33:1; WCAG AA requires 4.5:1.",
+        "text": "One laptop. One phone.",
+        "fg": "rgb(134,131,123)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 3.33,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(112,109,103)",
+        "large": false,
+        "selector": "div > div:nth-of-type(1) > div > div > div:nth-of-type(3) > div:nth-of-type(6) > span:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s01-meet.html",
+        "bbox": {
+          "x": 483.875,
+          "y": 914,
+          "width": 241.328125,
+          "height": 18
+        },
+        "time": 11.233,
+        "times": [
+          11.233
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.9:1; WCAG AA requires 4.5:1.",
+        "text": "Project SparkL × Team Syndicate",
+        "fg": "rgb(145,141,133)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 2.9,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(113,109,103)",
+        "large": false,
+        "selector": "div > div:nth-of-type(1) > div > div > div:nth-of-type(3) > div:nth-of-type(7) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s01-meet.html",
+        "bbox": {
+          "x": 96,
+          "y": 1010,
+          "width": 342.234375,
+          "height": 18
+        },
+        "time": 11.233,
+        "times": [
+          11.233
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.9:1; WCAG AA requires 4.5:1.",
+        "text": "2026",
+        "fg": "rgb(145,141,133)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 2.9,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(113,109,103)",
+        "large": false,
+        "selector": "div > div:nth-of-type(1) > div > div > div:nth-of-type(3) > div:nth-of-type(7) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s01-meet.html",
+        "bbox": {
+          "x": 1779.109375,
+          "y": 1010,
+          "width": 44.890625,
+          "height": 18
+        },
+        "time": 11.233,
+        "times": [
+          11.233
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.89:1; WCAG AA requires 4.5:1.",
+        "text": "SPARKL LENS   An assessment app for the visit",
+        "fg": "rgb(122,120,112)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 3.89,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(111,110,102)",
+        "large": false,
+        "selector": "div > div:nth-of-type(4) > div > div > div:nth-of-type(2) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s04-solution.html",
+        "bbox": {
+          "x": 96,
+          "y": 54,
+          "width": 471.296875,
+          "height": 18
+        },
+        "time": 56.167,
+        "times": [
+          56.167
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.89:1; WCAG AA requires 4.5:1.",
+        "text": "03 / The field tool",
+        "fg": "rgb(122,120,112)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 3.89,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(111,110,102)",
+        "large": false,
+        "selector": "div > div:nth-of-type(4) > div > div > div:nth-of-type(2) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s04-solution.html",
+        "bbox": {
+          "x": 1629.421875,
+          "y": 54,
+          "width": 194.578125,
+          "height": 18
+        },
+        "time": 56.167,
+        "times": [
+          56.167
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.83:1; WCAG AA requires 4.5:1.",
+        "text": "sparkl-lens.local / overview",
+        "fg": "rgb(139,137,129)",
+        "bg": "rgb(234,231,222)",
+        "ratio": 2.83,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(106,104,98)",
+        "large": false,
+        "selector": "div > div:nth-of-type(4) > div > div > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s04-solution.html",
+        "bbox": {
+          "x": 1014,
+          "y": 174.5,
+          "width": 675.6875,
+          "height": 22
+        },
+        "time": 56.167,
+        "times": [
+          56.167
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 4.29:1; WCAG AA requires 4.5:1.",
+        "text": "PROTOTYPE v0.3",
+        "fg": "rgb(168,98,9)",
+        "bg": "rgb(247,243,234)",
+        "ratio": 4.29,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(163,95,9)",
+        "large": false,
+        "selector": "div > div:nth-of-type(4) > div > div > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s04-solution.html",
+        "bbox": {
+          "x": 1696.6875,
+          "y": 179,
+          "width": 106.3125,
+          "height": 13
+        },
+        "time": 56.167,
+        "times": [
+          56.167
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.66:1; WCAG AA requires 4.5:1.",
+        "text": "01 / The app",
+        "fg": "rgb(151,148,140)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 2.66,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(111,109,103)",
+        "large": false,
+        "selector": "div > div:nth-of-type(4) > div > div > div:nth-of-type(4) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s04-solution.html",
+        "bbox": {
+          "x": 100,
+          "y": 160,
+          "width": 119.984375,
+          "height": 18
+        },
+        "time": 56.167,
+        "times": [
+          56.167
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.9:1; WCAG AA requires 4.5:1.",
+        "text": "Project SparkL × Team Syndicate",
+        "fg": "rgb(145,141,133)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 2.9,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(113,109,103)",
+        "large": false,
+        "selector": "div > div:nth-of-type(4) > div > div > div:nth-of-type(9) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s04-solution.html",
+        "bbox": {
+          "x": 96,
+          "y": 1010,
+          "width": 342.234375,
+          "height": 18
+        },
+        "time": 56.167,
+        "times": [
+          56.167
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.9:1; WCAG AA requires 4.5:1.",
+        "text": "One app. Verbal and written evidence.",
+        "fg": "rgb(145,141,133)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 2.9,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(113,109,103)",
+        "large": false,
+        "selector": "div > div:nth-of-type(4) > div > div > div:nth-of-type(9) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s04-solution.html",
+        "bbox": {
+          "x": 1419.453125,
+          "y": 1010,
+          "width": 404.546875,
+          "height": 18
+        },
+        "time": 56.167,
+        "times": [
+          56.167
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 4.19:1; WCAG AA requires 4.5:1.",
+        "text": "A real report, on the phone",
+        "fg": "rgb(121,118,111)",
+        "bg": "rgb(18,16,12)",
+        "ratio": 4.19,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(126,123,117)",
+        "large": false,
+        "selector": "#phone-cap",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s06-progress.html",
+        "bbox": {
+          "x": 1486.421875,
+          "y": 952,
+          "width": 293.578125,
+          "height": 18
+        },
+        "time": 101.1,
+        "times": [
+          101.1
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.54:1; WCAG AA requires 4.5:1.",
+        "text": "Project SparkL × Team Syndicate",
+        "fg": "rgb(113,109,101)",
+        "bg": "rgb(23,21,15)",
+        "ratio": 3.54,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(129,126,119)",
+        "large": false,
+        "selector": "div > div:nth-of-type(6) > div > div > div:nth-of-type(9) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s06-progress.html",
+        "bbox": {
+          "x": 96,
+          "y": 1010,
+          "width": 342.234375,
+          "height": 18
+        },
+        "time": 101.1,
+        "times": [
+          101.1
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.56:1; WCAG AA requires 4.5:1.",
+        "text": "Baseline → six months → baseline",
+        "fg": "rgb(112,109,101)",
+        "bg": "rgb(22,20,14)",
+        "ratio": 3.56,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(128,126,119)",
+        "large": false,
+        "selector": "div > div:nth-of-type(6) > div > div > div:nth-of-type(9) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s06-progress.html",
+        "bbox": {
+          "x": 1474.265625,
+          "y": 1010,
+          "width": 349.734375,
+          "height": 18
+        },
+        "time": 101.1,
+        "times": [
+          101.1
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.89:1; WCAG AA requires 4.5:1.",
+        "text": "SPARKL LENS   Prototype, then a real choice",
+        "fg": "rgb(122,120,112)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 3.89,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(111,110,102)",
+        "large": false,
+        "selector": "div > div:nth-of-type(9) > div > div > div:nth-of-type(2) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s09-choice.html",
+        "bbox": {
+          "x": 96,
+          "y": 54,
+          "width": 454.734375,
+          "height": 18
+        },
+        "time": 146.033,
+        "times": [
+          146.033
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.89:1; WCAG AA requires 4.5:1.",
+        "text": "08 / The options",
+        "fg": "rgb(122,120,112)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 3.89,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(111,110,102)",
+        "large": false,
+        "selector": "div > div:nth-of-type(9) > div > div > div:nth-of-type(2) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s09-choice.html",
+        "bbox": {
+          "x": 1655.421875,
+          "y": 54,
+          "width": 168.578125,
+          "height": 18
+        },
+        "time": 146.033,
+        "times": [
+          146.033
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 4.18:1; WCAG AA requires 4.5:1.",
+        "text": "The prototype",
+        "fg": "rgb(168,98,9)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 4.18,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(160,93,9)",
+        "large": false,
+        "selector": "div > div:nth-of-type(9) > div > div > div:nth-of-type(3) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s09-choice.html",
+        "bbox": {
+          "x": 100,
+          "y": 144,
+          "width": 152.34375,
+          "height": 18
+        },
+        "time": 146.033,
+        "times": [
+          146.033
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.33:1; WCAG AA requires 4.5:1.",
+        "text": "Read, speak, score",
+        "fg": "rgb(134,131,123)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 3.33,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(112,109,103)",
+        "large": false,
+        "selector": "div > div:nth-of-type(9) > div > div > div:nth-of-type(3) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s09-choice.html",
+        "bbox": {
+          "x": 162,
+          "y": 440.5,
+          "width": 222.453125,
+          "height": 19
+        },
+        "time": 146.033,
+        "times": [
+          146.033
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.21:1; WCAG AA requires 4.5:1.",
+        "text": "01",
+        "fg": "rgb(167,163,155)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 2.21,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(112,109,104)",
+        "large": false,
+        "selector": "div > div:nth-of-type(9) > div > div > div:nth-of-type(3) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s09-choice.html",
+        "bbox": {
+          "x": 979.546875,
+          "y": 418.5,
+          "width": 20.453125,
+          "height": 18
+        },
+        "time": 146.033,
+        "times": [
+          146.033
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.33:1; WCAG AA requires 4.5:1.",
+        "text": "Saved locally, queued to Supabase",
+        "fg": "rgb(134,131,123)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 3.33,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(112,109,103)",
+        "large": false,
+        "selector": "div > div:nth-of-type(9) > div > div > div:nth-of-type(3) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(2) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s09-choice.html",
+        "bbox": {
+          "x": 166.74069213867188,
+          "y": 554.5,
+          "width": 234.765625,
+          "height": 19
+        },
+        "time": 146.033,
+        "times": [
+          146.033
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.21:1; WCAG AA requires 4.5:1.",
+        "text": "02",
+        "fg": "rgb(167,163,155)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 2.21,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(112,109,104)",
+        "large": false,
+        "selector": "div > div:nth-of-type(9) > div > div > div:nth-of-type(3) > div:nth-of-type(3) > div:nth-of-type(2) > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s09-choice.html",
+        "bbox": {
+          "x": 981.94384765625,
+          "y": 532.5,
+          "width": 22.796875,
+          "height": 18
+        },
+        "time": 146.033,
+        "times": [
+          146.033
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 4.18:1; WCAG AA requires 4.5:1.",
+        "text": "Prototype v0.3",
+        "fg": "rgb(168,98,9)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 4.18,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(160,93,9)",
+        "large": false,
+        "selector": "div > div:nth-of-type(9) > div > div > div:nth-of-type(3) > div:nth-of-type(5)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s09-choice.html",
+        "bbox": {
+          "x": 1128,
+          "y": 578,
+          "width": 156.671875,
+          "height": 18
+        },
+        "time": 146.033,
+        "times": [
+          146.033
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.9:1; WCAG AA requires 4.5:1.",
+        "text": "Project SparkL × Team Syndicate",
+        "fg": "rgb(145,141,133)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 2.9,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(113,109,103)",
+        "large": false,
+        "selector": "div > div:nth-of-type(9) > div > div > div:nth-of-type(8) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s09-choice.html",
+        "bbox": {
+          "x": 96,
+          "y": 1010,
+          "width": 342.234375,
+          "height": 18
+        },
+        "time": 146.033,
+        "times": [
+          146.033
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.9:1; WCAG AA requires 4.5:1.",
+        "text": "Prototype v0.3 · two written modes, one rubric",
+        "fg": "rgb(145,141,133)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 2.9,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(113,109,103)",
+        "large": false,
+        "selector": "div > div:nth-of-type(9) > div > div > div:nth-of-type(8) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s09-choice.html",
+        "bbox": {
+          "x": 1322.78125,
+          "y": 1010,
+          "width": 501.21875,
+          "height": 18
+        },
+        "time": 146.033,
+        "times": [
+          146.033
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.89:1; WCAG AA requires 4.5:1.",
+        "text": "SPARKL LENS   A pilot with Project SparkL",
+        "fg": "rgb(122,120,112)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 3.89,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(111,110,102)",
+        "large": false,
+        "selector": "div > div:nth-of-type(10) > div > div > div:nth-of-type(2) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s10-ask.html",
+        "bbox": {
+          "x": 96,
+          "y": 54,
+          "width": 426.65625,
+          "height": 18
+        },
+        "time": 190.967,
+        "times": [
+          190.967
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.89:1; WCAG AA requires 4.5:1.",
+        "text": "09 / The ask",
+        "fg": "rgb(122,120,112)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 3.89,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(111,110,102)",
+        "large": false,
+        "selector": "div > div:nth-of-type(10) > div > div > div:nth-of-type(2) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s10-ask.html",
+        "bbox": {
+          "x": 1700.90625,
+          "y": 54,
+          "width": 123.09375,
+          "height": 18
+        },
+        "time": 190.967,
+        "times": [
+          190.967
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 4.18:1; WCAG AA requires 4.5:1.",
+        "text": "The pilot plan",
+        "fg": "rgb(168,98,9)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 4.18,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(160,93,9)",
+        "large": false,
+        "selector": "div > div:nth-of-type(10) > div > div > div:nth-of-type(4) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s10-ask.html",
+        "bbox": {
+          "x": 100,
+          "y": 144,
+          "width": 150.734375,
+          "height": 18
+        },
+        "time": 190.967,
+        "times": [
+          190.967
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.21:1; WCAG AA requires 3:1.",
+        "text": "One cycle.",
+        "fg": "rgb(167,163,155)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 2.21,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(141,138,131)",
+        "large": true,
+        "selector": "div > div:nth-of-type(10) > div > div > div:nth-of-type(4) > div:nth-of-type(2) > span",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s10-ask.html",
+        "bbox": {
+          "x": 458.421875,
+          "y": 184,
+          "width": 263.921875,
+          "height": 73
+        },
+        "time": 190.967,
+        "times": [
+          190.967
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.9:1; WCAG AA requires 4.5:1.",
+        "text": "Deploy",
+        "fg": "rgb(145,141,133)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 2.9,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(113,109,103)",
+        "large": false,
+        "selector": "div > div:nth-of-type(10) > div > div > div:nth-of-type(4) > div:nth-of-type(3) > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s10-ask.html",
+        "bbox": {
+          "x": 131,
+          "y": 479,
+          "width": 489,
+          "height": 16
+        },
+        "time": 190.967,
+        "times": [
+          190.967
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 4.18:1; WCAG AA requires 4.5:1.",
+        "text": "Next assessment cycle",
+        "fg": "rgb(168,98,9)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 4.18,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(160,93,9)",
+        "large": false,
+        "selector": "div > div:nth-of-type(10) > div > div > div:nth-of-type(4) > div:nth-of-type(3) > div:nth-of-type(6)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s10-ask.html",
+        "bbox": {
+          "x": 131,
+          "y": 741,
+          "width": 198.25,
+          "height": 15
+        },
+        "time": 190.967,
+        "times": [
+          190.967
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.9:1; WCAG AA requires 4.5:1.",
+        "text": "Compare",
+        "fg": "rgb(145,141,133)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 2.9,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(113,109,103)",
+        "large": false,
+        "selector": "div > div:nth-of-type(10) > div > div > div:nth-of-type(4) > div:nth-of-type(4) > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s10-ask.html",
+        "bbox": {
+          "x": 731,
+          "y": 479,
+          "width": 489,
+          "height": 16
+        },
+        "time": 190.967,
+        "times": [
+          190.967
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 4.18:1; WCAG AA requires 4.5:1.",
+        "text": "With volunteers",
+        "fg": "rgb(168,98,9)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 4.18,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(160,93,9)",
+        "large": false,
+        "selector": "div > div:nth-of-type(10) > div > div > div:nth-of-type(4) > div:nth-of-type(4) > div:nth-of-type(6)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s10-ask.html",
+        "bbox": {
+          "x": 731,
+          "y": 741,
+          "width": 143.546875,
+          "height": 15
+        },
+        "time": 190.967,
+        "times": [
+          190.967
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.9:1; WCAG AA requires 4.5:1.",
+        "text": "Refine",
+        "fg": "rgb(145,141,133)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 2.9,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(113,109,103)",
+        "large": false,
+        "selector": "div > div:nth-of-type(10) > div > div > div:nth-of-type(4) > div:nth-of-type(5) > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s10-ask.html",
+        "bbox": {
+          "x": 1331,
+          "y": 479,
+          "width": 489,
+          "height": 16
+        },
+        "time": 190.967,
+        "times": [
+          190.967
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 4.18:1; WCAG AA requires 4.5:1.",
+        "text": "With your feedback",
+        "fg": "rgb(168,98,9)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 4.18,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(160,93,9)",
+        "large": false,
+        "selector": "div > div:nth-of-type(10) > div > div > div:nth-of-type(4) > div:nth-of-type(5) > div:nth-of-type(6)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s10-ask.html",
+        "bbox": {
+          "x": 1331,
+          "y": 741,
+          "width": 170.03125,
+          "height": 15
+        },
+        "time": 190.967,
+        "times": [
+          190.967
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 4.18:1; WCAG AA requires 4.5:1.",
+        "text": "Modest pilot support",
+        "fg": "rgb(168,98,9)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 4.18,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(160,93,9)",
+        "large": false,
+        "selector": "#support",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s10-ask.html",
+        "bbox": {
+          "x": 1330,
+          "y": 792,
+          "width": 222.359375,
+          "height": 39
+        },
+        "time": 190.967,
+        "times": [
+          190.967
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.9:1; WCAG AA requires 4.5:1.",
+        "text": "Project SparkL × Team Syndicate",
+        "fg": "rgb(145,141,133)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 2.9,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(113,109,103)",
+        "large": false,
+        "selector": "div > div:nth-of-type(10) > div > div > div:nth-of-type(5) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s10-ask.html",
+        "bbox": {
+          "x": 96,
+          "y": 1010,
+          "width": 342.234375,
+          "height": 18
+        },
+        "time": 190.967,
+        "times": [
+          190.967
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.9:1; WCAG AA requires 4.5:1.",
+        "text": "Let the next visit be the test",
+        "fg": "rgb(145,141,133)",
+        "bg": "rgb(244,240,230)",
+        "ratio": 2.9,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(113,109,103)",
+        "large": false,
+        "selector": "div > div:nth-of-type(10) > div > div > div:nth-of-type(5) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s10-ask.html",
+        "bbox": {
+          "x": 1513.953125,
+          "y": 1010,
+          "width": 310.046875,
+          "height": 18
+        },
+        "time": 190.967,
+        "times": [
+          190.967
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      11.233,
+      56.167,
+      101.1,
+      146.033,
+      190.967
+    ],
+    "checked": 83,
+    "passed": 36
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 29,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 17 text elements stay under it for 0.5 s or more, the smallest \"Project SparkL · Team Syndicate\" at 14 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Project SparkL · Team Syndicate",
+        "selector": "div.title-kicker.mono",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s01-meet.html",
+        "bbox": {
+          "x": 791.69,
+          "y": 406.01,
+          "width": 336.62,
+          "height": 18
+        },
+        "time": 6.751,
+        "times": [
+          6.751,
+          6.751,
+          7.764,
+          7.764,
+          7.764,
+          7.764,
+          7.764,
+          7.764,
+          8.102,
+          8.439,
+          8.439,
+          12.49,
+          12.827,
+          16.203,
+          16.541,
+          20.929,
+          20.929
+        ],
+        "fontPx": 14,
+        "floorPx": 28,
+        "seconds": 1.013,
+        "elements": [
+          {
+            "selector": "div.title-kicker.mono",
+            "text": "Project SparkL · Team Syndicate",
+            "fontPx": 14,
+            "time": 6.751,
+            "seconds": 1.013
+          },
+          {
+            "selector": "#meet-grid > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "Field assessment prototype",
+            "fontPx": 14,
+            "time": 7.764,
+            "seconds": 17.216
+          },
+          {
+            "selector": "#meet-grid > div:nth-of-type(1) > div:nth-of-type(1) > strong:nth-of-type(1)",
+            "text": "SPARKL LENS",
+            "fontPx": 14,
+            "time": 7.764,
+            "seconds": 17.216
+          },
+          {
+            "selector": "#meet-grid > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "01 / The team",
+            "fontPx": 14,
+            "time": 7.764,
+            "seconds": 17.216
+          },
+          {
+            "selector": "#m-inner-0 > div:nth-of-type(1)",
+            "text": "01",
+            "fontPx": 14,
+            "time": 7.764,
+            "seconds": 5.064
+          },
+          {
+            "selector": "#meet-grid > div:nth-of-type(7) > span:nth-of-type(1)",
+            "text": "Project SparkL × Team Syndicate",
+            "fontPx": 14,
+            "time": 7.764,
+            "seconds": 17.216
+          },
+          {
+            "selector": "#meet-grid > div:nth-of-type(7) > span:nth-of-type(2)",
+            "text": "2026",
+            "fontPx": 14,
+            "time": 7.764,
+            "seconds": 17.216
+          },
+          {
+            "selector": "div.team-mark.mono > span:nth-of-type(1)",
+            "text": "Karnataka pilot · 3 centres",
+            "fontPx": 14,
+            "time": 8.439,
+            "seconds": 16.541
+          },
+          {
+            "selector": "div.team-mark.mono > span:nth-of-type(3)",
+            "text": "One laptop. One phone.",
+            "fontPx": 14,
+            "time": 8.439,
+            "seconds": 16.541
+          },
+          {
+            "selector": "#m-inner-1 > div:nth-of-type(1)",
+            "text": "02",
+            "fontPx": 14,
+            "time": 12.49,
+            "seconds": 4.051
+          },
+          {
+            "selector": "#m-inner-2 > div:nth-of-type(1)",
+            "text": "03",
+            "fontPx": 14,
+            "time": 16.203,
+            "seconds": 4.726
+          },
+          {
+            "selector": "#m-inner-3 > div:nth-of-type(1)",
+            "text": "04",
+            "fontPx": 14,
+            "time": 20.929,
+            "seconds": 4.051
+          },
+          {
+            "selector": "div.title-sub",
+            "text": "The team behind the field tool",
+            "fontPx": 22,
+            "time": 6.751,
+            "seconds": 1.013
+          },
+          {
+            "selector": "#role-0",
+            "text": "Team alignment& storytelling",
+            "fontPx": 22,
+            "time": 8.102,
+            "seconds": 4.726
+          },
+          {
+            "selector": "#role-1",
+            "text": "SparkL Lens app& assessment flow",
+            "fontPx": 22,
+            "time": 12.827,
+            "seconds": 3.714
+          },
+          {
+            "selector": "#role-2",
+            "text": "Impact &business modelling",
+            "fontPx": 22,
+            "time": 16.541,
+            "seconds": 4.388
+          },
+          {
+            "selector": "#role-3",
+            "text": "Field testing, hardware& rollout",
+            "fontPx": 22,
+            "time": 20.929,
+            "seconds": 4.051
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.04 s (9.11–12.15 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 9.114,
+        "seconds": 3.038,
+        "floorSeconds": 3,
+        "until": 12.152
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.71 s (16.88–20.59 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 16.878,
+        "seconds": 3.713,
+        "floorSeconds": 3,
+        "until": 20.591
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 28 text elements stay under it for 0.5 s or more, the smallest \"A field assessment app\" at 14 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "A field assessment app",
+        "selector": "#s02-problem > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s02-problem.html",
+        "bbox": {
+          "x": 214.16,
+          "y": 54,
+          "width": 259.57,
+          "height": 18
+        },
+        "time": 24.98,
+        "times": [
+          24.98,
+          24.98,
+          24.98,
+          24.98,
+          24.98,
+          24.98,
+          27.005,
+          30.381,
+          30.381,
+          30.381,
+          30.381,
+          30.718,
+          30.718,
+          32.406,
+          32.406,
+          33.081,
+          33.081,
+          37.469,
+          40.17,
+          40.508,
+          40.508,
+          40.508,
+          40.508,
+          40.845,
+          40.845,
+          45.571,
+          48.609,
+          48.609
+        ],
+        "fontPx": 14,
+        "floorPx": 28,
+        "seconds": 25.992,
+        "elements": [
+          {
+            "selector": "#s02-problem > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "A field assessment app",
+            "fontPx": 14,
+            "time": 24.98,
+            "seconds": 25.992
+          },
+          {
+            "selector": "#s02-problem > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > strong:nth-of-type(1)",
+            "text": "SPARKL LENS",
+            "fontPx": 14,
+            "time": 24.98,
+            "seconds": 25.992
+          },
+          {
+            "selector": "#s02-problem > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "02 / The field problem",
+            "fontPx": 14,
+            "time": 24.98,
+            "seconds": 25.992
+          },
+          {
+            "selector": "#p-a > div:nth-of-type(1)",
+            "text": "The field context",
+            "fontPx": 14,
+            "time": 24.98,
+            "seconds": 7.426
+          },
+          {
+            "selector": "#s02-problem > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(7) > span:nth-of-type(1)",
+            "text": "Project SparkL × Team Syndicate",
+            "fontPx": 14,
+            "time": 24.98,
+            "seconds": 25.992
+          },
+          {
+            "selector": "#s02-problem > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(7) > span:nth-of-type(2)",
+            "text": "Every visit, every child, every language",
+            "fontPx": 14,
+            "time": 24.98,
+            "seconds": 25.992
+          },
+          {
+            "selector": "div.a-note.mono",
+            "text": "Project SparkL — school visits",
+            "fontPx": 14,
+            "time": 27.005,
+            "seconds": 5.401
+          },
+          {
+            "selector": "div.lang-row.lang-0 > div:nth-of-type(1)",
+            "text": "01",
+            "fontPx": 14,
+            "time": 30.381,
+            "seconds": 2.025
+          },
+          {
+            "selector": "div.lang-row.lang-1 > div:nth-of-type(1)",
+            "text": "02",
+            "fontPx": 14,
+            "time": 30.381,
+            "seconds": 2.025
+          },
+          {
+            "selector": "div.lang-row.lang-2 > div:nth-of-type(1)",
+            "text": "03",
+            "fontPx": 14,
+            "time": 30.718,
+            "seconds": 1.688
+          },
+          {
+            "selector": "div.b-kicker.mono",
+            "text": "The arithmetic",
+            "fontPx": 14,
+            "time": 33.081,
+            "seconds": 6.752
+          },
+          {
+            "selector": "#p-c > div:nth-of-type(1)",
+            "text": "The kit in the room",
+            "fontPx": 14,
+            "time": 40.17,
+            "seconds": 5.064
+          },
+          {
+            "selector": "#p-d > div:nth-of-type(1)",
+            "text": "The cost of paper",
+            "fontPx": 14,
+            "time": 45.571,
+            "seconds": 5.401
+          },
+          {
+            "selector": "#chart > text:nth-of-type(1)",
+            "text": "PROGRESS?",
+            "fontPx": 14,
+            "time": 48.609,
+            "seconds": 2.363
+          },
+          {
+            "selector": "div.lang-row.lang-0 > div:nth-of-type(3) > div:nth-of-type(2)",
+            "text": "Reading & comprehension",
+            "fontPx": 16,
+            "time": 30.381,
+            "seconds": 2.025
+          },
+          {
+            "selector": "div.lang-row.lang-1 > div:nth-of-type(3) > div:nth-of-type(2)",
+            "text": "Akshara, words & sentences",
+            "fontPx": 16,
+            "time": 30.381,
+            "seconds": 2.025
+          },
+          {
+            "selector": "div.lang-row.lang-2 > div:nth-of-type(3) > div:nth-of-type(2)",
+            "text": "Number sense & working",
+            "fontPx": 16,
+            "time": 30.718,
+            "seconds": 1.688
+          },
+          {
+            "selector": "div.result-side",
+            "text": "The real constraintis the clock",
+            "fontPx": 17,
+            "time": 37.469,
+            "seconds": 2.364
+          },
+          {
+            "selector": "div.kit.kit-0 > div:nth-of-type(3)",
+            "text": "The shared field device",
+            "fontPx": 17,
+            "time": 40.508,
+            "seconds": 4.726
+          },
+          {
+            "selector": "div.kit.kit-1 > div:nth-of-type(3)",
+            "text": "The camera that travels",
+            "fontPx": 17,
+            "time": 40.508,
+            "seconds": 4.726
+          },
+          {
+            "selector": "div.kit.kit-2 > div:nth-of-type(3)",
+            "text": "The plan cannot depend on it",
+            "fontPx": 17,
+            "time": 40.845,
+            "seconds": 4.389
+          },
+          {
+            "selector": "#calc-line",
+            "text": "8 hours × 60 = 480 minutes / 100 children",
+            "fontPx": 18,
+            "time": 33.081,
+            "seconds": 6.752
+          },
+          {
+            "selector": "#chart > text:nth-of-type(2)",
+            "text": "No clear picture of what changed.",
+            "fontPx": 18,
+            "time": 48.609,
+            "seconds": 2.363
+          },
+          {
+            "selector": "div.kit.kit-0 > div:nth-of-type(2)",
+            "text": "1 laptop",
+            "fontPx": 20,
+            "time": 40.508,
+            "seconds": 4.726
+          },
+          {
+            "selector": "div.kit.kit-1 > div:nth-of-type(2)",
+            "text": "1 phone",
+            "fontPx": 20,
+            "time": 40.508,
+            "seconds": 4.726
+          },
+          {
+            "selector": "div.kit.kit-2 > div:nth-of-type(2)",
+            "text": "Unreliable internet",
+            "fontPx": 20,
+            "time": 40.845,
+            "seconds": 4.389
+          },
+          {
+            "selector": "div.stat.stat-8 > div:nth-of-type(2)",
+            "text": "hours in the school",
+            "fontPx": 24,
+            "time": 32.406,
+            "seconds": 7.427
+          },
+          {
+            "selector": "div.stat.stat-100 > div:nth-of-type(2)",
+            "text": "children to see",
+            "fontPx": 24,
+            "time": 32.406,
+            "seconds": 7.427
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"2 + 3 = 5 7 - 4 = 3\" (6 words) is on screen 1.27 s (±0.01 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "2 + 3 = 5 7 - 4 = 3",
+        "selector": "div.sheet.sheet-2 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s02-problem.html",
+        "bbox": {
+          "x": 1187.39,
+          "y": 295.55,
+          "width": 166.55999999999995,
+          "height": 120.36000000000001
+        },
+        "time": 47.238,
+        "words": 6,
+        "seconds": 1.265,
+        "floorSeconds": 1.725,
+        "measured": [
+          {
+            "time": 46.246,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 46.584,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 46.921,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 47.259,
+            "opacity": 0.56,
+            "heightPx": 120
+          },
+          {
+            "time": 47.596,
+            "opacity": 1,
+            "heightPx": 119
+          },
+          {
+            "time": 47.934,
+            "opacity": 1,
+            "heightPx": 119
+          },
+          {
+            "time": 48.271,
+            "opacity": 1,
+            "heightPx": 119
+          },
+          {
+            "time": 48.609,
+            "opacity": 0.31,
+            "heightPx": 119
+          },
+          {
+            "time": 48.947,
+            "opacity": 0.16,
+            "heightPx": 119
+          },
+          {
+            "time": 49.284,
+            "opacity": 0.16,
+            "heightPx": 119
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"ಅ ಆ ಇ ಈ ಉ ಊ\" (6 words) is on screen 0.57 s (±0.01 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "ಅ ಆ ಇ ಈ ಉ ಊ",
+        "selector": "div.sheet.sheet-3 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s02-problem.html",
+        "bbox": {
+          "x": 1205.5,
+          "y": 280.25,
+          "width": 301.6700000000001,
+          "height": 74.10000000000002
+        },
+        "time": 47.934,
+        "words": 6,
+        "seconds": 0.569,
+        "floorSeconds": 1.725,
+        "measured": [
+          {
+            "time": 46.921,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 47.259,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 47.596,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 47.934,
+            "opacity": 0.56,
+            "heightPx": 74
+          },
+          {
+            "time": 48.271,
+            "opacity": 1,
+            "heightPx": 72
+          },
+          {
+            "time": 48.609,
+            "opacity": 0.31,
+            "heightPx": 72
+          },
+          {
+            "time": 48.947,
+            "opacity": 0.16,
+            "heightPx": 72
+          },
+          {
+            "time": 49.284,
+            "opacity": 0.16,
+            "heightPx": 72
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 5 text elements stay under it for 0.5 s or more, the smallest \"Project SparkL × Team Syndicate\" at 14 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Project SparkL × Team Syndicate",
+        "selector": "div.top.mono > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s03-built.html",
+        "bbox": {
+          "x": 120,
+          "y": 62,
+          "width": 350.91,
+          "height": 18
+        },
+        "time": 50.972,
+        "times": [
+          50.972,
+          50.972,
+          50.972,
+          50.972,
+          50.972
+        ],
+        "fontPx": 14,
+        "floorPx": 28,
+        "seconds": 2.026,
+        "elements": [
+          {
+            "selector": "div.top.mono > span:nth-of-type(1)",
+            "text": "Project SparkL × Team Syndicate",
+            "fontPx": 14,
+            "time": 50.972,
+            "seconds": 2.026
+          },
+          {
+            "selector": "div.top.mono > span:nth-of-type(2)",
+            "text": "02.5 / The turn",
+            "fontPx": 14,
+            "time": 50.972,
+            "seconds": 2.026
+          },
+          {
+            "selector": "div.center > div:nth-of-type(1)",
+            "text": "That is why",
+            "fontPx": 14,
+            "time": 50.972,
+            "seconds": 2.026
+          },
+          {
+            "selector": "#s03-built > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "A field assessment app",
+            "fontPx": 14,
+            "time": 50.972,
+            "seconds": 2.026
+          },
+          {
+            "selector": "#s03-built > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "For one laptop. One phone. One afternoon.",
+            "fontPx": 14,
+            "time": 50.972,
+            "seconds": 2.026
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 16 text elements stay under it for 0.5 s or more, the smallest \"PROTOTYPE v0.3\" at 10 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "PROTOTYPE v0.3",
+        "selector": "div.proto.mono",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s04-solution.html",
+        "bbox": {
+          "x": 1712.44,
+          "y": 179,
+          "width": 106.31,
+          "height": 13
+        },
+        "time": 52.997,
+        "times": [
+          52.997,
+          52.997,
+          52.997,
+          52.997,
+          52.997,
+          52.997,
+          52.997,
+          53.335,
+          56.711,
+          61.436,
+          61.436,
+          64.474,
+          64.474,
+          64.812,
+          64.812,
+          66.162
+        ],
+        "fontPx": 10,
+        "floorPx": 28,
+        "seconds": 15.529,
+        "elements": [
+          {
+            "selector": "div.proto.mono",
+            "text": "PROTOTYPE v0.3",
+            "fontPx": 10,
+            "time": 52.997,
+            "seconds": 15.529
+          },
+          {
+            "selector": "div.url",
+            "text": "sparkl-lens.local / overview",
+            "fontPx": 11,
+            "time": 52.997,
+            "seconds": 15.529
+          },
+          {
+            "selector": "#status-off",
+            "text": "○ Offline — saved locally",
+            "fontPx": 12,
+            "time": 61.436,
+            "seconds": 3.039
+          },
+          {
+            "selector": "#status-on",
+            "text": "● Online — syncing to Supabase",
+            "fontPx": 12,
+            "time": 64.474,
+            "seconds": 4.052
+          },
+          {
+            "selector": "div.label.device",
+            "text": "Device",
+            "fontPx": 12,
+            "time": 64.812,
+            "seconds": 3.714
+          },
+          {
+            "selector": "div.label.cloud",
+            "text": "Supabase",
+            "fontPx": 12,
+            "time": 64.812,
+            "seconds": 3.714
+          },
+          {
+            "selector": "#synced-label",
+            "text": "● Synced",
+            "fontPx": 12,
+            "time": 66.162,
+            "seconds": 2.364
+          },
+          {
+            "selector": "#s04-solution > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "An assessment app for the visit",
+            "fontPx": 14,
+            "time": 52.997,
+            "seconds": 15.529
+          },
+          {
+            "selector": "#s04-solution > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > strong:nth-of-type(1)",
+            "text": "SPARKL LENS",
+            "fontPx": 14,
+            "time": 52.997,
+            "seconds": 15.529
+          },
+          {
+            "selector": "#s04-solution > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "03 / The field tool",
+            "fontPx": 14,
+            "time": 52.997,
+            "seconds": 15.529
+          },
+          {
+            "selector": "#s04-solution > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(9) > span:nth-of-type(1)",
+            "text": "Project SparkL × Team Syndicate",
+            "fontPx": 14,
+            "time": 52.997,
+            "seconds": 15.529
+          },
+          {
+            "selector": "#s04-solution > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(9) > span:nth-of-type(2)",
+            "text": "One app. Verbal and written evidence.",
+            "fontPx": 14,
+            "time": 52.997,
+            "seconds": 15.529
+          },
+          {
+            "selector": "#s4-a > div:nth-of-type(1)",
+            "text": "01 / The app",
+            "fontPx": 14,
+            "time": 53.335,
+            "seconds": 3.038
+          },
+          {
+            "selector": "#s4-b > div:nth-of-type(1)",
+            "text": "02 / The record",
+            "fontPx": 14,
+            "time": 56.711,
+            "seconds": 4.388
+          },
+          {
+            "selector": "#s4-c > div:nth-of-type(1)",
+            "text": "03 / Offline first",
+            "fontPx": 14,
+            "time": 61.436,
+            "seconds": 3.039
+          },
+          {
+            "selector": "#s4-d > div:nth-of-type(1)",
+            "text": "04 / The sync",
+            "fontPx": 14,
+            "time": 64.474,
+            "seconds": 4.052
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"An assessment app tailored to the school visit — not to a...\" (12 words) is on screen 2.93 s (±0.01 s), under its 3.07 s floor: hold it about 0.5 s + 0.3 s a word (4.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "An assessment app tailored to the school visit — not to a desk.",
+        "selector": "#s4-a > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s04-solution.html",
+        "bbox": {
+          "x": 100,
+          "y": 503.26,
+          "width": 657.13,
+          "height": 80.5
+        },
+        "time": 53.44,
+        "words": 12,
+        "seconds": 2.933,
+        "floorSeconds": 3.075,
+        "measured": [
+          {
+            "time": 52.66,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 52.997,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 53.335,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 53.672,
+            "opacity": 0.99,
+            "heightPx": 81
+          },
+          {
+            "time": 54.01,
+            "opacity": 1,
+            "heightPx": 81
+          },
+          {
+            "time": 54.348,
+            "opacity": 1,
+            "heightPx": 81
+          },
+          {
+            "time": 54.685,
+            "opacity": 1,
+            "heightPx": 81
+          },
+          {
+            "time": 55.023,
+            "opacity": 1,
+            "heightPx": 81
+          },
+          {
+            "time": 55.36,
+            "opacity": 1,
+            "heightPx": 81
+          },
+          {
+            "time": 55.698,
+            "opacity": 1,
+            "heightPx": 81
+          },
+          {
+            "time": 56.035,
+            "opacity": 1,
+            "heightPx": 81
+          },
+          {
+            "time": 56.373,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 56.711,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 57.048,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.04 s (57.72–60.76 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 57.723,
+        "seconds": 3.038,
+        "floorSeconds": 3,
+        "until": 60.761
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"No signal needed. Every record stays on the device until ...\" (13 words) is on screen 2.47 s (±0.01 s), under its 3.30 s floor: hold it about 0.5 s + 0.3 s a word (4.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "No signal needed. Every record stays on the device until it can move.",
+        "selector": "#s4-c > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s04-solution.html",
+        "bbox": {
+          "x": 100,
+          "y": 507.78,
+          "width": 594.06,
+          "height": 80.5
+        },
+        "time": 61.711,
+        "words": 13,
+        "seconds": 2.469,
+        "floorSeconds": 3.3,
+        "measured": [
+          {
+            "time": 60.761,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 61.099,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 61.436,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 61.774,
+            "opacity": 0.7,
+            "heightPx": 81
+          },
+          {
+            "time": 62.112,
+            "opacity": 1,
+            "heightPx": 81
+          },
+          {
+            "time": 62.449,
+            "opacity": 1,
+            "heightPx": 81
+          },
+          {
+            "time": 62.787,
+            "opacity": 1,
+            "heightPx": 81
+          },
+          {
+            "time": 63.124,
+            "opacity": 1,
+            "heightPx": 81
+          },
+          {
+            "time": 63.462,
+            "opacity": 1,
+            "heightPx": 81
+          },
+          {
+            "time": 63.799,
+            "opacity": 1,
+            "heightPx": 81
+          },
+          {
+            "time": 64.137,
+            "opacity": 1,
+            "heightPx": 81
+          },
+          {
+            "time": 64.474,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 64.812,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 65.15,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 29 text elements stay under it for 0.5 s or more, the smallest \"Not yet\" at 12 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Not yet",
+        "selector": "div.crit > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s05-written.html",
+        "bbox": {
+          "x": 117,
+          "y": 657.5,
+          "width": 62.91,
+          "height": 15
+        },
+        "time": 80.677,
+        "times": [
+          68.525,
+          68.525,
+          68.525,
+          68.525,
+          68.525,
+          68.525,
+          69.2,
+          69.2,
+          69.2,
+          69.2,
+          71.901,
+          71.901,
+          71.901,
+          71.901,
+          73.589,
+          75.614,
+          75.952,
+          80.002,
+          80.002,
+          80.677,
+          80.677,
+          81.015,
+          81.015,
+          81.015,
+          84.728,
+          87.766,
+          90.467,
+          90.804,
+          91.142
+        ],
+        "fontPx": 12,
+        "floorPx": 28,
+        "seconds": 3.714,
+        "elements": [
+          {
+            "selector": "div.crit > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "Not yet",
+            "fontPx": 12,
+            "time": 80.677,
+            "seconds": 3.714
+          },
+          {
+            "selector": "div.crit > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "Partly",
+            "fontPx": 12,
+            "time": 80.677,
+            "seconds": 3.714
+          },
+          {
+            "selector": "div.crit > div:nth-of-type(3) > div:nth-of-type(2)",
+            "text": "Secure",
+            "fontPx": 12,
+            "time": 81.015,
+            "seconds": 3.376
+          },
+          {
+            "selector": "#s05-written > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "Written evidence, paper first",
+            "fontPx": 14,
+            "time": 68.525,
+            "seconds": 24.98
+          },
+          {
+            "selector": "#s05-written > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > strong:nth-of-type(1)",
+            "text": "SPARKL LENS",
+            "fontPx": 14,
+            "time": 68.525,
+            "seconds": 24.98
+          },
+          {
+            "selector": "#s05-written > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "04 / Written assessment",
+            "fontPx": 14,
+            "time": 68.525,
+            "seconds": 24.98
+          },
+          {
+            "selector": "div.a-kicker.mono",
+            "text": "For written ability",
+            "fontPx": 14,
+            "time": 68.525,
+            "seconds": 3.376
+          },
+          {
+            "selector": "#s05-written > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(7) > span:nth-of-type(1)",
+            "text": "Project SparkL × Team Syndicate",
+            "fontPx": 14,
+            "time": 68.525,
+            "seconds": 24.98
+          },
+          {
+            "selector": "#s05-written > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(7) > span:nth-of-type(2)",
+            "text": "Paper first. Teacher-marked. Offline.",
+            "fontPx": 14,
+            "time": 68.525,
+            "seconds": 24.98
+          },
+          {
+            "selector": "#w-a > div:nth-of-type(4) > div:nth-of-type(1)",
+            "text": "01",
+            "fontPx": 14,
+            "time": 69.2,
+            "seconds": 2.701
+          },
+          {
+            "selector": "#w-a > div:nth-of-type(5) > div:nth-of-type(1)",
+            "text": "02",
+            "fontPx": 14,
+            "time": 69.2,
+            "seconds": 2.701
+          },
+          {
+            "selector": "#w-b > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "01",
+            "fontPx": 14,
+            "time": 71.901,
+            "seconds": 7.427
+          },
+          {
+            "selector": "#w-b > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "02",
+            "fontPx": 14,
+            "time": 71.901,
+            "seconds": 7.427
+          },
+          {
+            "selector": "#price > small:nth-of-type(1)",
+            "text": "Low-cost capture",
+            "fontPx": 14,
+            "time": 75.614,
+            "seconds": 3.714
+          },
+          {
+            "selector": "div.rubric-cap.mono",
+            "text": "Real app UI · educator rubric",
+            "fontPx": 14,
+            "time": 80.002,
+            "seconds": 4.389
+          },
+          {
+            "selector": "div.c-note.mono",
+            "text": "Teacher-marked · stored locally",
+            "fontPx": 14,
+            "time": 81.015,
+            "seconds": 3.376
+          },
+          {
+            "selector": "div.rubric-label.mono",
+            "text": "3 criteria · 0 to 2 · photo attached",
+            "fontPx": 14,
+            "time": 81.015,
+            "seconds": 3.376
+          },
+          {
+            "selector": "div.d-kicker.mono",
+            "text": "With SparkL Lens, Project SparkL gets",
+            "fontPx": 14,
+            "time": 84.728,
+            "seconds": 8.777
+          },
+          {
+            "selector": "div.d-note.mono",
+            "text": "One-on-one checks, the same rubric, every child.",
+            "fontPx": 14,
+            "time": 87.766,
+            "seconds": 5.739
+          },
+          {
+            "selector": "#lc0 > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "Reading & comprehension",
+            "fontPx": 14,
+            "time": 90.467,
+            "seconds": 3.038
+          },
+          {
+            "selector": "#lc1 > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "Akshara, words & sentences",
+            "fontPx": 14,
+            "time": 90.804,
+            "seconds": 2.701
+          },
+          {
+            "selector": "#lc2 > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "Number sense & working",
+            "fontPx": 14,
+            "time": 91.142,
+            "seconds": 2.363
+          },
+          {
+            "selector": "#w-a > div:nth-of-type(4) > div:nth-of-type(2)",
+            "text": "Photo + OCR",
+            "fontPx": 17,
+            "time": 69.2,
+            "seconds": 2.701
+          },
+          {
+            "selector": "#w-a > div:nth-of-type(5) > div:nth-of-type(2)",
+            "text": "Rs 200 writing pad",
+            "fontPx": 17,
+            "time": 69.2,
+            "seconds": 2.701
+          },
+          {
+            "selector": "#w-b > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "Photo + OCR",
+            "fontPx": 17,
+            "time": 71.901,
+            "seconds": 7.427
+          },
+          {
+            "selector": "#w-b > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "Rs 200 writing pad",
+            "fontPx": 17,
+            "time": 71.901,
+            "seconds": 7.427
+          },
+          {
+            "selector": "#w-b > div:nth-of-type(1) > div:nth-of-type(5)",
+            "text": "Photograph the whole page.The page itself is the evidence.",
+            "fontPx": 22,
+            "time": 73.589,
+            "seconds": 5.739
+          },
+          {
+            "selector": "#w-b > div:nth-of-type(2) > div:nth-of-type(5)",
+            "text": "Write on a low-cost pad.Every stroke arrives in the app.",
+            "fontPx": 22,
+            "time": 75.952,
+            "seconds": 3.376
+          },
+          {
+            "selector": "div.body",
+            "text": "Capture the answer. Mark three criteria. Keep the teacher in control.The page stays the evidence.",
+            "fontPx": 25,
+            "time": 80.002,
+            "seconds": 4.389
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Your existing laptop and smartphone. The field kit you al...\" (11 words) is on screen 2.81 s (±0.01 s), under its 2.85 s floor: hold it about 0.5 s + 0.3 s a word (3.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Your existing laptop and smartphone. The field kit you already carry.",
+        "selector": "#r-a > div:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s06-progress.html",
+        "bbox": {
+          "x": 124,
+          "y": 518.16,
+          "width": 734.83,
+          "height": 82
+        },
+        "time": 94.243,
+        "words": 11,
+        "seconds": 2.806,
+        "floorSeconds": 2.85,
+        "measured": [
+          {
+            "time": 93.505,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 93.842,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 94.18,
+            "opacity": 0.3,
+            "heightPx": 82
+          },
+          {
+            "time": 94.518,
+            "opacity": 0.99,
+            "heightPx": 82
+          },
+          {
+            "time": 94.855,
+            "opacity": 1,
+            "heightPx": 82
+          },
+          {
+            "time": 95.193,
+            "opacity": 1,
+            "heightPx": 82
+          },
+          {
+            "time": 95.53,
+            "opacity": 1,
+            "heightPx": 82
+          },
+          {
+            "time": 95.868,
+            "opacity": 1,
+            "heightPx": 82
+          },
+          {
+            "time": 96.205,
+            "opacity": 1,
+            "heightPx": 82
+          },
+          {
+            "time": 96.543,
+            "opacity": 1,
+            "heightPx": 82
+          },
+          {
+            "time": 96.88,
+            "opacity": 1,
+            "heightPx": 82
+          },
+          {
+            "time": 97.218,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 97.556,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 97.893,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"A baseline at the start. A check six months later. Both a...\" (20 words) is on screen 3.86 s (±0.01 s), under its 4.88 s floor: hold it about 0.5 s + 0.3 s a word (6.50 s here) before it leaves or changes; see references/motion.md.",
+        "text": "A baseline at the start. A check six months later. Both arrive as a report, not a stack of paper.",
+        "selector": "#r-b > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s06-progress.html",
+        "bbox": {
+          "x": 124,
+          "y": 470.11,
+          "width": 786.02,
+          "height": 76
+        },
+        "time": 97.788,
+        "words": 20,
+        "seconds": 3.861,
+        "floorSeconds": 4.875,
+        "measured": [
+          {
+            "time": 96.88,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 97.218,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 97.556,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 97.893,
+            "opacity": 0.74,
+            "heightPx": 76
+          },
+          {
+            "time": 98.231,
+            "opacity": 1,
+            "heightPx": 76
+          },
+          {
+            "time": 98.568,
+            "opacity": 1,
+            "heightPx": 76
+          },
+          {
+            "time": 98.906,
+            "opacity": 1,
+            "heightPx": 76
+          },
+          {
+            "time": 100.594,
+            "opacity": 1,
+            "heightPx": 76
+          },
+          {
+            "time": 100.931,
+            "opacity": 1,
+            "heightPx": 76
+          },
+          {
+            "time": 101.269,
+            "opacity": 1,
+            "heightPx": 76
+          },
+          {
+            "time": 101.606,
+            "opacity": 1,
+            "heightPx": 76
+          },
+          {
+            "time": 101.944,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 102.281,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 102.619,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 13 text elements stay under it for 0.5 s or more, the smallest \"Baseline · month 0\" at 12 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Baseline · month 0",
+        "selector": "#label-base",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s06-progress.html",
+        "bbox": {
+          "x": 284,
+          "y": 826,
+          "width": 158.8,
+          "height": 15
+        },
+        "time": 98.231,
+        "times": [
+          93.505,
+          93.505,
+          93.505,
+          93.505,
+          93.505,
+          93.842,
+          97.556,
+          97.893,
+          98.231,
+          98.568,
+          101.944,
+          102.957,
+          103.632
+        ],
+        "fontPx": 12,
+        "floorPx": 28,
+        "seconds": 9.452,
+        "elements": [
+          {
+            "selector": "#label-base",
+            "text": "Baseline · month 0",
+            "fontPx": 12,
+            "time": 98.231,
+            "seconds": 9.452
+          },
+          {
+            "selector": "#label-check",
+            "text": "6-month check",
+            "fontPx": 12,
+            "time": 98.568,
+            "seconds": 9.115
+          },
+          {
+            "selector": "#s06-progress > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "Progress you can see",
+            "fontPx": 14,
+            "time": 93.505,
+            "seconds": 14.178
+          },
+          {
+            "selector": "#s06-progress > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > strong:nth-of-type(1)",
+            "text": "SPARKL LENS",
+            "fontPx": 14,
+            "time": 93.505,
+            "seconds": 14.178
+          },
+          {
+            "selector": "#s06-progress > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "05 / Reports",
+            "fontPx": 14,
+            "time": 93.505,
+            "seconds": 14.178
+          },
+          {
+            "selector": "#s06-progress > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(9) > span:nth-of-type(1)",
+            "text": "Project SparkL × Team Syndicate",
+            "fontPx": 14,
+            "time": 93.505,
+            "seconds": 14.178
+          },
+          {
+            "selector": "#s06-progress > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(9) > span:nth-of-type(2)",
+            "text": "Baseline → six months → baseline",
+            "fontPx": 14,
+            "time": 93.505,
+            "seconds": 14.178
+          },
+          {
+            "selector": "#r-a > div:nth-of-type(1)",
+            "text": "The devices",
+            "fontPx": 14,
+            "time": 93.842,
+            "seconds": 3.376
+          },
+          {
+            "selector": "#r-b > div:nth-of-type(1)",
+            "text": "The report",
+            "fontPx": 14,
+            "time": 97.556,
+            "seconds": 4.388
+          },
+          {
+            "selector": "#phone-cap",
+            "text": "A real report, on the phone",
+            "fontPx": 14,
+            "time": 97.893,
+            "seconds": 9.79
+          },
+          {
+            "selector": "#r-c > div:nth-of-type(1)",
+            "text": "The progress",
+            "fontPx": 14,
+            "time": 101.944,
+            "seconds": 5.739
+          },
+          {
+            "selector": "#progress-label",
+            "text": "Progress",
+            "fontPx": 14,
+            "time": 103.632,
+            "seconds": 4.051
+          },
+          {
+            "selector": "#r-c > div:nth-of-type(4)",
+            "text": "The same evidence, read twice a year, turns a single visit into a line you can follow.",
+            "fontPx": 24,
+            "time": 102.957,
+            "seconds": 4.726
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.38 s (103.97–107.34 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 103.969,
+        "seconds": 3.376,
+        "floorSeconds": 3,
+        "until": 107.345
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 42 text elements stay under it for 0.5 s or more, the smallest \"JAN\" at 11 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "JAN",
+        "selector": "#year > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s07-cost.html",
+        "bbox": {
+          "x": 100,
+          "y": 758,
+          "width": 26.02,
+          "height": 14
+        },
+        "time": 108.695,
+        "times": [
+          107.682,
+          107.682,
+          107.682,
+          107.682,
+          107.682,
+          107.682,
+          108.358,
+          108.695,
+          108.695,
+          108.695,
+          108.695,
+          108.695,
+          109.033,
+          109.033,
+          109.033,
+          109.033,
+          109.37,
+          109.37,
+          109.37,
+          109.37,
+          109.708,
+          115.109,
+          115.784,
+          115.784,
+          115.784,
+          115.784,
+          115.784,
+          115.784,
+          116.797,
+          120.51,
+          120.51,
+          120.51,
+          120.51,
+          120.51,
+          120.847,
+          120.847,
+          124.223,
+          124.561,
+          124.898,
+          125.236,
+          125.911,
+          128.611
+        ],
+        "fontPx": 11,
+        "floorPx": 28,
+        "seconds": 6.414,
+        "elements": [
+          {
+            "selector": "#year > div:nth-of-type(3)",
+            "text": "JAN",
+            "fontPx": 11,
+            "time": 108.695,
+            "seconds": 6.414
+          },
+          {
+            "selector": "#year > div:nth-of-type(5)",
+            "text": "FEB",
+            "fontPx": 11,
+            "time": 108.695,
+            "seconds": 6.414
+          },
+          {
+            "selector": "#year > div:nth-of-type(7)",
+            "text": "MAR",
+            "fontPx": 11,
+            "time": 108.695,
+            "seconds": 6.414
+          },
+          {
+            "selector": "#year > div:nth-of-type(9)",
+            "text": "APR",
+            "fontPx": 11,
+            "time": 108.695,
+            "seconds": 6.414
+          },
+          {
+            "selector": "#year > div:nth-of-type(11)",
+            "text": "MAY",
+            "fontPx": 11,
+            "time": 108.695,
+            "seconds": 6.414
+          },
+          {
+            "selector": "#year > div:nth-of-type(13)",
+            "text": "JUN",
+            "fontPx": 11,
+            "time": 109.033,
+            "seconds": 6.076
+          },
+          {
+            "selector": "#year > div:nth-of-type(15)",
+            "text": "JUL",
+            "fontPx": 11,
+            "time": 109.033,
+            "seconds": 6.076
+          },
+          {
+            "selector": "#year > div:nth-of-type(17)",
+            "text": "AUG",
+            "fontPx": 11,
+            "time": 109.033,
+            "seconds": 6.076
+          },
+          {
+            "selector": "#year > div:nth-of-type(19)",
+            "text": "SEP",
+            "fontPx": 11,
+            "time": 109.033,
+            "seconds": 6.076
+          },
+          {
+            "selector": "#year > div:nth-of-type(21)",
+            "text": "OCT",
+            "fontPx": 11,
+            "time": 109.37,
+            "seconds": 5.739
+          },
+          {
+            "selector": "#year > div:nth-of-type(23)",
+            "text": "NOV",
+            "fontPx": 11,
+            "time": 109.37,
+            "seconds": 5.739
+          },
+          {
+            "selector": "#year > div:nth-of-type(25)",
+            "text": "DEC",
+            "fontPx": 11,
+            "time": 109.37,
+            "seconds": 5.739
+          },
+          {
+            "selector": "#burst-label-1",
+            "text": "BURST 01",
+            "fontPx": 12,
+            "time": 109.37,
+            "seconds": 5.739
+          },
+          {
+            "selector": "#burst-label-2",
+            "text": "BURST 02",
+            "fontPx": 12,
+            "time": 109.708,
+            "seconds": 5.401
+          },
+          {
+            "selector": "#card-free > div:nth-of-type(1)",
+            "text": "Free",
+            "fontPx": 13,
+            "time": 120.51,
+            "seconds": 12.49
+          },
+          {
+            "selector": "#card-pro > div:nth-of-type(1)",
+            "text": "Pro",
+            "fontPx": 13,
+            "time": 124.223,
+            "seconds": 8.777
+          },
+          {
+            "selector": "#s07-cost > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "Affordable by design",
+            "fontPx": 14,
+            "time": 107.682,
+            "seconds": 25.318
+          },
+          {
+            "selector": "#s07-cost > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > strong:nth-of-type(1)",
+            "text": "SPARKL LENS",
+            "fontPx": 14,
+            "time": 107.682,
+            "seconds": 25.318
+          },
+          {
+            "selector": "#s07-cost > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "06 / Sustainability",
+            "fontPx": 14,
+            "time": 107.682,
+            "seconds": 25.318
+          },
+          {
+            "selector": "#c-a > div:nth-of-type(1)",
+            "text": "The cost driver",
+            "fontPx": 14,
+            "time": 107.682,
+            "seconds": 7.427
+          },
+          {
+            "selector": "#s07-cost > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(6) > span:nth-of-type(1)",
+            "text": "Project SparkL × Team Syndicate",
+            "fontPx": 14,
+            "time": 107.682,
+            "seconds": 25.318
+          },
+          {
+            "selector": "#s07-cost > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(6) > span:nth-of-type(2)",
+            "text": "$0 to start · $25 / month to stay on",
+            "fontPx": 14,
+            "time": 107.682,
+            "seconds": 25.318
+          },
+          {
+            "selector": "div.year-cap.mono",
+            "text": "One school year",
+            "fontPx": 14,
+            "time": 108.358,
+            "seconds": 6.751
+          },
+          {
+            "selector": "#c-b > div:nth-of-type(1)",
+            "text": "The free tier",
+            "fontPx": 14,
+            "time": 115.109,
+            "seconds": 5.401
+          },
+          {
+            "selector": "div.c-kicker.mono",
+            "text": "Supabase — two ways to run it",
+            "fontPx": 14,
+            "time": 120.51,
+            "seconds": 12.49
+          },
+          {
+            "selector": "#pause-stamp",
+            "text": "Pauses after 7 days idle",
+            "fontPx": 19,
+            "time": 120.847,
+            "seconds": 12.153
+          },
+          {
+            "selector": "#b-right > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Free projects",
+            "fontPx": 26,
+            "time": 115.784,
+            "seconds": 4.726
+          },
+          {
+            "selector": "#b-right > div:nth-of-type(3) > b:nth-of-type(1)",
+            "text": "2",
+            "fontPx": 26,
+            "time": 115.784,
+            "seconds": 4.726
+          },
+          {
+            "selector": "#b-right > div:nth-of-type(4) > span:nth-of-type(1)",
+            "text": "Fits two assessment bursts",
+            "fontPx": 26,
+            "time": 115.784,
+            "seconds": 4.726
+          },
+          {
+            "selector": "#b-right > div:nth-of-type(4) > b:nth-of-type(1)",
+            "text": "Yes",
+            "fontPx": 26,
+            "time": 115.784,
+            "seconds": 4.726
+          },
+          {
+            "selector": "#b-right > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "Card required",
+            "fontPx": 26,
+            "time": 115.784,
+            "seconds": 4.726
+          },
+          {
+            "selector": "#b-right > div:nth-of-type(5) > b:nth-of-type(1)",
+            "text": "No",
+            "fontPx": 26,
+            "time": 115.784,
+            "seconds": 4.726
+          },
+          {
+            "selector": "#b-note",
+            "text": "For a two-visit pilot, the free tier is the whole infrastructure bill.",
+            "fontPx": 26,
+            "time": 116.797,
+            "seconds": 3.713
+          },
+          {
+            "selector": "#card-free > div:nth-of-type(2) > small:nth-of-type(1)",
+            "text": "/ month",
+            "fontPx": 26,
+            "time": 120.847,
+            "seconds": 12.153
+          },
+          {
+            "selector": "#card-pro > div:nth-of-type(2) > small:nth-of-type(1)",
+            "text": "/ month",
+            "fontPx": 26,
+            "time": 124.561,
+            "seconds": 8.439
+          },
+          {
+            "selector": "#pro-note",
+            "text": "For an always-on pilot, $25 a month removes the pause risk and keeps a daily backup.",
+            "fontPx": 26,
+            "time": 128.611,
+            "seconds": 4.389
+          },
+          {
+            "selector": "#card-free > div:nth-of-type(3) > div:nth-of-type(1)",
+            "text": "2 free projects",
+            "fontPx": 27,
+            "time": 120.51,
+            "seconds": 12.49
+          },
+          {
+            "selector": "#card-free > div:nth-of-type(3) > div:nth-of-type(2)",
+            "text": "No card needed",
+            "fontPx": 27,
+            "time": 120.51,
+            "seconds": 12.49
+          },
+          {
+            "selector": "#card-free > div:nth-of-type(3) > div:nth-of-type(3)",
+            "text": "Storage for the pilot",
+            "fontPx": 27,
+            "time": 120.51,
+            "seconds": 12.49
+          },
+          {
+            "selector": "#card-pro > div:nth-of-type(3) > div:nth-of-type(1)",
+            "text": "Never pauses",
+            "fontPx": 27,
+            "time": 124.898,
+            "seconds": 8.102
+          },
+          {
+            "selector": "#card-pro > div:nth-of-type(3) > div:nth-of-type(2)",
+            "text": "Daily backups",
+            "fontPx": 27,
+            "time": 125.236,
+            "seconds": 7.764
+          },
+          {
+            "selector": "#card-pro > div:nth-of-type(3) > div:nth-of-type(3)",
+            "text": "Generous storage",
+            "fontPx": 27,
+            "time": 125.911,
+            "seconds": 7.089
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.04 s (117.13–120.17 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 117.134,
+        "seconds": 3.038,
+        "floorSeconds": 3,
+        "until": 120.172
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"The free tier is the pilot. The Pro tier is the guarantee.\" (12 words) is on screen 2.89 s (±0.01 s), under its 3.07 s floor: hold it about 0.5 s + 0.3 s a word (4.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "The free tier is the pilot. The Pro tier is the guarantee.",
+        "selector": "#end-line",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s07-cost.html",
+        "bbox": {
+          "x": 100,
+          "y": 903.96,
+          "width": 893.61,
+          "height": 49
+        },
+        "time": 129.878,
+        "words": 12,
+        "seconds": 2.89,
+        "floorSeconds": 3.075,
+        "measured": [
+          {
+            "time": 128.949,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 129.286,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 129.624,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 129.962,
+            "opacity": 0.78,
+            "heightPx": 49
+          },
+          {
+            "time": 130.299,
+            "opacity": 1,
+            "heightPx": 49
+          },
+          {
+            "time": 130.637,
+            "opacity": 1,
+            "heightPx": 49
+          },
+          {
+            "time": 130.974,
+            "opacity": 1,
+            "heightPx": 49
+          },
+          {
+            "time": 131.649,
+            "opacity": 1,
+            "heightPx": 49
+          },
+          {
+            "time": 131.987,
+            "opacity": 1,
+            "heightPx": 49
+          },
+          {
+            "time": 132.325,
+            "opacity": 1,
+            "heightPx": 49
+          },
+          {
+            "time": 132.662,
+            "opacity": 1,
+            "heightPx": 49
+          },
+          {
+            "time": 133,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 133.337,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 133.675,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"A field-ready written assessment stack.\" (6 words) is on screen 0.74 s (±0.01 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "A field-ready written assessment stack.",
+        "selector": "div.t-main",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s08-kit.html",
+        "bbox": {
+          "x": 134,
+          "y": 875,
+          "width": 596.66,
+          "height": 42
+        },
+        "time": 139.013,
+        "words": 6,
+        "seconds": 0.738,
+        "floorSeconds": 1.725,
+        "measured": [
+          {
+            "time": 138.063,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 138.401,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 138.738,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 139.076,
+            "opacity": 0.78,
+            "heightPx": 42
+          },
+          {
+            "time": 139.413,
+            "opacity": 1,
+            "heightPx": 42
+          },
+          {
+            "time": 139.751,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 140.088,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 140.426,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 25 text elements stay under it for 0.5 s or more, the smallest \"No new tablet · No new category\" at 12 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "No new tablet · No new category",
+        "selector": "div.t-side",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s08-kit.html",
+        "bbox": {
+          "x": 1498.98,
+          "y": 888.5,
+          "width": 287.02,
+          "height": 15
+        },
+        "time": 139.076,
+        "times": [
+          133,
+          133,
+          133,
+          133,
+          133,
+          133,
+          134.012,
+          134.687,
+          134.687,
+          134.687,
+          136.713,
+          136.713,
+          136.713,
+          136.713,
+          138.401,
+          138.401,
+          139.076,
+          140.088,
+          141.101,
+          141.101,
+          141.101,
+          141.101,
+          142.114,
+          142.114,
+          142.451
+        ],
+        "fontPx": 12,
+        "floorPx": 28,
+        "seconds": 0.675,
+        "elements": [
+          {
+            "selector": "div.t-side",
+            "text": "No new tablet · No new category",
+            "fontPx": 12,
+            "time": 139.076,
+            "seconds": 0.675
+          },
+          {
+            "selector": "div.stag",
+            "text": "The result",
+            "fontPx": 12,
+            "time": 142.114,
+            "seconds": 2.701
+          },
+          {
+            "selector": "#s08-kit > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "The affordable stack",
+            "fontPx": 14,
+            "time": 133,
+            "seconds": 11.815
+          },
+          {
+            "selector": "#s08-kit > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > strong:nth-of-type(1)",
+            "text": "SPARKL LENS",
+            "fontPx": 14,
+            "time": 133,
+            "seconds": 11.815
+          },
+          {
+            "selector": "#s08-kit > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "07 / The kit",
+            "fontPx": 14,
+            "time": 133,
+            "seconds": 11.815
+          },
+          {
+            "selector": "#k-a > div:nth-of-type(1)",
+            "text": "The stack",
+            "fontPx": 14,
+            "time": 133,
+            "seconds": 6.751
+          },
+          {
+            "selector": "#s08-kit > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "Project SparkL × Team Syndicate",
+            "fontPx": 14,
+            "time": 133,
+            "seconds": 11.815
+          },
+          {
+            "selector": "#s08-kit > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "Rs 200 pad · existing devices · SparkL Lens",
+            "fontPx": 14,
+            "time": 133,
+            "seconds": 11.815
+          },
+          {
+            "selector": "#row-1 > div:nth-of-type(1)",
+            "text": "01",
+            "fontPx": 14,
+            "time": 134.687,
+            "seconds": 5.064
+          },
+          {
+            "selector": "#row-2 > div:nth-of-type(1)",
+            "text": "02",
+            "fontPx": 14,
+            "time": 136.713,
+            "seconds": 3.038
+          },
+          {
+            "selector": "#row-3 > div:nth-of-type(1)",
+            "text": "03",
+            "fontPx": 14,
+            "time": 136.713,
+            "seconds": 3.038
+          },
+          {
+            "selector": "#row-4 > div:nth-of-type(1)",
+            "text": "04",
+            "fontPx": 14,
+            "time": 138.401,
+            "seconds": 1.35
+          },
+          {
+            "selector": "#k-b > div:nth-of-type(1)",
+            "text": "The funding",
+            "fontPx": 14,
+            "time": 140.088,
+            "seconds": 4.727
+          },
+          {
+            "selector": "#source-1 > div:nth-of-type(1)",
+            "text": "01",
+            "fontPx": 14,
+            "time": 141.101,
+            "seconds": 3.714
+          },
+          {
+            "selector": "#source-2 > div:nth-of-type(1)",
+            "text": "02",
+            "fontPx": 14,
+            "time": 141.101,
+            "seconds": 3.714
+          },
+          {
+            "selector": "#row-1 > div:nth-of-type(3) > div:nth-of-type(2)",
+            "text": "Captures every stroke",
+            "fontPx": 15,
+            "time": 134.687,
+            "seconds": 5.064
+          },
+          {
+            "selector": "#row-2 > div:nth-of-type(3) > div:nth-of-type(2)",
+            "text": "Already in the field bag",
+            "fontPx": 15,
+            "time": 136.713,
+            "seconds": 3.038
+          },
+          {
+            "selector": "#row-3 > div:nth-of-type(3) > div:nth-of-type(2)",
+            "text": "The camera that travels",
+            "fontPx": 15,
+            "time": 136.713,
+            "seconds": 3.038
+          },
+          {
+            "selector": "#row-4 > div:nth-of-type(3) > div:nth-of-type(2)",
+            "text": "Verbal + written, offline",
+            "fontPx": 15,
+            "time": 138.401,
+            "seconds": 1.35
+          },
+          {
+            "selector": "#source-1 > div:nth-of-type(3)",
+            "text": "Education and community grants",
+            "fontPx": 16,
+            "time": 141.101,
+            "seconds": 3.714
+          },
+          {
+            "selector": "#source-2 > div:nth-of-type(3)",
+            "text": "Local partners underwrite the pilot",
+            "fontPx": 16,
+            "time": 141.101,
+            "seconds": 3.714
+          },
+          {
+            "selector": "div.snote",
+            "text": "A small written-assessment stack, funded by the people already invested in the school.",
+            "fontPx": 20,
+            "time": 142.114,
+            "seconds": 2.701
+          },
+          {
+            "selector": "#k-a > div:nth-of-type(5)",
+            "text": "Low-cost capture for written work. No new hardware category. No per-child device.",
+            "fontPx": 24,
+            "time": 134.012,
+            "seconds": 5.739
+          },
+          {
+            "selector": "#row-1 > div:nth-of-type(4)",
+            "text": "₹200",
+            "fontPx": 24,
+            "time": 134.687,
+            "seconds": 5.064
+          },
+          {
+            "selector": "#b-foot",
+            "text": "No new hardware line. No recurring media bill. Just the field kit, plus paper.",
+            "fontPx": 24,
+            "time": 142.451,
+            "seconds": 2.364
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"A small written-assessment stack, funded by the people al...\" (14 words) is on screen 2.70 s (±0.01 s), under its 3.53 s floor: hold it about 0.5 s + 0.3 s a word (4.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "A small written-assessment stack, funded by the people already invested in the school.",
+        "selector": "div.snote",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s08-kit.html",
+        "bbox": {
+          "x": 1074.04,
+          "y": 651,
+          "width": 684.27,
+          "height": 53
+        },
+        "time": 141.818,
+        "words": 14,
+        "seconds": 2.701,
+        "floorSeconds": 3.525,
+        "measured": [
+          {
+            "time": 141.101,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 141.439,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 141.776,
+            "opacity": 0.46,
+            "heightPx": 53
+          },
+          {
+            "time": 142.114,
+            "opacity": 0.8,
+            "heightPx": 53
+          },
+          {
+            "time": 142.451,
+            "opacity": 0.8,
+            "heightPx": 53
+          },
+          {
+            "time": 142.789,
+            "opacity": 0.8,
+            "heightPx": 53
+          },
+          {
+            "time": 143.127,
+            "opacity": 0.8,
+            "heightPx": 53
+          },
+          {
+            "time": 143.464,
+            "opacity": 0.8,
+            "heightPx": 53
+          },
+          {
+            "time": 143.802,
+            "opacity": 0.8,
+            "heightPx": 53
+          },
+          {
+            "time": 144.139,
+            "opacity": 0.8,
+            "heightPx": 53
+          },
+          {
+            "time": 144.477,
+            "opacity": 0.8,
+            "heightPx": 53
+          },
+          {
+            "time": 144.814,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 145.152,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 145.489,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 39 text elements stay under it for 0.5 s or more, the smallest \"Prototype, then a real choice\" at 14 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Prototype, then a real choice",
+        "selector": "#s09-choice > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s09-choice.html",
+        "bbox": {
+          "x": 214.16,
+          "y": 54,
+          "width": 336.57,
+          "height": 18
+        },
+        "time": 144.814,
+        "times": [
+          144.814,
+          144.814,
+          144.814,
+          144.814,
+          144.814,
+          144.814,
+          145.152,
+          145.152,
+          145.827,
+          146.165,
+          146.165,
+          147.852,
+          147.852,
+          148.19,
+          148.19,
+          150.89,
+          151.228,
+          151.228,
+          151.228,
+          151.566,
+          151.566,
+          151.566,
+          154.266,
+          154.604,
+          154.604,
+          154.604,
+          154.604,
+          156.967,
+          157.642,
+          160.005,
+          160.342,
+          160.68,
+          161.692,
+          162.705,
+          165.068,
+          166.418,
+          166.756,
+          167.093,
+          168.106
+        ],
+        "fontPx": 14,
+        "floorPx": 28,
+        "seconds": 25.993,
+        "elements": [
+          {
+            "selector": "#s09-choice > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "Prototype, then a real choice",
+            "fontPx": 14,
+            "time": 144.814,
+            "seconds": 25.993
+          },
+          {
+            "selector": "#s09-choice > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > strong:nth-of-type(1)",
+            "text": "SPARKL LENS",
+            "fontPx": 14,
+            "time": 144.814,
+            "seconds": 25.993
+          },
+          {
+            "selector": "#s09-choice > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "08 / The options",
+            "fontPx": 14,
+            "time": 144.814,
+            "seconds": 25.993
+          },
+          {
+            "selector": "#o-a > div:nth-of-type(1)",
+            "text": "The prototype",
+            "fontPx": 14,
+            "time": 144.814,
+            "seconds": 6.077
+          },
+          {
+            "selector": "#s09-choice > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(8) > span:nth-of-type(1)",
+            "text": "Project SparkL × Team Syndicate",
+            "fontPx": 14,
+            "time": 144.814,
+            "seconds": 25.993
+          },
+          {
+            "selector": "#s09-choice > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(8) > span:nth-of-type(2)",
+            "text": "Prototype v0.3 · two written modes, one rubric",
+            "fontPx": 14,
+            "time": 144.814,
+            "seconds": 25.993
+          },
+          {
+            "selector": "#ai-1 > div:nth-of-type(3)",
+            "text": "01",
+            "fontPx": 14,
+            "time": 145.152,
+            "seconds": 5.739
+          },
+          {
+            "selector": "div.a-cap.mono",
+            "text": "Prototype v0.3",
+            "fontPx": 14,
+            "time": 145.827,
+            "seconds": 5.064
+          },
+          {
+            "selector": "#ai-2 > div:nth-of-type(3)",
+            "text": "02",
+            "fontPx": 14,
+            "time": 146.165,
+            "seconds": 4.726
+          },
+          {
+            "selector": "#ai-3 > div:nth-of-type(3)",
+            "text": "03",
+            "fontPx": 14,
+            "time": 147.852,
+            "seconds": 3.039
+          },
+          {
+            "selector": "#ai-4 > div:nth-of-type(3)",
+            "text": "04",
+            "fontPx": 14,
+            "time": 148.19,
+            "seconds": 2.701
+          },
+          {
+            "selector": "#o-b > div:nth-of-type(1)",
+            "text": "The two written modes",
+            "fontPx": 14,
+            "time": 150.89,
+            "seconds": 3.039
+          },
+          {
+            "selector": "#opt-a > div:nth-of-type(1)",
+            "text": "01",
+            "fontPx": 14,
+            "time": 151.228,
+            "seconds": 2.701
+          },
+          {
+            "selector": "#opt-a > div:nth-of-type(4)",
+            "text": "Phone camera",
+            "fontPx": 14,
+            "time": 151.228,
+            "seconds": 2.701
+          },
+          {
+            "selector": "#opt-b > div:nth-of-type(1)",
+            "text": "02",
+            "fontPx": 14,
+            "time": 151.566,
+            "seconds": 2.363
+          },
+          {
+            "selector": "#opt-b > div:nth-of-type(4)",
+            "text": "Low-cost hardware",
+            "fontPx": 14,
+            "time": 151.566,
+            "seconds": 2.363
+          },
+          {
+            "selector": "#o-c > div:nth-of-type(1)",
+            "text": "Compared to new hardware",
+            "fontPx": 14,
+            "time": 154.266,
+            "seconds": 5.402
+          },
+          {
+            "selector": "#ccard-left > div:nth-of-type(1)",
+            "text": "The alternative",
+            "fontPx": 14,
+            "time": 154.604,
+            "seconds": 5.064
+          },
+          {
+            "selector": "#ccard-right > div:nth-of-type(1)",
+            "text": "Paper OCR",
+            "fontPx": 14,
+            "time": 154.604,
+            "seconds": 5.064
+          },
+          {
+            "selector": "#c-foot",
+            "text": "Also vs. manual grading — no re-keying the page",
+            "fontPx": 14,
+            "time": 157.642,
+            "seconds": 2.026
+          },
+          {
+            "selector": "#o-d > div:nth-of-type(1)",
+            "text": "The Rs 200 pad",
+            "fontPx": 14,
+            "time": 160.005,
+            "seconds": 4.726
+          },
+          {
+            "selector": "#o-e > div:nth-of-type(1)",
+            "text": "What SparkL gets",
+            "fontPx": 14,
+            "time": 165.068,
+            "seconds": 5.739
+          },
+          {
+            "selector": "#chip-1 > div:nth-of-type(1)",
+            "text": "A",
+            "fontPx": 14,
+            "time": 166.418,
+            "seconds": 4.389
+          },
+          {
+            "selector": "#chip-2 > div:nth-of-type(1)",
+            "text": "B",
+            "fontPx": 14,
+            "time": 166.756,
+            "seconds": 4.051
+          },
+          {
+            "selector": "#ai-1 > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "Read, speak, score",
+            "fontPx": 15,
+            "time": 145.152,
+            "seconds": 5.739
+          },
+          {
+            "selector": "#ai-2 > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "Saved locally, queued to Supabase",
+            "fontPx": 15,
+            "time": 146.165,
+            "seconds": 4.726
+          },
+          {
+            "selector": "#ai-3 > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "Photo the page",
+            "fontPx": 15,
+            "time": 147.852,
+            "seconds": 3.039
+          },
+          {
+            "selector": "#ai-4 > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "Strokes captured in the app",
+            "fontPx": 15,
+            "time": 148.19,
+            "seconds": 2.701
+          },
+          {
+            "selector": "#dr-1 > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "No stack of worksheets to re-photograph.",
+            "fontPx": 20,
+            "time": 160.342,
+            "seconds": 4.389
+          },
+          {
+            "selector": "#dr-2 > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "The strokes arrive flat, not as a crooked photo.",
+            "fontPx": 20,
+            "time": 161.692,
+            "seconds": 3.039
+          },
+          {
+            "selector": "#stamp-hardware",
+            "text": "Zero extra hardware",
+            "fontPx": 21,
+            "time": 156.967,
+            "seconds": 2.701
+          },
+          {
+            "selector": "div.or",
+            "text": "or",
+            "fontPx": 22,
+            "time": 167.093,
+            "seconds": 3.714
+          },
+          {
+            "selector": "#o-d > div:nth-of-type(4)",
+            "text": "The low-cost option for schools that want a clean capture, without a tablet fleet.",
+            "fontPx": 23,
+            "time": 160.68,
+            "seconds": 4.051
+          },
+          {
+            "selector": "#opt-a > div:nth-of-type(3)",
+            "text": "Photograph the answer. The page becomes the record. No extra device.",
+            "fontPx": 24,
+            "time": 151.228,
+            "seconds": 2.701
+          },
+          {
+            "selector": "#opt-b > div:nth-of-type(3)",
+            "text": "Write on a low-cost pad. Every stroke arrives in the app. No photo to frame.",
+            "fontPx": 24,
+            "time": 151.566,
+            "seconds": 2.363
+          },
+          {
+            "selector": "#ccard-left > div:nth-of-type(3)",
+            "text": "A per-child device, a charger, a case, and a replacement plan.",
+            "fontPx": 24,
+            "time": 154.604,
+            "seconds": 5.064
+          },
+          {
+            "selector": "#ccard-right > div:nth-of-type(3)",
+            "text": "No new device. No new charger. The page is the evidence.",
+            "fontPx": 24,
+            "time": 154.604,
+            "seconds": 5.064
+          },
+          {
+            "selector": "#e-note",
+            "text": "Both modes are in the prototype. The pilot decides which one fits.",
+            "fontPx": 24,
+            "time": 168.106,
+            "seconds": 2.701
+          },
+          {
+            "selector": "#d-foot",
+            "text": "Handwriting becomes clean strokes in the app — ready for the same three-criteria rubric.",
+            "fontPx": 25,
+            "time": 162.705,
+            "seconds": 2.026
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Write on a low-cost pad. Every stroke arrives in the app....\" (16 words) is on screen 2.64 s (±0.01 s), under its 3.97 s floor: hold it about 0.5 s + 0.3 s a word (5.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Write on a low-cost pad. Every stroke arrives in the app. No photo to frame.",
+        "selector": "#opt-b > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s09-choice.html",
+        "bbox": {
+          "x": 1049,
+          "y": 506.25,
+          "width": 550.8800000000001,
+          "height": 65
+        },
+        "time": 151.27,
+        "words": 16,
+        "seconds": 2.638,
+        "floorSeconds": 3.975,
+        "measured": [
+          {
+            "time": 150.553,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 150.89,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 151.228,
+            "opacity": 0.32,
+            "heightPx": 65
+          },
+          {
+            "time": 151.566,
+            "opacity": 0.99,
+            "heightPx": 65
+          },
+          {
+            "time": 151.903,
+            "opacity": 1,
+            "heightPx": 65
+          },
+          {
+            "time": 152.241,
+            "opacity": 1,
+            "heightPx": 65
+          },
+          {
+            "time": 152.578,
+            "opacity": 1,
+            "heightPx": 65
+          },
+          {
+            "time": 152.916,
+            "opacity": 1,
+            "heightPx": 65
+          },
+          {
+            "time": 153.253,
+            "opacity": 1,
+            "heightPx": 65
+          },
+          {
+            "time": 153.591,
+            "opacity": 1,
+            "heightPx": 65
+          },
+          {
+            "time": 153.929,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 154.266,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 154.604,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Handwriting becomes clean strokes in the app — ready for ...\" (14 words) is on screen 1.96 s (±0.01 s), under its 3.53 s floor: hold it about 0.5 s + 0.3 s a word (4.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Handwriting becomes clean strokes in the app — ready for the same three-criteria rubric.",
+        "selector": "#d-foot",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s09-choice.html",
+        "bbox": {
+          "x": 104,
+          "y": 706.7,
+          "width": 771.5,
+          "height": 67.5
+        },
+        "time": 162.642,
+        "words": 14,
+        "seconds": 1.962,
+        "floorSeconds": 3.525,
+        "measured": [
+          {
+            "time": 161.692,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 162.03,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 162.368,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 162.705,
+            "opacity": 0.69,
+            "heightPx": 68
+          },
+          {
+            "time": 163.043,
+            "opacity": 1,
+            "heightPx": 68
+          },
+          {
+            "time": 163.38,
+            "opacity": 1,
+            "heightPx": 68
+          },
+          {
+            "time": 163.718,
+            "opacity": 1,
+            "heightPx": 68
+          },
+          {
+            "time": 164.055,
+            "opacity": 1,
+            "heightPx": 68
+          },
+          {
+            "time": 164.393,
+            "opacity": 1,
+            "heightPx": 68
+          },
+          {
+            "time": 164.731,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 165.068,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 165.406,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 28 text elements stay under it for 0.5 s or more, the smallest \"JAN\" at 10 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "JAN",
+        "selector": "div.cal > div:nth-of-type(16)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s10-ask.html",
+        "bbox": {
+          "x": 1082,
+          "y": 646,
+          "width": 23.66,
+          "height": 13
+        },
+        "time": 173.17,
+        "times": [
+          170.807,
+          170.807,
+          170.807,
+          170.807,
+          170.807,
+          171.144,
+          171.482,
+          171.819,
+          172.157,
+          172.494,
+          173.17,
+          173.17,
+          173.17,
+          173.17,
+          173.17,
+          173.845,
+          177.895,
+          177.895,
+          177.895,
+          177.895,
+          182.621,
+          182.621,
+          182.621,
+          188.697,
+          188.697,
+          188.697,
+          189.71,
+          193.423
+        ],
+        "fontPx": 10,
+        "floorPx": 28,
+        "seconds": 4.388,
+        "elements": [
+          {
+            "selector": "div.cal > div:nth-of-type(16)",
+            "text": "JAN",
+            "fontPx": 10,
+            "time": 173.17,
+            "seconds": 4.388
+          },
+          {
+            "selector": "div.cal > div:nth-of-type(17)",
+            "text": "APR",
+            "fontPx": 10,
+            "time": 173.17,
+            "seconds": 4.388
+          },
+          {
+            "selector": "div.cal > div:nth-of-type(18)",
+            "text": "JUL",
+            "fontPx": 10,
+            "time": 173.17,
+            "seconds": 4.388
+          },
+          {
+            "selector": "div.cal > div:nth-of-type(19)",
+            "text": "OCT",
+            "fontPx": 10,
+            "time": 173.17,
+            "seconds": 4.388
+          },
+          {
+            "selector": "div.cal > div:nth-of-type(20)",
+            "text": "DEC",
+            "fontPx": 10,
+            "time": 173.17,
+            "seconds": 4.388
+          },
+          {
+            "selector": "div.b4",
+            "text": "Baseline → check → evidence",
+            "fontPx": 11,
+            "time": 173.845,
+            "seconds": 3.713
+          },
+          {
+            "selector": "#step-1 > div:nth-of-type(6)",
+            "text": "Next assessment cycle",
+            "fontPx": 12,
+            "time": 177.895,
+            "seconds": 17.554
+          },
+          {
+            "selector": "#step-2 > div:nth-of-type(6)",
+            "text": "With volunteers",
+            "fontPx": 12,
+            "time": 182.621,
+            "seconds": 12.828
+          },
+          {
+            "selector": "#step-3 > div:nth-of-type(6)",
+            "text": "With your feedback",
+            "fontPx": 12,
+            "time": 188.697,
+            "seconds": 6.752
+          },
+          {
+            "selector": "#support",
+            "text": "Modest pilot support",
+            "fontPx": 12,
+            "time": 189.71,
+            "seconds": 5.739
+          },
+          {
+            "selector": "div.cta-side",
+            "text": "One cycle · real evidence · no rollout",
+            "fontPx": 12,
+            "time": 193.423,
+            "seconds": 2.026
+          },
+          {
+            "selector": "div.b1",
+            "text": "Next assessment cycle",
+            "fontPx": 13,
+            "time": 171.482,
+            "seconds": 6.076
+          },
+          {
+            "selector": "#step-1 > div:nth-of-type(3)",
+            "text": "Deploy",
+            "fontPx": 13,
+            "time": 177.895,
+            "seconds": 17.554
+          },
+          {
+            "selector": "#step-2 > div:nth-of-type(3)",
+            "text": "Compare",
+            "fontPx": 13,
+            "time": 182.621,
+            "seconds": 12.828
+          },
+          {
+            "selector": "#step-3 > div:nth-of-type(3)",
+            "text": "Refine",
+            "fontPx": 13,
+            "time": 188.697,
+            "seconds": 6.752
+          },
+          {
+            "selector": "#s10-ask > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "A pilot with Project SparkL",
+            "fontPx": 14,
+            "time": 170.807,
+            "seconds": 24.642
+          },
+          {
+            "selector": "#s10-ask > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > strong:nth-of-type(1)",
+            "text": "SPARKL LENS",
+            "fontPx": 14,
+            "time": 170.807,
+            "seconds": 24.642
+          },
+          {
+            "selector": "#s10-ask > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "09 / The ask",
+            "fontPx": 14,
+            "time": 170.807,
+            "seconds": 24.642
+          },
+          {
+            "selector": "#s10-ask > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(5) > span:nth-of-type(1)",
+            "text": "Project SparkL × Team Syndicate",
+            "fontPx": 14,
+            "time": 170.807,
+            "seconds": 24.642
+          },
+          {
+            "selector": "#s10-ask > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(5) > span:nth-of-type(2)",
+            "text": "Let the next visit be the test",
+            "fontPx": 14,
+            "time": 170.807,
+            "seconds": 24.642
+          },
+          {
+            "selector": "#a-intro > div:nth-of-type(1)",
+            "text": "The ask",
+            "fontPx": 14,
+            "time": 171.144,
+            "seconds": 6.414
+          },
+          {
+            "selector": "div.ask-lockup.mono",
+            "text": "Project SparkL × SparkL Lens",
+            "fontPx": 14,
+            "time": 171.819,
+            "seconds": 5.739
+          },
+          {
+            "selector": "div.steps-kicker.mono",
+            "text": "The pilot plan",
+            "fontPx": 14,
+            "time": 177.895,
+            "seconds": 17.554
+          },
+          {
+            "selector": "div.b3",
+            "text": "A small, measured test — not a rollout.",
+            "fontPx": 16,
+            "time": 172.494,
+            "seconds": 5.064
+          },
+          {
+            "selector": "#step-1 > div:nth-of-type(5)",
+            "text": "No new hardware. SparkL Lens goes where the visit already goes.",
+            "fontPx": 21,
+            "time": 177.895,
+            "seconds": 17.554
+          },
+          {
+            "selector": "#step-2 > div:nth-of-type(5)",
+            "text": "Run both written modes with volunteers. Let the field decide which one fits.",
+            "fontPx": 21,
+            "time": 182.621,
+            "seconds": 12.828
+          },
+          {
+            "selector": "#step-3 > div:nth-of-type(5)",
+            "text": "Use the pilot to harden what is there, with your feedback and modest pilot support.",
+            "fontPx": 21,
+            "time": 188.697,
+            "seconds": 6.752
+          },
+          {
+            "selector": "#ask-note",
+            "text": "One cycle is enough to test the tool against the visit it was built for.",
+            "fontPx": 22,
+            "time": 172.157,
+            "seconds": 5.401
+          }
+        ]
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.38 s (173.84–177.22 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 173.845,
+        "seconds": 3.375,
+        "floorSeconds": 3,
+        "until": 177.22
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 3.71 s (178.57–182.28 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 178.571,
+        "seconds": 3.713,
+        "floorSeconds": 3,
+        "until": 182.284
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 5.40 s (182.96–188.36 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 182.959,
+        "seconds": 5.401,
+        "floorSeconds": 3,
+        "until": 188.36
+      }
+    ],
+    "enabled": true,
+    "step": 0.33799999999999386,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

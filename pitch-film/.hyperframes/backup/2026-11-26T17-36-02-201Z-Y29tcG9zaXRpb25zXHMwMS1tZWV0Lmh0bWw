@@ -1,0 +1,165 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Instrument Sans";
+      src: url("assets/fonts/instrument-sans.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Literata";
+      src: url("assets/fonts/literata.woff2") format("woff2");
+      font-weight: 200 900;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Noto Sans Kannada";
+      src: url("assets/fonts/noto-sans-kannada.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    #root { position: absolute; inset: 0; }
+    .stage {
+      position: absolute; inset: 0; overflow: hidden;
+      background: #f4f0e6; color: #17150f;
+      font-family: "Instrument Sans", sans-serif;
+    }
+    .grid {
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(to right, rgba(23,21,15,0.045) 0 1px, transparent 1px 120px);
+    }
+    .mono { font-size: 14px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+    .top { position: absolute; left: 96px; right: 96px; top: 54px; display: flex; justify-content: space-between; color: rgba(23,21,15,0.55); }
+    .top strong { color: #17150f; font-weight: 600; letter-spacing: 0.16em; }
+    .foot { position: absolute; left: 96px; right: 96px; bottom: 52px; display: flex; justify-content: space-between; color: rgba(23,21,15,0.45); }
+
+    .title-wrap { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+    .title-kicker { color: #a86209; margin-bottom: 20px; }
+    .title-main { font-size: 188px; font-weight: 600; letter-spacing: -0.055em; line-height: 0.95; display: flex; align-items: center; gap: 28px; }
+    .title-main .spark { width: 66px; height: 66px; }
+    .title-sub { margin-top: 26px; font-size: 22px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(23,21,15,0.55); }
+
+    .member { position: absolute; top: 248px; width: 432px; height: 670px; padding-right: 34px; border-left: 1px solid rgba(23,21,15,0.16); }
+    .m0 { left: 96px; }
+    .m1 { left: 528px; }
+    .m2 { left: 960px; }
+    .m3 { left: 1392px; }
+    .member .num { margin-top: 24px; color: rgba(23,21,15,0.42); }
+    .member .name { margin-top: 30px; font-size: 61px; font-weight: 600; letter-spacing: -0.05em; line-height: 1; }
+    .member .role { margin-top: 18px; font-size: 22px; line-height: 1.38; color: #555041; max-width: 330px; }
+    .member .big { position: absolute; left: 6px; bottom: 14px; font-size: 168px; font-weight: 700; letter-spacing: -0.06em; color: rgba(23,21,15,0.045); line-height: 1; }
+    .bar { position: absolute; top: -1px; left: 0; width: 100%; height: 3px; background: #a86209; transform-origin: left center; }
+    .m-inner { opacity: 0.42; }
+    #m-inner-0 { opacity: 1; }
+    .role { opacity: 0; }
+    .team-mark { position: absolute; left: 96px; bottom: 148px; display: flex; align-items: center; gap: 14px; color: rgba(23,21,15,0.5); }
+    .team-mark .line { width: 72px; height: 1px; background: rgba(23,21,15,0.3); }
+  </style>
+
+  <div id="root" data-composition-id="s01-meet" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div class="grid"></div>
+
+      <div id="meet-title" class="clip" data-start="0" data-duration="1.05" data-track-index="1">
+        <div class="title-wrap">
+          <div class="title-kicker mono">Project SparkL &middot; Team Syndicate</div>
+          <div class="title-main">
+            <svg class="spark" viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M20 0 C22 13 27 18 40 20 C27 22 22 27 20 40 C18 27 13 22 0 20 C13 18 18 13 20 0 Z" fill="#a86209"/>
+            </svg>
+            <span>Meet SparkL.</span>
+          </div>
+          <div class="title-sub">The team behind the field tool</div>
+        </div>
+      </div>
+
+      <div id="meet-grid" class="clip" data-start="1.05" data-duration="17.27" data-track-index="2">
+        <div class="top">
+          <div class="mono"><strong>SPARKL LENS</strong> &nbsp; Field assessment prototype</div>
+          <div class="mono">01 / The team</div>
+        </div>
+
+        <div class="member m0">
+          <div class="bar" id="bar-0"></div>
+          <div class="m-inner" id="m-inner-0">
+            <div class="num mono">01</div>
+            <div class="name">Rizmayan</div>
+            <div class="role" id="role-0">Team alignment<br/>&amp; storytelling</div>
+            <div class="big" data-layout-ignore>01</div>
+          </div>
+        </div>
+        <div class="member m1">
+          <div class="bar" id="bar-1"></div>
+          <div class="m-inner" id="m-inner-1">
+            <div class="num mono">02</div>
+            <div class="name">Asher</div>
+            <div class="role" id="role-1">SparkL Lens app<br/>&amp; assessment flow</div>
+            <div class="big" data-layout-ignore>02</div>
+          </div>
+        </div>
+        <div class="member m2">
+          <div class="bar" id="bar-2"></div>
+          <div class="m-inner" id="m-inner-2">
+            <div class="num mono">03</div>
+            <div class="name">Sushya</div>
+            <div class="role" id="role-2">Impact &amp;<br/>business modelling</div>
+            <div class="big" data-layout-ignore>03</div>
+          </div>
+        </div>
+        <div class="member m3">
+          <div class="bar" id="bar-3"></div>
+          <div class="m-inner" id="m-inner-3">
+            <div class="num mono">04</div>
+            <div class="name">Hajira</div>
+            <div class="role" id="role-3">Field testing, hardware<br/>&amp; rollout</div>
+            <div class="big" data-layout-ignore>04</div>
+          </div>
+        </div>
+
+        <div class="team-mark mono">
+          <span>Karnataka pilot &middot; 3 centres</span>
+          <span class="line"></span>
+          <span>One laptop. One phone.</span>
+        </div>
+
+        <div class="foot mono">
+          <span>Project SparkL &times; Team Syndicate</span>
+          <span>2026</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#meet-title .title-kicker", { y: 16 }, { y: 0, duration: 0.5, ease: "power3.out" }, 0);
+    tl.fromTo("#meet-title .title-main", { y: 18, filter: "blur(3px)" }, { y: 0, filter: "blur(0px)", duration: 0.4, ease: "power4.out" }, 0);
+    tl.fromTo("#meet-title .title-sub", { y: 14 }, { y: 0, duration: 0.5, ease: "power3.out" }, 0.08);
+    tl.to("#meet-title .title-wrap", { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power2.in" }, 0.84);
+
+    tl.set(".bar", { scaleX: 0 }, 1.05);
+    tl.set(".team-mark .line", { scaleX: 0 }, 1.05);
+    tl.fromTo("#meet-grid .top, #meet-grid .foot", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 1.08);
+    tl.fromTo(".member", { opacity: 0, y: 38, filter: "blur(7px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "power4.out", stagger: 0.11 }, 1.12);
+    tl.fromTo(".team-mark", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 1.8);
+
+    const activeAt = [1.08, 6.0, 9.64, 14.2];
+    activeAt.forEach(function (time, i) {
+      if (i > 0) {
+        tl.to("#m-inner-" + (i - 1), { opacity: 0.42, duration: 0.35, ease: "power2.out" }, time);
+      }
+      tl.to("#m-inner-" + i, { opacity: 1, duration: 0.35, ease: "power2.out" }, time);
+      tl.to("#bar-" + i, { scaleX: 1, duration: 0.45, ease: "power2.inOut" }, time);
+      tl.fromTo("#role-" + i, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, time + 0.16);
+    });
+
+    tl.to(".m-inner", { opacity: 1, duration: 0.55, ease: "power2.inOut" }, 16.25);
+    tl.fromTo(".team-mark .line", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.out" }, 16.4);
+
+    window.__timelines["s01-meet"] = tl;
+  </script>
+</template>

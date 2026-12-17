@@ -1,0 +1,310 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Instrument Sans";
+      src: url("assets/fonts/instrument-sans.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Literata";
+      src: url("assets/fonts/literata.woff2") format("woff2");
+      font-weight: 200 900;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Noto Sans Kannada";
+      src: url("assets/fonts/noto-sans-kannada.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    #root { position: absolute; inset: 0; }
+    .stage {
+      position: absolute; inset: 0; overflow: hidden;
+      background: #f4f0e6; color: #17150f;
+      font-family: "Instrument Sans", sans-serif;
+    }
+    .grid {
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(to right, rgba(23,21,15,0.045) 0 1px, transparent 1px 120px);
+    }
+    .mono { font-size: 14px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+    .top { position: absolute; left: 96px; right: 96px; top: 54px; display: flex; justify-content: space-between; color: rgba(23,21,15,0.55); }
+    .top strong { color: #17150f; font-weight: 600; letter-spacing: 0.16em; }
+    .foot { position: absolute; left: 96px; right: 96px; bottom: 52px; display: flex; justify-content: space-between; color: rgba(23,21,15,0.45); }
+    .kicker { position: absolute; left: 100px; top: 144px; color: #a86209; }
+
+    .a-title { position: absolute; left: 100px; top: 188px; font-size: 82px; font-weight: 600; letter-spacing: -0.055em; line-height: 1.02; }
+    .a-list { position: absolute; left: 100px; top: 370px; width: 900px; }
+    .a-item { display: flex; align-items: center; gap: 24px; height: 114px; border-top: 1px solid rgba(23,21,15,0.16); opacity: 0; }
+    .a-item .tick { width: 38px; height: 38px; border-radius: 50%; background: #a86209; display: flex; align-items: center; justify-content: center; flex: none; }
+    .a-item .tick svg { width: 18px; height: 18px; }
+    .a-item .txt { font-size: 34px; font-weight: 500; letter-spacing: -0.02em; }
+    .a-item .sub { font-size: 15px; color: rgba(23,21,15,0.5); margin-top: 3px; }
+    .a-item .idx { margin-left: auto; color: rgba(23,21,15,0.35); }
+
+    .a-big { position: absolute; left: 1120px; top: 242px; font-size: 330px; font-weight: 600; letter-spacing: -0.08em; line-height: 0.9; color: #17150f; opacity: 0; }
+    .a-big span { color: #a86209; }
+    .a-cap { position: absolute; left: 1128px; top: 578px; color: #a86209; opacity: 0; }
+    .a-sub2 { position: absolute; left: 1128px; top: 620px; font-size: 28px; color: rgba(23,21,15,0.55); opacity: 0; }
+    .meter { position: absolute; left: 1128px; top: 704px; display: flex; gap: 14px; }
+    .meter .seg { width: 136px; height: 10px; background: rgba(23,21,15,0.12); }
+    .meter .fill { width: 100%; height: 100%; background: #a86209; transform-origin: left; }
+
+    .b-title { position: absolute; left: 100px; top: 188px; font-size: 82px; font-weight: 600; letter-spacing: -0.055em; }
+    .opt { position: absolute; top: 340px; width: 820px; height: 500px; border: 1px solid rgba(23,21,15,0.22); background: rgba(255,253,248,0.55); padding: 40px 44px; opacity: 0; }
+    .opt-a { left: 96px; }
+    .opt-b { left: 1004px; }
+    .opt .num { color: rgba(23,21,15,0.4); }
+    .opt .oname { margin-top: 22px; font-size: 54px; font-weight: 600; letter-spacing: -0.04em; }
+    .opt .odesc { margin-top: 16px; width: 560px; font-size: 24px; line-height: 1.5; color: #555041; }
+    .opt .art { position: absolute; right: 44px; bottom: 42px; }
+    .opt .tagline { position: absolute; left: 44px; bottom: 40px; color: rgba(23,21,15,0.45); }
+    .both { position: absolute; left: 921px; top: 542px; width: 74px; height: 74px; border-radius: 50%; background: #a86209; color: #f7f2e7; display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 500; opacity: 0; }
+
+    .c-title { position: absolute; left: 100px; top: 188px; font-size: 72px; font-weight: 600; letter-spacing: -0.05em; line-height: 1.04; }
+    .c-title .dim { color: rgba(23,21,15,0.35); }
+    .ccard { position: absolute; top: 350px; width: 820px; height: 460px; padding: 38px 40px; opacity: 0; }
+    .ccard-left { left: 96px; border: 1px solid rgba(23,21,15,0.18); background: rgba(23,21,15,0.035); color: rgba(23,21,15,0.62); }
+    .ccard-right { left: 1004px; background: #a86209; color: #f7f2e7; }
+    .ccard .clabel { font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.7; }
+    .ccard .cbig { margin-top: 28px; font-size: 60px; font-weight: 600; letter-spacing: -0.045em; line-height: 1.05; }
+    .ccard .cbody { margin-top: 20px; width: 500px; font-size: 24px; line-height: 1.5; opacity: 0.8; }
+    .ccard .icon { position: absolute; right: 44px; bottom: 38px; }
+    .cross { position: absolute; right: 44px; top: 34px; font-size: 120px; line-height: 1; color: #a86209; opacity: 0; }
+    .stamp { position: absolute; left: 40px; bottom: 38px; width: 540px; padding: 16px 20px; border: 3px solid #f7f2e7; color: #f7f2e7; font-size: 21px; font-weight: 600; letter-spacing: 0.16em; text-align: center; text-transform: uppercase; opacity: 0; }
+    .c-foot { position: absolute; left: 100px; top: 862px; color: rgba(23,21,15,0.5); opacity: 0; }
+
+    .d-price { position: absolute; left: 88px; top: 240px; font-size: 300px; font-weight: 600; letter-spacing: -0.08em; line-height: 0.9; color: #a86209; }
+    .d-label { position: absolute; left: 104px; top: 540px; font-size: 30px; color: #555041; opacity: 0; }
+    .d-note { position: absolute; left: 104px; top: 600px; width: 620px; font-size: 23px; line-height: 1.5; color: rgba(23,21,15,0.5); opacity: 0; }
+    .d-list { position: absolute; left: 1030px; top: 300px; width: 800px; }
+    .d-row { display: flex; align-items: flex-start; gap: 24px; height: 178px; border-top: 1px solid rgba(23,21,15,0.18); opacity: 0; padding-top: 26px; }
+    .d-row .di { width: 54px; height: 54px; flex: none; }
+    .d-row .dh { font-size: 52px; font-weight: 600; letter-spacing: -0.04em; line-height: 1; }
+    .d-row .ds { margin-top: 10px; font-size: 20px; color: rgba(23,21,15,0.5); }
+    .d-foot { position: absolute; left: 104px; top: 700px; width: 820px; font-size: 25px; line-height: 1.5; color: rgba(23,21,15,0.5); opacity: 0; }
+
+    .e-title { position: absolute; left: 100px; top: 220px; font-size: 124px; font-weight: 600; letter-spacing: -0.06em; line-height: 1.02; }
+    .e-title span { color: #a86209; }
+    .e-sub { position: absolute; left: 104px; top: 510px; font-size: 34px; color: #555041; opacity: 0; }
+    .e-chips { position: absolute; left: 104px; top: 600px; display: flex; align-items: center; gap: 26px; }
+    .chip { height: 132px; padding: 0 38px; border: 1px solid rgba(23,21,15,0.24); display: flex; align-items: center; gap: 20px; opacity: 0; }
+    .chip .cnum { color: rgba(23,21,15,0.35); }
+    .chip .cname { font-size: 40px; font-weight: 600; letter-spacing: -0.03em; }
+    .or { font-size: 22px; color: rgba(23,21,15,0.4); letter-spacing: 0.1em; text-transform: uppercase; opacity: 0; }
+    .e-note { position: absolute; left: 104px; top: 790px; font-size: 24px; color: rgba(23,21,15,0.5); opacity: 0; }
+  </style>
+
+  <div id="root" data-composition-id="s09-choice" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div class="grid"></div>
+      <div class="top">
+        <div class="mono"><strong>SPARKL LENS</strong> &nbsp; Prototype, then a real choice</div>
+        <div class="mono">08 / The options</div>
+      </div>
+
+      <div id="o-a" class="clip" data-start="0" data-duration="6.1" data-track-index="1">
+        <div class="kicker mono">The prototype</div>
+        <div class="a-title">What is already built.</div>
+
+        <div class="a-list">
+          <div class="a-item" id="ai-1">
+            <div class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12 L10 18 L20 5" stroke="#f7f2e7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="txt">Verbal capture</div><div class="sub">Read, speak, score</div></div>
+            <div class="idx mono">01</div>
+          </div>
+          <div class="a-item" id="ai-2">
+            <div class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12 L10 18 L20 5" stroke="#f7f2e7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="txt">Offline sync</div><div class="sub">Saved locally, queued to Supabase</div></div>
+            <div class="idx mono">02</div>
+          </div>
+          <div class="a-item" id="ai-3">
+            <div class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12 L10 18 L20 5" stroke="#f7f2e7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="txt">Paper OCR</div><div class="sub">Photo the page</div></div>
+            <div class="idx mono">03</div>
+          </div>
+          <div class="a-item" id="ai-4">
+            <div class="tick"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12 L10 18 L20 5" stroke="#f7f2e7" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div><div class="txt">Rs 200 writing pad</div><div class="sub">Strokes captured in the app</div></div>
+            <div class="idx mono">04</div>
+          </div>
+        </div>
+
+        <div class="a-big" id="a-big">4<span>/4</span></div>
+        <div class="a-cap mono">Prototype v0.3</div>
+        <div class="a-sub2">modules working today</div>
+        <div class="meter">
+          <div class="seg"><div class="fill" id="seg-1"></div></div>
+          <div class="seg"><div class="fill" id="seg-2"></div></div>
+          <div class="seg"><div class="fill" id="seg-3"></div></div>
+          <div class="seg"><div class="fill" id="seg-4"></div></div>
+        </div>
+      </div>
+
+      <div id="o-b" class="clip" data-start="6.1" data-duration="3.3" data-track-index="2">
+        <div class="kicker mono">The two written modes</div>
+        <div class="b-title">Two ways to capture a page.</div>
+
+        <div class="opt opt-a" id="opt-a">
+          <div class="num mono">01</div>
+          <div class="oname">Paper OCR</div>
+          <div class="odesc">Photograph the page. No extra device.</div>
+          <div class="tagline mono">Phone camera</div>
+          <div class="art">
+            <svg width="210" height="190" viewBox="0 0 210 190" fill="none">
+              <rect x="26" y="14" width="132" height="162" rx="3" stroke="#17150f" stroke-width="2.5"/>
+              <path d="M44 46 H140 M44 68 H140 M44 90 H118 M44 112 H140 M44 134 H104" stroke="rgba(23,21,15,0.35)" stroke-width="2"/>
+              <rect x="142" y="112" width="52" height="38" rx="7" stroke="#a86209" stroke-width="2.5"/>
+              <circle cx="168" cy="131" r="9" stroke="#a86209" stroke-width="2.5"/>
+              <path d="M154 112 L160 102 H176 L182 112" stroke="#a86209" stroke-width="2.5"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="opt opt-b" id="opt-b">
+          <div class="num mono">02</div>
+          <div class="oname">Rs 200 pad</div>
+          <div class="odesc">Every stroke arrives in the app.</div>
+          <div class="tagline mono">Low-cost hardware</div>
+          <div class="art">
+            <svg width="220" height="190" viewBox="0 0 220 190" fill="none">
+              <rect x="18" y="18" width="142" height="154" rx="14" stroke="#a86209" stroke-width="2.5"/>
+              <path d="M44 128 C64 96 82 142 102 106 C112 88 124 94 136 78" stroke="#17150f" stroke-width="2.5"/>
+              <path d="M186 40 L196 50 L150 96 L136 100 L140 86 Z" stroke="#a86209" stroke-width="2.5"/>
+            </svg>
+          </div>
+        </div>
+        <div class="both" id="both">=</div>
+      </div>
+
+      <div id="o-c" class="clip" data-start="9.4" data-duration="5.7" data-track-index="3">
+        <div class="kicker mono">Compared to new hardware</div>
+        <div class="c-title"><span class="dim">Costly tablets.</span><br/>Paper OCR.</div>
+
+        <div class="ccard ccard-left" id="ccard-left">
+          <div class="clabel">The alternative</div>
+          <div class="cbig">New hardware<br/>for every child.</div>
+          <div class="cbody">A per-child device, a charger, a case, and a replacement plan.</div>
+          <div class="cross" id="cross">&times;</div>
+          <div class="icon">
+            <svg width="190" height="160" viewBox="0 0 190 160" fill="none">
+              <rect x="20" y="12" width="150" height="116" rx="12" stroke="rgba(23,21,15,0.45)" stroke-width="2.5"/>
+              <path d="M70 146 H120" stroke="rgba(23,21,15,0.45)" stroke-width="2.5"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="ccard ccard-right" id="ccard-right">
+          <div class="clabel">Paper OCR</div>
+          <div class="cbig">Use the phone<br/>already in the room.</div>
+          <div class="cbody">No new device. No new charger. The page is the evidence.</div>
+          <div class="stamp" id="stamp-hardware">Zero extra hardware</div>
+          <div class="icon">
+            <svg width="170" height="160" viewBox="0 0 170 160" fill="none">
+              <rect x="22" y="8" width="96" height="144" rx="14" stroke="#f7f2e7" stroke-width="2.5"/>
+              <circle cx="70" cy="132" r="5" stroke="#f7f2e7" stroke-width="2.5"/>
+              <rect x="102" y="92" width="52" height="40" rx="7" stroke="#f7f2e7" stroke-width="2.5"/>
+              <circle cx="128" cy="112" r="9" stroke="#f7f2e7" stroke-width="2.5"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="c-foot mono" id="c-foot">Also vs. manual grading &mdash; no re-keying the page</div>
+      </div>
+
+      <div id="o-d" class="clip" data-start="15.1" data-duration="5.0" data-track-index="4">
+        <div class="kicker mono">The Rs 200 pad</div>
+        <div class="d-price">&#8377;200</div>
+        <div class="d-label">writing pad</div>
+        <div class="d-note">The low-cost option for schools that want a clean capture, without a tablet fleet.</div>
+
+        <div class="d-list">
+          <div class="d-row" id="dr-1">
+            <div class="di">
+              <svg width="54" height="54" viewBox="0 0 54 54" fill="none"><rect x="9" y="6" width="36" height="42" rx="2" stroke="#a86209" stroke-width="2.5"/><path d="M17 18 H37 M17 28 H37 M17 38 H30" stroke="#a86209" stroke-width="2.5"/></svg>
+            </div>
+            <div><div class="dh">No waste.</div><div class="ds">No stack of worksheets to re-photograph.</div></div>
+          </div>
+          <div class="d-row" id="dr-2">
+            <div class="di">
+              <svg width="54" height="54" viewBox="0 0 54 54" fill="none"><rect x="7" y="16" width="40" height="28" rx="6" stroke="#a86209" stroke-width="2.5"/><circle cx="27" cy="30" r="9" stroke="#a86209" stroke-width="2.5"/><path d="M16 16 L21 9 H33 L38 16" stroke="#a86209" stroke-width="2.5"/></svg>
+            </div>
+            <div><div class="dh">No tricky angles.</div><div class="ds">The strokes arrive flat, not as a crooked photo.</div></div>
+          </div>
+        </div>
+
+        <div class="d-foot" id="d-foot">Handwriting arrives as clean strokes.</div>
+      </div>
+
+      <div id="o-e" class="clip" data-start="20.1" data-duration="6.02" data-track-index="5">
+        <div class="kicker mono">What SparkL gets</div>
+        <div class="e-title">A practical<br/><span>choice.</span></div>
+        <div class="e-sub">Based on what works best with the kids in the room.</div>
+        <div class="e-chips">
+          <div class="chip" id="chip-1"><div class="cnum mono">A</div><div class="cname">Paper OCR</div></div>
+          <div class="or">or</div>
+          <div class="chip" id="chip-2"><div class="cnum mono">B</div><div class="cname">&#8377;200 pad</div></div>
+        </div>
+        <div class="e-note" id="e-note">Both modes ship. The pilot decides.</div>
+      </div>
+
+      <div class="foot mono">
+        <span>Project SparkL &times; Team Syndicate</span>
+        <span>Prototype v0.3 &middot; two written modes, one rubric</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.set(".meter .fill", { scaleX: 0 }, 0);
+    tl.fromTo("#o-a .kicker", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, 0.12);
+    tl.fromTo("#o-a .a-title", { opacity: 0, y: 28, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power4.out" }, 0.18);
+    tl.fromTo("#ai-1", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0.5);
+    tl.fromTo("#ai-2", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 1.35);
+    tl.fromTo("#ai-3", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 3.0);
+    tl.fromTo("#ai-4", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 3.45);
+    tl.fromTo("#a-big", { opacity: 0, y: 26, filter: "blur(7px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.65, ease: "power4.out" }, 0.4);
+    tl.fromTo("#o-a .a-cap, #o-a .a-sub2", { opacity: 0 }, { opacity: 1, duration: 0.4, stagger: 0.08 }, 1.0);
+    tl.fromTo("#seg-1", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.out" }, 0.55);
+    tl.fromTo("#seg-2", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.out" }, 1.4);
+    tl.fromTo("#seg-3", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.out" }, 3.05);
+    tl.fromTo("#seg-4", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.out" }, 3.5);
+
+    tl.fromTo("#o-b .kicker", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35 }, 6.2);
+    tl.fromTo("#o-b .b-title", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power4.out" }, 6.25);
+    tl.fromTo("#opt-a", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 6.45);
+    tl.fromTo("#opt-b", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 6.65);
+    tl.fromTo("#both", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.5)" }, 7.4);
+
+    tl.fromTo("#o-c .kicker", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35 }, 9.5);
+    tl.fromTo("#o-c .c-title", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power4.out" }, 9.55);
+    tl.fromTo("#ccard-left", { opacity: 0, x: -28 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 9.65);
+    tl.fromTo("#ccard-right", { opacity: 0, x: 28 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 9.8);
+    tl.fromTo("#cross", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, 11.2);
+    tl.fromTo("#stamp-hardware", { opacity: 0, rotation: -3, scale: 0.92 }, { opacity: 1, rotation: -3, scale: 1, duration: 0.4, ease: "back.out(1.4)" }, 12.3);
+    tl.fromTo("#c-foot", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4 }, 13.0);
+
+    tl.fromTo("#o-d .kicker", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35 }, 15.2);
+    tl.fromTo("#o-d .d-price", { opacity: 0, y: 30, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.65, ease: "power4.out" }, 15.25);
+    tl.fromTo("#o-d .d-label, #o-d .d-note", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, stagger: 0.1 }, 15.7);
+    tl.fromTo("#dr-1", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 15.55);
+    tl.fromTo("#dr-2", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 16.9);
+    tl.fromTo("#d-foot", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45 }, 18.0);
+
+    tl.fromTo("#o-e .kicker", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35 }, 20.2);
+    tl.fromTo("#o-e .e-title", { opacity: 0, y: 32, filter: "blur(7px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.65, ease: "power4.out" }, 20.3);
+    tl.fromTo("#o-e .e-sub", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5 }, 20.9);
+    tl.fromTo("#chip-1", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 21.8);
+    tl.fromTo("#chip-2", { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 22.1);
+    tl.fromTo("#o-e .or", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 22.3);
+    tl.fromTo("#e-note", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45 }, 23.2);
+
+    window.__timelines["s09-choice"] = tl;
+  </script>
+</template>

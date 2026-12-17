@@ -1,0 +1,74 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Instrument Sans";
+      src: url("assets/fonts/instrument-sans.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    #root { position: absolute; inset: 0; }
+    .stage {
+      position: absolute; inset: 0; overflow: hidden;
+      background: #a86209; color: #f7f2e7;
+      font-family: "Instrument Sans", sans-serif;
+    }
+    .grid {
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(to right, rgba(247,242,231,0.07) 0 1px, transparent 1px 120px);
+    }
+    .mono { font-size: 14px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; }
+    .top { position: absolute; left: 120px; right: 120px; top: 62px; display: flex; justify-content: space-between; color: rgba(247,242,231,0.7); }
+    .center { position: absolute; left: 140px; top: 282px; }
+    .kicker { color: rgba(247,242,231,0.7); margin-bottom: 30px; }
+    .line1 { font-size: 74px; font-weight: 500; letter-spacing: -0.04em; line-height: 1; color: rgba(247,242,231,0.72); }
+    .line2 { margin-top: 8px; display: flex; align-items: center; gap: 26px; font-size: 168px; font-weight: 600; letter-spacing: -0.06em; line-height: 1; }
+    .line2 .spark { width: 84px; height: 84px; flex: none; }
+    .rule { margin-top: 46px; width: 640px; height: 2px; background: rgba(247,242,231,0.55); transform-origin: left; }
+    .foot { position: absolute; left: 120px; right: 120px; bottom: 62px; display: flex; justify-content: space-between; color: rgba(247,242,231,0.55); }
+    .ghost { position: absolute; right: 20px; bottom: -80px; opacity: 0.07; }
+  </style>
+
+  <div id="root" data-composition-id="s03-built" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div class="grid"></div>
+      <div class="top mono">
+        <span>Project SparkL &times; Team Syndicate</span>
+        <span>02.5 / The turn</span>
+      </div>
+
+      <div class="built-in">
+        <div class="center">
+          <div class="kicker mono">That is why</div>
+          <div class="line1">we built</div>
+          <div class="line2">
+            <svg class="spark" viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M20 0 C22 13 27 18 40 20 C27 22 22 27 20 40 C18 27 13 22 0 20 C13 18 18 13 20 0 Z" fill="#f7f2e7"/>
+            </svg>
+            <span>SparkL Lens.</span>
+          </div>
+          <div class="rule" id="built-rule"></div>
+        </div>
+      </div>
+
+      <div class="ghost">
+        <svg width="640" height="640" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M20 0 C22 13 27 18 40 20 C27 22 22 27 20 40 C18 27 13 22 0 20 C13 18 18 13 20 0 Z" fill="none" stroke="#f7f2e7" stroke-width="0.35"/>
+        </svg>
+      </div>
+
+      <div class="foot mono">
+        <span>A field assessment app</span>
+        <span>For one laptop. One phone. One afternoon.</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".built-in", { opacity: 0, y: 36, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power4.out" }, 0.04);
+    tl.fromTo("#built-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.55, ease: "power3.out" }, 0.3);
+    tl.fromTo(".ghost", { opacity: 0 }, { opacity: 0.08, duration: 0.8, ease: "power2.out" }, 0.1);
+    window.__timelines["s03-built"] = tl;
+  </script>
+</template>

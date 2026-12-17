@@ -1,0 +1,254 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Instrument Sans";
+      src: url("assets/fonts/instrument-sans.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Literata";
+      src: url("assets/fonts/literata.woff2") format("woff2");
+      font-weight: 200 900;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Noto Sans Kannada";
+      src: url("assets/fonts/noto-sans-kannada.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    #root { position: absolute; inset: 0; }
+    .stage {
+      position: absolute; inset: 0; overflow: hidden;
+      background: #f4f0e6; color: #17150f;
+      font-family: "Instrument Sans", sans-serif;
+    }
+    .grid {
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(to right, rgba(23,21,15,0.045) 0 1px, transparent 1px 120px);
+    }
+    .mono { font-size: 14px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+    .top { position: absolute; left: 96px; right: 96px; top: 54px; display: flex; justify-content: space-between; color: rgba(23,21,15,0.55); }
+    .top strong { color: #17150f; font-weight: 600; letter-spacing: 0.16em; }
+    .foot { position: absolute; left: 96px; right: 96px; bottom: 52px; display: flex; justify-content: space-between; color: rgba(23,21,15,0.45); }
+
+    .a-kicker { position: absolute; left: 100px; top: 144px; color: #a86209; }
+    .a-title { position: absolute; left: 100px; top: 186px; font-size: 96px; font-weight: 600; letter-spacing: -0.055em; line-height: 1; }
+    .a-sub { position: absolute; left: 104px; top: 314px; font-size: 28px; color: #555041; }
+
+    .panel { position: absolute; top: 424px; width: 820px; height: 492px; border: 1px solid rgba(23,21,15,0.2); background: rgba(255,253,248,0.55); padding: 26px 30px; overflow: hidden; }
+    .panel-a { left: 96px; }
+    .panel-b { left: 1004px; }
+    .panel .num { color: rgba(23,21,15,0.42); }
+    .panel .plabel { margin-top: 10px; font-size: 17px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; }
+    .panel .pnote { position: absolute; left: 414px; top: 130px; font-size: 22px; line-height: 1.4; color: #555041; width: 340px; opacity: 0; }
+    .a-panel { opacity: 0; }
+
+    .paper { position: absolute; left: 42px; top: 118px; width: 330px; height: 330px; background: #fffdf8; border: 1px solid rgba(23,21,15,0.18); box-shadow: 0 12px 30px rgba(23,21,15,0.07); padding: 30px 26px; opacity: 0; }
+    .paper .hand { font-family: "Noto Sans Kannada", sans-serif; font-size: 32px; letter-spacing: 0.12em; line-height: 2.2; color: #4d483b; }
+    .paper .margin { position: absolute; left: 18px; top: 0; bottom: 0; width: 1px; background: rgba(168,98,9,0.35); }
+    .paper .line { position: absolute; left: 26px; right: 26px; height: 1px; background: rgba(23,21,15,0.12); }
+    .scan { position: absolute; left: 42px; top: 118px; width: 330px; height: 2px; background: #a86209; box-shadow: 0 0 18px rgba(168,98,9,0.6); opacity: 0; }
+
+    .pad { position: absolute; left: 42px; top: 118px; width: 330px; height: 330px; border: 2px solid #17150f; border-radius: 18px; background: #faf7ee; opacity: 0; }
+    .pad .stylus { position: absolute; right: 34px; top: 26px; width: 10px; height: 150px; background: #17150f; border-radius: 5px; transform: rotate(18deg); }
+    .pad .stroke { position: absolute; left: 38px; top: 120px; width: 210px; height: 62px; border-top: 2px solid #a86209; border-radius: 50%; }
+    .price { position: absolute; left: 414px; top: 154px; font-size: 104px; font-weight: 600; letter-spacing: -0.06em; color: #a86209; white-space: nowrap; opacity: 0; }
+    .price small { display: block; font-size: 14px; letter-spacing: 0.2em; color: rgba(23,21,15,0.55); margin-top: 10px; font-weight: 600; }
+    .panel-b .pnote { left: 414px; top: auto; bottom: 36px; width: 350px; }
+    .or-pill { position: absolute; left: 928px; top: 650px; width: 64px; height: 64px; border-radius: 50%; background: #f4f0e6; border: 1px solid rgba(23,21,15,0.24); display: flex; align-items: center; justify-content: center; font-size: 18px; color: rgba(23,21,15,0.55); opacity: 0; }
+
+    .c-title { position: absolute; left: 100px; top: 138px; font-size: 62px; font-weight: 600; letter-spacing: -0.045em; opacity: 0; }
+    .c-copy { position: absolute; left: 100px; top: 300px; width: 700px; }
+    .c-copy .big { font-size: 54px; font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; opacity: 0; }
+    .c-copy .body { margin-top: 26px; font-size: 25px; line-height: 1.55; color: #555041; opacity: 0; }
+    .crit { position: absolute; left: 100px; top: 598px; display: flex; gap: 12px; }
+    .crit-item { width: 150px; height: 88px; border: 1px solid rgba(23,21,15,0.24); display: flex; flex-direction: column; justify-content: center; padding-left: 16px; opacity: 0; }
+    .crit-item .n { font-size: 34px; font-weight: 600; line-height: 1; }
+    .crit-item .t { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; margin-top: 8px; color: rgba(23,21,15,0.55); }
+    .c-note { position: absolute; left: 100px; top: 730px; color: rgba(23,21,15,0.5); opacity: 0; }
+
+    .rubric-wrap { position: absolute; left: 1080px; top: 226px; width: 720px; height: 680px; border: 1px solid rgba(23,21,15,0.24); border-radius: 14px; overflow: hidden; background: #fffdf8; box-shadow: 0 24px 60px rgba(23,21,15,0.12); opacity: 0; }
+    .rubric-wrap img { position: absolute; width: 2304px; height: auto; left: -1504px; top: -400px; }
+    .rubric-cap { position: absolute; left: 1080px; top: 186px; color: #a86209; opacity: 0; }
+    .rubric-label { position: absolute; left: 1080px; top: 928px; color: rgba(23,21,15,0.5); opacity: 0; }
+
+    .arrow { position: absolute; left: 820px; top: 470px; width: 230px; height: 120px; opacity: 0; }
+
+    .d-kicker { position: absolute; left: 100px; top: 148px; color: #a86209; opacity: 0; }
+    .d-title { position: absolute; left: 100px; top: 206px; font-size: 174px; font-weight: 600; letter-spacing: -0.06em; line-height: 1.02; }
+    .d-title .ochre { color: #a86209; opacity: 0; }
+    .d-title .ink { color: #17150f; opacity: 0; }
+    .d-rule { position: absolute; left: 106px; top: 610px; width: 740px; height: 1px; background: rgba(23,21,15,0.24); transform-origin: left; }
+    .d-note { position: absolute; left: 106px; top: 642px; color: rgba(23,21,15,0.5); max-width: 660px; line-height: 1.6; opacity: 0; }
+
+    .lang-card { position: absolute; left: 1120px; width: 640px; height: 150px; border: 1px solid rgba(23,21,15,0.2); background: rgba(255,253,248,0.6); opacity: 0; display: flex; align-items: center; gap: 26px; padding: 0 28px; }
+    .lang-card .glyph { width: 90px; font-size: 54px; line-height: 1; }
+    .lang-card .lc-name { font-size: 30px; font-weight: 600; letter-spacing: -0.02em; }
+    .lang-card .lc-meta { font-size: 14px; letter-spacing: 0.06em; color: rgba(23,21,15,0.5); margin-top: 6px; }
+    .lang-card .check { margin-left: auto; width: 44px; height: 44px; border-radius: 50%; border: 2px solid #a86209; display: flex; align-items: center; justify-content: center; }
+    .lang-card .check svg { width: 22px; height: 22px; }
+    .lc0 { top: 226px; }
+    .lc1 { top: 400px; }
+    .lc2 { top: 574px; }
+  </style>
+
+  <div id="root" data-composition-id="s05-written" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div class="grid"></div>
+      <div class="top">
+        <div class="mono"><strong>SPARKL LENS</strong> &nbsp; Written evidence, paper first</div>
+        <div class="mono">04 / Written assessment</div>
+      </div>
+
+      <div class="w-head" id="w-head">
+        <div class="a-kicker mono">For written ability</div>
+        <div class="a-title">Written work, two ways.</div>
+        <div class="a-sub">Capture the page &mdash; or capture the strokes.</div>
+      </div>
+
+      <div id="w-a" class="clip" data-start="0" data-duration="3.48" data-track-index="1">
+        <div class="panel panel-a a-panel">
+          <div class="num mono">01</div>
+          <div class="plabel">Photo + OCR</div>
+        </div>
+        <div class="panel panel-b a-panel">
+          <div class="num mono">02</div>
+          <div class="plabel">Rs 200 writing pad</div>
+        </div>
+      </div>
+
+      <div id="w-b" class="clip" data-start="3.48" data-duration="7.5" data-track-index="2">
+        <div class="panel panel-a">
+          <div class="num mono">01</div>
+          <div class="plabel">Photo + OCR</div>
+          <div class="paper" id="paper">
+            <div class="margin"></div>
+            <div class="hand">ಅ ಆ ಇ ಈ ಉ ಊ<br/>ಕ ಕಾ ಕಿ ಕೀ</div>
+            <div class="line" style="top: 120px;"></div>
+            <div class="line" style="top: 190px;"></div>
+            <div class="line" style="top: 260px;"></div>
+          </div>
+          <div class="scan" id="scan-line"></div>
+          <div class="pnote">Photograph the whole page.<br/>The page itself is the evidence.</div>
+        </div>
+
+        <div class="panel panel-b">
+          <div class="num mono">02</div>
+          <div class="plabel">Rs 200 writing pad</div>
+          <div class="pad" id="pad">
+            <div class="stylus"></div>
+            <div class="stroke"></div>
+          </div>
+          <div class="price" id="price">&#8377;200<small>Low-cost capture</small></div>
+          <div class="pnote">Write on a low-cost pad.<br/>Every stroke arrives in the app.</div>
+        </div>
+
+        <div class="or-pill" id="or-pill" data-layout-ignore>or</div>
+      </div>
+
+      <div id="w-c" class="clip" data-start="10.98" data-duration="4.92" data-track-index="3">
+        <div class="c-title">Handwriting becomes a record.</div>
+        <div class="c-copy">
+          <div class="big">The page is<br/>the evidence.</div>
+          <div class="body">Capture the answer. Mark three criteria. Keep the teacher in control.<br/>The page stays the evidence.</div>
+        </div>
+        <div class="crit">
+          <div class="crit-item"><div class="n">0</div><div class="t">Not yet</div></div>
+          <div class="crit-item"><div class="n">1</div><div class="t">Partly</div></div>
+          <div class="crit-item"><div class="n">2</div><div class="t">Secure</div></div>
+        </div>
+        <div class="c-note mono">Teacher-marked &middot; stored locally</div>
+
+        <svg class="arrow" id="arrow" viewBox="0 0 230 120" fill="none">
+          <path id="arrow-path" d="M4 60 C70 60 120 62 196 58" stroke="#a86209" stroke-width="2"/>
+          <path d="M182 46 L198 58 L180 68" stroke="#a86209" stroke-width="2"/>
+        </svg>
+
+        <div class="rubric-cap mono">Real app UI &middot; educator rubric</div>
+        <div class="rubric-wrap">
+          <img src="assets/screens/written-session.png" alt="SparkL Lens written check rubric" />
+        </div>
+        <div class="rubric-label mono">3 criteria &middot; 0 to 2 &middot; photo attached</div>
+      </div>
+
+      <div id="w-d" class="clip" data-start="15.9" data-duration="9.32" data-track-index="4">
+        <div class="d-kicker mono">With SparkL Lens, Project SparkL gets</div>
+        <div class="d-title"><span class="ochre">Faster.</span><br/><span class="ink">Consistent.</span></div>
+        <div class="d-rule" id="d-rule"></div>
+        <div class="d-note mono">One-on-one checks, the same rubric, every child.</div>
+
+        <div class="lang-card lc0" id="lc0">
+          <div class="glyph">Aa</div>
+          <div><div class="lc-name">English</div><div class="lc-meta">Reading &amp; comprehension</div></div>
+          <div class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12 L10 18 L20 5" stroke="#a86209" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="lang-card lc1" id="lc1">
+          <div class="glyph" style="font-family: 'Noto Sans Kannada', sans-serif; font-size: 48px;">ಅ</div>
+          <div><div class="lc-name">Kannada</div><div class="lc-meta">Akshara, words &amp; sentences</div></div>
+          <div class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12 L10 18 L20 5" stroke="#a86209" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div class="lang-card lc2" id="lc2">
+          <div class="glyph" style="font-size: 44px; letter-spacing: -0.05em;">123</div>
+          <div><div class="lc-name">Maths</div><div class="lc-meta">Number sense &amp; working</div></div>
+          <div class="check"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12 L10 18 L20 5" stroke="#a86209" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+      </div>
+
+      <div class="foot mono">
+        <span>Project SparkL &times; Team Syndicate</span>
+        <span>Paper first. Teacher-marked. Offline.</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#w-head .a-kicker", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, 0.12);
+    tl.fromTo("#w-head .a-title", { opacity: 0, y: 34, filter: "blur(7px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power4.out" }, 0.18);
+    tl.fromTo("#w-head .a-sub", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5 }, 0.5);
+    tl.to("#w-head", { opacity: 0, filter: "blur(5px)", duration: 0.16, ease: "power2.in" }, 10.8);
+    tl.fromTo("#w-a .panel", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out", stagger: 0.12 }, 0.7);
+
+    tl.fromTo("#paper", { opacity: 0, y: 22, rotation: -2 }, { opacity: 1, y: 0, rotation: 0, duration: 0.5, ease: "power3.out" }, 3.62);
+    tl.fromTo("#scan-line", { opacity: 0 }, { opacity: 1, duration: 0.15 }, 4.0);
+    tl.fromTo("#scan-line", { y: 0 }, { y: 330, duration: 1.15, ease: "power1.inOut" }, 4.0);
+    tl.to("#scan-line", { opacity: 0, duration: 0.2 }, 5.15);
+    tl.fromTo("#w-b .panel-a .pnote", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4 }, 5.1);
+
+    tl.fromTo("#pad", { opacity: 0, y: 22, rotation: 2 }, { opacity: 1, y: 0, rotation: 0, duration: 0.5, ease: "power3.out" }, 6.88);
+    tl.fromTo("#price", { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 7.25);
+    tl.fromTo("#w-b .panel-b .pnote", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4 }, 7.55);
+    tl.fromTo("#or-pill", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "power3.out" }, 3.7);
+    tl.fromTo("#pad .stroke", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power2.inOut" }, 7.35);
+
+    tl.fromTo("#w-c .c-title", { opacity: 0, y: 22, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power4.out" }, 11.12);
+    tl.fromTo("#w-c .c-copy .big", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 11.25);
+    tl.fromTo("#w-c .c-copy .body", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45 }, 11.55);
+    tl.fromTo(".crit-item", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.08 }, 12.2);
+    tl.fromTo("#w-c .c-note", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 12.6);
+    tl.fromTo(".rubric-cap", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.4 }, 11.5);
+    tl.fromTo(".rubric-wrap", { opacity: 0, y: 28, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power3.out" }, 11.6);
+    tl.fromTo("#arrow", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 12.0);
+    tl.fromTo("#arrow-path", { strokeDasharray: 300, strokeDashoffset: 300 }, { strokeDashoffset: 0, duration: 0.6, ease: "power2.inOut" }, 12.0);
+    tl.fromTo(".rubric-label", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 12.45);
+
+    tl.set("#d-rule", { scaleX: 0 }, 15.9);
+    tl.fromTo("#w-d .d-kicker", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45 }, 16.05);
+    tl.fromTo("#w-d .d-title .ochre", { opacity: 0, y: 34, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power4.out" }, 16.12);
+    tl.fromTo("#w-d .d-title .ink", { opacity: 0, y: 34, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power4.out" }, 18.75);
+    tl.fromTo("#d-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power2.out" }, 18.9);
+    tl.fromTo("#w-d .d-note", { opacity: 0 }, { opacity: 1, duration: 0.45 }, 19.2);
+
+    tl.fromTo("#lc0", { opacity: 0, x: 26 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 22.1);
+    tl.fromTo("#lc1", { opacity: 0, x: 26 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 22.45);
+    tl.fromTo("#lc2", { opacity: 0, x: 26 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 22.8);
+
+    window.__timelines["s05-written"] = tl;
+  </script>
+</template>

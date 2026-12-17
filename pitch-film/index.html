@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-resolution="landscape">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Instrument Sans";
+        src: url("assets/fonts/instrument-sans.woff2") format("woff2");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: block;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #f4f0e6; }
+      body { font-family: "Instrument Sans", sans-serif; }
+      #intro-video, #outro-video {
+        position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+        object-fit: cover; background: #17150f;
+      }
+      .scene-host { position: absolute; inset: 0; }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="202.2"
+      data-width="1920"
+      data-height="1080"
+    >
+      <video
+        id="intro-video"
+        class="clip"
+        src="assets/video/intro.mp4"
+        data-start="0"
+        data-duration="6.42"
+        data-track-index="0"
+        muted
+        playsinline
+      ></video>
+
+      <audio
+        id="pitch-audio"
+        src="assets/audio/pitch.wav"
+        data-start="0"
+        data-duration="202.2"
+        data-track-index="20"
+        data-volume="1"
+      ></audio>
+
+      <div id="s01-meet" class="scene-host" data-composition-id="s01-meet" data-composition-src="compositions/s01-meet.html" data-start="6.42" data-duration="18.32" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s02-problem" class="scene-host" data-composition-id="s02-problem" data-composition-src="compositions/s02-problem.html" data-start="24.74" data-duration="26.00" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s03-built" class="scene-host" data-composition-id="s03-built" data-composition-src="compositions/s03-built.html" data-start="50.74" data-duration="2.00" data-track-index="3" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s04-solution" class="scene-host" data-composition-id="s04-solution" data-composition-src="compositions/s04-solution.html" data-start="52.74" data-duration="15.46" data-track-index="4" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s05-written" class="scene-host" data-composition-id="s05-written" data-composition-src="compositions/s05-written.html" data-start="68.20" data-duration="25.22" data-track-index="5" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s06-progress" class="scene-host" data-composition-id="s06-progress" data-composition-src="compositions/s06-progress.html" data-start="93.42" data-duration="13.94" data-track-index="6" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s07-cost" class="scene-host" data-composition-id="s07-cost" data-composition-src="compositions/s07-cost.html" data-start="107.36" data-duration="25.40" data-track-index="7" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s08-kit" class="scene-host" data-composition-id="s08-kit" data-composition-src="compositions/s08-kit.html" data-start="132.76" data-duration="11.74" data-track-index="8" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s09-choice" class="scene-host" data-composition-id="s09-choice" data-composition-src="compositions/s09-choice.html" data-start="144.50" data-duration="26.12" data-track-index="9" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="s10-ask" class="scene-host" data-composition-id="s10-ask" data-composition-src="compositions/s10-ask.html" data-start="170.62" data-duration="24.80" data-track-index="10" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+
+      <video
+        id="outro-video"
+        class="clip"
+        src="assets/video/outro.mp4"
+        data-start="195.42"
+        data-duration="6.78"
+        data-track-index="11"
+        muted
+        playsinline
+      ></video>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

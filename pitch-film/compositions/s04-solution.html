@@ -1,0 +1,162 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Instrument Sans";
+      src: url("assets/fonts/instrument-sans.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    #root { position: absolute; inset: 0; }
+    .stage {
+      position: absolute; inset: 0; overflow: hidden;
+      background: #f4f0e6; color: #17150f;
+      font-family: "Instrument Sans", sans-serif;
+    }
+    .grid {
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(to right, rgba(23,21,15,0.045) 0 1px, transparent 1px 120px);
+    }
+    .mono { font-size: 14px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+    .top { position: absolute; left: 96px; right: 96px; top: 54px; display: flex; justify-content: space-between; color: rgba(23,21,15,0.55); }
+    .top strong { color: #17150f; font-weight: 600; letter-spacing: 0.16em; }
+    .foot { position: absolute; left: 96px; right: 96px; bottom: 52px; display: flex; justify-content: space-between; color: rgba(23,21,15,0.45); }
+
+    .window {
+      position: absolute; left: 940px; top: 164px; width: 880px; height: 628px;
+      background: #fffdf8; border: 1px solid rgba(23,21,15,0.22); border-radius: 14px;
+      overflow: hidden; box-shadow: 0 26px 60px rgba(23,21,15,0.12); opacity: 0;
+    }
+    .chrome { height: 42px; background: #f7f3ea; border-bottom: 1px solid rgba(23,21,15,0.12); display: flex; align-items: center; gap: 7px; padding: 0 16px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(23,21,15,0.25); }
+    .url { margin-left: 12px; flex: 1; height: 22px; border-radius: 4px; background: rgba(23,21,15,0.055); color: rgba(23,21,15,0.45); font-size: 11px; letter-spacing: 0.06em; display: flex; align-items: center; padding: 0 10px; }
+    .proto { font-size: 10px; letter-spacing: 0.16em; color: #a86209; }
+    .shot { height: 586px; overflow: hidden; background: #f4f0e6; }
+    .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block; }
+
+    .status {
+      position: absolute; right: 18px; bottom: 18px; width: 330px; height: 38px;
+      background: rgba(255,253,248,0.96); border: 1px solid rgba(23,21,15,0.2); border-radius: 19px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      opacity: 0; box-shadow: 0 6px 18px rgba(23,21,15,0.12);
+    }
+    .status span { position: absolute; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; }
+    .status-off { color: #a86209; }
+    .status-on { color: #2f6b45; opacity: 0; }
+
+    .s-title { position: absolute; left: 96px; top: 238px; width: 760px; font-size: 92px; font-weight: 600; letter-spacing: -0.055em; line-height: 1.02; }
+    .s-title.two { font-size: 84px; }
+    .s-body { position: absolute; left: 100px; top: 500px; width: 680px; font-size: 30px; line-height: 1.45; color: #555041; }
+    .s-index { position: absolute; left: 100px; top: 160px; color: rgba(23,21,15,0.42); }
+    .s-rule { position: absolute; left: 100px; top: 590px; width: 520px; height: 1px; background: rgba(23,21,15,0.2); transform-origin: left; }
+
+    .sync { position: absolute; left: 940px; top: 828px; width: 880px; height: 90px; opacity: 0; }
+    .sync .label { position: absolute; top: 32px; font-size: 12px; letter-spacing: 0.16em; color: rgba(23,21,15,0.55); }
+    .sync .device { left: 0; }
+    .sync .cloud { right: 0; color: #a86209; }
+    .sync-path { position: absolute; left: 88px; top: 39px; width: 640px; height: 2px; background: rgba(23,21,15,0.22); transform-origin: left; }
+    .packet { position: absolute; left: 88px; top: 33px; width: 12px; height: 12px; border-radius: 50%; background: #a86209; opacity: 0; }
+    .synced { position: absolute; right: 0; top: 0; font-size: 12px; letter-spacing: 0.16em; color: #2f6b45; opacity: 0; }
+  </style>
+
+  <div id="root" data-composition-id="s04-solution" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div class="grid"></div>
+      <div class="top">
+        <div class="mono"><strong>SPARKL LENS</strong> &nbsp; An assessment app for the visit</div>
+        <div class="mono">03 / The field tool</div>
+      </div>
+
+      <div class="window" id="app-window">
+        <div class="chrome">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <div class="url">sparkl-lens.local / overview</div>
+          <div class="proto mono">PROTOTYPE v0.3</div>
+        </div>
+        <div class="shot"><img src="assets/screens/overview.png" alt="SparkL Lens overview screen" /></div>
+        <div class="status" id="status-pill">
+          <span class="status-off" id="status-off">&#9675; Offline &mdash; saved locally</span>
+          <span class="status-on" id="status-on">&#9679; Online &mdash; syncing to Supabase</span>
+        </div>
+      </div>
+
+      <div id="s4-a" class="clip" data-start="0" data-duration="3.6" data-track-index="1">
+        <div class="s-index mono">01 / The app</div>
+        <div class="s-title">Built for<br/>the field.</div>
+        <div class="s-body">An assessment app tailored to the school visit &mdash; not to a desk.</div>
+        <div class="s-rule"></div>
+      </div>
+
+      <div id="s4-b" class="clip" data-start="3.6" data-duration="4.7" data-track-index="2">
+        <div class="s-index mono">02 / The record</div>
+        <div class="s-title two">One child.<br/>One record.</div>
+        <div class="s-body">Verbal and written evidence, saved digitally for every learner.</div>
+        <div class="s-rule"></div>
+      </div>
+
+      <div id="s4-c" class="clip" data-start="8.3" data-duration="3.1" data-track-index="3">
+        <div class="s-index mono">03 / Offline first</div>
+        <div class="s-title two">Offline<br/>by default.</div>
+        <div class="s-body">No signal needed. Every record stays on the device until it can move.</div>
+        <div class="s-rule"></div>
+      </div>
+
+      <div id="s4-d" class="clip" data-start="11.4" data-duration="4.06" data-track-index="4">
+        <div class="s-index mono">04 / The sync</div>
+        <div class="s-title two">Syncs when<br/>connected.</div>
+        <div class="s-body">Queued records upload to Supabase when the network returns.</div>
+        <div class="s-rule"></div>
+      </div>
+
+      <div class="sync" id="sync-strip">
+        <div class="label device mono">Device</div>
+        <div class="sync-path" id="sync-path"></div>
+        <div class="packet" id="packet"></div>
+        <div class="label cloud mono">Supabase</div>
+        <div class="synced mono" id="synced-label">&#9679; Synced</div>
+      </div>
+
+      <div class="foot mono">
+        <span>Project SparkL &times; Team Syndicate</span>
+        <span>One app. Verbal and written evidence.</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#app-window", { opacity: 0, x: 36, filter: "blur(6px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.7, ease: "power4.out" }, 0.12);
+    tl.fromTo("#s4-a .s-index", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, 0.2);
+    tl.fromTo("#s4-a .s-title", { opacity: 0, y: 34, filter: "blur(7px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.65, ease: "power4.out" }, 0.28);
+    tl.fromTo("#s4-a .s-body", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.6);
+    tl.fromTo("#s4-a .s-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: "power2.out" }, 0.7);
+
+    tl.fromTo("#s4-b .s-index", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, 3.75);
+    tl.fromTo("#s4-b .s-title", { opacity: 0, y: 30, filter: "blur(7px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power4.out" }, 3.8);
+    tl.fromTo("#s4-b .s-body", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5 }, 4.1);
+    tl.fromTo("#s4-b .s-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.55 }, 4.2);
+
+    tl.fromTo("#s4-c .s-index", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, 8.45);
+    tl.fromTo("#s4-c .s-title", { opacity: 0, y: 30, filter: "blur(7px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power4.out" }, 8.5);
+    tl.fromTo("#s4-c .s-body", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5 }, 8.8);
+    tl.fromTo("#s4-c .s-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.55 }, 8.9);
+    tl.fromTo("#status-pill", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 8.6);
+
+    tl.fromTo("#s4-d .s-index", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, 11.55);
+    tl.fromTo("#s4-d .s-title", { opacity: 0, y: 30, filter: "blur(7px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power4.out" }, 11.6);
+    tl.fromTo("#s4-d .s-body", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5 }, 11.9);
+    tl.fromTo("#s4-d .s-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.55 }, 12.0);
+
+    tl.to("#status-off", { opacity: 0, duration: 0.25 }, 11.5);
+    tl.to("#status-on", { opacity: 1, duration: 0.25 }, 11.55);
+    tl.fromTo("#sync-strip", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 11.7);
+    tl.fromTo("#sync-path", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power2.inOut" }, 11.9);
+    tl.fromTo("#packet", { opacity: 0 }, { opacity: 1, duration: 0.12 }, 12.0);
+    tl.fromTo("#packet", { x: 0 }, { x: 628, duration: 1.0, ease: "power1.inOut" }, 12.0);
+    tl.to("#packet", { opacity: 0, duration: 0.2 }, 12.9);
+    tl.fromTo("#synced-label", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 13.0);
+
+    window.__timelines["s04-solution"] = tl;
+  </script>
+</template>

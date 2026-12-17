@@ -1,0 +1,28 @@
+﻿Field,Group,Type,Required,Why it is included
+uid,Personal,string,Yes,Stable anonymous student identifier used for UID search and profile links.
+displayName,Personal,string,Yes,Fictional display name for simulated records; never a real child's name.
+recordType,Personal,"literal ""simulated""",Yes,Explicit label showing the record is simulated demo data.
+centreId,Personal,string,Yes,Centre identifier used by the centre filter.
+centreName,Personal,string,Yes,Need Base India centre name shown in the directory and profile.
+homeLanguage,Personal,string | null,Optional / nullable,Home language recorded for learning context; null is shown as 'Not recorded'.
+currentStandard,Personal,number,Yes,Current enrolled standard (1–8) for directory context.
+academicRecords,Academic,array,Yes,One entry for each academic year with a record on file; missing years are not invented.
+academicYear,Academic,string,Yes,Academic year label such as 2025-26.
+standard,Academic,number,Yes,Enrolled standard during that academic year.
+subjects,Academic,object,Yes,"Kannada, English and Maths skill-grade entries; null means no record for that subject in that year."
+level,Skill grade,number (1–6),Yes,Position on the subject's six-level SparkL skill-grade ladder.
+levelName,Skill grade,string,Yes,"Name of the recorded SparkL skill level for the subject (for example, Story)."
+assessedOn,Skill grade,date (YYYY-MM-DD),Yes,Date of the simulated assessment record.
+attendanceSessions,Attendance,array,Optional / nullable,"Simulated attendance session entries; an empty array means no attendance is recorded, not that the student was absent."
+attendanceSessions[].date,Attendance,date (YYYY-MM-DD),Yes,Date of one scheduled session; grouped by calendar month and academic year (June–April).
+attendanceSessions[].status,Attendance,"""attended"" | ""missed""",Yes,Session outcome represented as attended or missed.
+learningProgress,Learning,array,Optional / nullable,Explicit starting/ending levels and periodic assessment results per academic year; missing records are not inferred.
+learningProgress[].startingLevels,Learning,object,Yes,Stored starting level per subject for that academic year; null means not recorded.
+learningProgress[].endingLevels,Learning,object,Yes,Stored ending level per subject for that academic year; null means not recorded.
+learningProgress[].periodicAssessments[].periodLabel,Assessment,string,Yes,"Placeholder period label (Period 1, Period 2, Period 3) pending confirmation from SparkL."
+learningProgress[].periodicAssessments[].assessedOn,Assessment,date (YYYY-MM-DD),Yes,Recorded date for that periodic assessment (within its sample window).
+learningProgress[].periodicAssessments[].results,Assessment,object,Yes,Explicit level result per subject for the period; null means no result recorded.
+observations,Observations,array,Optional / nullable,Structured simulated educator observations; additional observations can be saved locally in the prototype.
+observations[].date,Observations,date (YYYY-MM-DD),Yes,Date the observation applies to.
+observations[].category,Observations,category id,Yes,"One of the six observation categories: general development, behaviour, memory, language proficiency, comprehension or conceptual understanding."
+observations[].note,Observations,string,Yes,Plain-language observation note with no identifying or sensitive details.

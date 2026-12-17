@@ -1,0 +1,22 @@
+SparkL Lens — Attendance, Learning Levels and Observations
+Remaining limitations and assumptions note (16 December 2026)
+
+Prototype: datahub/ (SparkL Lens student directory, profile, attendance, learning levels and observations)
+Data status: All student, attendance, learning, assessment and observation records are simulated; no real child data is used.
+
+Assumptions to confirm with SparkL / staff
+1. Attendance definition: sample records store one entry per scheduled session with status "attended" or "missed". Monthly totals group by calendar month; yearly totals group by academic year (June to April). Periods with no entries are shown as not recorded, never as absence or 0% attendance. Confirm the programme's attendance status codes, session definition and academic-year boundaries.
+2. Level labels: starting/ending levels and subject results use the six-level ladder labels from the earlier SparkL Lens prototype. These are marked in the prototype as placeholders pending confirmation of current SparkL materials, terminology and level definitions.
+3. Periodic assessment periods: Period 1, Period 2 and Period 3 are placeholder sample labels with sample dates and windows. They are not presented as confirmed SparkL assessment periods. Confirm official period names, dates/windows and record format.
+4. Starting/ending level capture: starting and ending levels are stored as explicit sample fields, not calculated from each other, from periodic results, from attendance or from the school standard. Confirm how SparkL captures and stores these levels.
+5. School standard vs learning level: the enrolled school standard (Std 1–8) is shown only as school-grade context and is never treated as a learning level or used to compute a skill grade. Confirm this distinction matches the programme's reporting.
+6. Observation process: the six categories are General development, Behaviour, Memory, Language proficiency, Comprehension and Conceptual understanding. Sample notes are fictional plain-language examples. Confirm whether SparkL uses sub-prompts, rating scales or a specific observation template.
+
+Remaining prototype limitations
+1. Authentication and role-based access are not implemented. The "Authorised staff view" badge marks the intended audience; add staff sign-in, permissions, consent handling, audit logging and secure backups before storing real child data.
+2. Attendance and learning records are read-only simulated samples. Adding/editing attendance or assessment records, importing approved real records and live assessment capture are not part of this prototype.
+3. Observations added through the form are stored only in this browser's localStorage (key sparkl-lens-task3-observations-v1), per simulated student; they are not synced to a backend and can be lost if browser storage is cleared. No educator names are collected.
+4. The sample contains 12 simulated students; 256 attendance sessions, 11 learning-progress records and 16 sample observations are provided. Production use needs approved real records, validation rules, retention rules and a larger dataset.
+5. No skill grade is calculated from attendance, observations, periodic results or school standard; the prototype displays explicit stored levels only.
+
+No blocking issues remain for the checked journeys: viewing year/month attendance with totals matching sample entries, switching years, viewing empty states, viewing starting/ending levels for Kannada/English/Maths, distinguishing periodic assessment results, adding/viewing observations with category and date, and handling missing data.

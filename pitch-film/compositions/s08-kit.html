@@ -1,0 +1,186 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Instrument Sans";
+      src: url("assets/fonts/instrument-sans.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Literata";
+      src: url("assets/fonts/literata.woff2") format("woff2");
+      font-weight: 200 900;
+      font-style: normal;
+      font-display: block;
+    }
+    #root { position: absolute; inset: 0; }
+    .stage {
+      position: absolute; inset: 0; overflow: hidden;
+      background: #f4f0e6; color: #17150f;
+      font-family: "Instrument Sans", sans-serif;
+    }
+    .grid {
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(to right, rgba(23,21,15,0.045) 0 1px, transparent 1px 120px);
+    }
+    .mono { font-size: 14px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+    .top { position: absolute; left: 96px; right: 96px; top: 54px; display: flex; justify-content: space-between; color: rgba(23,21,15,0.55); }
+    .top strong { color: #17150f; font-weight: 600; letter-spacing: 0.16em; }
+    .foot { position: absolute; left: 96px; right: 96px; bottom: 52px; display: flex; justify-content: space-between; color: rgba(23,21,15,0.45); }
+    .kicker { position: absolute; left: 100px; top: 144px; color: #a86209; }
+
+    .a-title { position: absolute; left: 100px; top: 184px; width: 860px; font-size: 54px; font-weight: 500; letter-spacing: -0.035em; line-height: 1.12; color: #555041; }
+    .a-title strong { color: #17150f; font-weight: 600; }
+    .a-price { position: absolute; left: 88px; top: 330px; font-size: 290px; font-weight: 600; letter-spacing: -0.08em; line-height: 0.9; color: #a86209; }
+    .a-pricelabel { position: absolute; left: 104px; top: 620px; font-size: 30px; color: #555041; }
+    .a-note { position: absolute; left: 104px; top: 678px; width: 620px; font-size: 24px; line-height: 1.5; color: rgba(23,21,15,0.5); }
+
+    .stack { position: absolute; left: 1000px; top: 220px; width: 830px; }
+    .row { display: flex; align-items: center; gap: 22px; height: 128px; border-top: 1px solid rgba(23,21,15,0.18); opacity: 0; }
+    .row .idx { width: 42px; color: rgba(23,21,15,0.4); }
+    .row .ico { width: 64px; display: flex; align-items: center; justify-content: center; }
+    .row .label { font-size: 30px; font-weight: 600; letter-spacing: -0.02em; }
+    .row .meta { font-size: 15px; color: rgba(23,21,15,0.5); margin-top: 5px; letter-spacing: 0.02em; }
+    .row .cost { margin-left: auto; font-size: 24px; color: #a86209; font-weight: 600; }
+    .total { position: absolute; left: 100px; top: 842px; width: 1720px; height: 100px; background: #a86209; color: #f7f2e7; display: flex; align-items: center; padding: 0 34px; justify-content: space-between; opacity: 0; }
+    .total .t-main { font-size: 34px; font-weight: 500; letter-spacing: -0.02em; }
+    .total .t-side { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.75; }
+
+    .b-title { position: absolute; left: 100px; top: 190px; font-size: 132px; font-weight: 600; letter-spacing: -0.06em; line-height: 1; }
+    .b-sub { position: absolute; left: 104px; top: 344px; width: 780px; font-size: 28px; line-height: 1.5; color: rgba(23,21,15,0.55); }
+    .source { position: absolute; left: 100px; width: 790px; height: 142px; border: 1px solid rgba(23,21,15,0.25); background: rgba(255,253,248,0.55); padding: 24px 28px; opacity: 0; }
+    .s1 { top: 470px; }
+    .s2 { top: 636px; }
+    .source .sname { font-size: 28px; font-weight: 600; letter-spacing: 0.02em; }
+    .source .sdesc { font-size: 16px; color: rgba(23,21,15,0.5); margin-top: 8px; }
+    .source .snum { position: absolute; right: 28px; top: 24px; color: rgba(23,21,15,0.35); }
+    .flow { position: absolute; left: 900px; top: 470px; width: 980px; height: 310px; opacity: 0; }
+    .sustained { position: absolute; left: 1040px; top: 470px; width: 780px; height: 310px; background: #a86209; color: #f7f2e7; padding: 34px; opacity: 0; }
+    .sustained .stag { font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.7; }
+    .sustained .sbig { margin-top: 16px; font-size: 92px; font-weight: 600; letter-spacing: -0.055em; line-height: 1; }
+    .sustained .snote { margin-top: 22px; font-size: 20px; line-height: 1.45; opacity: 0.8; }
+    .b-foot { position: absolute; left: 104px; top: 836px; font-size: 24px; color: rgba(23,21,15,0.5); opacity: 0; }
+  </style>
+
+  <div id="root" data-composition-id="s08-kit" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div class="grid"></div>
+      <div class="top">
+        <div class="mono"><strong>SPARKL LENS</strong> &nbsp; The affordable stack</div>
+        <div class="mono">07 / The kit</div>
+      </div>
+
+      <div id="k-a" class="clip" data-start="0" data-duration="6.96" data-track-index="1">
+        <div class="kicker mono">The stack</div>
+        <div class="a-title"><strong>Pair a Rs 200 pad</strong><br/>with what you already carry.</div>
+        <div class="a-price">&#8377;200</div>
+        <div class="a-pricelabel">writing pad &mdash; not a tablet</div>
+        <div class="a-note">Low-cost capture for written work. No new hardware category. No per-child device.</div>
+
+        <div class="stack">
+          <div class="row" id="row-1">
+            <div class="idx mono">01</div>
+            <div class="ico">
+              <svg width="52" height="52" viewBox="0 0 52 52" fill="none"><rect x="7" y="7" width="38" height="38" rx="6" stroke="#a86209" stroke-width="2"/><path d="M17 34 L26 18 L35 34" stroke="#a86209" stroke-width="2"/></svg>
+            </div>
+            <div><div class="label">Rs 200 writing pad</div><div class="meta">Captures every stroke</div></div>
+            <div class="cost">&#8377;200</div>
+          </div>
+          <div class="row" id="row-2">
+            <div class="idx mono">02</div>
+            <div class="ico">
+              <svg width="64" height="46" viewBox="0 0 64 46" fill="none"><rect x="10" y="5" width="44" height="30" rx="2" stroke="#17150f" stroke-width="2"/><path d="M3 40 H61" stroke="#17150f" stroke-width="2"/></svg>
+            </div>
+            <div><div class="label">Existing laptop</div><div class="meta">Already in the field bag</div></div>
+            <div class="cost">&mdash;</div>
+          </div>
+          <div class="row" id="row-3">
+            <div class="idx mono">03</div>
+            <div class="ico">
+              <svg width="34" height="52" viewBox="0 0 34 52" fill="none"><rect x="6" y="3" width="22" height="46" rx="5" stroke="#17150f" stroke-width="2"/><circle cx="17" cy="42" r="2" fill="#17150f"/></svg>
+            </div>
+            <div><div class="label">Existing phone</div><div class="meta">The camera that travels</div></div>
+            <div class="cost">&mdash;</div>
+          </div>
+          <div class="row" id="row-4">
+            <div class="idx mono">04</div>
+            <div class="ico">
+              <svg width="48" height="48" viewBox="0 0 40 40"><path d="M20 0 C22 13 27 18 40 20 C27 22 22 27 20 40 C18 27 13 22 0 20 C13 18 18 13 20 0 Z" fill="#a86209"/></svg>
+            </div>
+            <div><div class="label">SparkL Lens</div><div class="meta">Verbal + written, offline</div></div>
+            <div class="cost">&#10003;</div>
+          </div>
+        </div>
+
+        <div class="total" id="total">
+          <div class="t-main">A field-ready written assessment stack.</div>
+          <div class="t-side">No new tablet &middot; No new category</div>
+        </div>
+      </div>
+
+      <div id="k-b" class="clip" data-start="6.96" data-duration="4.78" data-track-index="2">
+        <div class="kicker mono">The funding</div>
+        <div class="b-title">Sustainable.</div>
+        <div class="b-sub">The stack stays small, so the support can stay modest.</div>
+
+        <div class="source s1" id="source-1">
+          <div class="snum mono">01</div>
+          <div class="sname">Small grants</div>
+          <div class="sdesc">Education and community grants</div>
+        </div>
+        <div class="source s2" id="source-2">
+          <div class="snum mono">02</div>
+          <div class="sname">Corporate sponsorships</div>
+          <div class="sdesc">Local partners underwrite the pilot</div>
+        </div>
+
+        <svg class="flow" id="flow" viewBox="0 0 980 310" fill="none">
+          <path id="flow-1" d="M0 60 H80 V155 H140" stroke="#a86209" stroke-width="2"/>
+          <path id="flow-2" d="M0 226 H80 V155 H140" stroke="#a86209" stroke-width="2"/>
+          <path d="M132 148 L146 155 L132 162" stroke="#a86209" stroke-width="2"/>
+        </svg>
+
+        <div class="sustained" id="sustained">
+          <div class="stag">The result</div>
+          <div class="sbig">Sustained.</div>
+          <div class="snote">A small written-assessment stack, funded by the people already invested in the school.</div>
+        </div>
+
+        <div class="b-foot" id="b-foot">No new hardware line. No recurring media bill. Just the field kit, plus paper.</div>
+      </div>
+
+      <div class="foot mono">
+        <span>Project SparkL &times; Team Syndicate</span>
+        <span>Rs 200 pad &middot; existing devices &middot; SparkL Lens</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#k-a .kicker", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, 0.12);
+    tl.fromTo("#k-a .a-title", { opacity: 0, y: 26, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power4.out" }, 0.2);
+    tl.fromTo("#k-a .a-price", { opacity: 0, y: 38, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.65, ease: "power4.out" }, 0.35);
+    tl.fromTo("#k-a .a-pricelabel", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.45 }, 0.7);
+    tl.fromTo("#k-a .a-note", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45 }, 0.9);
+    tl.fromTo("#row-1", { opacity: 0, x: 26 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 1.7);
+    tl.fromTo("#row-2, #row-3", { opacity: 0, x: 26 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out", stagger: 0.16 }, 3.55);
+    tl.fromTo("#row-4", { opacity: 0, x: 26 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 5.35);
+    tl.fromTo("#total", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 5.15);
+
+    tl.fromTo("#k-b .kicker", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, 7.08);
+    tl.fromTo("#k-b .b-title", { opacity: 0, y: 30, filter: "blur(7px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power4.out" }, 7.15);
+    tl.fromTo("#k-b .b-sub", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5 }, 7.5);
+    tl.fromTo("#source-1", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 7.95);
+    tl.fromTo("#source-2", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 8.25);
+    tl.fromTo("#flow", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 8.5);
+    tl.fromTo("#flow-1", { strokeDasharray: 260, strokeDashoffset: 260 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 8.5);
+    tl.fromTo("#flow-2", { strokeDasharray: 260, strokeDashoffset: 260 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.out" }, 8.55);
+    tl.fromTo("#sustained", { opacity: 0, x: 28 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 8.9);
+    tl.fromTo("#b-foot", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45 }, 9.4);
+
+    window.__timelines["s08-kit"] = tl;
+  </script>
+</template>

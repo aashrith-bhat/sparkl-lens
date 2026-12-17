@@ -1,0 +1,258 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Instrument Sans";
+      src: url("assets/fonts/instrument-sans.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Literata";
+      src: url("assets/fonts/literata.woff2") format("woff2");
+      font-weight: 200 900;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Noto Sans Kannada";
+      src: url("assets/fonts/noto-sans-kannada.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    #root { position: absolute; inset: 0; }
+    .stage {
+      position: absolute; inset: 0; overflow: hidden;
+      background: #f4f0e6; color: #17150f;
+      font-family: "Instrument Sans", sans-serif;
+    }
+    .grid {
+      position: absolute; inset: 0;
+      background-image: repeating-linear-gradient(to right, rgba(23,21,15,0.045) 0 1px, transparent 1px 120px);
+    }
+    .mono { font-size: 14px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+    .top { position: absolute; left: 96px; right: 96px; top: 54px; display: flex; justify-content: space-between; color: rgba(23,21,15,0.55); }
+    .top strong { color: #17150f; font-weight: 600; letter-spacing: 0.16em; }
+    .foot { position: absolute; left: 96px; right: 96px; bottom: 52px; display: flex; justify-content: space-between; color: rgba(23,21,15,0.45); }
+    .kicker { position: absolute; left: 120px; top: 170px; color: #a86209; }
+
+    .a-title { position: absolute; left: 120px; top: 214px; font-size: 148px; font-weight: 600; letter-spacing: -0.055em; line-height: 0.96; }
+    .a-sub { position: absolute; left: 124px; top: 386px; width: 760px; font-size: 34px; line-height: 1.38; color: #4c4739; }
+    .a-rule { position: absolute; left: 124px; top: 620px; width: 620px; height: 1px; background: rgba(23,21,15,0.25); transform-origin: left; }
+    .a-note { position: absolute; left: 124px; top: 650px; color: rgba(23,21,15,0.5); }
+    .ratio { position: absolute; left: 70px; bottom: 20px; font-size: 470px; font-weight: 700; letter-spacing: -0.08em; color: rgba(23,21,15,0.035); line-height: 0.8; }
+
+    .lang-row { position: absolute; left: 1090px; width: 710px; display: flex; align-items: center; gap: 30px; border-top: 1px solid rgba(23,21,15,0.18); padding-top: 20px; opacity: 0; }
+    .lang-0 { top: 250px; }
+    .lang-1 { top: 422px; }
+    .lang-2 { top: 594px; }
+    .lang-num { width: 46px; color: rgba(23,21,15,0.4); }
+    .lang-glyph { width: 130px; font-size: 76px; line-height: 1; }
+    .lang-name { font-size: 34px; font-weight: 600; letter-spacing: -0.03em; }
+    .lang-meta { font-size: 16px; color: rgba(23,21,15,0.5); margin-top: 5px; letter-spacing: 0.02em; }
+
+    .b-kicker { position: absolute; left: 120px; top: 160px; color: #a86209; }
+    .stat { position: absolute; top: 242px; }
+    .stat-8 { left: 120px; }
+    .stat-100 { left: 768px; }
+    .stat-number { font-size: 330px; font-weight: 600; letter-spacing: -0.075em; line-height: 0.85; font-variant-numeric: tabular-nums; }
+    .stat-8 .stat-number { color: #a86209; }
+    .stat-label { margin-top: 22px; font-size: 24px; letter-spacing: 0.22em; color: rgba(23,21,15,0.55); }
+    .calc { position: absolute; left: 120px; top: 604px; color: rgba(23,21,15,0.5); font-size: 18px; letter-spacing: 0.08em; }
+    .result {
+      position: absolute; left: 120px; top: 716px; width: 1680px; height: 176px; opacity: 0;
+      background: #a86209; color: #f7f2e7; display: flex; align-items: center;
+      justify-content: space-between; padding: 0 44px;
+    }
+    .result-main { font-size: 96px; font-weight: 600; letter-spacing: -0.045em; white-space: nowrap; }
+    .result-main small { font-size: 42px; font-weight: 400; letter-spacing: 0; opacity: 0.8; }
+    .result-side { font-size: 17px; letter-spacing: 0.14em; text-transform: uppercase; text-align: right; line-height: 1.7; opacity: 0.75; }
+    .result-main .tilde { font-size: 58px; opacity: 0.6; margin-right: 10px; }
+
+    .c-head { position: absolute; left: 120px; top: 214px; font-size: 94px; font-weight: 600; letter-spacing: -0.05em; line-height: 1.04; }
+    .c-head .accent { color: #a86209; opacity: 0; }
+    .kit { position: absolute; top: 520px; width: 500px; opacity: 0; }
+    .kit-0 { left: 120px; }
+    .kit-1 { left: 700px; }
+    .kit-2 { left: 1280px; }
+    .kit-label { font-size: 20px; letter-spacing: 0.18em; margin-top: 26px; color: rgba(23,21,15,0.55); }
+    .kit-sub { font-size: 17px; margin-top: 8px; color: rgba(23,21,15,0.4); }
+    .icon-wrap { height: 180px; display: flex; align-items: flex-end; }
+
+    .d-head { position: absolute; left: 120px; top: 232px; width: 820px; font-size: 102px; font-weight: 600; letter-spacing: -0.055em; line-height: 1.02; }
+    .d-sub { position: absolute; left: 124px; top: 560px; font-size: 46px; color: #a86209; font-weight: 500; letter-spacing: -0.02em; opacity: 0; }
+    .paper-stack { position: absolute; left: 1080px; top: 190px; width: 560px; height: 620px; }
+    .sheet {
+      position: absolute; left: 70px; top: 30px; width: 420px; height: 540px;
+      background: #fbf8f0; border: 1px solid rgba(23,21,15,0.16);
+      box-shadow: 0 14px 40px rgba(23,21,15,0.08); opacity: 0; padding: 44px 38px;
+    }
+    .sheet .rule { height: 1px; background: rgba(23,21,15,0.13); margin: 26px 0; }
+    .sheet .margin { position: absolute; left: 28px; top: 0; bottom: 0; width: 1px; background: rgba(168,98,9,0.35); }
+    .sheet .hand { font-family: "Noto Sans Kannada", sans-serif; font-size: 34px; color: #555041; line-height: 2.15; letter-spacing: 0.1em; }
+    .chart { position: absolute; left: 1050px; top: 180px; width: 650px; height: 640px; opacity: 0; }
+    .chart-cap { position: absolute; left: 24px; top: 24px; font-size: 14px; letter-spacing: 0.2em; color: rgba(23,21,15,0.45); }
+  </style>
+
+  <div id="root" data-composition-id="s02-problem" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div class="grid"></div>
+      <div class="top">
+        <div class="mono"><strong>SPARKL LENS</strong> &nbsp; A field assessment app</div>
+        <div class="mono">02 / The field problem</div>
+      </div>
+
+      <div id="p-a" class="clip" data-start="0" data-duration="7.6" data-track-index="1">
+        <div class="kicker mono">The field context</div>
+        <div class="a-title">One-on-one.</div>
+        <div class="a-sub">One volunteer. One child.<br/>Three languages, one afternoon.</div>
+        <div class="a-rule"></div>
+        <div class="a-note mono">Project SparkL &mdash; school visits</div>
+        <div class="ratio">1:1</div>
+
+        <div class="lang-row lang-0">
+          <div class="lang-num mono">01</div>
+          <div class="lang-glyph">Aa</div>
+          <div><div class="lang-name">English</div><div class="lang-meta">Reading &amp; comprehension</div></div>
+        </div>
+        <div class="lang-row lang-1">
+          <div class="lang-num mono">02</div>
+          <div class="lang-glyph" style="font-family: 'Noto Sans Kannada', sans-serif; font-size: 68px;">ಅ</div>
+          <div><div class="lang-name">Kannada</div><div class="lang-meta">Akshara, words &amp; sentences</div></div>
+        </div>
+        <div class="lang-row lang-2">
+          <div class="lang-num mono">03</div>
+          <div class="lang-glyph" style="font-size: 62px; letter-spacing: -0.05em;">123</div>
+          <div><div class="lang-name">Maths</div><div class="lang-meta">Number sense &amp; working</div></div>
+        </div>
+      </div>
+
+      <div id="p-b" class="clip" data-start="7.6" data-duration="7.3" data-track-index="2">
+        <div class="b-kicker mono">The arithmetic</div>
+        <div class="stat stat-8">
+          <div class="stat-number" id="stat-8">8</div>
+          <div class="stat-label mono">hours in the school</div>
+        </div>
+        <div class="stat stat-100">
+          <div class="stat-number" id="stat-100">100</div>
+          <div class="stat-label mono">children to see</div>
+        </div>
+        <div class="calc mono" id="calc-line">8 hours &times; 60 = 480 minutes &nbsp;/&nbsp; 100 children</div>
+        <div class="result" id="result-bar">
+          <div class="result-main"><span class="tilde">&#8776;</span><span id="stat-48">4.8</span> <small>minutes each</small></div>
+          <div class="result-side">The real constraint<br/>is the clock</div>
+        </div>
+      </div>
+
+      <div id="p-c" class="clip" data-start="14.9" data-duration="5.4" data-track-index="3">
+        <div class="kicker mono">The kit in the room</div>
+        <div class="c-head">One laptop.<br/>One phone.<br/><span class="accent">Patchy internet.</span></div>
+
+        <div class="kit kit-0">
+          <div class="icon-wrap">
+            <svg width="330" height="190" viewBox="0 0 330 190" fill="none">
+              <rect x="42" y="14" width="246" height="146" rx="4" stroke="#17150f" stroke-width="3"/>
+              <path d="M18 168 H312" stroke="#17150f" stroke-width="3"/>
+              <path d="M36 168 L52 145 M294 168 L278 145" stroke="#17150f" stroke-width="3"/>
+              <circle cx="165" cy="168" r="4" fill="#a86209"/>
+            </svg>
+          </div>
+          <div class="kit-label mono">1 laptop</div>
+          <div class="kit-sub">The shared field device</div>
+        </div>
+
+        <div class="kit kit-1">
+          <div class="icon-wrap">
+            <svg width="150" height="190" viewBox="0 0 150 190" fill="none">
+              <rect x="26" y="10" width="98" height="164" rx="12" stroke="#17150f" stroke-width="3"/>
+              <path d="M64 23 H86" stroke="#17150f" stroke-width="3"/>
+              <circle cx="75" cy="158" r="5" stroke="#17150f" stroke-width="3"/>
+            </svg>
+          </div>
+          <div class="kit-label mono">1 phone</div>
+          <div class="kit-sub">The camera that travels</div>
+        </div>
+
+        <div class="kit kit-2">
+          <div class="icon-wrap">
+            <svg width="300" height="190" viewBox="0 0 300 190" fill="none">
+              <rect id="sig-bar-0" x="52" y="104" width="34" height="46" fill="#17150f"/>
+              <rect id="sig-bar-1" x="98" y="78" width="34" height="72" fill="#17150f"/>
+              <rect id="sig-bar-2" x="144" y="52" width="34" height="98" fill="#17150f"/>
+              <rect id="sig-bar-3" x="190" y="26" width="34" height="124" fill="#17150f"/>
+              <path id="sig-slash" d="M30 172 L252 16" stroke="#a86209" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="kit-label mono">Unreliable internet</div>
+          <div class="kit-sub">The plan cannot depend on it</div>
+        </div>
+      </div>
+
+      <div id="p-d" class="clip" data-start="20.3" data-duration="5.7" data-track-index="4">
+        <div class="kicker mono">The cost of paper</div>
+        <div class="d-head">Paper slows<br/>the day down.</div>
+        <div class="d-sub">And hides the progress.</div>
+
+        <div class="paper-stack" data-layout-allow-overlap data-layout-allow-occlusion>
+          <div class="sheet sheet-0"><div class="margin"></div><div class="hand">ಅ ಆ ಇ ಈ ಉ ಊ</div><div class="rule"></div><div class="rule"></div><div class="rule"></div></div>
+          <div class="sheet sheet-1"><div class="margin"></div><div class="hand">kat · mat · sat</div><div class="rule"></div><div class="rule"></div><div class="rule"></div></div>
+          <div class="sheet sheet-2"><div class="margin"></div><div class="hand">2 + 3 = 5<br/>7 - 4 = 3</div><div class="rule"></div><div class="rule"></div><div class="rule"></div></div>
+          <div class="sheet sheet-3"><div class="margin"></div><div class="hand">ಅ ಆ ಇ ಈ ಉ ಊ</div><div class="rule"></div><div class="rule"></div><div class="rule"></div></div>
+        </div>
+
+        <svg class="chart" id="chart" width="650" height="640" viewBox="0 0 650 640" fill="none">
+          <text x="26" y="42" font-family="Instrument Sans, sans-serif" font-size="14" font-weight="600" letter-spacing="2.4" fill="rgba(23,21,15,0.45)">PROGRESS?</text>
+          <path id="chart-axis" d="M48 560 H610 M48 560 V92" stroke="rgba(23,21,15,0.4)" stroke-width="2"/>
+          <path id="chart-dash" d="M76 430 C180 426 270 438 360 428 S500 424 586 434" stroke="#a86209" stroke-width="3" stroke-dasharray="9 10"/>
+          <text x="76" y="492" font-family="Instrument Sans, sans-serif" font-size="18" fill="rgba(23,21,15,0.45)">No clear picture of what changed.</text>
+        </svg>
+      </div>
+
+      <div class="foot mono">
+        <span>Project SparkL &times; Team Syndicate</span>
+        <span>Every visit, every child, every language</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#p-a .kicker", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.1);
+    tl.fromTo("#p-a .a-title", { opacity: 0, y: 44, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.75, ease: "power4.out" }, 0.2);
+    tl.fromTo("#p-a .a-sub", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 1.55);
+    tl.fromTo("#p-a .a-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power2.out" }, 1.7);
+    tl.fromTo("#p-a .a-note", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 2.0);
+    tl.fromTo(".lang-row", { opacity: 0, x: 34 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out", stagger: 0.16 }, 5.35);
+    tl.fromTo("#p-a .ratio", { opacity: 0 }, { opacity: 1, duration: 0.9 }, 0.8);
+
+    tl.fromTo("#p-b .b-kicker, #p-b .calc", { opacity: 0 }, { opacity: 1, duration: 0.5, stagger: 0.1 }, 7.85);
+    tl.fromTo("#stat-8", { opacity: 0, y: 22, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power4.out" }, 8.85);
+    tl.fromTo("#stat-100", { opacity: 0, y: 22, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power4.out" }, 11.0);
+    tl.fromTo("#result-bar", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "power3.out" }, 12.35);
+
+    tl.fromTo("#p-c .kicker", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45 }, 15.05);
+    tl.fromTo("#p-c .c-head", { opacity: 0, y: 30, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power4.out" }, 15.15);
+    tl.fromTo(".kit", { opacity: 0, y: 32 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out", stagger: 0.16 }, 15.5);
+    tl.to("#sig-bar-3", { scaleY: 0.1, transformOrigin: "bottom", duration: 0.3, ease: "power2.in" }, 18.05);
+    tl.to("#sig-bar-2", { scaleY: 0.24, transformOrigin: "bottom", duration: 0.3, ease: "power2.in" }, 18.2);
+    tl.to("#sig-bar-1", { scaleY: 0.42, transformOrigin: "bottom", duration: 0.3, ease: "power2.in" }, 18.35);
+    tl.fromTo("#sig-slash", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 18.6);
+    tl.fromTo("#p-c .c-head .accent", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 18.0);
+
+    tl.fromTo("#p-d .kicker", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45 }, 20.45);
+    tl.fromTo("#p-d .d-head", { opacity: 0, y: 36, filter: "blur(7px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.65, ease: "power4.out" }, 20.55);
+    tl.fromTo("#p-d .d-sub", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 23.0);
+    tl.fromTo(".sheet-0", { opacity: 0, y: 40, rotation: -5 }, { opacity: 1, y: 0, rotation: -3, duration: 0.5, ease: "power3.out" }, 21.0);
+    tl.fromTo(".sheet-1", { opacity: 0, y: 40, rotation: 4 }, { opacity: 1, y: 0, rotation: 3, duration: 0.5, ease: "power3.out" }, 21.7);
+    tl.fromTo(".sheet-2", { opacity: 0, y: 40, rotation: -1 }, { opacity: 1, y: 0, rotation: 0, duration: 0.5, ease: "power3.out" }, 22.4);
+    tl.fromTo(".sheet-3", { opacity: 0, y: 40, rotation: 6 }, { opacity: 1, y: 0, rotation: 5, duration: 0.5, ease: "power3.out" }, 23.1);
+    tl.to(".sheet", { opacity: 0.16, duration: 0.6, ease: "power2.out" }, 23.6);
+    tl.fromTo("#chart", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 23.7);
+    tl.fromTo("#chart-axis", { strokeDasharray: 1200, strokeDashoffset: 1200 }, { strokeDashoffset: 0, duration: 0.9, ease: "power2.out" }, 23.8);
+    tl.fromTo("#chart-dash", { strokeDasharray: "9 10", strokeDashoffset: 300 }, { strokeDashoffset: 0, duration: 1.2, ease: "none" }, 24.3);
+
+    window.__timelines["s02-problem"] = tl;
+  </script>
+</template>

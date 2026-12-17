@@ -2,25 +2,31 @@ import type { ReactNode } from "react";
 import { useHashRoute } from "../lib/router";
 import { Icon } from "./Icon";
 
-type ShellSection = "students" | "educators" | "about";
+type ShellSection = "students" | "educators" | "centres" | "about";
 
 export function AppShell({ children }: { children: ReactNode }) {
   const route = useHashRoute();
   const root = route.segments[0];
   const section: ShellSection =
-    root === "about" ? "about" : root === "educators" ? "educators" : "students";
+    root === "about"
+      ? "about"
+      : root === "educators"
+        ? "educators"
+        : root === "centres"
+          ? "centres"
+          : "students";
 
   return (
     <div className="app-frame">
       <header className="site-header">
         <div className="site-header-inner">
-          <a className="brand" href="#/students" aria-label="SparkL Lens student directory home">
+          <a className="brand" href="#/students" aria-label="SparkL Lens home">
             <span className="brand-mark">
               <Icon name="spark" size={22} />
             </span>
             <span className="brand-copy">
               <span className="brand-name">SparkL Lens</span>
-              <span className="brand-sub">Student &amp; educator records</span>
+              <span className="brand-sub">Student, educator &amp; centre records</span>
             </span>
           </a>
 
@@ -38,6 +44,13 @@ export function AppShell({ children }: { children: ReactNode }) {
               aria-current={section === "educators" ? "page" : undefined}
             >
               Educators
+            </a>
+            <a
+              href="#/centres"
+              className={section === "centres" ? "is-active" : ""}
+              aria-current={section === "centres" ? "page" : undefined}
+            >
+              Centres
             </a>
             <a
               href="#/about"
@@ -65,7 +78,9 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <footer className="site-footer">
         <div className="site-footer-inner">
-          <span>Project SparkL · Student &amp; educator profiles and learning records prototype</span>
+          <span>
+            Project SparkL · Student, educator &amp; centre records prototype
+          </span>
           <span>
             All records are simulated · <a href="#/about">Data notes &amp; assumptions</a>
           </span>

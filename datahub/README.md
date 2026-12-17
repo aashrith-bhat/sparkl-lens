@@ -1,6 +1,6 @@
-# SparkL Lens — UID-First Student & Educator Records Prototype
+# SparkL Lens — UID-First Student, Educator & Centre Records Prototype
 
-An offline-ready React 19 + TypeScript + Vite web prototype for an **authorised staff user**. **UID is the primary way to find and open a student record.** The prototype includes redesigned student and educator profiles, current marks and remarks, exam subject performance with a custom view date range, dated tracker remarks, and retained academic-year, attendance, learning and observation views.
+An offline-ready React 19 + TypeScript + Vite web prototype for an **authorised staff user**. **UID is the primary way to find and open a student record.** The prototype includes redesigned student and educator profiles, a directory and profiles for the six partner centres, current marks and remarks, exam subject performance with a custom view date range, dated tracker remarks, and retained academic-year, attendance, learning and observation views.
 
 > **All records are simulated.** No real child or staff names, photographs, videos, phone numbers, contact details or identifying information are used. Educator phone numbers are deliberately non-dialable placeholder strings. The “Authorised staff view” badge marks the intended audience only — authentication is not implemented.
 
@@ -73,11 +73,24 @@ Retained earlier sections sit below the new profile snapshot:
 - **Sparse/newly joined example:** Arjun Menon (`SPK-EDU-007`) has no caseload, zero sessions, no recent session, a primary simulated phone only and explicit empty states throughout.
 - Session totals are sample caseload counts; the recent session log is explicitly a subset, not an exhaustive attendance history.
 
+### Centre directory and profiles — `#/centres`, `#/centres/<centreId>`
+
+- **Centres** is now a primary navigation tab alongside Students, Educators and Data notes.
+- **Centre directory** (`#/centres`) lists all six Need Base India partner homes as cards with centre name, area, simulated student count, educator count, sample sessions completed, linked student/educator names and an **Open centre profile** link. Summary tiles show 6 centres, 12 students, 7 educators and 232 sample sessions completed.
+- **Centre profile** (`#/centres/<centreId>`, e.g. `#/centres/rainbow`, `#/centres/snehghar`) has:
+  - **Overview** — area, simulated students, educators and sessions completed snapshot; an "About this centre" summary and simulated-data note.
+  - **Students at this centre** — linked student cards with avatar, name, UID, standard, current stage, joined SparkL year, home language, current academic year and an **Open student profile** link.
+  - **Educators at this centre** — linked educator cards with name, Educator ID, role, start date, sessions completed, students taught, current focus and an **Open educator profile** link.
+- **Linked journeys:** student and educator links from a centre profile carry a return path so Back returns to that centre profile. Student and educator profiles link their centre name back to the centre profile.
+- **Sparse/newly joined case:** Snehghar Home groups two educators — Kavya Hegde (44 sessions) and newly joined Arjun Menon (0 sessions, 0 students taught). Counts are derived from the existing simulated records; nothing is inferred.
+- Unknown centre IDs show a clear not-found state with a link back to the centre directory.
+- Centre names and areas follow the earlier public centre research; all linked people, counts and session totals are simulated.
+
 ### Data notes — `#/about`
 
 - Simulated-data notice, source notes, current dataset totals and coverage.
 - Full 51-field list (`fieldList`) with group, type and purpose.
-- New assumptions for UID lookup, profile ordering, marks/stages, custom progress date range, exams, tracker, educator profiles and phone numbers.
+- New assumptions for UID lookup, centre directory grouping, profile ordering, marks/stages, custom progress date range, exams, tracker, educator profiles and phone numbers.
 - Earlier assumptions for attendance, learning levels, periodic assessments, observations and school standard vs learning level.
 - Scope and remaining limitations, including a note that the temporary photos/videos placeholder section has been removed for now.
 
@@ -112,6 +125,7 @@ Gold is used for primary call-to-action fills and focus accents, charcoal for da
 - **Tracker:** 48 dated tracker rows with focus and specific remark.
 - **Earlier records retained:** 256 attendance sessions, 11 learning-progress records, 16 sample observations.
 - **7 simulated educators** with roles, centres, start dates, simulated phone numbers, qualifications, prior experience, languages, subject labels, backgrounds, teaching approaches/methods, caseloads and recent session logs. Caseload counts total **232 sample sessions**; recent logs contain 6 × 4 = **24 session entries** and Arjun has 0.
+- **Centres:** the existing six centre records (`id`, `name`, `shortName`, `area`) drive the centre directory and profiles; student, educator and session counts are derived from the simulated student and educator records. `profileAssumptions.centres` documents the grouping.
 - **Removed for now:** `mediaItems` and its three field definitions are no longer in the dataset, schema types, profile UI or styles.
 
 ### Deliberate missing-data examples
@@ -132,10 +146,11 @@ Gold is used for primary call-to-action fills and focus accents, charcoal for da
 4. **Term, marks, grade bands and remarks** — sample Term 2 report, marks out of 100, grade bands (A+ 90–100, A 80–89, B 65–79, C 50–64, D 35–49, E below 35) and remarks are placeholders.
 5. **Exams** — Term 1 test and Annual exam names, dates and subject results are simulated sample structures. Ranges are view-only and reset on reload.
 6. **Tracker** — rows are simulated samples with a date, focus and specific remark; no live connection or import exists yet.
-7. **Educator profiles** — backgrounds, qualifications, caseloads, session totals and recent session logs are fictional. Session totals come from caseload counts; recent log entries are not exhaustive.
-8. **Phone numbers** — deliberately non-dialable sample strings (for example `+91 00000 01001`), never linked with `tel:`.
-9. **Earlier placeholder labels** — six-level ladder labels, Period 1/2/3 labels, starting/ending levels and the June–April attendance grouping still need confirmation.
-10. **Photos and videos** — intentionally removed for now; no real media files are stored or displayed.
+7. **Centre directory and profiles** — the six centres follow the earlier public Need Base India research; linked students, educators and session totals are simulated and read-only, with no real centre contact details stored.
+8. **Educator profiles** — backgrounds, qualifications, caseloads, session totals and recent session logs are fictional. Session totals come from caseload counts; recent log entries are not exhaustive.
+9. **Phone numbers** — deliberately non-dialable sample strings (for example `+91 00000 01001`), never linked with `tel:`.
+10. **Earlier placeholder labels** — six-level ladder labels, Period 1/2/3 labels, starting/ending levels and the June–April attendance grouping still need confirmation.
+11. **Photos and videos** — intentionally removed for now; no real media files are stored or displayed.
 
 ---
 
@@ -166,6 +181,7 @@ Suggested checks:
 - **Sagar Kumar (`SPK-CH-002`) / Rohan Verma (`SPK-SN-002`):** missing subject marks/results.
 - **Kavya Hegde (`SPK-EDU-001`):** full educator profile, simulated phones, 44 sessions, 2 students taught and recent session log.
 - **Arjun Menon (`SPK-EDU-007`):** newly joined educator empty caseload/session states and missing alternate phone state.
+- **Centres:** open **Centres** in the navigation, or try `#/centres`, `#/centres/rainbow` and `#/centres/snehghar`.
 
 ---
 
@@ -192,10 +208,10 @@ The live project was created in the Netlify UI with the Ego Lite browser and pub
 
 ## Tested journeys
 
-- **156 automated desktop + mobile browser assertions passed** in `test-task4.cjs` (temporary local Playwright harness): dataset integrity and removal of media fields; UID lookup exact/case-insensitive/partial/unknown/empty; browse name + centre filters and URL state; Back restore; all profile section order; overview, marks, exams, custom date range filtering/invalid/empty/reset/reload reset; tracker matching JSON; absence of photos/videos section/links/media elements; Project SparkL colour palette tokens; missing-data profiles; retained academic years, attendance, learning levels, observations (validation, persistence, isolation); educator directory/ID lookup/filters; educator profiles, phone safety, caseload links/back path, recent session and log, sparse educator; Data notes; unknown routes; duplicate IDs; zero horizontal overflow and zero console errors at 1440px and 390px.
-- **10 offline PWA assertions passed** in `test-task4-offline.cjs`: cached profile overview, marks, exam performance, tracker, palette, date-range filtering, retained sections, client-side navigation to educator profile, and UID lookup to sparse profile all work offline with no unexpected console errors.
+- **189 automated desktop + mobile browser assertions passed** in `test-task4.cjs` (temporary local Playwright harness): dataset integrity and removal of media fields; UID lookup exact/case-insensitive/partial/unknown/empty; browse name + centre filters and URL state; Back restore; all profile section order; overview, marks, exams, custom date range filtering/invalid/empty/reset/reload reset; tracker matching JSON; absence of photos/videos section/links/media elements; Project SparkL colour palette tokens; missing-data profiles; retained academic years, attendance, learning levels, observations (validation, persistence, isolation); educator directory/ID lookup/filters; educator profiles, phone safety, caseload links/back path, recent session and log, sparse educator; **centre directory cards and summary, Rainbow and Snehghar centre profiles, linked student/educator journeys and return paths, centre inline links, unknown centre state**; Data notes including centre-directory assumptions; unknown routes; duplicate IDs; zero horizontal overflow and zero console errors at 1440px and 390px, including four-tab mobile navigation.
+- **12 offline PWA assertions passed** in `test-task4-offline.cjs`: cached profile overview, marks, exam performance, tracker, palette, date-range filtering, retained sections, client-side navigation to educator profile, centre directory and Rainbow centre profile offline, and UID lookup to sparse profile all work with no unexpected console errors.
 - Build verified with `npm run build` (TypeScript `tsc --noEmit` + Vite production build + PWA service worker).
-- **Live Netlify verification:** updated build redeployed to `https://sparkl-lens.netlify.app` via Netlify Drop, checked live for removed photos/videos section, Project SparkL palette, UID-first lookup, profile sections, educator profiles and active service worker.
+- **Live Netlify verification:** updated build redeployed to `https://sparkl-lens.netlify.app` via Netlify Drop, checked live for the centre navigation/directory/profile routes, removed photos/videos section, Project SparkL palette, UID-first lookup, profile sections, educator profiles and active service worker.
 
 ---
 
@@ -213,6 +229,7 @@ datahub/
       students.ts          typed dataset access and helper functions
     lib/
       attendance.ts        academic-year/month grouping and attendance totals
+      centres.ts           derives centre snapshots (students, educators, sessions)
       format.ts            date, academic-year, weekday and initials formatting
       observations.ts      local observation storage and category labels
       progress.ts          date-range/exam/tracker filtering and subject summaries
@@ -233,6 +250,8 @@ datahub/
       StudentProfile.tsx   ordered profile composition and jump navigation
       EducatorDirectory.tsx  Educator ID lookup + secondary browse
       EducatorProfile.tsx    educator overview, background, approach, caseload, sessions
+      CentreDirectory.tsx    six-centre directory cards and summary
+      CentreProfile.tsx      centre overview, linked students and linked educators
       DataNotes.tsx        fields, assumptions, method, coverage and limitations
       NotFound.tsx         unknown-route recovery
     App.tsx
@@ -250,7 +269,7 @@ Earlier task submission folders (`task2-submission/`, `task3-submission/`) are s
 ## Prototype limits
 
 - Authentication, role-based access, consent handling and audit logging are not implemented; the staff badge marks the intended audience only.
-- Student, educator, exam and tracker records are read-only. Only observations added through the form are saved locally in this browser’s `localStorage` (`sparkl-lens-task3-observations-v1`).
+- Student, educator, centre, exam and tracker records are read-only. Only observations added through the form are saved locally in this browser’s `localStorage` (`sparkl-lens-task3-observations-v1`).
 - The progress date range filters the current view only and is not saved. There is no live SparkL tracker or exam import connection.
 - The temporary photos/videos section is removed for now; no real photos, videos or phone numbers are stored. Educator phone strings are non-dialable.
 - All stage labels, marks, grade bands, remarks, exams, tracker rows, started-school years, educator backgrounds, caseload totals and session logs are simulated placeholders pending confirmation from SparkL staff.

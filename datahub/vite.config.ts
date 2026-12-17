@@ -12,7 +12,7 @@ export default defineConfig({
         name: "SparkL Lens — Student & Educator Records",
         short_name: "SparkL Lens",
         description:
-          "UID-first student lookup, redesigned student and educator profiles, marks, exams, tracker remarks, attendance, learning records and observations prototype for Project SparkL using simulated records.",
+          "UID-first student lookup, student, educator and centre directories and profiles, marks, exams, tracker remarks, attendance, learning records and observations prototype for Project SparkL using simulated records.",
         theme_color: "#2D2B2B",
         background_color: "#FDF6F0",
         display: "standalone",

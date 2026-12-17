@@ -24,6 +24,9 @@ export function NotFoundPage() {
             <a className="btn" href="#/educators">
               <Icon name="educators" size={14} /> Educator directory
             </a>
+            <a className="btn" href="#/centres">
+              <Icon name="centres" size={14} /> Centre directory
+            </a>
           </div>
         </div>
       </div>

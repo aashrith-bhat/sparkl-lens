@@ -106,7 +106,12 @@ export function StudentOverviewSection({ student }: { student: Student }) {
             <div>
               <dt>Centre</dt>
               <dd>
-                {student.centreName}
+                <a
+                  className="centre-inline-link"
+                  href={`#/centres/${encodeURIComponent(student.centreId)}`}
+                >
+                  {student.centreName} <Icon name="arrow-right" size={11} />
+                </a>
                 {centre ? <span className="detail-sub">{centre.area}</span> : null}
               </dd>
             </div>

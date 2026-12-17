@@ -24,7 +24,8 @@ export const TASK3_ASSUMPTIONS: Task3Assumptions = STUDENT_DATA.task3Assumptions
 export const PROFILE_ASSUMPTIONS: ProfileAssumptions = STUDENT_DATA.profileAssumptions;
 
 export function getCentre(centreId: string): CentreInfo | undefined {
-  return CENTRES.find((centre) => centre.id === centreId);
+  const needle = centreId.trim().toLowerCase();
+  return CENTRES.find((centre) => centre.id.toLowerCase() === needle);
 }
 
 export function getStudent(uid: string): Student | undefined {

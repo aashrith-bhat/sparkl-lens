@@ -242,6 +242,7 @@ export interface FieldDefinition {
 export interface ProfileAssumptions {
   status: string;
   uidLookup: string;
+  centres: string;
   studentProfile: string;
   marksAndStage: string;
   progressDateRange: string;

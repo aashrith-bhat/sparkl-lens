@@ -66,8 +66,9 @@ export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
 
   const from = safeFromPath(route.query.get("from"));
   const backHref = from ? `#${from}` : "#/educators";
-  const backLabel =
-    from && (from.includes("q=") || from.includes("centre="))
+  const backLabel = from?.startsWith("/centres/")
+    ? "Back to centre profile"
+    : from && (from.includes("q=") || from.includes("centre="))
       ? "Back to results"
       : "Back to Educator directory";
   const totalSessions = totalSessionsForEducator(educator);
@@ -203,7 +204,12 @@ export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
                 <div>
                   <dt>Centre</dt>
                   <dd>
-                    {educator.centreName}
+                    <a
+                      className="centre-inline-link"
+                      href={`#/centres/${encodeURIComponent(educator.centreId)}`}
+                    >
+                      {educator.centreName} <Icon name="arrow-right" size={11} />
+                    </a>
                     {centre ? <span className="detail-sub">{centre.area}</span> : null}
                   </dd>
                 </div>

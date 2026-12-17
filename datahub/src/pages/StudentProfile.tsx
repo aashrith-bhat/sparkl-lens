@@ -67,11 +67,13 @@ export function StudentProfilePage({ uid }: { uid: string }) {
 
   const from = safeFromPath(route.query.get("from"));
   const backHref = from ? `#${from}` : "#/students";
-  const backLabel = from?.startsWith("/educators/")
-    ? "Back to educator profile"
-    : from && (from.includes("q=") || from.includes("centre="))
-      ? "Back to results"
-      : "Back to directory";
+  const backLabel = from?.startsWith("/centres/")
+    ? "Back to centre profile"
+    : from?.startsWith("/educators/")
+      ? "Back to educator profile"
+      : from && (from.includes("q=") || from.includes("centre="))
+        ? "Back to results"
+        : "Back to directory";
 
   return (
     <>

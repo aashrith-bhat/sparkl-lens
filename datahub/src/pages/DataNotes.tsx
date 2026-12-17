@@ -18,6 +18,7 @@ import { PageHeader, SimulatedBanner } from "../components/ui";
 
 const PROFILE_ASSUMPTION_ROWS: Array<{ key: keyof ProfileAssumptions; label: string }> = [
   { key: "uidLookup", label: "UID-first lookup" },
+  { key: "centres", label: "Centre directory" },
   { key: "studentProfile", label: "Student profile order" },
   { key: "marksAndStage", label: "Marks, remarks & stage" },
   { key: "progressDateRange", label: "Custom progress date range" },
@@ -48,7 +49,7 @@ export function DataNotesPage() {
       <PageHeader
         eyebrow="Prototype notes"
         title="Data notes & field list"
-        subline="How the simulated UID-first directory, student and educator profiles, marks, exams, tracker remarks and earlier attendance, learning and observation records are structured; which labels are placeholders; and what still needs confirmation before real use."
+        subline="How the simulated UID-first directory, student, educator and centre profiles, marks, exams, tracker remarks and earlier attendance, learning and observation records are structured; which labels are placeholders; and what still needs confirmation before real use."
         actions={
           <a className="btn" href="#/students">
             <Icon name="arrow-left" size={14} /> Back to student directory
@@ -139,8 +140,8 @@ export function DataNotesPage() {
                   UID lookup, profile, progress, tracker &amp; educator assumptions
                 </h2>
                 <p className="section-sub">
-                  What the newer profile features mean in this prototype and what still needs
-                  confirmation from SparkL staff.
+                  What the newer profile and centre directory features mean in this prototype and
+                  what still needs confirmation from SparkL staff.
                 </p>
               </div>
               <span className="placeholder-pill">Placeholders pending confirmation</span>
@@ -264,8 +265,9 @@ export function DataNotesPage() {
               <li>
                 Scope covers the UID-first student lookup and directory, redesigned student
                 profile, attendance, learning progress/assessments, structured observations, exam
-                performance with a view-only date range, tracker remark samples, and educator
-                directory/profiles. There is no separate donor portal.
+                performance with a view-only date range, tracker remark samples, educator
+                directory/profiles, and the centre directory with linked centre profiles. There is
+                no separate donor portal.
               </li>
               <li>
                 Simulated records are read-only. Only newly added observations are saved, using
@@ -307,6 +309,9 @@ export function DataNotesPage() {
               </a>
               <a className="btn" href="#/educators">
                 Open the educator directory <Icon name="arrow-right" size={14} />
+              </a>
+              <a className="btn" href="#/centres">
+                Open the centre directory <Icon name="arrow-right" size={14} />
               </a>
             </div>
           </section>

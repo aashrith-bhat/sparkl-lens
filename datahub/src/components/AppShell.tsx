@@ -2,9 +2,13 @@ import type { ReactNode } from "react";
 import { useHashRoute } from "../lib/router";
 import { Icon } from "./Icon";
 
+type ShellSection = "students" | "educators" | "about";
+
 export function AppShell({ children }: { children: ReactNode }) {
   const route = useHashRoute();
-  const section = route.segments[0] === "about" ? "about" : "directory";
+  const root = route.segments[0];
+  const section: ShellSection =
+    root === "about" ? "about" : root === "educators" ? "educators" : "students";
 
   return (
     <div className="app-frame">
@@ -16,17 +20,24 @@ export function AppShell({ children }: { children: ReactNode }) {
             </span>
             <span className="brand-copy">
               <span className="brand-name">SparkL Lens</span>
-              <span className="brand-sub">Student directory &amp; profile</span>
+              <span className="brand-sub">Student &amp; educator records</span>
             </span>
           </a>
 
           <nav className="site-nav" aria-label="Primary navigation">
             <a
               href="#/students"
-              className={section === "directory" ? "is-active" : ""}
-              aria-current={section === "directory" ? "page" : undefined}
+              className={section === "students" ? "is-active" : ""}
+              aria-current={section === "students" ? "page" : undefined}
             >
-              Directory
+              Students
+            </a>
+            <a
+              href="#/educators"
+              className={section === "educators" ? "is-active" : ""}
+              aria-current={section === "educators" ? "page" : undefined}
+            >
+              Educators
             </a>
             <a
               href="#/about"
@@ -54,9 +65,9 @@ export function AppShell({ children }: { children: ReactNode }) {
 
       <footer className="site-footer">
         <div className="site-footer-inner">
-          <span>Project SparkL · Student directory, profile &amp; learning records prototype</span>
+          <span>Project SparkL · Student &amp; educator profiles and learning records prototype</span>
           <span>
-            All student records are simulated · <a href="#/about">Data notes &amp; assumptions</a>
+            All records are simulated · <a href="#/about">Data notes &amp; assumptions</a>
           </span>
         </div>
       </footer>

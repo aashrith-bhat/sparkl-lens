@@ -1,17 +1,23 @@
 {
-  "schemaVersion": "2.0",
-  "title": "SparkL Lens simulated student records",
-  "task": "Student directory, profile, attendance, learning records and observations",
+  "schemaVersion": "3.0",
+  "title": "SparkL Lens simulated student and educator records",
+  "task": "UID-first student lookup, redesigned student and educator profiles, attendance, learning records, exams, tracker remarks, media placeholders and observations",
   "generatedOn": "2026-12-16",
   "dataStatus": "SIMULATED",
-  "notice": "All student records in this file are fictional simulated data created for prototype testing. They do not describe real children. No real names, photographs, contact details or other identifying information are included.",
+  "notice": "All student and educator records in this file are fictional simulated data created for prototype testing. They do not describe real children or real staff. No real names, real photographs or videos, real phone numbers, contact details or other identifying information are included. Photos and videos are labelled placeholder tiles only; educator phone numbers are non-dialable placeholder strings.",
   "sourceNotes": [
-    "The team did not provide approved real student records for this prototype, so all student, attendance, assessment and observation records are simulated.",
+    "The team did not provide approved real student, educator, tracker, exam or media records for this prototype, so all student, educator, attendance, assessment, tracker, media and observation records are simulated.",
     "Centre names and areas follow the six Need Base India homes recorded in the earlier SparkL Lens centre research; those centre facts are public organisational information, not child data.",
-    "Field choices follow SparkL's earlier learner and assessment records: a stable UID, centre, enrolled standard, home language and subject learning levels recorded over time. The record also includes attendance sessions, explicit starting/ending levels, periodic assessment results and structured observations.",
-    "Subject skill grades use the six-level ladder names and benchmark standards from the earlier assessment prototype. Level labels, starting/ending capture and Period 1/2/3 assessment periods are clearly marked as placeholders pending confirmation from SparkL staff. The prototype does not calculate or invent a new skill grade."
+    "UID is the primary lookup key for a student record in the directory and profile links. Earlier profile fields (stable UID, centre, enrolled standard, home language and subject learning levels over time) are retained alongside the new started-school, joined-SparkL, current-stage, marks/remarks, exam, tracker and media-placeholder fields.",
+    "Subject skill grades use the six-level ladder names and benchmark standards from the earlier assessment prototype. Level labels, starting/ending capture and Period 1/2/3 assessment periods are clearly marked as placeholders pending confirmation from SparkL staff. The prototype does not calculate or invent a new skill grade.",
+    "Current stages, started-school years, term labels, grade bands, marks, exam names, tracker remarks and educator backgrounds/sessions are clearly labelled simulated placeholders pending confirmation from SparkL staff."
   ],
-  "scope": "Student directory, profile, attendance, learning progress and educator observations. No educator portal or donor portal is part of this prototype.",
+  "scope": "Student UID lookup and directory, redesigned student profile, attendance, learning progress, educator observations, exam performance with a custom view date range, tracker remarks, photos/videos placeholder section, educator directory and profiles. There is no separate donor portal. All records are read-only except locally added observations in this browser.",
+  "currentAcademicYear": "2025-26",
+  "defaultProgressRange": {
+    "start": "2023-06-01",
+    "end": "2026-04-30"
+  },
   "academicYears": [
     "2025-26",
     "2024-25",
@@ -61,7 +67,7 @@
       "group": "Personal",
       "type": "string",
       "required": true,
-      "description": "Stable anonymous student identifier used for UID search and profile links."
+      "description": "Stable anonymous student identifier. UID is the primary lookup key used by the directory lookup and profile links."
     },
     {
       "key": "displayName",
@@ -244,6 +250,195 @@
       "type": "string",
       "required": true,
       "description": "Plain-language observation note with no identifying or sensitive details."
+    },
+    {
+      "key": "startedSchoolYear",
+      "group": "Enrolment",
+      "type": "string",
+      "required": true,
+      "description": "Sample academic year when the student began Std 1; placeholder derived from current standard and academic year."
+    },
+    {
+      "key": "joinedOn",
+      "group": "Enrolment",
+      "type": "date (YYYY-MM-DD)",
+      "required": true,
+      "description": "Sample date the student joined SparkL at their current centre."
+    },
+    {
+      "key": "joinedAcademicYear",
+      "group": "Enrolment",
+      "type": "string",
+      "required": true,
+      "description": "Academic year in which the student joined SparkL; used for the 'Joined SparkL' profile tile."
+    },
+    {
+      "key": "currentStatus",
+      "group": "Current snapshot",
+      "type": "string",
+      "required": true,
+      "description": "Plain-language simulated summary of what the student is doing now (school standard, centre and current academic year)."
+    },
+    {
+      "key": "currentStage",
+      "group": "Current snapshot",
+      "type": "object",
+      "required": true,
+      "description": "Simulated current stage id, label and description (Foundation, Skill building, Guided application, Independent learning); clearly marked as a placeholder."
+    },
+    {
+      "key": "currentMarks",
+      "group": "Marks & remarks",
+      "type": "object",
+      "required": true,
+      "description": "Sample current-term marks and remarks for Kannada, English and Maths, overall totals and overall remark. Term label, marks and grade band are placeholders."
+    },
+    {
+      "key": "currentMarks.subjects",
+      "group": "Marks & remarks",
+      "type": "object",
+      "required": true,
+      "description": "Per-subject marksObtained, maxMarks, grade and remark; null means no mark is recorded for that subject."
+    },
+    {
+      "key": "currentMarks.overallRemark",
+      "group": "Marks & remarks",
+      "type": "string",
+      "required": true,
+      "description": "Simulated overall class-teacher remark for the current term."
+    },
+    {
+      "key": "exams",
+      "group": "Exams",
+      "type": "array",
+      "required": false,
+      "description": "All simulated exams on file for the student. An empty array means no exam history is recorded yet."
+    },
+    {
+      "key": "exams[].examDate",
+      "group": "Exams",
+      "type": "date (YYYY-MM-DD)",
+      "required": true,
+      "description": "Date of the exam; used by the custom progress date range filter."
+    },
+    {
+      "key": "exams[].results",
+      "group": "Exams",
+      "type": "object",
+      "required": true,
+      "description": "Per-subject marks, grade and remark for the exam; null means no result is recorded and nothing is estimated."
+    },
+    {
+      "key": "trackerEntries",
+      "group": "Tracker",
+      "type": "array",
+      "required": false,
+      "description": "Simulated dated tracker remarks intended to represent data from SparkL's tracker; no live tracker connection exists yet."
+    },
+    {
+      "key": "trackerEntries[].date",
+      "group": "Tracker",
+      "type": "date (YYYY-MM-DD)",
+      "required": true,
+      "description": "Date of the tracker remark; filtered by the custom progress date range."
+    },
+    {
+      "key": "trackerEntries[].focus",
+      "group": "Tracker",
+      "type": "string",
+      "required": true,
+      "description": "Short focus label for the tracker remark (for example Reading fluency or Goal check)."
+    },
+    {
+      "key": "trackerEntries[].remark",
+      "group": "Tracker",
+      "type": "string",
+      "required": true,
+      "description": "Specific simulated remark recorded for that date."
+    },
+    {
+      "key": "mediaItems",
+      "group": "Photos & videos",
+      "type": "array",
+      "required": false,
+      "description": "Simulated photo/video placeholder slots. No real child photos, videos or media files are stored."
+    },
+    {
+      "key": "mediaItems[].type",
+      "group": "Photos & videos",
+      "type": "\"photo\" | \"video\"",
+      "required": true,
+      "description": "Whether the placeholder tile represents a photo or a video."
+    },
+    {
+      "key": "mediaItems[].placeholder",
+      "group": "Photos & videos",
+      "type": "literal true",
+      "required": true,
+      "description": "Explicit label confirming the media tile is a simulated placeholder, not a real image or recording."
+    },
+    {
+      "key": "educatorId",
+      "group": "Educator",
+      "type": "string",
+      "required": true,
+      "description": "Stable simulated Educator ID used for Educator ID lookup and profile links."
+    },
+    {
+      "key": "educator.displayName",
+      "group": "Educator",
+      "type": "string",
+      "required": true,
+      "description": "Fictional display name for a simulated educator; never a real staff member's name."
+    },
+    {
+      "key": "educator.role",
+      "group": "Educator",
+      "type": "string",
+      "required": true,
+      "description": "Simulated role or designation at the centre."
+    },
+    {
+      "key": "educator.joinedOn",
+      "group": "Educator",
+      "type": "date (YYYY-MM-DD)",
+      "required": true,
+      "description": "Simulated date the educator started working with SparkL at the centre."
+    },
+    {
+      "key": "educator.phoneNumbers",
+      "group": "Educator",
+      "type": "array",
+      "required": true,
+      "description": "Simulated phone number entries with deliberately non-dialable placeholder strings and a simulated flag."
+    },
+    {
+      "key": "educator.qualifications",
+      "group": "Educator",
+      "type": "string",
+      "required": true,
+      "description": "Simulated qualifications and prior-experience background."
+    },
+    {
+      "key": "educator.teachingApproach",
+      "group": "Educator",
+      "type": "string",
+      "required": true,
+      "description": "Simulated summary of how the educator teaches, with teachingMethods tags."
+    },
+    {
+      "key": "educator.caseload",
+      "group": "Educator",
+      "type": "array",
+      "required": true,
+      "description": "Students taught (studentUid links), sample sessionsCount, last session date and teaching focus; empty for a newly joined educator."
+    },
+    {
+      "key": "educator.sessions",
+      "group": "Educator",
+      "type": "array",
+      "required": false,
+      "description": "Recent simulated teaching session log with date, focus, students, duration, approach and note; may be a subset of total sessions completed."
     }
   ],
   "skillGradeMethod": {
@@ -393,6 +588,18 @@
     "observations": "Observation categories are exactly the six categories shown in this prototype. Sample notes are fictional, plain-language examples with no identifying or sensitive details. Observations added in the prototype are stored only in this browser's localStorage.",
     "schoolStandard": "The enrolled school standard (Std 1–8) is shown only as school-grade context; it is never used as a learning level or to calculate a skill grade."
   },
+  "profileAssumptions": {
+    "status": "SIMULATED_PLACEHOLDERS_PENDING_CONFIRMATION",
+    "uidLookup": "UID is the primary lookup for student records: the directory leads with a UID lookup that opens a simulated profile directly, while name and centre controls remain as a secondary browse aid. Educator records use a separate simulated Educator ID.",
+    "studentProfile": "The student profile is ordered as requested: started school and basic information, year joined SparkL, what the student is doing now, centre, current academic year and school standard, current stage, current marks and remarks, recent exam subject performance, tracker remarks and photos/videos. Earlier academic-year, attendance, learning and observation sections are retained below the new snapshot.",
+    "marksAndStage": "Current stage labels (Foundation, Skill building, Guided application, Independent learning), term label, marks out of 100, grade bands (A+ 90–100, A 80–89, B 65–79, C 50–64, D 35–49, E below 35) and remarks are simulated placeholders pending SparkL confirmation. The started-school year is a sample placeholder derived from the current school standard and academic year.",
+    "progressDateRange": "The beginning and end date controls are an examiner/admin view filter only. They filter the exam performance and tracker remarks shown below the controls; the selection is not saved to the record and resets when the page is reloaded.",
+    "exams": "Term 1 tests and Annual exams are sample assessment names with simulated dates and subject marks. Missing subject results stay missing and are not estimated. Exam overall percentages use recorded subjects only and are shown with the number of subjects recorded.",
+    "tracker": "Tracker remarks are simulated sample rows with a date, focus and specific remark. The prototype has no live connection to SparkL's tracker; the section is structured as a placeholder for future tracker imports or sync.",
+    "media": "No real child photos or videos are stored. The Photos and videos section shows clearly labelled simulated placeholder tiles only. Real media would require consent, moderation, secure storage and access controls before upload.",
+    "educators": "Educator profiles, backgrounds, caseloads, session logs and qualifications are fictional simulated records. Session totals are sample caseload counts; the session log lists recent sample sessions and may not list every completed session. A newly joined sample educator demonstrates empty caseload and session states.",
+    "phoneNumbers": "Educator phone numbers use deliberately non-dialable placeholder strings (for example +91 00000 01001) and are labelled simulated. No real staff, parent or child phone numbers are stored."
+  },
   "students": [
     {
       "uid": "SPK-SN-001",
@@ -402,6 +609,330 @@
       "centreName": "Snehghar Home",
       "homeLanguage": "Kannada",
       "currentStandard": 5,
+      "startedSchoolYear": "2021-22",
+      "joinedOn": "2023-06-04",
+      "joinedAcademicYear": "2023-24",
+      "currentStatus": "Currently in Std 5 at school and attending SparkL sessions at Snehghar Home during Academic year 2025–26.",
+      "currentStage": {
+        "id": "guided-application",
+        "label": "Guided application",
+        "description": "Applying skills to longer texts and multi-step problems with prompts.",
+        "placeholder": true
+      },
+      "currentMarks": {
+        "academicYear": "2025-26",
+        "termLabel": "Term 2 sample report",
+        "placeholder": true,
+        "updatedOn": "2026-04-08",
+        "subjects": {
+          "kannada": {
+            "marksObtained": 95,
+            "maxMarks": 100,
+            "grade": "A+",
+            "remark": "Writes short Kannada answers clearly and uses new words correctly in sentences."
+          },
+          "english": {
+            "marksObtained": 81,
+            "maxMarks": 100,
+            "grade": "A",
+            "remark": "Reads short English passages with expression and answers comprehension questions accurately."
+          },
+          "maths": {
+            "marksObtained": 92,
+            "maxMarks": 100,
+            "grade": "A+",
+            "remark": "Recalls tables quickly and applies them correctly to written calculations."
+          }
+        },
+        "recordedSubjectCount": 3,
+        "totalMarksObtained": 268,
+        "totalMaxMarks": 300,
+        "overallPercent": 89,
+        "overallGrade": "A",
+        "overallRemark": "Steady effort this term. Short, regular practice in English will help build accuracy and confidence."
+      },
+      "exams": [
+        {
+          "id": "exam-spk-sn-001-2023-24-term-1",
+          "examName": "Term 1 test",
+          "examType": "Class test",
+          "academicYear": "2023-24",
+          "examDate": "2023-09-08",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 82,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Reads Kannada passages fluently and retells the main events in own words."
+            },
+            "english": {
+              "marksObtained": 77,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Joins in English reading confidently and is beginning to write answers in complete sentences."
+            },
+            "maths": {
+              "marksObtained": 88,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Solves two-step number problems accurately and explains the method in own words."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 247,
+          "totalMaxMarks": 300,
+          "overallPercent": 82,
+          "overallGrade": "A",
+          "remark": "Overall A performance. Keep practising English with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-sn-001-2023-24-annual",
+          "examName": "Annual exam",
+          "examType": "Annual exam",
+          "academicYear": "2023-24",
+          "examDate": "2024-03-05",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 88,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Writes short Kannada answers clearly and uses new words correctly in sentences."
+            },
+            "english": {
+              "marksObtained": 74,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Reads familiar English words and short sentences; comprehension improves with a prompt."
+            },
+            "maths": {
+              "marksObtained": 85,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Recalls tables quickly and applies them correctly to written calculations."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 247,
+          "totalMaxMarks": 300,
+          "overallPercent": 82,
+          "overallGrade": "A",
+          "remark": "Overall A performance. Keep practising English with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-sn-001-2024-25-term-1",
+          "examName": "Term 1 test",
+          "examType": "Class test",
+          "academicYear": "2024-25",
+          "examDate": "2024-09-10",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 87,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Writes short Kannada answers clearly and uses new words correctly in sentences."
+            },
+            "english": {
+              "marksObtained": 82,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Reads short English passages with expression and answers comprehension questions accurately."
+            },
+            "maths": {
+              "marksObtained": 84,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Recalls tables quickly and applies them correctly to written calculations."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 253,
+          "totalMaxMarks": 300,
+          "overallPercent": 84,
+          "overallGrade": "A",
+          "remark": "Overall A performance. Keep practising English with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-sn-001-2024-25-annual",
+          "examName": "Annual exam",
+          "examType": "Annual exam",
+          "academicYear": "2024-25",
+          "examDate": "2025-03-08",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 93,
+              "maxMarks": 100,
+              "grade": "A+",
+              "remark": "Reads Kannada passages fluently and retells the main events in own words."
+            },
+            "english": {
+              "marksObtained": 79,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Joins in English reading confidently and is beginning to write answers in complete sentences."
+            },
+            "maths": {
+              "marksObtained": 90,
+              "maxMarks": 100,
+              "grade": "A+",
+              "remark": "Solves two-step number problems accurately and explains the method in own words."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 262,
+          "totalMaxMarks": 300,
+          "overallPercent": 87,
+          "overallGrade": "A",
+          "remark": "Overall A performance. Keep practising English with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-sn-001-2025-26-term-1",
+          "examName": "Term 1 test",
+          "examType": "Class test",
+          "academicYear": "2025-26",
+          "examDate": "2025-09-12",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 92,
+              "maxMarks": 100,
+              "grade": "A+",
+              "remark": "Reads Kannada passages fluently and retells the main events in own words."
+            },
+            "english": {
+              "marksObtained": 78,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Joins in English reading confidently and is beginning to write answers in complete sentences."
+            },
+            "maths": {
+              "marksObtained": 89,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Solves two-step number problems accurately and explains the method in own words."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 259,
+          "totalMaxMarks": 300,
+          "overallPercent": 86,
+          "overallGrade": "A",
+          "remark": "Overall A performance. Keep practising English with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-sn-001-2025-26-annual",
+          "examName": "Annual exam",
+          "examType": "Annual exam",
+          "academicYear": "2025-26",
+          "examDate": "2026-03-11",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 89,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Writes short Kannada answers clearly and uses new words correctly in sentences."
+            },
+            "english": {
+              "marksObtained": 84,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Reads short English passages with expression and answers comprehension questions accurately."
+            },
+            "maths": {
+              "marksObtained": 86,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Recalls tables quickly and applies them correctly to written calculations."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 259,
+          "totalMaxMarks": 300,
+          "overallPercent": 86,
+          "overallGrade": "A",
+          "remark": "Overall A performance. Keep practising English with short, regular tasks before the next exam."
+        }
+      ],
+      "trackerEntries": [
+        {
+          "id": "tracker-spk-sn-001-1",
+          "date": "2023-11-08",
+          "focus": "Reading fluency",
+          "remark": "Read a short Kannada passage aloud, recognised most words and retold the main event with one prompt.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-sn-001-2",
+          "date": "2024-09-14",
+          "focus": "Writing practice",
+          "remark": "Completed short Kannada words with vowel signs; needs practice joining letters neatly within a line.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-sn-001-3",
+          "date": "2025-01-14",
+          "focus": "Speaking confidence",
+          "remark": "Answered three simple questions in Kannada and used two new English words during the picture talk.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-sn-001-4",
+          "date": "2025-09-11",
+          "focus": "Revision plan",
+          "remark": "Set a short revision plan for the upcoming test: ten minutes of reading and five number facts each day.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-sn-001-5",
+          "date": "2026-01-19",
+          "focus": "Number practice",
+          "remark": "Practised two-digit addition with place-value counters, got 6 of 8 sums right and checked one mistake independently.",
+          "source": "Simulated tracker export"
+        }
+      ],
+      "mediaItems": [
+        {
+          "id": "media-spk-sn-001-1",
+          "type": "photo",
+          "title": "Reading circle",
+          "caption": "Reading corner set up with picture cards and a short Kannada story for group reading.",
+          "capturedOn": "2025-08-21",
+          "placeholder": true,
+          "tone": "sage"
+        },
+        {
+          "id": "media-spk-sn-001-2",
+          "type": "video",
+          "title": "Story retelling clip",
+          "caption": "Short sample video slot for a student retelling the main events of a story.",
+          "capturedOn": "2025-11-14",
+          "durationSeconds": 42,
+          "placeholder": true,
+          "tone": "blue"
+        },
+        {
+          "id": "media-spk-sn-001-3",
+          "type": "photo",
+          "title": "Maths practice table",
+          "caption": "Number cards and place-value counters arranged for a small-group practice task.",
+          "capturedOn": "2025-10-16",
+          "placeholder": true,
+          "tone": "amber"
+        },
+        {
+          "id": "media-spk-sn-001-4",
+          "type": "photo",
+          "title": "Writing wall",
+          "caption": "Display of short guided-writing sentences from the after-school session.",
+          "capturedOn": "2025-12-04",
+          "placeholder": true,
+          "tone": "rose"
+        }
+      ],
       "academicRecords": [
         {
           "academicYear": "2023-24",
@@ -716,6 +1247,320 @@
       "centreName": "Snehghar Home",
       "homeLanguage": "Hindi",
       "currentStandard": 4,
+      "startedSchoolYear": "2022-23",
+      "joinedOn": "2023-06-05",
+      "joinedAcademicYear": "2023-24",
+      "currentStatus": "Currently in Std 4 at school and attending SparkL sessions at Snehghar Home during Academic year 2025–26.",
+      "currentStage": {
+        "id": "skill-building",
+        "label": "Skill building",
+        "description": "Practising core literacy and maths skills with structured support.",
+        "placeholder": true
+      },
+      "currentMarks": {
+        "academicYear": "2025-26",
+        "termLabel": "Term 2 sample report",
+        "placeholder": true,
+        "updatedOn": "2026-04-08",
+        "subjects": {
+          "kannada": {
+            "marksObtained": 82,
+            "maxMarks": 100,
+            "grade": "A",
+            "remark": "Reads Kannada passages fluently and retells the main events in own words."
+          },
+          "english": {
+            "marksObtained": 68,
+            "maxMarks": 100,
+            "grade": "B",
+            "remark": "Joins in English reading confidently and is beginning to write answers in complete sentences."
+          },
+          "maths": {
+            "marksObtained": 79,
+            "maxMarks": 100,
+            "grade": "B",
+            "remark": "Gets calculations right with careful working; word problems need one prompt to get started."
+          }
+        },
+        "recordedSubjectCount": 3,
+        "totalMarksObtained": 229,
+        "totalMaxMarks": 300,
+        "overallPercent": 76,
+        "overallGrade": "B",
+        "overallRemark": "Participates well in learning sessions and listens carefully. Keep revising English a little each day."
+      },
+      "exams": [
+        {
+          "id": "exam-spk-sn-002-2023-24-term-1",
+          "examName": "Term 1 test",
+          "examType": "Class test",
+          "academicYear": "2023-24",
+          "examDate": "2023-09-11",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 78,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Recognises common Kannada words confidently; needs regular practice with joined-letter writing."
+            },
+            "english": {
+              "marksObtained": 64,
+              "maxMarks": 100,
+              "grade": "C",
+              "remark": "Reads familiar English words and short sentences; comprehension improves with a prompt."
+            },
+            "maths": {
+              "marksObtained": 75,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Knows number facts well and is becoming more accurate with borrowing and tables."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 217,
+          "totalMaxMarks": 300,
+          "overallPercent": 72,
+          "overallGrade": "B",
+          "remark": "Overall B performance. Keep practising English with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-sn-002-2023-24-annual",
+          "examName": "Annual exam",
+          "examType": "Annual exam",
+          "academicYear": "2023-24",
+          "examDate": "2024-03-10",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 75,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Reads short Kannada passages with a little support and is improving at writing full answers."
+            },
+            "english": {
+              "marksObtained": 70,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Joins in English reading confidently and is beginning to write answers in complete sentences."
+            },
+            "maths": {
+              "marksObtained": 72,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Gets calculations right with careful working; word problems need one prompt to get started."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 217,
+          "totalMaxMarks": 300,
+          "overallPercent": 72,
+          "overallGrade": "B",
+          "remark": "Overall B performance. Keep practising English with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-sn-002-2024-25-term-1",
+          "examName": "Term 1 test",
+          "examType": "Class test",
+          "academicYear": "2024-25",
+          "examDate": "2024-09-13",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 74,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Reads short Kannada passages with a little support and is improving at writing full answers."
+            },
+            "english": null,
+            "maths": {
+              "marksObtained": 71,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Gets calculations right with careful working; word problems need one prompt to get started."
+            }
+          },
+          "recordedSubjects": 2,
+          "totalMarksObtained": 145,
+          "totalMaxMarks": 200,
+          "overallPercent": 73,
+          "overallGrade": "B",
+          "remark": "Overall B performance. Keep practising Maths with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-sn-002-2024-25-annual",
+          "examName": "Annual exam",
+          "examType": "Annual exam",
+          "academicYear": "2024-25",
+          "examDate": "2025-03-13",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 80,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Writes short Kannada answers clearly and uses new words correctly in sentences."
+            },
+            "english": null,
+            "maths": {
+              "marksObtained": 77,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Knows number facts well and is becoming more accurate with borrowing and tables."
+            }
+          },
+          "recordedSubjects": 2,
+          "totalMarksObtained": 157,
+          "totalMaxMarks": 200,
+          "overallPercent": 79,
+          "overallGrade": "B",
+          "remark": "Overall B performance. Keep practising Maths with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-sn-002-2025-26-term-1",
+          "examName": "Term 1 test",
+          "examType": "Class test",
+          "academicYear": "2025-26",
+          "examDate": "2025-09-15",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 79,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Recognises common Kannada words confidently; needs regular practice with joined-letter writing."
+            },
+            "english": {
+              "marksObtained": 74,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Reads familiar English words and short sentences; comprehension improves with a prompt."
+            },
+            "maths": {
+              "marksObtained": 76,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Knows number facts well and is becoming more accurate with borrowing and tables."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 229,
+          "totalMaxMarks": 300,
+          "overallPercent": 76,
+          "overallGrade": "B",
+          "remark": "Overall B performance. Keep practising English with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-sn-002-2025-26-annual",
+          "examName": "Annual exam",
+          "examType": "Annual exam",
+          "academicYear": "2025-26",
+          "examDate": "2026-03-16",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 76,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Reads short Kannada passages with a little support and is improving at writing full answers."
+            },
+            "english": {
+              "marksObtained": 71,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Joins in English reading confidently and is beginning to write answers in complete sentences."
+            },
+            "maths": {
+              "marksObtained": 82,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Solves two-step number problems accurately and explains the method in own words."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 229,
+          "totalMaxMarks": 300,
+          "overallPercent": 76,
+          "overallGrade": "B",
+          "remark": "Overall B performance. Keep practising English with short, regular tasks before the next exam."
+        }
+      ],
+      "trackerEntries": [
+        {
+          "id": "tracker-spk-sn-002-1",
+          "date": "2023-11-09",
+          "focus": "Number practice",
+          "remark": "Rehearsed multiplication tables for 4s and 6s, recalled most facts quickly and used fingers for two.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-sn-002-2",
+          "date": "2024-09-15",
+          "focus": "Exam review",
+          "remark": "Reviewed the last test paper together; the student corrected calculation mistakes and chose one question to redo.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-sn-002-3",
+          "date": "2025-01-15",
+          "focus": "Goal check",
+          "remark": "Completed the two-week reading goal and chose a new target: read a full page aloud with fewer than three prompts.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-sn-002-4",
+          "date": "2025-09-12",
+          "focus": "Reading fluency",
+          "remark": "Read a short Kannada passage aloud, recognised most words and retold the main event with one prompt.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-sn-002-5",
+          "date": "2026-01-20",
+          "focus": "Writing practice",
+          "remark": "Completed short Kannada words with vowel signs; needs practice joining letters neatly within a line.",
+          "source": "Simulated tracker export"
+        }
+      ],
+      "mediaItems": [
+        {
+          "id": "media-spk-sn-002-1",
+          "type": "photo",
+          "title": "Maths practice table",
+          "caption": "Number cards and place-value counters arranged for a small-group practice task.",
+          "capturedOn": "2025-10-17",
+          "placeholder": true,
+          "tone": "amber"
+        },
+        {
+          "id": "media-spk-sn-002-2",
+          "type": "video",
+          "title": "Number talk moment",
+          "caption": "Short sample video slot for explaining a mental-maths strategy with counters.",
+          "capturedOn": "2026-01-24",
+          "durationSeconds": 36,
+          "placeholder": true,
+          "tone": "teal"
+        },
+        {
+          "id": "media-spk-sn-002-3",
+          "type": "photo",
+          "title": "Writing wall",
+          "caption": "Display of short guided-writing sentences from the after-school session.",
+          "capturedOn": "2025-12-05",
+          "placeholder": true,
+          "tone": "rose"
+        },
+        {
+          "id": "media-spk-sn-002-4",
+          "type": "photo",
+          "title": "Library corner",
+          "caption": "Book display and reading log station used during quiet reading time.",
+          "capturedOn": "2026-02-13",
+          "placeholder": true,
+          "tone": "plum"
+        }
+      ],
       "academicRecords": [
         {
           "academicYear": "2023-24",
@@ -1020,6 +1865,330 @@
       "centreName": "Shankara Build Pro Boys Home",
       "homeLanguage": "Kannada",
       "currentStandard": 6,
+      "startedSchoolYear": "2020-21",
+      "joinedOn": "2023-06-06",
+      "joinedAcademicYear": "2023-24",
+      "currentStatus": "Currently in Std 6 at school and attending SparkL sessions at Shankara Build Pro Boys Home during Academic year 2025–26.",
+      "currentStage": {
+        "id": "guided-application",
+        "label": "Guided application",
+        "description": "Applying skills to longer texts and multi-step problems with prompts.",
+        "placeholder": true
+      },
+      "currentMarks": {
+        "academicYear": "2025-26",
+        "termLabel": "Term 2 sample report",
+        "placeholder": true,
+        "updatedOn": "2026-04-08",
+        "subjects": {
+          "kannada": {
+            "marksObtained": 85,
+            "maxMarks": 100,
+            "grade": "A",
+            "remark": "Writes short Kannada answers clearly and uses new words correctly in sentences."
+          },
+          "english": {
+            "marksObtained": 88,
+            "maxMarks": 100,
+            "grade": "A",
+            "remark": "Reads short English passages with expression and answers comprehension questions accurately."
+          },
+          "maths": {
+            "marksObtained": 74,
+            "maxMarks": 100,
+            "grade": "B",
+            "remark": "Knows number facts well and is becoming more accurate with borrowing and tables."
+          }
+        },
+        "recordedSubjectCount": 3,
+        "totalMarksObtained": 247,
+        "totalMaxMarks": 300,
+        "overallPercent": 82,
+        "overallGrade": "A",
+        "overallRemark": "Good progress across the term. Focused practice in Maths and checking mistakes will strengthen the next term."
+      },
+      "exams": [
+        {
+          "id": "exam-spk-sk-001-2023-24-term-1",
+          "examName": "Term 1 test",
+          "examType": "Class test",
+          "academicYear": "2023-24",
+          "examDate": "2023-09-14",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 81,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Reads Kannada passages fluently and retells the main events in own words."
+            },
+            "english": {
+              "marksObtained": 75,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Joins in English reading confidently and is beginning to write answers in complete sentences."
+            },
+            "maths": {
+              "marksObtained": 70,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Gets calculations right with careful working; word problems need one prompt to get started."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 226,
+          "totalMaxMarks": 300,
+          "overallPercent": 75,
+          "overallGrade": "B",
+          "remark": "Overall B performance. Keep practising Maths with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-sk-001-2023-24-annual",
+          "examName": "Annual exam",
+          "examType": "Annual exam",
+          "academicYear": "2023-24",
+          "examDate": "2024-03-15",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 78,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Recognises common Kannada words confidently; needs regular practice with joined-letter writing."
+            },
+            "english": {
+              "marksObtained": 81,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Reads short English passages with expression and answers comprehension questions accurately."
+            },
+            "maths": {
+              "marksObtained": 67,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Knows number facts well and is becoming more accurate with borrowing and tables."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 226,
+          "totalMaxMarks": 300,
+          "overallPercent": 75,
+          "overallGrade": "B",
+          "remark": "Overall B performance. Keep practising Maths with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-sk-001-2024-25-term-1",
+          "examName": "Term 1 test",
+          "examType": "Class test",
+          "academicYear": "2024-25",
+          "examDate": "2024-09-16",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 86,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Writes short Kannada answers clearly and uses new words correctly in sentences."
+            },
+            "english": {
+              "marksObtained": 80,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Reads short English passages with expression and answers comprehension questions accurately."
+            },
+            "maths": {
+              "marksObtained": 75,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Knows number facts well and is becoming more accurate with borrowing and tables."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 241,
+          "totalMaxMarks": 300,
+          "overallPercent": 80,
+          "overallGrade": "A",
+          "remark": "Overall A performance. Keep practising Maths with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-sk-001-2024-25-annual",
+          "examName": "Annual exam",
+          "examType": "Annual exam",
+          "academicYear": "2024-25",
+          "examDate": "2025-03-18",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 83,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Reads Kannada passages fluently and retells the main events in own words."
+            },
+            "english": {
+              "marksObtained": 86,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Uses clear English sentences in class discussion and spells familiar words correctly."
+            },
+            "maths": {
+              "marksObtained": 72,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Gets calculations right with careful working; word problems need one prompt to get started."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 241,
+          "totalMaxMarks": 300,
+          "overallPercent": 80,
+          "overallGrade": "A",
+          "remark": "Overall A performance. Keep practising Maths with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-sk-001-2025-26-term-1",
+          "examName": "Term 1 test",
+          "examType": "Class test",
+          "academicYear": "2025-26",
+          "examDate": "2025-09-18",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 82,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Reads Kannada passages fluently and retells the main events in own words."
+            },
+            "english": {
+              "marksObtained": 85,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Uses clear English sentences in class discussion and spells familiar words correctly."
+            },
+            "maths": {
+              "marksObtained": 71,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Gets calculations right with careful working; word problems need one prompt to get started."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 238,
+          "totalMaxMarks": 300,
+          "overallPercent": 79,
+          "overallGrade": "B",
+          "remark": "Overall B performance. Keep practising Maths with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-sk-001-2025-26-annual",
+          "examName": "Annual exam",
+          "examType": "Annual exam",
+          "academicYear": "2025-26",
+          "examDate": "2026-03-07",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 88,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Writes short Kannada answers clearly and uses new words correctly in sentences."
+            },
+            "english": {
+              "marksObtained": 82,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Reads short English passages with expression and answers comprehension questions accurately."
+            },
+            "maths": {
+              "marksObtained": 77,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Knows number facts well and is becoming more accurate with borrowing and tables."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 247,
+          "totalMaxMarks": 300,
+          "overallPercent": 82,
+          "overallGrade": "A",
+          "remark": "Overall A performance. Keep practising Maths with short, regular tasks before the next exam."
+        }
+      ],
+      "trackerEntries": [
+        {
+          "id": "tracker-spk-sk-001-1",
+          "date": "2023-11-10",
+          "focus": "Homework follow-up",
+          "remark": "Checked last week's reading log; two practice days were completed and the student read the new page aloud.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-sk-001-2",
+          "date": "2024-09-12",
+          "focus": "Speaking confidence",
+          "remark": "Retold a short story in own words with picture prompts and joined in the group discussion without prompting.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-sk-001-3",
+          "date": "2025-01-16",
+          "focus": "Revision plan",
+          "remark": "Practised previous exam mistakes in Kannada and Maths; corrected four out of five independently.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-sk-001-4",
+          "date": "2025-09-09",
+          "focus": "Number practice",
+          "remark": "Rehearsed multiplication tables for 4s and 6s, recalled most facts quickly and used fingers for two.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-sk-001-5",
+          "date": "2026-01-21",
+          "focus": "Exam review",
+          "remark": "Reviewed the last test paper together; the student corrected calculation mistakes and chose one question to redo.",
+          "source": "Simulated tracker export"
+        }
+      ],
+      "mediaItems": [
+        {
+          "id": "media-spk-sk-001-1",
+          "type": "photo",
+          "title": "Writing wall",
+          "caption": "Display of short guided-writing sentences from the after-school session.",
+          "capturedOn": "2025-12-06",
+          "placeholder": true,
+          "tone": "rose"
+        },
+        {
+          "id": "media-spk-sk-001-2",
+          "type": "video",
+          "title": "Story retelling clip",
+          "caption": "Short sample video slot for a student retelling the main events of a story.",
+          "capturedOn": "2025-11-16",
+          "durationSeconds": 42,
+          "placeholder": true,
+          "tone": "blue"
+        },
+        {
+          "id": "media-spk-sk-001-3",
+          "type": "photo",
+          "title": "Library corner",
+          "caption": "Book display and reading log station used during quiet reading time.",
+          "capturedOn": "2026-02-14",
+          "placeholder": true,
+          "tone": "plum"
+        },
+        {
+          "id": "media-spk-sk-001-4",
+          "type": "photo",
+          "title": "Reading circle",
+          "caption": "Reading corner set up with picture cards and a short Kannada story for group reading.",
+          "capturedOn": "2025-08-23",
+          "placeholder": true,
+          "tone": "sage"
+        }
+      ],
       "academicRecords": [
         {
           "academicYear": "2023-24",
@@ -1320,6 +2489,232 @@
       "centreName": "Shankara Build Pro Boys Home",
       "homeLanguage": "Urdu",
       "currentStandard": 3,
+      "startedSchoolYear": "2023-24",
+      "joinedOn": "2024-06-07",
+      "joinedAcademicYear": "2024-25",
+      "currentStatus": "Currently in Std 3 at school and attending SparkL sessions at Shankara Build Pro Boys Home during Academic year 2025–26.",
+      "currentStage": {
+        "id": "skill-building",
+        "label": "Skill building",
+        "description": "Practising core literacy and maths skills with structured support.",
+        "placeholder": true
+      },
+      "currentMarks": {
+        "academicYear": "2025-26",
+        "termLabel": "Term 2 sample report",
+        "placeholder": true,
+        "updatedOn": "2026-04-08",
+        "subjects": {
+          "kannada": {
+            "marksObtained": 76,
+            "maxMarks": 100,
+            "grade": "B",
+            "remark": "Reads short Kannada passages with a little support and is improving at writing full answers."
+          },
+          "english": {
+            "marksObtained": 70,
+            "maxMarks": 100,
+            "grade": "B",
+            "remark": "Joins in English reading confidently and is beginning to write answers in complete sentences."
+          },
+          "maths": {
+            "marksObtained": 81,
+            "maxMarks": 100,
+            "grade": "A",
+            "remark": "Solves two-step number problems accurately and explains the method in own words."
+          }
+        },
+        "recordedSubjectCount": 3,
+        "totalMarksObtained": 227,
+        "totalMaxMarks": 300,
+        "overallPercent": 76,
+        "overallGrade": "B",
+        "overallRemark": "Steady effort this term. Short, regular practice in English will help build accuracy and confidence."
+      },
+      "exams": [
+        {
+          "id": "exam-spk-sk-002-2024-25-term-1",
+          "examName": "Term 1 test",
+          "examType": "Class test",
+          "academicYear": "2024-25",
+          "examDate": "2024-09-17",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 68,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Recognises common Kannada words confidently; needs regular practice with joined-letter writing."
+            },
+            "english": {
+              "marksObtained": 71,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Reads familiar English words and short sentences; comprehension improves with a prompt."
+            },
+            "maths": {
+              "marksObtained": 73,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Knows number facts well and is becoming more accurate with borrowing and tables."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 212,
+          "totalMaxMarks": 300,
+          "overallPercent": 71,
+          "overallGrade": "B",
+          "remark": "Overall B performance. Keep practising Kannada with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-sk-002-2024-25-annual",
+          "examName": "Annual exam",
+          "examType": "Annual exam",
+          "academicYear": "2024-25",
+          "examDate": "2025-03-06",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 74,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Reads short Kannada passages with a little support and is improving at writing full answers."
+            },
+            "english": {
+              "marksObtained": 68,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Joins in English reading confidently and is beginning to write answers in complete sentences."
+            },
+            "maths": {
+              "marksObtained": 79,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Gets calculations right with careful working; word problems need one prompt to get started."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 221,
+          "totalMaxMarks": 300,
+          "overallPercent": 74,
+          "overallGrade": "B",
+          "remark": "Overall B performance. Keep practising English with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-sk-002-2025-26-term-1",
+          "examName": "Term 1 test",
+          "examType": "Class test",
+          "academicYear": "2025-26",
+          "examDate": "2025-09-19",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 73,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Reads short Kannada passages with a little support and is improving at writing full answers."
+            },
+            "english": {
+              "marksObtained": 67,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Joins in English reading confidently and is beginning to write answers in complete sentences."
+            },
+            "maths": {
+              "marksObtained": 78,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Gets calculations right with careful working; word problems need one prompt to get started."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 218,
+          "totalMaxMarks": 300,
+          "overallPercent": 73,
+          "overallGrade": "B",
+          "remark": "Overall B performance. Keep practising English with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-sk-002-2025-26-annual",
+          "examName": "Annual exam",
+          "examType": "Annual exam",
+          "academicYear": "2025-26",
+          "examDate": "2026-03-09",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 70,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Recognises common Kannada words confidently; needs regular practice with joined-letter writing."
+            },
+            "english": {
+              "marksObtained": 73,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Reads familiar English words and short sentences; comprehension improves with a prompt."
+            },
+            "maths": {
+              "marksObtained": 75,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Knows number facts well and is becoming more accurate with borrowing and tables."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 218,
+          "totalMaxMarks": 300,
+          "overallPercent": 73,
+          "overallGrade": "B",
+          "remark": "Overall B performance. Keep practising Kannada with short, regular tasks before the next exam."
+        }
+      ],
+      "trackerEntries": [
+        {
+          "id": "tracker-spk-sk-002-1",
+          "date": "2024-10-11",
+          "focus": "Exam review",
+          "remark": "Discussed the exam remark and set a small target: read one short passage each session before the next test.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-sk-002-2",
+          "date": "2025-10-18",
+          "focus": "Goal check",
+          "remark": "Reviewed the term goal together; the student felt confident in number work and wants more practice writing answers.",
+          "source": "Simulated tracker export"
+        }
+      ],
+      "mediaItems": [
+        {
+          "id": "media-spk-sk-002-1",
+          "type": "photo",
+          "title": "Library corner",
+          "caption": "Book display and reading log station used during quiet reading time.",
+          "capturedOn": "2026-02-15",
+          "placeholder": true,
+          "tone": "plum"
+        },
+        {
+          "id": "media-spk-sk-002-2",
+          "type": "video",
+          "title": "Number talk moment",
+          "caption": "Short sample video slot for explaining a mental-maths strategy with counters.",
+          "capturedOn": "2026-01-26",
+          "durationSeconds": 36,
+          "placeholder": true,
+          "tone": "teal"
+        },
+        {
+          "id": "media-spk-sk-002-3",
+          "type": "photo",
+          "title": "Reading circle",
+          "caption": "Reading corner set up with picture cards and a short Kannada story for group reading.",
+          "capturedOn": "2025-08-24",
+          "placeholder": true,
+          "tone": "sage"
+        }
+      ],
       "academicRecords": [
         {
           "academicYear": "2024-25",
@@ -1539,6 +2934,330 @@
       "centreName": "Lakshya Udaan Home",
       "homeLanguage": "Kannada",
       "currentStandard": 7,
+      "startedSchoolYear": "2019-20",
+      "joinedOn": "2023-06-08",
+      "joinedAcademicYear": "2023-24",
+      "currentStatus": "Currently in Std 7 at school and attending SparkL sessions at Lakshya Udaan Home during Academic year 2025–26.",
+      "currentStage": {
+        "id": "independent-learning",
+        "label": "Independent learning",
+        "description": "Using reading and maths strategies independently across subjects.",
+        "placeholder": true
+      },
+      "currentMarks": {
+        "academicYear": "2025-26",
+        "termLabel": "Term 2 sample report",
+        "placeholder": true,
+        "updatedOn": "2026-04-08",
+        "subjects": {
+          "kannada": {
+            "marksObtained": 96,
+            "maxMarks": 100,
+            "grade": "A+",
+            "remark": "Writes short Kannada answers clearly and uses new words correctly in sentences."
+          },
+          "english": {
+            "marksObtained": 82,
+            "maxMarks": 100,
+            "grade": "A",
+            "remark": "Reads short English passages with expression and answers comprehension questions accurately."
+          },
+          "maths": {
+            "marksObtained": 93,
+            "maxMarks": 100,
+            "grade": "A+",
+            "remark": "Recalls tables quickly and applies them correctly to written calculations."
+          }
+        },
+        "recordedSubjectCount": 3,
+        "totalMarksObtained": 271,
+        "totalMaxMarks": 300,
+        "overallPercent": 90,
+        "overallGrade": "A+",
+        "overallRemark": "Participates well in learning sessions and listens carefully. Keep revising English a little each day."
+      },
+      "exams": [
+        {
+          "id": "exam-spk-lu-001-2023-24-term-1",
+          "examName": "Term 1 test",
+          "examType": "Class test",
+          "academicYear": "2023-24",
+          "examDate": "2023-09-08",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 83,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Reads Kannada passages fluently and retells the main events in own words."
+            },
+            "english": {
+              "marksObtained": 78,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Joins in English reading confidently and is beginning to write answers in complete sentences."
+            },
+            "maths": {
+              "marksObtained": 80,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Solves two-step number problems accurately and explains the method in own words."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 241,
+          "totalMaxMarks": 300,
+          "overallPercent": 80,
+          "overallGrade": "A",
+          "remark": "Overall A performance. Keep practising English with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-lu-001-2023-24-annual",
+          "examName": "Annual exam",
+          "examType": "Annual exam",
+          "academicYear": "2023-24",
+          "examDate": "2024-03-11",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 89,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Writes short Kannada answers clearly and uses new words correctly in sentences."
+            },
+            "english": {
+              "marksObtained": 75,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Reads familiar English words and short sentences; comprehension improves with a prompt."
+            },
+            "maths": {
+              "marksObtained": 86,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Recalls tables quickly and applies them correctly to written calculations."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 250,
+          "totalMaxMarks": 300,
+          "overallPercent": 83,
+          "overallGrade": "A",
+          "remark": "Overall A performance. Keep practising English with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-lu-001-2024-25-term-1",
+          "examName": "Term 1 test",
+          "examType": "Class test",
+          "academicYear": "2024-25",
+          "examDate": "2024-09-10",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 88,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Writes short Kannada answers clearly and uses new words correctly in sentences."
+            },
+            "english": {
+              "marksObtained": 83,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Reads short English passages with expression and answers comprehension questions accurately."
+            },
+            "maths": {
+              "marksObtained": 85,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Recalls tables quickly and applies them correctly to written calculations."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 256,
+          "totalMaxMarks": 300,
+          "overallPercent": 85,
+          "overallGrade": "A",
+          "remark": "Overall A performance. Keep practising English with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-lu-001-2024-25-annual",
+          "examName": "Annual exam",
+          "examType": "Annual exam",
+          "academicYear": "2024-25",
+          "examDate": "2025-03-14",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 85,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Reads Kannada passages fluently and retells the main events in own words."
+            },
+            "english": {
+              "marksObtained": 80,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Uses clear English sentences in class discussion and spells familiar words correctly."
+            },
+            "maths": {
+              "marksObtained": 91,
+              "maxMarks": 100,
+              "grade": "A+",
+              "remark": "Solves two-step number problems accurately and explains the method in own words."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 256,
+          "totalMaxMarks": 300,
+          "overallPercent": 85,
+          "overallGrade": "A",
+          "remark": "Overall A performance. Keep practising English with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-lu-001-2025-26-term-1",
+          "examName": "Term 1 test",
+          "examType": "Class test",
+          "academicYear": "2025-26",
+          "examDate": "2025-09-12",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 93,
+              "maxMarks": 100,
+              "grade": "A+",
+              "remark": "Reads Kannada passages fluently and retells the main events in own words."
+            },
+            "english": {
+              "marksObtained": 79,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Joins in English reading confidently and is beginning to write answers in complete sentences."
+            },
+            "maths": {
+              "marksObtained": 90,
+              "maxMarks": 100,
+              "grade": "A+",
+              "remark": "Solves two-step number problems accurately and explains the method in own words."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 262,
+          "totalMaxMarks": 300,
+          "overallPercent": 87,
+          "overallGrade": "A",
+          "remark": "Overall A performance. Keep practising English with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-lu-001-2025-26-annual",
+          "examName": "Annual exam",
+          "examType": "Annual exam",
+          "academicYear": "2025-26",
+          "examDate": "2026-03-17",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 90,
+              "maxMarks": 100,
+              "grade": "A+",
+              "remark": "Writes short Kannada answers clearly and uses new words correctly in sentences."
+            },
+            "english": {
+              "marksObtained": 85,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Reads short English passages with expression and answers comprehension questions accurately."
+            },
+            "maths": {
+              "marksObtained": 87,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Recalls tables quickly and applies them correctly to written calculations."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 262,
+          "totalMaxMarks": 300,
+          "overallPercent": 87,
+          "overallGrade": "A",
+          "remark": "Overall A performance. Keep practising English with short, regular tasks before the next exam."
+        }
+      ],
+      "trackerEntries": [
+        {
+          "id": "tracker-spk-lu-001-1",
+          "date": "2023-11-08",
+          "focus": "Attendance check-in",
+          "remark": "Checked in about missed sessions and agreed to bring the reading card to every session this month.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-lu-001-2",
+          "date": "2024-09-14",
+          "focus": "Comprehension check",
+          "remark": "Read a short story and answered two direct questions correctly; needed one prompt for the question about why.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-lu-001-3",
+          "date": "2025-01-14",
+          "focus": "Writing practice",
+          "remark": "Wrote three simple sentences about a picture; ideas were clear and spacing between words is improving.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-lu-001-4",
+          "date": "2025-09-11",
+          "focus": "Exam review",
+          "remark": "Discussed the exam remark and set a small target: read one short passage each session before the next test.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-lu-001-5",
+          "date": "2026-01-19",
+          "focus": "Goal check",
+          "remark": "Reviewed the term goal together; the student felt confident in number work and wants more practice writing answers.",
+          "source": "Simulated tracker export"
+        }
+      ],
+      "mediaItems": [
+        {
+          "id": "media-spk-lu-001-1",
+          "type": "photo",
+          "title": "Reading circle",
+          "caption": "Reading corner set up with picture cards and a short Kannada story for group reading.",
+          "capturedOn": "2025-08-25",
+          "placeholder": true,
+          "tone": "sage"
+        },
+        {
+          "id": "media-spk-lu-001-2",
+          "type": "video",
+          "title": "Story retelling clip",
+          "caption": "Short sample video slot for a student retelling the main events of a story.",
+          "capturedOn": "2025-11-14",
+          "durationSeconds": 42,
+          "placeholder": true,
+          "tone": "blue"
+        },
+        {
+          "id": "media-spk-lu-001-3",
+          "type": "photo",
+          "title": "Maths practice table",
+          "caption": "Number cards and place-value counters arranged for a small-group practice task.",
+          "capturedOn": "2025-10-20",
+          "placeholder": true,
+          "tone": "amber"
+        },
+        {
+          "id": "media-spk-lu-001-4",
+          "type": "photo",
+          "title": "Writing wall",
+          "caption": "Display of short guided-writing sentences from the after-school session.",
+          "capturedOn": "2025-12-08",
+          "placeholder": true,
+          "tone": "rose"
+        }
+      ],
       "academicRecords": [
         {
           "academicYear": "2023-24",
@@ -1843,6 +3562,229 @@
       "centreName": "Lakshya Udaan Home",
       "homeLanguage": "Telugu",
       "currentStandard": 2,
+      "startedSchoolYear": "2024-25",
+      "joinedOn": "2024-06-09",
+      "joinedAcademicYear": "2024-25",
+      "currentStatus": "Currently in Std 2 at school and attending SparkL sessions at Lakshya Udaan Home during Academic year 2025–26.",
+      "currentStage": {
+        "id": "foundation",
+        "label": "Foundation",
+        "description": "Building early reading, writing and number sense through guided practice.",
+        "placeholder": true
+      },
+      "currentMarks": {
+        "academicYear": "2025-26",
+        "termLabel": "Term 2 sample report",
+        "placeholder": true,
+        "updatedOn": "2026-04-08",
+        "subjects": {
+          "kannada": {
+            "marksObtained": 78,
+            "maxMarks": 100,
+            "grade": "B",
+            "remark": "Reads short Kannada passages with a little support and is improving at writing full answers."
+          },
+          "english": {
+            "marksObtained": 89,
+            "maxMarks": 100,
+            "grade": "A",
+            "remark": "Uses clear English sentences in class discussion and spells familiar words correctly."
+          },
+          "maths": {
+            "marksObtained": 75,
+            "maxMarks": 100,
+            "grade": "B",
+            "remark": "Gets calculations right with careful working; word problems need one prompt to get started."
+          }
+        },
+        "recordedSubjectCount": 3,
+        "totalMarksObtained": 242,
+        "totalMaxMarks": 300,
+        "overallPercent": 81,
+        "overallGrade": "A",
+        "overallRemark": "Good progress across the term. Focused practice in Maths and checking mistakes will strengthen the next term."
+      },
+      "exams": [
+        {
+          "id": "exam-spk-lu-002-2024-25-term-1",
+          "examName": "Term 1 test",
+          "examType": "Class test",
+          "academicYear": "2024-25",
+          "examDate": "2024-09-11",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 79,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Recognises common Kannada words confidently; needs regular practice with joined-letter writing."
+            },
+            "english": {
+              "marksObtained": 81,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Reads short English passages with expression and answers comprehension questions accurately."
+            },
+            "maths": null
+          },
+          "recordedSubjects": 2,
+          "totalMarksObtained": 160,
+          "totalMaxMarks": 200,
+          "overallPercent": 80,
+          "overallGrade": "A",
+          "remark": "Overall A performance. Keep practising Kannada with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-lu-002-2024-25-annual",
+          "examName": "Annual exam",
+          "examType": "Annual exam",
+          "academicYear": "2024-25",
+          "examDate": "2025-03-16",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 76,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Reads short Kannada passages with a little support and is improving at writing full answers."
+            },
+            "english": {
+              "marksObtained": 87,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Uses clear English sentences in class discussion and spells familiar words correctly."
+            },
+            "maths": null
+          },
+          "recordedSubjects": 2,
+          "totalMarksObtained": 163,
+          "totalMaxMarks": 200,
+          "overallPercent": 82,
+          "overallGrade": "A",
+          "remark": "Overall A performance. Keep practising Kannada with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-lu-002-2025-26-term-1",
+          "examName": "Term 1 test",
+          "examType": "Class test",
+          "academicYear": "2025-26",
+          "examDate": "2025-09-13",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 75,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Reads short Kannada passages with a little support and is improving at writing full answers."
+            },
+            "english": {
+              "marksObtained": 86,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Uses clear English sentences in class discussion and spells familiar words correctly."
+            },
+            "maths": {
+              "marksObtained": 72,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Gets calculations right with careful working; word problems need one prompt to get started."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 233,
+          "totalMaxMarks": 300,
+          "overallPercent": 78,
+          "overallGrade": "B",
+          "remark": "Overall B performance. Keep practising Maths with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-lu-002-2025-26-annual",
+          "examName": "Annual exam",
+          "examType": "Annual exam",
+          "academicYear": "2025-26",
+          "examDate": "2026-03-05",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 81,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Writes short Kannada answers clearly and uses new words correctly in sentences."
+            },
+            "english": {
+              "marksObtained": 83,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Reads short English passages with expression and answers comprehension questions accurately."
+            },
+            "maths": {
+              "marksObtained": 78,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Knows number facts well and is becoming more accurate with borrowing and tables."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 242,
+          "totalMaxMarks": 300,
+          "overallPercent": 81,
+          "overallGrade": "A",
+          "remark": "Overall A performance. Keep practising Maths with short, regular tasks before the next exam."
+        }
+      ],
+      "trackerEntries": [
+        {
+          "id": "tracker-spk-lu-002-1",
+          "date": "2024-10-11",
+          "focus": "Revision plan",
+          "remark": "Set a short revision plan for the upcoming test: ten minutes of reading and five number facts each day.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-lu-002-2",
+          "date": "2025-02-08",
+          "focus": "Number practice",
+          "remark": "Practised two-digit addition with place-value counters, got 6 of 8 sums right and checked one mistake independently.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-lu-002-3",
+          "date": "2025-10-09",
+          "focus": "Homework follow-up",
+          "remark": "Reviewed the maths worksheet from school, completed corrections together and the student explained one sum.",
+          "source": "Simulated tracker export"
+        }
+      ],
+      "mediaItems": [
+        {
+          "id": "media-spk-lu-002-1",
+          "type": "photo",
+          "title": "Maths practice table",
+          "caption": "Number cards and place-value counters arranged for a small-group practice task.",
+          "capturedOn": "2025-10-16",
+          "placeholder": true,
+          "tone": "amber"
+        },
+        {
+          "id": "media-spk-lu-002-2",
+          "type": "video",
+          "title": "Number talk moment",
+          "caption": "Short sample video slot for explaining a mental-maths strategy with counters.",
+          "capturedOn": "2026-01-24",
+          "durationSeconds": 36,
+          "placeholder": true,
+          "tone": "teal"
+        },
+        {
+          "id": "media-spk-lu-002-3",
+          "type": "photo",
+          "title": "Writing wall",
+          "caption": "Display of short guided-writing sentences from the after-school session.",
+          "capturedOn": "2025-12-04",
+          "placeholder": true,
+          "tone": "rose"
+        }
+      ],
       "academicRecords": [
         {
           "academicYear": "2024-25",
@@ -2075,6 +4017,330 @@
       "centreName": "Champion Boys Home",
       "homeLanguage": null,
       "currentStandard": 5,
+      "startedSchoolYear": "2021-22",
+      "joinedOn": "2023-06-10",
+      "joinedAcademicYear": "2023-24",
+      "currentStatus": "Currently in Std 5 at school and attending SparkL sessions at Champion Boys Home during Academic year 2025–26.",
+      "currentStage": {
+        "id": "guided-application",
+        "label": "Guided application",
+        "description": "Applying skills to longer texts and multi-step problems with prompts.",
+        "placeholder": true
+      },
+      "currentMarks": {
+        "academicYear": "2025-26",
+        "termLabel": "Term 2 sample report",
+        "placeholder": true,
+        "updatedOn": "2026-04-08",
+        "subjects": {
+          "kannada": {
+            "marksObtained": 78,
+            "maxMarks": 100,
+            "grade": "B",
+            "remark": "Recognises common Kannada words confidently; needs regular practice with joined-letter writing."
+          },
+          "english": {
+            "marksObtained": 89,
+            "maxMarks": 100,
+            "grade": "A",
+            "remark": "Reads short English passages with expression and answers comprehension questions accurately."
+          },
+          "maths": {
+            "marksObtained": 83,
+            "maxMarks": 100,
+            "grade": "A",
+            "remark": "Recalls tables quickly and applies them correctly to written calculations."
+          }
+        },
+        "recordedSubjectCount": 3,
+        "totalMarksObtained": 250,
+        "totalMaxMarks": 300,
+        "overallPercent": 83,
+        "overallGrade": "A",
+        "overallRemark": "Steady effort this term. Short, regular practice in Kannada will help build accuracy and confidence."
+      },
+      "exams": [
+        {
+          "id": "exam-spk-ch-001-2023-24-term-1",
+          "examName": "Term 1 test",
+          "examType": "Class test",
+          "academicYear": "2023-24",
+          "examDate": "2023-09-14",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 74,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Reads short Kannada passages with a little support and is improving at writing full answers."
+            },
+            "english": {
+              "marksObtained": 76,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Joins in English reading confidently and is beginning to write answers in complete sentences."
+            },
+            "maths": {
+              "marksObtained": 79,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Gets calculations right with careful working; word problems need one prompt to get started."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 229,
+          "totalMaxMarks": 300,
+          "overallPercent": 76,
+          "overallGrade": "B",
+          "remark": "Overall B performance. Keep practising Kannada with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-ch-001-2023-24-annual",
+          "examName": "Annual exam",
+          "examType": "Annual exam",
+          "academicYear": "2023-24",
+          "examDate": "2024-03-07",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 71,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Recognises common Kannada words confidently; needs regular practice with joined-letter writing."
+            },
+            "english": {
+              "marksObtained": 82,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Reads short English passages with expression and answers comprehension questions accurately."
+            },
+            "maths": {
+              "marksObtained": 76,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Knows number facts well and is becoming more accurate with borrowing and tables."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 229,
+          "totalMaxMarks": 300,
+          "overallPercent": 76,
+          "overallGrade": "B",
+          "remark": "Overall B performance. Keep practising Kannada with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-ch-001-2024-25-term-1",
+          "examName": "Term 1 test",
+          "examType": "Class test",
+          "academicYear": "2024-25",
+          "examDate": "2024-09-16",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 70,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Recognises common Kannada words confidently; needs regular practice with joined-letter writing."
+            },
+            "english": {
+              "marksObtained": 81,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Reads short English passages with expression and answers comprehension questions accurately."
+            },
+            "maths": {
+              "marksObtained": 84,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Recalls tables quickly and applies them correctly to written calculations."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 235,
+          "totalMaxMarks": 300,
+          "overallPercent": 78,
+          "overallGrade": "B",
+          "remark": "Overall B performance. Keep practising Kannada with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-ch-001-2024-25-annual",
+          "examName": "Annual exam",
+          "examType": "Annual exam",
+          "academicYear": "2024-25",
+          "examDate": "2025-03-10",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 76,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Reads short Kannada passages with a little support and is improving at writing full answers."
+            },
+            "english": {
+              "marksObtained": 78,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Joins in English reading confidently and is beginning to write answers in complete sentences."
+            },
+            "maths": {
+              "marksObtained": 81,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Solves two-step number problems accurately and explains the method in own words."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 235,
+          "totalMaxMarks": 300,
+          "overallPercent": 78,
+          "overallGrade": "B",
+          "remark": "Overall B performance. Keep practising Kannada with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-ch-001-2025-26-term-1",
+          "examName": "Term 1 test",
+          "examType": "Class test",
+          "academicYear": "2025-26",
+          "examDate": "2025-09-18",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 75,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Reads short Kannada passages with a little support and is improving at writing full answers."
+            },
+            "english": {
+              "marksObtained": 86,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Uses clear English sentences in class discussion and spells familiar words correctly."
+            },
+            "maths": {
+              "marksObtained": 80,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Solves two-step number problems accurately and explains the method in own words."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 241,
+          "totalMaxMarks": 300,
+          "overallPercent": 80,
+          "overallGrade": "A",
+          "remark": "Overall A performance. Keep practising Kannada with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-ch-001-2025-26-annual",
+          "examName": "Annual exam",
+          "examType": "Annual exam",
+          "academicYear": "2025-26",
+          "examDate": "2026-03-13",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 81,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Writes short Kannada answers clearly and uses new words correctly in sentences."
+            },
+            "english": {
+              "marksObtained": 83,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Reads short English passages with expression and answers comprehension questions accurately."
+            },
+            "maths": {
+              "marksObtained": 86,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Recalls tables quickly and applies them correctly to written calculations."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 250,
+          "totalMaxMarks": 300,
+          "overallPercent": 83,
+          "overallGrade": "A",
+          "remark": "Overall A performance. Keep practising Kannada with short, regular tasks before the next exam."
+        }
+      ],
+      "trackerEntries": [
+        {
+          "id": "tracker-spk-ch-001-1",
+          "date": "2023-11-10",
+          "focus": "Reading fluency",
+          "remark": "Read a short Kannada passage aloud, recognised most words and retold the main event with one prompt.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-ch-001-2",
+          "date": "2024-09-12",
+          "focus": "Writing practice",
+          "remark": "Completed short Kannada words with vowel signs; needs practice joining letters neatly within a line.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-ch-001-3",
+          "date": "2025-01-16",
+          "focus": "Speaking confidence",
+          "remark": "Answered three simple questions in Kannada and used two new English words during the picture talk.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-ch-001-4",
+          "date": "2025-09-09",
+          "focus": "Revision plan",
+          "remark": "Set a short revision plan for the upcoming test: ten minutes of reading and five number facts each day.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-ch-001-5",
+          "date": "2026-01-21",
+          "focus": "Number practice",
+          "remark": "Practised two-digit addition with place-value counters, got 6 of 8 sums right and checked one mistake independently.",
+          "source": "Simulated tracker export"
+        }
+      ],
+      "mediaItems": [
+        {
+          "id": "media-spk-ch-001-1",
+          "type": "photo",
+          "title": "Writing wall",
+          "caption": "Display of short guided-writing sentences from the after-school session.",
+          "capturedOn": "2025-12-05",
+          "placeholder": true,
+          "tone": "rose"
+        },
+        {
+          "id": "media-spk-ch-001-2",
+          "type": "video",
+          "title": "Story retelling clip",
+          "caption": "Short sample video slot for a student retelling the main events of a story.",
+          "capturedOn": "2025-11-16",
+          "durationSeconds": 42,
+          "placeholder": true,
+          "tone": "blue"
+        },
+        {
+          "id": "media-spk-ch-001-3",
+          "type": "photo",
+          "title": "Library corner",
+          "caption": "Book display and reading log station used during quiet reading time.",
+          "capturedOn": "2026-02-13",
+          "placeholder": true,
+          "tone": "plum"
+        },
+        {
+          "id": "media-spk-ch-001-4",
+          "type": "photo",
+          "title": "Reading circle",
+          "caption": "Reading corner set up with picture cards and a short Kannada story for group reading.",
+          "capturedOn": "2025-08-22",
+          "placeholder": true,
+          "tone": "sage"
+        }
+      ],
       "academicRecords": [
         {
           "academicYear": "2023-24",
@@ -2382,6 +4648,224 @@
       "centreName": "Champion Boys Home",
       "homeLanguage": "Tamil",
       "currentStandard": 3,
+      "startedSchoolYear": "2023-24",
+      "joinedOn": "2024-06-11",
+      "joinedAcademicYear": "2024-25",
+      "currentStatus": "Currently in Std 3 at school and attending SparkL sessions at Champion Boys Home during Academic year 2025–26.",
+      "currentStage": {
+        "id": "skill-building",
+        "label": "Skill building",
+        "description": "Practising core literacy and maths skills with structured support.",
+        "placeholder": true
+      },
+      "currentMarks": {
+        "academicYear": "2025-26",
+        "termLabel": "Term 2 sample report",
+        "placeholder": true,
+        "updatedOn": "2026-04-08",
+        "subjects": {
+          "kannada": null,
+          "english": {
+            "marksObtained": 71,
+            "maxMarks": 100,
+            "grade": "B",
+            "remark": "Joins in English reading confidently and is beginning to write answers in complete sentences."
+          },
+          "maths": {
+            "marksObtained": 66,
+            "maxMarks": 100,
+            "grade": "B",
+            "remark": "Gets calculations right with careful working; word problems need one prompt to get started."
+          }
+        },
+        "recordedSubjectCount": 2,
+        "totalMarksObtained": 137,
+        "totalMaxMarks": 200,
+        "overallPercent": 69,
+        "overallGrade": "B",
+        "overallRemark": "Participates well in learning sessions and listens carefully. Keep revising Maths a little each day."
+      },
+      "exams": [
+        {
+          "id": "exam-spk-ch-002-2024-25-term-1",
+          "examName": "Term 1 test",
+          "examType": "Class test",
+          "academicYear": "2024-25",
+          "examDate": "2024-09-17",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 77,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Recognises common Kannada words confidently; needs regular practice with joined-letter writing."
+            },
+            "english": {
+              "marksObtained": 72,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Reads familiar English words and short sentences; comprehension improves with a prompt."
+            },
+            "maths": {
+              "marksObtained": 58,
+              "maxMarks": 100,
+              "grade": "C",
+              "remark": "Understands place value with support and is practising basic addition and subtraction facts."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 207,
+          "totalMaxMarks": 300,
+          "overallPercent": 69,
+          "overallGrade": "B",
+          "remark": "Overall B performance. Keep practising Maths with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-ch-002-2024-25-annual",
+          "examName": "Annual exam",
+          "examType": "Annual exam",
+          "academicYear": "2024-25",
+          "examDate": "2025-03-12",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 74,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Reads short Kannada passages with a little support and is improving at writing full answers."
+            },
+            "english": {
+              "marksObtained": 69,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Joins in English reading confidently and is beginning to write answers in complete sentences."
+            },
+            "maths": {
+              "marksObtained": 64,
+              "maxMarks": 100,
+              "grade": "C",
+              "remark": "Gets calculations right with careful working; word problems need one prompt to get started."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 207,
+          "totalMaxMarks": 300,
+          "overallPercent": 69,
+          "overallGrade": "B",
+          "remark": "Overall B performance. Keep practising Maths with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-ch-002-2025-26-term-1",
+          "examName": "Term 1 test",
+          "examType": "Class test",
+          "academicYear": "2025-26",
+          "examDate": "2025-09-19",
+          "placeholder": true,
+          "results": {
+            "kannada": null,
+            "english": {
+              "marksObtained": 68,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Joins in English reading confidently and is beginning to write answers in complete sentences."
+            },
+            "maths": {
+              "marksObtained": 63,
+              "maxMarks": 100,
+              "grade": "C",
+              "remark": "Gets calculations right with careful working; word problems need one prompt to get started."
+            }
+          },
+          "recordedSubjects": 2,
+          "totalMarksObtained": 131,
+          "totalMaxMarks": 200,
+          "overallPercent": 66,
+          "overallGrade": "B",
+          "remark": "Overall B performance. Keep practising Maths with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-ch-002-2025-26-annual",
+          "examName": "Annual exam",
+          "examType": "Annual exam",
+          "academicYear": "2025-26",
+          "examDate": "2026-03-15",
+          "placeholder": true,
+          "results": {
+            "kannada": null,
+            "english": {
+              "marksObtained": 74,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Reads familiar English words and short sentences; comprehension improves with a prompt."
+            },
+            "maths": {
+              "marksObtained": 60,
+              "maxMarks": 100,
+              "grade": "C",
+              "remark": "Knows number facts well and is becoming more accurate with borrowing and tables."
+            }
+          },
+          "recordedSubjects": 2,
+          "totalMarksObtained": 134,
+          "totalMaxMarks": 200,
+          "overallPercent": 67,
+          "overallGrade": "B",
+          "remark": "Overall B performance. Keep practising Maths with short, regular tasks before the next exam."
+        }
+      ],
+      "trackerEntries": [
+        {
+          "id": "tracker-spk-ch-002-1",
+          "date": "2024-10-13",
+          "focus": "Number practice",
+          "remark": "Rehearsed multiplication tables for 4s and 6s, recalled most facts quickly and used fingers for two.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-ch-002-2",
+          "date": "2025-02-06",
+          "focus": "Exam review",
+          "remark": "Reviewed the last test paper together; the student corrected calculation mistakes and chose one question to redo.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-ch-002-3",
+          "date": "2025-10-11",
+          "focus": "Goal check",
+          "remark": "Completed the two-week reading goal and chose a new target: read a full page aloud with fewer than three prompts.",
+          "source": "Simulated tracker export"
+        }
+      ],
+      "mediaItems": [
+        {
+          "id": "media-spk-ch-002-1",
+          "type": "photo",
+          "title": "Library corner",
+          "caption": "Book display and reading log station used during quiet reading time.",
+          "capturedOn": "2026-02-14",
+          "placeholder": true,
+          "tone": "plum"
+        },
+        {
+          "id": "media-spk-ch-002-2",
+          "type": "video",
+          "title": "Number talk moment",
+          "caption": "Short sample video slot for explaining a mental-maths strategy with counters.",
+          "capturedOn": "2026-01-26",
+          "durationSeconds": 36,
+          "placeholder": true,
+          "tone": "teal"
+        },
+        {
+          "id": "media-spk-ch-002-3",
+          "type": "photo",
+          "title": "Reading circle",
+          "caption": "Reading corner set up with picture cards and a short Kannada story for group reading.",
+          "capturedOn": "2025-08-23",
+          "placeholder": true,
+          "tone": "sage"
+        }
+      ],
       "academicRecords": [
         {
           "academicYear": "2024-25",
@@ -2596,6 +5080,330 @@
       "centreName": "Rainbow Home for Girls",
       "homeLanguage": "Kannada",
       "currentStandard": 6,
+      "startedSchoolYear": "2020-21",
+      "joinedOn": "2023-06-12",
+      "joinedAcademicYear": "2023-24",
+      "currentStatus": "Currently in Std 6 at school and attending SparkL sessions at Rainbow Home for Girls during Academic year 2025–26.",
+      "currentStage": {
+        "id": "guided-application",
+        "label": "Guided application",
+        "description": "Applying skills to longer texts and multi-step problems with prompts.",
+        "placeholder": true
+      },
+      "currentMarks": {
+        "academicYear": "2025-26",
+        "termLabel": "Term 2 sample report",
+        "placeholder": true,
+        "updatedOn": "2026-04-08",
+        "subjects": {
+          "kannada": {
+            "marksObtained": 88,
+            "maxMarks": 100,
+            "grade": "A",
+            "remark": "Writes short Kannada answers clearly and uses new words correctly in sentences."
+          },
+          "english": {
+            "marksObtained": 91,
+            "maxMarks": 100,
+            "grade": "A+",
+            "remark": "Reads short English passages with expression and answers comprehension questions accurately."
+          },
+          "maths": {
+            "marksObtained": 94,
+            "maxMarks": 100,
+            "grade": "A+",
+            "remark": "Recalls tables quickly and applies them correctly to written calculations."
+          }
+        },
+        "recordedSubjectCount": 3,
+        "totalMarksObtained": 273,
+        "totalMaxMarks": 300,
+        "overallPercent": 91,
+        "overallGrade": "A+",
+        "overallRemark": "Good progress across the term. Focused practice in Kannada and checking mistakes will strengthen the next term."
+      },
+      "exams": [
+        {
+          "id": "exam-spk-rb-001-2023-24-term-1",
+          "examName": "Term 1 test",
+          "examType": "Class test",
+          "academicYear": "2023-24",
+          "examDate": "2023-09-08",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 84,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Reads Kannada passages fluently and retells the main events in own words."
+            },
+            "english": {
+              "marksObtained": 87,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Uses clear English sentences in class discussion and spells familiar words correctly."
+            },
+            "maths": {
+              "marksObtained": 81,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Solves two-step number problems accurately and explains the method in own words."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 252,
+          "totalMaxMarks": 300,
+          "overallPercent": 84,
+          "overallGrade": "A",
+          "remark": "Overall A performance. Keep practising Maths with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-rb-001-2023-24-annual",
+          "examName": "Annual exam",
+          "examType": "Annual exam",
+          "academicYear": "2023-24",
+          "examDate": "2024-03-17",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 90,
+              "maxMarks": 100,
+              "grade": "A+",
+              "remark": "Writes short Kannada answers clearly and uses new words correctly in sentences."
+            },
+            "english": {
+              "marksObtained": 84,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Reads short English passages with expression and answers comprehension questions accurately."
+            },
+            "maths": {
+              "marksObtained": 87,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Recalls tables quickly and applies them correctly to written calculations."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 261,
+          "totalMaxMarks": 300,
+          "overallPercent": 87,
+          "overallGrade": "A",
+          "remark": "Overall A performance. Keep practising English with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-rb-001-2024-25-term-1",
+          "examName": "Term 1 test",
+          "examType": "Class test",
+          "academicYear": "2024-25",
+          "examDate": "2024-09-10",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 89,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Writes short Kannada answers clearly and uses new words correctly in sentences."
+            },
+            "english": {
+              "marksObtained": 83,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Reads short English passages with expression and answers comprehension questions accurately."
+            },
+            "maths": {
+              "marksObtained": 86,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Recalls tables quickly and applies them correctly to written calculations."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 258,
+          "totalMaxMarks": 300,
+          "overallPercent": 86,
+          "overallGrade": "A",
+          "remark": "Overall A performance. Keep practising English with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-rb-001-2024-25-annual",
+          "examName": "Annual exam",
+          "examType": "Annual exam",
+          "academicYear": "2024-25",
+          "examDate": "2025-03-06",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 86,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Reads Kannada passages fluently and retells the main events in own words."
+            },
+            "english": {
+              "marksObtained": 89,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Uses clear English sentences in class discussion and spells familiar words correctly."
+            },
+            "maths": {
+              "marksObtained": 83,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Solves two-step number problems accurately and explains the method in own words."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 258,
+          "totalMaxMarks": 300,
+          "overallPercent": 86,
+          "overallGrade": "A",
+          "remark": "Overall A performance. Keep practising Maths with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-rb-001-2025-26-term-1",
+          "examName": "Term 1 test",
+          "examType": "Class test",
+          "academicYear": "2025-26",
+          "examDate": "2025-09-12",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 94,
+              "maxMarks": 100,
+              "grade": "A+",
+              "remark": "Reads Kannada passages fluently and retells the main events in own words."
+            },
+            "english": {
+              "marksObtained": 88,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Uses clear English sentences in class discussion and spells familiar words correctly."
+            },
+            "maths": {
+              "marksObtained": 91,
+              "maxMarks": 100,
+              "grade": "A+",
+              "remark": "Solves two-step number problems accurately and explains the method in own words."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 273,
+          "totalMaxMarks": 300,
+          "overallPercent": 91,
+          "overallGrade": "A+",
+          "remark": "Overall A+ performance. Keep practising English with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-rb-001-2025-26-annual",
+          "examName": "Annual exam",
+          "examType": "Annual exam",
+          "academicYear": "2025-26",
+          "examDate": "2026-03-09",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 91,
+              "maxMarks": 100,
+              "grade": "A+",
+              "remark": "Writes short Kannada answers clearly and uses new words correctly in sentences."
+            },
+            "english": {
+              "marksObtained": 94,
+              "maxMarks": 100,
+              "grade": "A+",
+              "remark": "Reads short English passages with expression and answers comprehension questions accurately."
+            },
+            "maths": {
+              "marksObtained": 88,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Recalls tables quickly and applies them correctly to written calculations."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 273,
+          "totalMaxMarks": 300,
+          "overallPercent": 91,
+          "overallGrade": "A+",
+          "remark": "Overall A+ performance. Keep practising Maths with short, regular tasks before the next exam."
+        }
+      ],
+      "trackerEntries": [
+        {
+          "id": "tracker-spk-rb-001-1",
+          "date": "2023-11-08",
+          "focus": "Homework follow-up",
+          "remark": "Checked last week's reading log; two practice days were completed and the student read the new page aloud.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-rb-001-2",
+          "date": "2024-09-14",
+          "focus": "Speaking confidence",
+          "remark": "Retold a short story in own words with picture prompts and joined in the group discussion without prompting.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-rb-001-3",
+          "date": "2025-01-14",
+          "focus": "Revision plan",
+          "remark": "Practised previous exam mistakes in Kannada and Maths; corrected four out of five independently.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-rb-001-4",
+          "date": "2025-09-11",
+          "focus": "Number practice",
+          "remark": "Rehearsed multiplication tables for 4s and 6s, recalled most facts quickly and used fingers for two.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-rb-001-5",
+          "date": "2026-01-19",
+          "focus": "Exam review",
+          "remark": "Reviewed the last test paper together; the student corrected calculation mistakes and chose one question to redo.",
+          "source": "Simulated tracker export"
+        }
+      ],
+      "mediaItems": [
+        {
+          "id": "media-spk-rb-001-1",
+          "type": "photo",
+          "title": "Reading circle",
+          "caption": "Reading corner set up with picture cards and a short Kannada story for group reading.",
+          "capturedOn": "2025-08-24",
+          "placeholder": true,
+          "tone": "sage"
+        },
+        {
+          "id": "media-spk-rb-001-2",
+          "type": "video",
+          "title": "Story retelling clip",
+          "caption": "Short sample video slot for a student retelling the main events of a story.",
+          "capturedOn": "2025-11-14",
+          "durationSeconds": 42,
+          "placeholder": true,
+          "tone": "blue"
+        },
+        {
+          "id": "media-spk-rb-001-3",
+          "type": "photo",
+          "title": "Maths practice table",
+          "caption": "Number cards and place-value counters arranged for a small-group practice task.",
+          "capturedOn": "2025-10-19",
+          "placeholder": true,
+          "tone": "amber"
+        },
+        {
+          "id": "media-spk-rb-001-4",
+          "type": "photo",
+          "title": "Writing wall",
+          "caption": "Display of short guided-writing sentences from the after-school session.",
+          "capturedOn": "2025-12-07",
+          "placeholder": true,
+          "tone": "rose"
+        }
+      ],
       "academicRecords": [
         {
           "academicYear": "2023-24",
@@ -2918,6 +5726,320 @@
       "centreName": "Rainbow Home for Girls",
       "homeLanguage": "English",
       "currentStandard": 4,
+      "startedSchoolYear": "2022-23",
+      "joinedOn": "2023-06-04",
+      "joinedAcademicYear": "2023-24",
+      "currentStatus": "Currently in Std 4 at school and attending SparkL sessions at Rainbow Home for Girls during Academic year 2025–26.",
+      "currentStage": {
+        "id": "skill-building",
+        "label": "Skill building",
+        "description": "Practising core literacy and maths skills with structured support.",
+        "placeholder": true
+      },
+      "currentMarks": {
+        "academicYear": "2025-26",
+        "termLabel": "Term 2 sample report",
+        "placeholder": true,
+        "updatedOn": "2026-04-08",
+        "subjects": {
+          "kannada": {
+            "marksObtained": 84,
+            "maxMarks": 100,
+            "grade": "A",
+            "remark": "Reads Kannada passages fluently and retells the main events in own words."
+          },
+          "english": {
+            "marksObtained": 86,
+            "maxMarks": 100,
+            "grade": "A",
+            "remark": "Uses clear English sentences in class discussion and spells familiar words correctly."
+          },
+          "maths": {
+            "marksObtained": 81,
+            "maxMarks": 100,
+            "grade": "A",
+            "remark": "Solves two-step number problems accurately and explains the method in own words."
+          }
+        },
+        "recordedSubjectCount": 3,
+        "totalMarksObtained": 251,
+        "totalMaxMarks": 300,
+        "overallPercent": 84,
+        "overallGrade": "A",
+        "overallRemark": "Steady effort this term. Short, regular practice in Maths will help build accuracy and confidence."
+      },
+      "exams": [
+        {
+          "id": "exam-spk-rb-002-2023-24-term-1",
+          "examName": "Term 1 test",
+          "examType": "Class test",
+          "academicYear": "2023-24",
+          "examDate": "2023-09-11",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 71,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Recognises common Kannada words confidently; needs regular practice with joined-letter writing."
+            },
+            "english": {
+              "marksObtained": 82,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Reads short English passages with expression and answers comprehension questions accurately."
+            },
+            "maths": null
+          },
+          "recordedSubjects": 2,
+          "totalMarksObtained": 153,
+          "totalMaxMarks": 200,
+          "overallPercent": 77,
+          "overallGrade": "B",
+          "remark": "Overall B performance. Keep practising Kannada with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-rb-002-2023-24-annual",
+          "examName": "Annual exam",
+          "examType": "Annual exam",
+          "academicYear": "2023-24",
+          "examDate": "2024-03-08",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 77,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Reads short Kannada passages with a little support and is improving at writing full answers."
+            },
+            "english": {
+              "marksObtained": 79,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Joins in English reading confidently and is beginning to write answers in complete sentences."
+            },
+            "maths": null
+          },
+          "recordedSubjects": 2,
+          "totalMarksObtained": 156,
+          "totalMaxMarks": 200,
+          "overallPercent": 78,
+          "overallGrade": "B",
+          "remark": "Overall B performance. Keep practising Kannada with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-rb-002-2024-25-term-1",
+          "examName": "Term 1 test",
+          "examType": "Class test",
+          "academicYear": "2024-25",
+          "examDate": "2024-09-13",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 76,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Reads short Kannada passages with a little support and is improving at writing full answers."
+            },
+            "english": {
+              "marksObtained": 87,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Uses clear English sentences in class discussion and spells familiar words correctly."
+            },
+            "maths": {
+              "marksObtained": 73,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Gets calculations right with careful working; word problems need one prompt to get started."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 236,
+          "totalMaxMarks": 300,
+          "overallPercent": 79,
+          "overallGrade": "B",
+          "remark": "Overall B performance. Keep practising Maths with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-rb-002-2024-25-annual",
+          "examName": "Annual exam",
+          "examType": "Annual exam",
+          "academicYear": "2024-25",
+          "examDate": "2025-03-11",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 82,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Writes short Kannada answers clearly and uses new words correctly in sentences."
+            },
+            "english": {
+              "marksObtained": 84,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Reads short English passages with expression and answers comprehension questions accurately."
+            },
+            "maths": {
+              "marksObtained": 79,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Knows number facts well and is becoming more accurate with borrowing and tables."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 245,
+          "totalMaxMarks": 300,
+          "overallPercent": 82,
+          "overallGrade": "A",
+          "remark": "Overall A performance. Keep practising Maths with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-rb-002-2025-26-term-1",
+          "examName": "Term 1 test",
+          "examType": "Class test",
+          "academicYear": "2025-26",
+          "examDate": "2025-09-15",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 81,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Writes short Kannada answers clearly and uses new words correctly in sentences."
+            },
+            "english": {
+              "marksObtained": 83,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Reads short English passages with expression and answers comprehension questions accurately."
+            },
+            "maths": {
+              "marksObtained": 78,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Knows number facts well and is becoming more accurate with borrowing and tables."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 242,
+          "totalMaxMarks": 300,
+          "overallPercent": 81,
+          "overallGrade": "A",
+          "remark": "Overall A performance. Keep practising Maths with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-rb-002-2025-26-annual",
+          "examName": "Annual exam",
+          "examType": "Annual exam",
+          "academicYear": "2025-26",
+          "examDate": "2026-03-14",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 78,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Reads short Kannada passages with a little support and is improving at writing full answers."
+            },
+            "english": {
+              "marksObtained": 89,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Uses clear English sentences in class discussion and spells familiar words correctly."
+            },
+            "maths": {
+              "marksObtained": 75,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Gets calculations right with careful working; word problems need one prompt to get started."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 242,
+          "totalMaxMarks": 300,
+          "overallPercent": 81,
+          "overallGrade": "A",
+          "remark": "Overall A performance. Keep practising Maths with short, regular tasks before the next exam."
+        }
+      ],
+      "trackerEntries": [
+        {
+          "id": "tracker-spk-rb-002-1",
+          "date": "2023-11-09",
+          "focus": "Exam review",
+          "remark": "Discussed the exam remark and set a small target: read one short passage each session before the next test.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-rb-002-2",
+          "date": "2024-09-15",
+          "focus": "Goal check",
+          "remark": "Reviewed the term goal together; the student felt confident in number work and wants more practice writing answers.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-rb-002-3",
+          "date": "2025-01-15",
+          "focus": "Reading fluency",
+          "remark": "Read an English paragraph with a partner, joined in confidently and paused at full stops after a reminder.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-rb-002-4",
+          "date": "2025-09-12",
+          "focus": "Homework follow-up",
+          "remark": "Checked last week's reading log; two practice days were completed and the student read the new page aloud.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-rb-002-5",
+          "date": "2026-01-20",
+          "focus": "Speaking confidence",
+          "remark": "Retold a short story in own words with picture prompts and joined in the group discussion without prompting.",
+          "source": "Simulated tracker export"
+        }
+      ],
+      "mediaItems": [
+        {
+          "id": "media-spk-rb-002-1",
+          "type": "photo",
+          "title": "Maths practice table",
+          "caption": "Number cards and place-value counters arranged for a small-group practice task.",
+          "capturedOn": "2025-10-20",
+          "placeholder": true,
+          "tone": "amber"
+        },
+        {
+          "id": "media-spk-rb-002-2",
+          "type": "video",
+          "title": "Number talk moment",
+          "caption": "Short sample video slot for explaining a mental-maths strategy with counters.",
+          "capturedOn": "2026-01-24",
+          "durationSeconds": 36,
+          "placeholder": true,
+          "tone": "teal"
+        },
+        {
+          "id": "media-spk-rb-002-3",
+          "type": "photo",
+          "title": "Writing wall",
+          "caption": "Display of short guided-writing sentences from the after-school session.",
+          "capturedOn": "2025-12-08",
+          "placeholder": true,
+          "tone": "rose"
+        },
+        {
+          "id": "media-spk-rb-002-4",
+          "type": "photo",
+          "title": "Library corner",
+          "caption": "Book display and reading log station used during quiet reading time.",
+          "capturedOn": "2026-02-16",
+          "placeholder": true,
+          "tone": "plum"
+        }
+      ],
       "academicRecords": [
         {
           "academicYear": "2023-24",
@@ -3206,6 +6328,330 @@
       "centreName": "Free Basics Girls Home",
       "homeLanguage": "Urdu",
       "currentStandard": 5,
+      "startedSchoolYear": "2021-22",
+      "joinedOn": "2023-06-05",
+      "joinedAcademicYear": "2023-24",
+      "currentStatus": "Currently in Std 5 at school and attending SparkL sessions at Free Basics Girls Home during Academic year 2025–26.",
+      "currentStage": {
+        "id": "guided-application",
+        "label": "Guided application",
+        "description": "Applying skills to longer texts and multi-step problems with prompts.",
+        "placeholder": true
+      },
+      "currentMarks": {
+        "academicYear": "2025-26",
+        "termLabel": "Term 2 sample report",
+        "placeholder": true,
+        "updatedOn": "2026-04-08",
+        "subjects": {
+          "kannada": {
+            "marksObtained": 87,
+            "maxMarks": 100,
+            "grade": "A",
+            "remark": "Writes short Kannada answers clearly and uses new words correctly in sentences."
+          },
+          "english": {
+            "marksObtained": 73,
+            "maxMarks": 100,
+            "grade": "B",
+            "remark": "Reads familiar English words and short sentences; comprehension improves with a prompt."
+          },
+          "maths": {
+            "marksObtained": 84,
+            "maxMarks": 100,
+            "grade": "A",
+            "remark": "Recalls tables quickly and applies them correctly to written calculations."
+          }
+        },
+        "recordedSubjectCount": 3,
+        "totalMarksObtained": 244,
+        "totalMaxMarks": 300,
+        "overallPercent": 81,
+        "overallGrade": "A",
+        "overallRemark": "Participates well in learning sessions and listens carefully. Keep revising English a little each day."
+      },
+      "exams": [
+        {
+          "id": "exam-spk-fb-001-2023-24-term-1",
+          "examName": "Term 1 test",
+          "examType": "Class test",
+          "academicYear": "2023-24",
+          "examDate": "2023-09-14",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 83,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Reads Kannada passages fluently and retells the main events in own words."
+            },
+            "english": {
+              "marksObtained": 69,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Joins in English reading confidently and is beginning to write answers in complete sentences."
+            },
+            "maths": {
+              "marksObtained": 80,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Solves two-step number problems accurately and explains the method in own words."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 232,
+          "totalMaxMarks": 300,
+          "overallPercent": 77,
+          "overallGrade": "B",
+          "remark": "Overall B performance. Keep practising English with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-fb-001-2023-24-annual",
+          "examName": "Annual exam",
+          "examType": "Annual exam",
+          "academicYear": "2023-24",
+          "examDate": "2024-03-13",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 80,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Writes short Kannada answers clearly and uses new words correctly in sentences."
+            },
+            "english": {
+              "marksObtained": 75,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Reads familiar English words and short sentences; comprehension improves with a prompt."
+            },
+            "maths": {
+              "marksObtained": 77,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Knows number facts well and is becoming more accurate with borrowing and tables."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 232,
+          "totalMaxMarks": 300,
+          "overallPercent": 77,
+          "overallGrade": "B",
+          "remark": "Overall B performance. Keep practising English with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-fb-001-2024-25-term-1",
+          "examName": "Term 1 test",
+          "examType": "Class test",
+          "academicYear": "2024-25",
+          "examDate": "2024-09-16",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 79,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Recognises common Kannada words confidently; needs regular practice with joined-letter writing."
+            },
+            "english": {
+              "marksObtained": 74,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Reads familiar English words and short sentences; comprehension improves with a prompt."
+            },
+            "maths": {
+              "marksObtained": 76,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Knows number facts well and is becoming more accurate with borrowing and tables."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 229,
+          "totalMaxMarks": 300,
+          "overallPercent": 76,
+          "overallGrade": "B",
+          "remark": "Overall B performance. Keep practising English with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-fb-001-2024-25-annual",
+          "examName": "Annual exam",
+          "examType": "Annual exam",
+          "academicYear": "2024-25",
+          "examDate": "2025-03-16",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 85,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Reads Kannada passages fluently and retells the main events in own words."
+            },
+            "english": {
+              "marksObtained": 71,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Joins in English reading confidently and is beginning to write answers in complete sentences."
+            },
+            "maths": {
+              "marksObtained": 82,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Solves two-step number problems accurately and explains the method in own words."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 238,
+          "totalMaxMarks": 300,
+          "overallPercent": 79,
+          "overallGrade": "B",
+          "remark": "Overall B performance. Keep practising English with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-fb-001-2025-26-term-1",
+          "examName": "Term 1 test",
+          "examType": "Class test",
+          "academicYear": "2025-26",
+          "examDate": "2025-09-18",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 84,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Reads Kannada passages fluently and retells the main events in own words."
+            },
+            "english": {
+              "marksObtained": 79,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Joins in English reading confidently and is beginning to write answers in complete sentences."
+            },
+            "maths": {
+              "marksObtained": 81,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Solves two-step number problems accurately and explains the method in own words."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 244,
+          "totalMaxMarks": 300,
+          "overallPercent": 81,
+          "overallGrade": "A",
+          "remark": "Overall A performance. Keep practising English with short, regular tasks before the next exam."
+        },
+        {
+          "id": "exam-spk-fb-001-2025-26-annual",
+          "examName": "Annual exam",
+          "examType": "Annual exam",
+          "academicYear": "2025-26",
+          "examDate": "2026-03-05",
+          "placeholder": true,
+          "results": {
+            "kannada": {
+              "marksObtained": 81,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Writes short Kannada answers clearly and uses new words correctly in sentences."
+            },
+            "english": {
+              "marksObtained": 76,
+              "maxMarks": 100,
+              "grade": "B",
+              "remark": "Reads familiar English words and short sentences; comprehension improves with a prompt."
+            },
+            "maths": {
+              "marksObtained": 87,
+              "maxMarks": 100,
+              "grade": "A",
+              "remark": "Recalls tables quickly and applies them correctly to written calculations."
+            }
+          },
+          "recordedSubjects": 3,
+          "totalMarksObtained": 244,
+          "totalMaxMarks": 300,
+          "overallPercent": 81,
+          "overallGrade": "A",
+          "remark": "Overall A performance. Keep practising English with short, regular tasks before the next exam."
+        }
+      ],
+      "trackerEntries": [
+        {
+          "id": "tracker-spk-fb-001-1",
+          "date": "2023-11-10",
+          "focus": "Attendance check-in",
+          "remark": "Checked in about missed sessions and agreed to bring the reading card to every session this month.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-fb-001-2",
+          "date": "2024-09-12",
+          "focus": "Comprehension check",
+          "remark": "Read a short story and answered two direct questions correctly; needed one prompt for the question about why.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-fb-001-3",
+          "date": "2025-01-16",
+          "focus": "Writing practice",
+          "remark": "Wrote three simple sentences about a picture; ideas were clear and spacing between words is improving.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-fb-001-4",
+          "date": "2025-09-09",
+          "focus": "Exam review",
+          "remark": "Discussed the exam remark and set a small target: read one short passage each session before the next test.",
+          "source": "Simulated tracker export"
+        },
+        {
+          "id": "tracker-spk-fb-001-5",
+          "date": "2026-01-21",
+          "focus": "Goal check",
+          "remark": "Reviewed the term goal together; the student felt confident in number work and wants more practice writing answers.",
+          "source": "Simulated tracker export"
+        }
+      ],
+      "mediaItems": [
+        {
+          "id": "media-spk-fb-001-1",
+          "type": "photo",
+          "title": "Writing wall",
+          "caption": "Display of short guided-writing sentences from the after-school session.",
+          "capturedOn": "2025-12-04",
+          "placeholder": true,
+          "tone": "rose"
+        },
+        {
+          "id": "media-spk-fb-001-2",
+          "type": "video",
+          "title": "Story retelling clip",
+          "caption": "Short sample video slot for a student retelling the main events of a story.",
+          "capturedOn": "2025-11-16",
+          "durationSeconds": 42,
+          "placeholder": true,
+          "tone": "blue"
+        },
+        {
+          "id": "media-spk-fb-001-3",
+          "type": "photo",
+          "title": "Library corner",
+          "caption": "Book display and reading log station used during quiet reading time.",
+          "capturedOn": "2026-02-12",
+          "placeholder": true,
+          "tone": "plum"
+        },
+        {
+          "id": "media-spk-fb-001-4",
+          "type": "photo",
+          "title": "Reading circle",
+          "caption": "Reading corner set up with picture cards and a short Kannada story for group reading.",
+          "capturedOn": "2025-08-21",
+          "placeholder": true,
+          "tone": "sage"
+        }
+      ],
       "academicRecords": [
         {
           "academicYear": "2023-24",
@@ -3469,6 +6915,51 @@
       "centreName": "Free Basics Girls Home",
       "homeLanguage": "Malayalam",
       "currentStandard": 3,
+      "startedSchoolYear": "2023-24",
+      "joinedOn": "2024-06-06",
+      "joinedAcademicYear": "2024-25",
+      "currentStatus": "Currently in Std 3 at school and attending SparkL sessions at Free Basics Girls Home during Academic year 2025–26.",
+      "currentStage": {
+        "id": "skill-building",
+        "label": "Skill building",
+        "description": "Practising core literacy and maths skills with structured support.",
+        "placeholder": true
+      },
+      "currentMarks": {
+        "academicYear": "2025-26",
+        "termLabel": "Term 2 sample report",
+        "placeholder": true,
+        "updatedOn": "2026-04-08",
+        "subjects": {
+          "kannada": {
+            "marksObtained": 69,
+            "maxMarks": 100,
+            "grade": "B",
+            "remark": "Reads short Kannada passages with a little support and is improving at writing full answers."
+          },
+          "english": {
+            "marksObtained": 72,
+            "maxMarks": 100,
+            "grade": "B",
+            "remark": "Joins in English reading confidently and is beginning to write answers in complete sentences."
+          },
+          "maths": {
+            "marksObtained": 83,
+            "maxMarks": 100,
+            "grade": "A",
+            "remark": "Solves two-step number problems accurately and explains the method in own words."
+          }
+        },
+        "recordedSubjectCount": 3,
+        "totalMarksObtained": 224,
+        "totalMaxMarks": 300,
+        "overallPercent": 75,
+        "overallGrade": "B",
+        "overallRemark": "Good progress across the term. Focused practice in Kannada and checking mistakes will strengthen the next term."
+      },
+      "exams": [],
+      "trackerEntries": [],
+      "mediaItems": [],
       "academicRecords": [
         {
           "academicYear": "2024-25",
@@ -3516,6 +7007,722 @@
       "attendanceSessions": [],
       "learningProgress": [],
       "observations": []
+    }
+  ],
+  "educators": [
+    {
+      "educatorId": "SPK-EDU-001",
+      "displayName": "Kavya Hegde",
+      "recordType": "simulated",
+      "role": "Lead Educator · Kannada & English",
+      "centreId": "snehghar",
+      "centreName": "Snehghar Home",
+      "joinedOn": "2022-06-06",
+      "phoneNumbers": [
+        {
+          "label": "Primary",
+          "number": "+91 00000 01001",
+          "simulated": true
+        },
+        {
+          "label": "Alternate",
+          "number": "+91 00000 02001",
+          "simulated": true
+        }
+      ],
+      "qualifications": "B.Ed. (Elementary Education); B.A. in Kannada Literature — simulated qualification.",
+      "priorExperience": "Four years supporting primary-grade reading at a community learning centre — simulated background.",
+      "languages": [
+        "Kannada",
+        "English",
+        "Hindi"
+      ],
+      "subjectLabels": [
+        "Kannada",
+        "English"
+      ],
+      "background": "Simulated educator profile. Joined the Snehghar Home team to lead early literacy and Kannada reading sessions, with a focus on picture-supported stories and writing confidence.",
+      "teachingApproach": "Uses guided reading, echo reading and picture-supported story maps. Sessions move from oral retelling to short written responses, with one clear next step recorded for each student.",
+      "teachingMethods": [
+        "Echo reading",
+        "Picture-supported stories",
+        "Story maps",
+        "Shared writing",
+        "Peer reading pairs",
+        "Oral retelling"
+      ],
+      "currentFocus": "Kannada reading fluency and short written answers for Std 4–5 students.",
+      "caseload": [
+        {
+          "studentUid": "SPK-SN-001",
+          "sessionsCount": 26,
+          "lastSessionOn": "2026-03-18",
+          "focus": "Kannada reading fluency & story retelling"
+        },
+        {
+          "studentUid": "SPK-SN-002",
+          "sessionsCount": 18,
+          "lastSessionOn": "2026-03-16",
+          "focus": "English word reading & short sentences"
+        }
+      ],
+      "sessions": [
+        {
+          "id": "session-spk-edu-001-1",
+          "date": "2026-03-18",
+          "focus": "Story retelling with picture cards",
+          "subjectLabel": "Kannada",
+          "groupLabel": "1:1 support · Std 5",
+          "studentUids": [
+            "SPK-SN-001"
+          ],
+          "durationMinutes": 40,
+          "approach": "Echo reading, picture sequencing and oral retelling",
+          "note": "Read a short story aloud, placed four picture cards in order and retold the middle event with one prompt. Next step: write two sentences about the ending."
+        },
+        {
+          "id": "session-spk-edu-001-2",
+          "date": "2026-03-16",
+          "focus": "Short sentences from a word bank",
+          "subjectLabel": "English",
+          "groupLabel": "1:1 support · Std 4",
+          "studentUids": [
+            "SPK-SN-002"
+          ],
+          "durationMinutes": 35,
+          "approach": "Word sorting, sentence frames and shared writing",
+          "note": "Built four sentences using familiar word cards and copied two independently. Needs practice leaving spaces between words."
+        },
+        {
+          "id": "session-spk-edu-001-3",
+          "date": "2026-03-11",
+          "focus": "Paired reading and new vocabulary",
+          "subjectLabel": "Kannada",
+          "groupLabel": "Small group · Std 4–5",
+          "studentUids": [
+            "SPK-SN-001",
+            "SPK-SN-002"
+          ],
+          "durationMinutes": 45,
+          "approach": "Peer reading pairs, vocabulary cards and picture talk",
+          "note": "Students read alternate pages of a short story and explained two new words in own sentences. Both joined in the picture talk without prompting."
+        },
+        {
+          "id": "session-spk-edu-001-4",
+          "date": "2026-03-04",
+          "focus": "Letter sounds and blending",
+          "subjectLabel": "English",
+          "groupLabel": "1:1 support · Std 4",
+          "studentUids": [
+            "SPK-SN-002"
+          ],
+          "durationMinutes": 30,
+          "approach": "Sound cards, blending ladder and word-building game",
+          "note": "Blended three-letter words with two sounds given and read a short list with one prompt. Next step: build four-letter words with the same routine."
+        }
+      ]
+    },
+    {
+      "educatorId": "SPK-EDU-002",
+      "displayName": "Prakash Shetty",
+      "recordType": "simulated",
+      "role": "Maths & Numeracy Educator",
+      "centreId": "shankara",
+      "centreName": "Shankara Build Pro Boys Home",
+      "joinedOn": "2023-07-10",
+      "phoneNumbers": [
+        {
+          "label": "Primary",
+          "number": "+91 00000 01002",
+          "simulated": true
+        },
+        {
+          "label": "Alternate",
+          "number": "+91 00000 02002",
+          "simulated": true
+        }
+      ],
+      "qualifications": "B.Sc. (Mathematics); B.Ed. — simulated qualification.",
+      "priorExperience": "Three years tutoring upper-primary maths at a neighbourhood learning centre — simulated background.",
+      "languages": [
+        "Kannada",
+        "English",
+        "Tulu"
+      ],
+      "subjectLabels": [
+        "Maths",
+        "Kannada"
+      ],
+      "background": "Simulated educator profile. Works with primary-grade students on number sense, operations and explaining reasoning aloud, using counters and tables before moving to written methods.",
+      "teachingApproach": "Starts with a short number talk, moves to concrete materials and then to written practice. Students explain one method in their own words and correct one deliberate mistake before the session ends.",
+      "teachingMethods": [
+        "Number talks",
+        "Concrete manipulatives",
+        "Tables games",
+        "Worked examples",
+        "Talk-through corrections",
+        "Real-life word problems"
+      ],
+      "currentFocus": "Multiplication and division accuracy for Std 3–6 students.",
+      "caseload": [
+        {
+          "studentUid": "SPK-SK-001",
+          "sessionsCount": 22,
+          "lastSessionOn": "2026-03-19",
+          "focus": "Tables, division and multi-step word problems"
+        },
+        {
+          "studentUid": "SPK-SK-002",
+          "sessionsCount": 14,
+          "lastSessionOn": "2026-03-13",
+          "focus": "Place value and addition with borrowing"
+        }
+      ],
+      "sessions": [
+        {
+          "id": "session-spk-edu-002-1",
+          "date": "2026-03-19",
+          "focus": "Division using equal groups",
+          "subjectLabel": "Maths",
+          "groupLabel": "1:1 support · Std 6",
+          "studentUids": [
+            "SPK-SK-001"
+          ],
+          "durationMinutes": 40,
+          "approach": "Concrete counters, number talk and worked examples",
+          "note": "Shared 18 counters into equal groups, wrote the matching division sentence and checked by multiplying back. Next step: two-step word problems."
+        },
+        {
+          "id": "session-spk-edu-002-2",
+          "date": "2026-03-13",
+          "focus": "Addition with borrowing",
+          "subjectLabel": "Maths",
+          "groupLabel": "1:1 support · Std 3",
+          "studentUids": [
+            "SPK-SK-002"
+          ],
+          "durationMinutes": 35,
+          "approach": "Place-value mat, base-ten blocks and talk-through correction",
+          "note": "Solved five two-digit sums with blocks and two without them. Explained why the tens digit changes when borrowing."
+        },
+        {
+          "id": "session-spk-edu-002-3",
+          "date": "2026-03-06",
+          "focus": "Tables for 4 and 6",
+          "subjectLabel": "Maths",
+          "groupLabel": "Small group · Std 3–6",
+          "studentUids": [
+            "SPK-SK-001",
+            "SPK-SK-002"
+          ],
+          "durationMinutes": 45,
+          "approach": "Tables game, partner quiz and written quick facts",
+          "note": "Played a tables game in pairs; the older student modelled skip counting for the younger student. Both improved quick recall in the second round."
+        },
+        {
+          "id": "session-spk-edu-002-4",
+          "date": "2026-02-25",
+          "focus": "Word problems with a four-step frame",
+          "subjectLabel": "Maths",
+          "groupLabel": "1:1 support · Std 6",
+          "studentUids": [
+            "SPK-SK-001"
+          ],
+          "durationMinutes": 40,
+          "approach": "Read-draw-write-check frame and worked examples",
+          "note": "Read a word problem twice, drew a bar model and chose multiplication independently. Needed one prompt to write the final answer sentence."
+        }
+      ]
+    },
+    {
+      "educatorId": "SPK-EDU-003",
+      "displayName": "Sneha Kulkarni",
+      "recordType": "simulated",
+      "role": "Literacy Educator",
+      "centreId": "lakshya",
+      "centreName": "Lakshya Udaan Home",
+      "joinedOn": "2024-06-03",
+      "phoneNumbers": [
+        {
+          "label": "Primary",
+          "number": "+91 00000 01003",
+          "simulated": true
+        },
+        {
+          "label": "Alternate",
+          "number": "+91 00000 02003",
+          "simulated": true
+        }
+      ],
+      "qualifications": "B.A. (English & Education); Montessori early-literacy certificate — simulated qualification.",
+      "priorExperience": "Two years leading after-school reading circles for lower-primary children — simulated background.",
+      "languages": [
+        "Marathi",
+        "Kannada",
+        "English"
+      ],
+      "subjectLabels": [
+        "English",
+        "Kannada"
+      ],
+      "background": "Simulated educator profile. Supports early readers at Lakshya Udaan Home with phonics routines, oral language games and take-home reading cards.",
+      "teachingApproach": "Uses short, repeated reading routines with lots of oral practice before writing. Each session ends with a quick review card so the student can practise familiar words independently.",
+      "teachingMethods": [
+        "Phonics blending",
+        "Repeated reading",
+        "Picture word cards",
+        "Language games",
+        "Take-home reading cards",
+        "Oral story circles"
+      ],
+      "currentFocus": "English letter sounds, blending and confident oral reading for Std 2–7 students.",
+      "caseload": [
+        {
+          "studentUid": "SPK-LU-001",
+          "sessionsCount": 16,
+          "lastSessionOn": "2026-03-17",
+          "focus": "English comprehension and written answers"
+        },
+        {
+          "studentUid": "SPK-LU-002",
+          "sessionsCount": 12,
+          "lastSessionOn": "2026-03-12",
+          "focus": "Letter sounds and three-letter words"
+        }
+      ],
+      "sessions": [
+        {
+          "id": "session-spk-edu-003-1",
+          "date": "2026-03-17",
+          "focus": "Finding answers in a short text",
+          "subjectLabel": "English",
+          "groupLabel": "1:1 support · Std 7",
+          "studentUids": [
+            "SPK-LU-001"
+          ],
+          "durationMinutes": 35,
+          "approach": "Repeated reading, question highlight and oral answer first",
+          "note": "Read a short information text twice, underlined the words that answered two questions and wrote one full answer independently."
+        },
+        {
+          "id": "session-spk-edu-003-2",
+          "date": "2026-03-12",
+          "focus": "Blending sounds into words",
+          "subjectLabel": "English",
+          "groupLabel": "1:1 support · Std 2",
+          "studentUids": [
+            "SPK-LU-002"
+          ],
+          "durationMinutes": 30,
+          "approach": "Sound cards, blending ladder and word-building game",
+          "note": "Built eight three-letter words with two sounds given and read five without prompting. Next step: short sentences with sight words."
+        },
+        {
+          "id": "session-spk-edu-003-3",
+          "date": "2026-03-05",
+          "focus": "Reading circle with repeated lines",
+          "subjectLabel": "English",
+          "groupLabel": "Mixed group · Std 2–7",
+          "studentUids": [
+            "SPK-LU-001",
+            "SPK-LU-002"
+          ],
+          "durationMinutes": 40,
+          "approach": "Shared reading, echo lines and picture talk",
+          "note": "The group read a short picture book together; the older student read a full page while the younger student echoed familiar lines. Both retold one event."
+        },
+        {
+          "id": "session-spk-edu-003-4",
+          "date": "2026-02-24",
+          "focus": "Sentence writing from a picture",
+          "subjectLabel": "Kannada",
+          "groupLabel": "1:1 support · Std 7",
+          "studentUids": [
+            "SPK-LU-001"
+          ],
+          "durationMinutes": 35,
+          "approach": "Picture prompt, sentence frame and shared writing",
+          "note": "Wrote three sentences about a market scene with correct word order. Practising where to place full stops."
+        }
+      ]
+    },
+    {
+      "educatorId": "SPK-EDU-004",
+      "displayName": "Mohammed Irfan",
+      "recordType": "simulated",
+      "role": "Centre Coordinator & Educator",
+      "centreId": "champion",
+      "centreName": "Champion Boys Home",
+      "joinedOn": "2021-04-12",
+      "phoneNumbers": [
+        {
+          "label": "Primary",
+          "number": "+91 00000 01004",
+          "simulated": true
+        },
+        {
+          "label": "Alternate",
+          "number": "+91 00000 02004",
+          "simulated": true
+        }
+      ],
+      "qualifications": "M.A. (Education); B.Ed.; Diploma in Community Development — simulated qualification.",
+      "priorExperience": "Six years coordinating after-school learning support and teaching Maths and Science — simulated background.",
+      "languages": [
+        "Urdu",
+        "Kannada",
+        "English",
+        "Tamil"
+      ],
+      "subjectLabels": [
+        "Maths",
+        "Kannada",
+        "General"
+      ],
+      "background": "Simulated educator profile. Coordinates the Champion Boys Home learning sessions and teaches Maths and general study skills, with a focus on older-primary students who need structured routines.",
+      "teachingApproach": "Combines clear worked examples with short independent practice and weekly goal reviews. Older students are encouraged to explain their thinking aloud and help younger peers during group tasks.",
+      "teachingMethods": [
+        "Worked examples",
+        "Goal-setting check-ins",
+        "Peer tutoring",
+        "Number talks",
+        "Error-friendly corrections",
+        "Weekly review cards"
+      ],
+      "currentFocus": "Maths reasoning, study routines and weekly goal review for Std 3–5 students.",
+      "caseload": [
+        {
+          "studentUid": "SPK-CH-001",
+          "sessionsCount": 34,
+          "lastSessionOn": "2026-03-20",
+          "focus": "Word problems, tables and goal review"
+        },
+        {
+          "studentUid": "SPK-CH-002",
+          "sessionsCount": 20,
+          "lastSessionOn": "2026-03-14",
+          "focus": "Number facts and Kannada reading practice"
+        }
+      ],
+      "sessions": [
+        {
+          "id": "session-spk-edu-004-1",
+          "date": "2026-03-20",
+          "focus": "Two-step word problems and goal review",
+          "subjectLabel": "Maths",
+          "groupLabel": "1:1 support · Std 5",
+          "studentUids": [
+            "SPK-CH-001"
+          ],
+          "durationMinutes": 45,
+          "approach": "Worked examples, bar model and weekly goal check",
+          "note": "Solved two word problems using a bar model and explained both steps. Reviewed the weekly goal: accurate working improved, so next target is checking units."
+        },
+        {
+          "id": "session-spk-edu-004-2",
+          "date": "2026-03-14",
+          "focus": "Reading a short passage aloud",
+          "subjectLabel": "Kannada",
+          "groupLabel": "1:1 support · Std 3",
+          "studentUids": [
+            "SPK-CH-002"
+          ],
+          "durationMinutes": 35,
+          "approach": "Repeated reading, echo reading and picture prompts",
+          "note": "Read a short Kannada passage twice; the second reading had fewer pauses and two self-corrections. Answered two direct questions orally."
+        },
+        {
+          "id": "session-spk-edu-004-3",
+          "date": "2026-03-07",
+          "focus": "Number facts relay and peer practice",
+          "subjectLabel": "Maths",
+          "groupLabel": "Small group · Std 3–5",
+          "studentUids": [
+            "SPK-CH-001",
+            "SPK-CH-002"
+          ],
+          "durationMinutes": 40,
+          "approach": "Number-facts game, peer quizzing and quick written check",
+          "note": "Students quizzed each other on number facts and recorded personal bests. The older student modelled checking a wrong answer calmly."
+        },
+        {
+          "id": "session-spk-edu-004-4",
+          "date": "2026-02-27",
+          "focus": "Weekly study plan and revision habits",
+          "subjectLabel": "General",
+          "groupLabel": "Small group · Std 3–5",
+          "studentUids": [
+            "SPK-CH-001",
+            "SPK-CH-002"
+          ],
+          "durationMinutes": 30,
+          "approach": "Goal-setting check-in, revision planner and shared review",
+          "note": "Each student chose two short practice tasks for the week and wrote them on a revision card. Both agreed to bring the card to the next session."
+        }
+      ]
+    },
+    {
+      "educatorId": "SPK-EDU-005",
+      "displayName": "Lakshmi Nair",
+      "recordType": "simulated",
+      "role": "Early Literacy & Kannada Educator",
+      "centreId": "rainbow",
+      "centreName": "Rainbow Home for Girls",
+      "joinedOn": "2022-08-01",
+      "phoneNumbers": [
+        {
+          "label": "Primary",
+          "number": "+91 00000 01005",
+          "simulated": true
+        },
+        {
+          "label": "Alternate",
+          "number": "+91 00000 02005",
+          "simulated": true
+        }
+      ],
+      "qualifications": "B.Ed. (Early Childhood Education); B.A. (Kannada) — simulated qualification.",
+      "priorExperience": "Five years teaching early literacy and storytelling in primary classrooms — simulated background.",
+      "languages": [
+        "Kannada",
+        "English",
+        "Malayalam"
+      ],
+      "subjectLabels": [
+        "Kannada",
+        "English",
+        "General"
+      ],
+      "background": "Simulated educator profile. Leads early literacy, storytelling and comprehension sessions at Rainbow Home for Girls, with a particular focus on helping students talk about what they have read.",
+      "teachingApproach": "Uses stories as the starting point for speaking, reading and writing. Each session includes a short read-aloud, a comprehension check and a quick review of new words kept on a class word wall.",
+      "teachingMethods": [
+        "Read-alouds",
+        "Story mapping",
+        "Comprehension questions",
+        "Word walls",
+        "Role-play",
+        "Picture sequencing"
+      ],
+      "currentFocus": "Reading comprehension, vocabulary and oral retelling for Std 4–6 students.",
+      "caseload": [
+        {
+          "studentUid": "SPK-RB-001",
+          "sessionsCount": 28,
+          "lastSessionOn": "2026-03-19",
+          "focus": "Comprehension strategies and oral retelling"
+        },
+        {
+          "studentUid": "SPK-RB-002",
+          "sessionsCount": 19,
+          "lastSessionOn": "2026-03-11",
+          "focus": "Kannada reading fluency and word writing"
+        }
+      ],
+      "sessions": [
+        {
+          "id": "session-spk-edu-005-1",
+          "date": "2026-03-19",
+          "focus": "Why and how questions from a story",
+          "subjectLabel": "English",
+          "groupLabel": "1:1 support · Std 6",
+          "studentUids": [
+            "SPK-RB-001"
+          ],
+          "durationMinutes": 40,
+          "approach": "Read-aloud, story map and oral answer before writing",
+          "note": "Read a short story independently and answered three why/how questions, giving evidence from the text for two. Next step: write answers in full sentences."
+        },
+        {
+          "id": "session-spk-edu-005-2",
+          "date": "2026-03-11",
+          "focus": "Word writing and oral reading",
+          "subjectLabel": "Kannada",
+          "groupLabel": "1:1 support · Std 4",
+          "studentUids": [
+            "SPK-RB-002"
+          ],
+          "durationMinutes": 35,
+          "approach": "Word wall review, echo reading and picture-sentence writing",
+          "note": "Read a short Kannada passage with two prompts and wrote four words from the word wall accurately. Next step: join words into short sentences."
+        },
+        {
+          "id": "session-spk-edu-005-3",
+          "date": "2026-03-03",
+          "focus": "Story circle and vocabulary review",
+          "subjectLabel": "General",
+          "groupLabel": "Small group · Std 4–6",
+          "studentUids": [
+            "SPK-RB-001",
+            "SPK-RB-002"
+          ],
+          "durationMinutes": 45,
+          "approach": "Read-aloud, role-play and word wall review",
+          "note": "Read a folk tale aloud and acted out two scenes. Both students explained one new word in their own sentence and added it to the word wall."
+        },
+        {
+          "id": "session-spk-edu-005-4",
+          "date": "2026-02-19",
+          "focus": "Retelling a story in sequence",
+          "subjectLabel": "English",
+          "groupLabel": "1:1 support · Std 4",
+          "studentUids": [
+            "SPK-RB-002"
+          ],
+          "durationMinutes": 30,
+          "approach": "Picture sequencing, oral retelling and shared writing",
+          "note": "Arranged six story pictures in order and retold the story with two prompts. Wrote two sentences about the ending with support."
+        }
+      ]
+    },
+    {
+      "educatorId": "SPK-EDU-006",
+      "displayName": "Farah Begum",
+      "recordType": "simulated",
+      "role": "English & Comprehension Educator",
+      "centreId": "free-basics",
+      "centreName": "Free Basics Girls Home",
+      "joinedOn": "2024-07-15",
+      "phoneNumbers": [
+        {
+          "label": "Primary",
+          "number": "+91 00000 01006",
+          "simulated": true
+        },
+        {
+          "label": "Alternate",
+          "number": "+91 00000 02006",
+          "simulated": true
+        }
+      ],
+      "qualifications": "B.A. (English Literature); B.Ed. — simulated qualification.",
+      "priorExperience": "Two years running after-school English conversation and reading clubs — simulated background.",
+      "languages": [
+        "Urdu",
+        "Hindi",
+        "English",
+        "Kannada"
+      ],
+      "subjectLabels": [
+        "English",
+        "Kannada"
+      ],
+      "background": "Simulated educator profile. Runs English reading and comprehension sessions at Free Basics Girls Home, with an emphasis on oral confidence, question words and short written responses.",
+      "teachingApproach": "Pairs every new text with a quick speaking warm-up and a clear comprehension focus. Students answer orally first, then write one short response using a sentence frame.",
+      "teachingMethods": [
+        "Speaking warm-ups",
+        "Question-word routines",
+        "Sentence frames",
+        "Paired reading",
+        "Story circles",
+        "Vocabulary notebooks"
+      ],
+      "currentFocus": "English oral confidence and short written comprehension answers for Std 3–5 students.",
+      "caseload": [
+        {
+          "studentUid": "SPK-FB-001",
+          "sessionsCount": 14,
+          "lastSessionOn": "2026-03-18",
+          "focus": "Reading comprehension and sentence answers"
+        },
+        {
+          "studentUid": "SPK-FB-002",
+          "sessionsCount": 9,
+          "lastSessionOn": "2026-03-10",
+          "focus": "Oral English phrases and sight words"
+        }
+      ],
+      "sessions": [
+        {
+          "id": "session-spk-edu-006-1",
+          "date": "2026-03-18",
+          "focus": "Who, what and where questions",
+          "subjectLabel": "English",
+          "groupLabel": "1:1 support · Std 5",
+          "studentUids": [
+            "SPK-FB-001"
+          ],
+          "durationMinutes": 35,
+          "approach": "Question-word cards, paired reading and sentence frame",
+          "note": "Read a short story with a partner and answered six questions using question-word cards. Wrote three answers independently using the sentence frame."
+        },
+        {
+          "id": "session-spk-edu-006-2",
+          "date": "2026-03-10",
+          "focus": "Sight words and speaking in short phrases",
+          "subjectLabel": "English",
+          "groupLabel": "1:1 support · Std 3",
+          "studentUids": [
+            "SPK-FB-002"
+          ],
+          "durationMinutes": 30,
+          "approach": "Sight-word game, picture talk and echo phrases",
+          "note": "Recognised nine sight words in a game and used three in short spoken phrases about a picture. Next step: read the same words in a simple sentence."
+        },
+        {
+          "id": "session-spk-edu-006-3",
+          "date": "2026-03-04",
+          "focus": "Paired reading and oral retelling",
+          "subjectLabel": "English",
+          "groupLabel": "Small group · Std 3–5",
+          "studentUids": [
+            "SPK-FB-001",
+            "SPK-FB-002"
+          ],
+          "durationMinutes": 40,
+          "approach": "Paired reading, picture talk and oral retelling",
+          "note": "The older student read a short paragraph aloud and the younger student pointed to matching pictures. Both retold one event from the story with prompts."
+        },
+        {
+          "id": "session-spk-edu-006-4",
+          "date": "2026-02-20",
+          "focus": "Reading common words in a list",
+          "subjectLabel": "Kannada",
+          "groupLabel": "1:1 support · Std 3",
+          "studentUids": [
+            "SPK-FB-002"
+          ],
+          "durationMinutes": 30,
+          "approach": "Word cards, echo reading and matching game",
+          "note": "Matched eight common Kannada words to pictures and read five aloud with one prompt. Practising two new words on the take-home card."
+        }
+      ]
+    },
+    {
+      "educatorId": "SPK-EDU-007",
+      "displayName": "Arjun Menon",
+      "recordType": "simulated",
+      "role": "Assistant Educator · Newly joined",
+      "centreId": "snehghar",
+      "centreName": "Snehghar Home",
+      "joinedOn": "2026-01-12",
+      "phoneNumbers": [
+        {
+          "label": "Primary",
+          "number": "+91 00000 01007",
+          "simulated": true
+        }
+      ],
+      "qualifications": "B.A. (Sociology); currently completing a B.Ed. — simulated qualification.",
+      "priorExperience": "Volunteered in community reading camps for six months — simulated background.",
+      "languages": [
+        "Malayalam",
+        "English",
+        "Kannada"
+      ],
+      "subjectLabels": [
+        "General"
+      ],
+      "background": "Simulated educator profile. Newly joined the Snehghar Home team as an assistant educator and is currently shadowing sessions while completing induction.",
+      "teachingApproach": "Induction stage: observing guided reading and number-talk routines, preparing materials and co-leading short warm-up activities with a mentor educator.",
+      "teachingMethods": [
+        "Observation",
+        "Material preparation",
+        "Read-aloud support",
+        "Induction workshops"
+      ],
+      "currentFocus": "Induction and shadowing existing literacy and numeracy sessions before taking a caseload.",
+      "caseload": [],
+      "sessions": []
     }
   ]
 }

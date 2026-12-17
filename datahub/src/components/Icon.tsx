@@ -32,7 +32,10 @@ export type IconName =
   | "offline"
   | "filter"
   | "upload"
-  | "chart";
+  | "chart"
+  | "camera"
+  | "video"
+  | "play";
 
 const paths: Record<IconName, React.ReactNode> = {
   spark: (
@@ -229,6 +232,19 @@ const paths: Record<IconName, React.ReactNode> = {
       <path d="M22 20H2" />
     </>
   ),
+  camera: (
+    <>
+      <path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" />
+      <circle cx="12" cy="13" r="3.4" />
+    </>
+  ),
+  video: (
+    <>
+      <rect x="3" y="6" width="12.5" height="12" rx="2" />
+      <path d="m15.5 11 5.5-3v8l-5.5-3Z" />
+    </>
+  ),
+  play: <path d="m9 6 9 6-9 6V6Z" fill="currentColor" stroke="none" />,
 };
 
 interface IconProps extends SVGProps<SVGSVGElement> {

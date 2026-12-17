@@ -1,29 +1,59 @@
 import {
   ACADEMIC_YEARS,
   CENTRES,
+  EDUCATORS,
   OBSERVATION_CATEGORIES,
+  PROFILE_ASSUMPTIONS,
   STUDENT_DATA,
   STUDENTS,
   SUBJECT_IDS,
   TASK3_ASSUMPTIONS,
   getLadder,
+  totalSessionsForEducator,
 } from "../data/students";
+import type { ProfileAssumptions } from "../types";
 import { formatAcademicYear } from "../lib/format";
 import { Icon } from "../components/Icon";
 import { PageHeader, SimulatedBanner } from "../components/ui";
 
+const PROFILE_ASSUMPTION_ROWS: Array<{ key: keyof ProfileAssumptions; label: string }> = [
+  { key: "uidLookup", label: "UID-first lookup" },
+  { key: "studentProfile", label: "Student profile order" },
+  { key: "marksAndStage", label: "Marks, remarks & stage" },
+  { key: "progressDateRange", label: "Custom progress date range" },
+  { key: "exams", label: "Exam subject performance" },
+  { key: "tracker", label: "Tracker remarks" },
+  { key: "media", label: "Photos & videos placeholders" },
+  { key: "educators", label: "Educator profiles" },
+  { key: "phoneNumbers", label: "Educator phone numbers" },
+];
+
 export function DataNotesPage() {
   const method = STUDENT_DATA.skillGradeMethod;
+  const examCount = STUDENTS.reduce((total, student) => total + student.exams.length, 0);
+  const trackerCount = STUDENTS.reduce(
+    (total, student) => total + student.trackerEntries.length,
+    0,
+  );
+  const mediaCount = STUDENTS.reduce((total, student) => total + student.mediaItems.length, 0);
+  const totalSessions = EDUCATORS.reduce(
+    (total, educator) => total + totalSessionsForEducator(educator),
+    0,
+  );
+  const sessionLogCount = EDUCATORS.reduce(
+    (total, educator) => total + educator.sessions.length,
+    0,
+  );
 
   return (
     <>
       <PageHeader
         eyebrow="Prototype notes"
         title="Data notes & field list"
-        subline="How the simulated directory, profile, attendance, learning and observation records are structured; which labels are placeholders; and what still needs confirmation before real use."
+        subline="How the simulated UID-first directory, student and educator profiles, marks, exams, tracker remarks, media placeholders and earlier attendance, learning and observation records are structured; which labels are placeholders; and what still needs confirmation before real use."
         actions={
           <a className="btn" href="#/students">
-            <Icon name="arrow-left" size={14} /> Back to directory
+            <Icon name="arrow-left" size={14} /> Back to student directory
           </a>
         }
       />
@@ -36,7 +66,9 @@ export function DataNotesPage() {
             <div className="section-head">
               <div>
                 <h2 id="records-source-title">Where these records come from</h2>
-                <p className="section-sub">Simulated student data; public centre names only.</p>
+                <p className="section-sub">
+                  Simulated student and educator data; public centre names only.
+                </p>
               </div>
               <span className="sim-chip">Simulated</span>
             </div>
@@ -46,10 +78,13 @@ export function DataNotesPage() {
               ))}
             </ul>
             <p className="source-foot">
-              Scope: {STUDENT_DATA.scope} The dataset has {STUDENTS.length} simulated students across{" "}
-              {CENTRES.length} centres and {ACADEMIC_YEARS.length} academic years (
-              {ACADEMIC_YEARS.map(formatAcademicYear).join(", ")}). The same JSON file drives both the
-              directory and the profiles.
+              Scope: {STUDENT_DATA.scope} The dataset has {STUDENTS.length} simulated students
+              across {CENTRES.length} centres and {ACADEMIC_YEARS.length} academic years (
+              {ACADEMIC_YEARS.map(formatAcademicYear).join(", ")}), plus {EDUCATORS.length}{" "}
+              simulated educators. It stores {examCount} exam records, {trackerCount} tracker
+              remarks, {mediaCount} media placeholder slots, {totalSessions} sample sessions across
+              educator caseloads and {sessionLogCount} recent session-log entries. The same JSON
+              file drives the directory, profiles and these notes.
             </p>
           </section>
 
@@ -58,10 +93,12 @@ export function DataNotesPage() {
               <div>
                 <h2 id="fields-title">Chosen fields</h2>
                 <p className="section-sub">
-                  Personal, academic, attendance, learning-progress and observation fields used by
-                  the prototype views.
+                  Personal, enrolment, current snapshot, marks, exam, tracker, media, educator,
+                  academic, attendance, learning-progress and observation fields used by the
+                  prototype views.
                 </p>
               </div>
+              <span className="year-count">{STUDENT_DATA.fieldList.length} fields</span>
             </div>
             <div className="table-scroll">
               <table className="field-table">
@@ -88,9 +125,44 @@ export function DataNotesPage() {
               </table>
             </div>
             <p className="source-foot">
-              Fields not included: photographs, guardian names, phone numbers, addresses, date of
-              birth and case notes. Missing values such as home language are stored as{" "}
-              <code>null</code> and shown as “Not recorded” rather than filled with guesses.
+              Not included: real photographs or videos, real phone numbers, guardian names,
+              addresses, date of birth or sensitive case notes. Photos and videos are simulated
+              placeholder tiles with no media files; educator phone numbers are non-dialable
+              placeholder strings. Missing values such as home language or a missing subject mark
+              are stored as <code>null</code> and shown as “Not recorded” rather than filled with
+              guesses.
+            </p>
+          </section>
+
+          <section className="panel" aria-labelledby="profile-assumptions-title">
+            <div className="section-head">
+              <div>
+                <h2 id="profile-assumptions-title">
+                  UID lookup, profile, progress, tracker, media &amp; educator assumptions
+                </h2>
+                <p className="section-sub">
+                  What the newer profile features mean in this prototype and what still needs
+                  confirmation from SparkL staff.
+                </p>
+              </div>
+              <span className="placeholder-pill">Placeholders pending confirmation</span>
+            </div>
+            <ul className="note-list">
+              {PROFILE_ASSUMPTION_ROWS.map((row) => (
+                <li key={row.key}>
+                  <strong>{row.label}:</strong> {PROFILE_ASSUMPTIONS[row.key]}
+                </li>
+              ))}
+            </ul>
+            <p className="source-foot">
+              Coverage: {STUDENTS.filter((student) => student.exams.length > 0).length} of{" "}
+              {STUDENTS.length} simulated students have exam records,{" "}
+              {STUDENTS.filter((student) => student.trackerEntries.length > 0).length} have
+              tracker remarks and{" "}
+              {STUDENTS.filter((student) => student.mediaItems.length > 0).length} have media
+              placeholders. Deepa Nair (SPK-FB-002) is the sparse example with no exams, tracker
+              remarks or media placeholders; Arjun Menon (SPK-EDU-007) is the newly joined educator
+              with no caseload or session log yet.
             </p>
           </section>
 
@@ -130,7 +202,9 @@ export function DataNotesPage() {
             <p className="source-foot">
               Benchmark for a year is the highest level whose benchmark standard is at or below the
               student’s standard in that academic year. When a subject has no recorded level, the
-              profile shows “No record” and does not estimate a level.
+              profile shows “No record” and does not estimate a level. Marks out of 100 and exam
+              percentages in the newer profile sections are separate sample school-mark fields and
+              are never converted into a skill level.
             </p>
           </section>
 
@@ -139,8 +213,8 @@ export function DataNotesPage() {
               <div>
                 <h2 id="task3-notes-title">Attendance, learning levels and observations</h2>
                 <p className="section-sub">
-                  Sample record structure, clearly marked placeholder labels and assumptions that
-                  still need confirmation from SparkL or staff.
+                  Retained sample record structure, placeholder labels and assumptions that still
+                  need confirmation from SparkL or staff.
                 </p>
               </div>
               <span className="sim-chip">Record notes</span>
@@ -159,7 +233,8 @@ export function DataNotesPage() {
                 <strong>Observations:</strong> {TASK3_ASSUMPTIONS.observations}
               </li>
               <li>
-                <strong>School standard vs learning level:</strong> {TASK3_ASSUMPTIONS.schoolStandard}
+                <strong>School standard vs learning level:</strong>{" "}
+                {TASK3_ASSUMPTIONS.schoolStandard}
               </li>
             </ul>
             <h3 className="notes-subtitle">Observation categories</h3>
@@ -171,8 +246,9 @@ export function DataNotesPage() {
               ))}
             </div>
             <p className="source-foot">
-              Sample coverage: {STUDENTS.filter((student) => student.attendanceSessions.length > 0).length}{" "}
-              of {STUDENTS.length} students have attendance entries,{" "}
+              Sample coverage:{" "}
+              {STUDENTS.filter((student) => student.attendanceSessions.length > 0).length} of{" "}
+              {STUDENTS.length} students have attendance entries,{" "}
               {STUDENTS.filter((student) => student.learningProgress.length > 0).length} have a
               learning-progress record and{" "}
               {STUDENTS.filter((student) => student.observations.length > 0).length} have sample
@@ -190,34 +266,50 @@ export function DataNotesPage() {
             </div>
             <ul className="note-list">
               <li>
-                Scope is limited to the student directory, profile, attendance views, learning
-                progress/assessments and structured educator observations. There is no separate
-                educator portal or donor portal here.
+                Scope covers the UID-first student lookup and directory, redesigned student
+                profile, attendance, learning progress/assessments, structured observations, exam
+                performance with a view-only date range, tracker remark samples, media placeholder
+                slots, and educator directory/profiles. There is no separate donor portal.
               </li>
               <li>
-                Simulated sample records are read-only except for adding observations, which are
-                stored only in this browser’s localStorage. The prototype does not edit attendance
-                or learning records, import files or run assessments.
+                Simulated records are read-only. Only newly added observations are saved, using
+                this browser’s localStorage. The custom progress beginning/end dates filter the
+                current view and reset on reload; they do not edit exam or tracker records.
+              </li>
+              <li>
+                There is no live SparkL tracker, assessment or media connection. Tracker remarks
+                and Photos and videos tiles are simulated placeholders only; real media upload
+                needs consent, moderation, secure storage and access controls.
               </li>
               <li>
                 Authentication is not implemented. The “Authorised staff view” badge marks the
                 intended audience, but a real deployment must add staff sign-in, role-based access,
-                consent handling and audit logging before any real child data is stored.
+                consent handling and audit logging before any real child or staff data is stored.
               </li>
               <li>
-                Missing information is shown explicitly as “Not recorded” or “No record” rather than
-                estimated; real data would need an agreed validation and review process.
+                Started-school years, current stages, marks, grade bands, remarks, exam names,
+                tracker remarks, educator backgrounds, caseload totals and session logs are
+                simulated placeholders pending confirmation from SparkL staff. Session-log entries
+                are a recent sample and are not an exhaustive attendance record.
+              </li>
+              <li>
+                Missing information is shown explicitly as “Not recorded” or “No record” rather
+                than estimated; real data would need an agreed validation and review process.
               </li>
               <li>
                 The prototype displays the earlier six-level ladder labels and benchmark standards
-                as placeholders and does not calculate a skill grade from attendance, observations
-                or other subjects. Confirm current SparkL ladder labels, starting/ending capture
-                rules and periodic assessment formats with staff before real use.
+                as placeholders and does not calculate a skill grade from attendance, observations,
+                marks or other subjects. Confirm current SparkL ladder labels, starting/ending
+                capture rules, periodic assessment formats and current stage/mark terminology with
+                staff before real use.
               </li>
             </ul>
             <div className="notes-actions">
               <a className="btn btn-primary" href="#/students">
                 Open the student directory <Icon name="arrow-right" size={14} />
+              </a>
+              <a className="btn" href="#/educators">
+                Open the educator directory <Icon name="arrow-right" size={14} />
               </a>
             </div>
           </section>

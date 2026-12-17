@@ -6,7 +6,7 @@ export function NotFoundPage() {
     <>
       <PageHeader
         title="Page not found"
-        subline="This page is not part of the student directory and profile prototype."
+        subline="This page is not part of the student and educator records prototype."
       />
       <div className="panel">
         <div className="empty-state">
@@ -14,10 +14,15 @@ export function NotFoundPage() {
             <Icon name="search" size={24} />
           </span>
           <h2>Nothing to show here</h2>
-          <p>Use the link below to return to the simulated student directory.</p>
+          <p>
+            Use one of the links below to return to the simulated student or educator directory.
+          </p>
           <div className="empty-actions">
             <a className="btn btn-primary" href="#/students">
               <Icon name="arrow-left" size={14} /> Back to student directory
+            </a>
+            <a className="btn" href="#/educators">
+              <Icon name="educators" size={14} /> Educator directory
             </a>
           </div>
         </div>

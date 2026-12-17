@@ -1,7 +1,9 @@
 import raw from "./students.json";
 import type {
   CentreInfo,
+  Educator,
   ObservationCategory,
+  ProfileAssumptions,
   Student,
   StudentDataset,
   SubjectId,
@@ -11,11 +13,15 @@ import type {
 
 export const STUDENT_DATA = raw as unknown as StudentDataset;
 export const STUDENTS: Student[] = STUDENT_DATA.students;
+export const EDUCATORS: Educator[] = STUDENT_DATA.educators;
 export const CENTRES: CentreInfo[] = STUDENT_DATA.centres;
 export const ACADEMIC_YEARS: string[] = STUDENT_DATA.academicYears;
+export const CURRENT_ACADEMIC_YEAR: string = STUDENT_DATA.currentAcademicYear;
+export const DEFAULT_PROGRESS_RANGE = STUDENT_DATA.defaultProgressRange;
 export const SUBJECT_IDS: SubjectId[] = ["kannada", "english", "maths"];
 export const OBSERVATION_CATEGORIES: ObservationCategory[] = STUDENT_DATA.observationCategories;
 export const TASK3_ASSUMPTIONS: Task3Assumptions = STUDENT_DATA.task3Assumptions;
+export const PROFILE_ASSUMPTIONS: ProfileAssumptions = STUDENT_DATA.profileAssumptions;
 
 export function getCentre(centreId: string): CentreInfo | undefined {
   return CENTRES.find((centre) => centre.id === centreId);
@@ -26,6 +32,20 @@ export function getStudent(uid: string): Student | undefined {
   return STUDENTS.find((student) => student.uid.toLowerCase() === needle);
 }
 
+export function getEducator(educatorId: string): Educator | undefined {
+  const needle = educatorId.trim().toLowerCase();
+  return EDUCATORS.find((educator) => educator.educatorId.toLowerCase() === needle);
+}
+
 export function getLadder(subject: SubjectId): SubjectLadder {
   return STUDENT_DATA.skillGradeMethod.subjects[subject];
+}
+
+export function totalSessionsForEducator(educator: Educator): number {
+  return educator.caseload.reduce((total, item) => total + item.sessionsCount, 0);
+}
+
+export function recentSessionForEducator(educator: Educator) {
+  if (!educator.sessions.length) return undefined;
+  return [...educator.sessions].sort((a, b) => b.date.localeCompare(a.date))[0];
 }

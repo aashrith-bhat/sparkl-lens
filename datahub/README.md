@@ -1,147 +1,128 @@
-# SparkL Lens — Student Directory, Profile, Attendance & Learning Records
+# SparkL Lens — UID-First Student & Educator Records Prototype
 
-An offline-ready web prototype for an **authorised staff user** to find a simulated student by name or UID, filter by centre, open a profile, and follow one student-record journey through:
+An offline-ready React 19 + TypeScript + Vite web prototype for an **authorised staff user**. **UID is the primary way to find and open a student record.** The prototype now also includes redesigned student and educator profiles, current marks and remarks, exam subject performance with a custom view date range, dated tracker remarks, media placeholder slots and educator background/session profiles.
 
-- **Directory and profile** — student directory and multi-year profile.
-- **Attendance, learning levels and observations** — monthly and yearly attendance, starting/ending learning levels, periodic assessment results and structured educator observations.
+> **All records are simulated.** No real child or staff names, photographs, videos, phone numbers, contact details or identifying information are used. Photos and videos are labelled placeholder tiles with no media files; educator phone numbers are deliberately non-dialable placeholder strings. The “Authorised staff view” badge marks the intended audience only — authentication is not implemented.
 
-This app lives in `datahub/`. The earlier assessment app remains untouched at the repository root.
+This app lives in `datahub/`. The earlier assessment app at the repository root remains untouched.
 
-> **All student records are simulated.** No real child names, photographs, videos, contact details or identifying information are used. The “Authorised staff view” badge marks the intended audience; authentication is not implemented in this prototype and is listed as a remaining limitation.
-
----
-
-## Screens
-
-### Directory, profile and data notes
-
-<p align="center">
-  <img src="docs/screens/directory.png" alt="SparkL Lens student directory with name or UID search, centre filter and simulated student rows" width="920" />
-</p>
-
-| | |
-|:---:|:---:|
-| <img src="docs/screens/profile.png" alt="Simulated student profile grouped by academic year with skill-grade subject levels" width="440" /> | <img src="docs/screens/profile-missing.png" alt="Profile showing a missing subject record clearly marked" width="440" /> |
-| <img src="docs/screens/directory-filtered.png" alt="Directory filtered by centre and name search" width="440" /> | <img src="docs/screens/data-notes.png" alt="Data notes page listing fields, assumptions and limitations" width="440" /> |
-
-### Attendance, learning levels and observations
-
-| | |
-|:---:|:---:|
-| <img src="docs/screens/attendance.png" alt="Yearly attendance view with monthly totals and attended/missed legend" width="440" /> | <img src="docs/screens/attendance-month.png" alt="Monthly attendance view with session dates and statuses" width="440" /> |
-| <img src="docs/screens/learning-progress.png" alt="Starting and ending learning levels and periodic assessment results" width="440" /> | <img src="docs/screens/observations.png" alt="Structured educator observations form and saved observation list" width="440" /> |
-
-<p align="center">
-  <img src="docs/screens/directory-mobile.png" alt="Student directory on a phone" width="230" />
-  <img src="docs/screens/profile-mobile.png" alt="Student profile on a phone" width="230" />
-</p>
+- **Live prototype:** [`https://sparkl-lens.netlify.app`](https://sparkl-lens.netlify.app) — Netlify project `sparkl-lens`, public production site
+- **Data source of truth:** [`src/data/students.json`](src/data/students.json) (`schemaVersion: "3.0"`)
 
 ---
 
 ## What it does
 
-### Directory and profile
+### UID-first student lookup — `#/students`
 
-- **Student directory** (`#/students`)
-  - Live search by **name or UID** (partial and case-insensitive matches work).
-  - **Centre selector** built from the centres represented in the simulated records.
-  - Search and centre filter combine with AND logic; clearing the centre filter restores the matching records and **Clear filters** resets both controls.
-  - Filters and search are kept in the URL (`#/students?q=…&centre=…`) so Back from a profile restores the directory view.
-- **Student profile** (`#/students/<UID>`)
-  - Chosen personal fields: simulated name, UID, centre, current standard, home language and record type label.
-  - Academic-year skill-grade cards for **2025–26, 2024–25 and 2023–24**, shown above the attendance and learning views.
-  - Back button returns to the filtered directory results when opened from a search/filter.
-  - In-page jump navigation connects **Academic years → Attendance → Learning & assessments → Observations**.
+- The directory leads with a **Find a student by UID** panel (the primary lookup).
+- Enter a full UID such as `SPK-RB-001` and choose **Open profile** to go straight to that simulated student’s profile; lookup is case-insensitive.
+- Start typing a partial UID to see matching simulated UIDs; clicking a match opens that profile.
+- Sample UIDs are available when the field is empty or no match exists.
+- Clear validation states: empty UID, partial UID with suggestions, live no-match note, and a `role="alert"` error for unknown UIDs. Lookup ignores the browse filters.
+- **Secondary browse list:** all 12 simulated students sorted by UID, with UID shown before name, centre, standard, current stage and joined SparkL year. Filter by name and/or centre, with clear empty-state recovery actions.
+- Lookup and browse state are kept in the URL (`uid`, `q`, `centre`), so Back from a profile restores the directory state.
+- Simulated educators summary, centres and academic years are visible in the summary tiles.
 
-### Attendance, learning levels and observations
+### Redesigned student profile — `#/students/<UID>`
 
-- **Attendance — monthly and yearly views** (`#attendance` on a student profile)
-  - Select an **academic year** (June–April) and switch between **Year view** and **Month view**.
-  - Year view shows recorded sessions, attended, missed and attendance rate, a monthly breakdown for all months in the academic year, and a clear total row.
-  - Month view shows the selected month name and year, monthly totals, the session-date list and an **Attended** or **Missed** status pill on every row.
-  - Months with no entries show **“No entries recorded”**; a month or year with no entries shows a helpful empty state and never a fake 0% attendance result.
-  - For a record with no attendance in the selected year, a button switches to another year that has entries when available.
-- **Learning progress and periodic assessments** (`#learning-progress`)
-  - Select an **academic year**; the school standard is shown separately as context only, never as a learning level.
-  - **Starting and ending levels** are shown explicitly for **Kannada, English and Maths**, with level number, level name and recorded date. Missing levels show “No record”.
-  - **Periodic assessment results** are grouped by period (**Period 1, Period 2, Period 3**) with the assessment date, sample date window and stored per-subject results. A missing subject result shows “No record for this period”.
-  - Starting/ending levels and periodic results are presented in separate subsections — the prototype does **not** calculate one from the other.
-  - A visible note marks level names and period labels as **placeholders pending SparkL confirmation**.
-- **Structured educator observations** (`#observations`)
-  - A form with **Category** (all six brief categories), **Date** and **Observation note**.
-  - Categories: **General development, Behaviour, Memory, Language proficiency, Comprehension, Conceptual understanding**.
-  - Validation rejects an empty note or future date; after saving, the new entry appears immediately in the record with its category, date, note and an **Added in this browser** label.
-  - Saved observations are stored locally in this browser (`localStorage`) per simulated student and persist after reload. Sample observations from the JSON remain labelled **Sample observation**.
-  - No author names, student names in notes, photographs or sensitive case details are requested; the form includes a plain-language reminder.
-- **Data notes** (`#/about`)
-  - Simulated-data notice, source notes, full field list, skill-grade ladders, attendance, learning and observation assumptions, observation categories and remaining limitations.
+The profile follows the requested order before the retained earlier sections:
+
+1. **Started school, joined SparkL & current snapshot** (`#overview`)
+   - Basic information: simulated name, UID, centre, home language and simulated record type.
+   - **Started school** year (sample placeholder derived from current standard and academic year, with a "Placeholder year" flag).
+   - **Joined SparkL** year and date.
+   - **Currently in** current academic year, school standard and centre.
+   - **Current stage** label with description and "Placeholder stage label" flag.
+   - **What they are doing now** summary sentence.
+2. **Current marks and remarks** (`#marks-remarks`)
+   - Sample current-term marks and remarks for Kannada, English and Maths: marks out of 100, sample grade, progress bar and subject remark.
+   - Overall percentage (recorded subjects only), total marks, subject count, term label, updated date and overall class remark.
+   - Missing subject marks show **Not recorded** and are never estimated or replaced with zero.
+3. **Progress date range** (`#progress-range`) — examiner/admin view control
+   - **Beginning date** and **End date** inputs filter the exam subject performance and tracker remarks below.
+   - Live summary of how many exams and tracker remarks fall in the range, plus **Reset to full range**.
+   - Invalid ranges (beginning after end) show an explicit validation alert and helpful error states; a valid range with no data shows an empty state with reset.
+   - Filtering is view-only: it does not edit any record and resets when the page reloads.
+4. **Recent exam subject performance** (`#exam-performance`)
+   - Subject performance cards for Kannada, English and Maths: latest recorded mark/grade, change from previous recorded result, range average, best in range, missing-result count and every recorded result in the range (oldest to newest rows with bars).
+   - **All exams in this range:** every sample exam card newest first with exam name, date, academic year, type, overall %/grade (recorded subjects only), per-subject marks/grade/remark and exam remark.
+   - Missing subject results are skipped in averages and overall percentage, and shown explicitly as "No result recorded" / "No … result recorded for this exam".
+5. **Date-wise tracker remarks** (`#tracker`)
+   - Dated simulated tracker rows with date, weekday, focus pill, specific remark and source label.
+   - Uses the same custom progress date range; empty range and no-tracker-data states each explain what happened.
+   - Clearly labelled simulated tracker samples: there is no live tracker connection.
+6. **Photos and videos** (`#photos-videos`) — at the bottom
+   - Clearly labelled simulated placeholder tiles for photos and videos (3 photos + 1 video for full sample students), with title, caption, recorded date, type badge, simulated placeholder label and video duration.
+   - **No `<img>`, `<video>` or real media files are stored or rendered.** A notice explains that real media needs guardian consent, moderation, secure storage and access controls.
+   - Sparse example students show a helpful "No photos or videos added yet" empty state.
+
+Retained earlier sections now sit below the new profile snapshot:
+
+- **Academic record by year** (`#academic-years`) — 2025–26, 2024–25 and 2023–24 cards with six-level skill-grade subject cards, benchmarks, explicit missing-year and missing-subject states. School standard is only school-grade context.
+- **Attendance** (`#attendance`) — academic-year and month view toggle, monthly/yearly totals, sessions with Attended/Missed pills, explicit empty states and no fake 0% attendance rate.
+- **Learning levels** (`#learning-progress`) — starting and ending levels for Kannada, English and Maths, plus Period 1 / Period 2 / Period 3 periodic assessment results; placeholder labels pending SparkL confirmation. Starting/ending levels and periodic results are not calculated from each other.
+- **Observations** (`#observations`) — six-category form with validation (empty note rejected), date and note; new observations persist in this browser’s `localStorage` per simulated student and stay isolated from other students.
+- **Jump navigation** connects Overview → Marks & remarks → Exams → Tracker → Academic years → Attendance → Learning levels → Observations → Photos & videos.
+- Profile links carry a safe return path so Back restores the directory state, or the educator profile when arriving from an educator caseload/session link.
+
+### Educator directory and profiles — `#/educators`, `#/educators/<Educator ID>`
+
+- **Educator directory** leads with an **Educator ID** lookup (`SPK-EDU-001` style) plus secondary name/centre browse and summary tiles (7 simulated educators, 6 centres, 232 sessions completed across sample caseloads, 12 linked students taught).
+- **Educator profile** sections:
+  1. **Role snapshot & contact details** (`#educator-overview`) — started with SparkL date, current role and centre, sessions completed (sum of sample caseload counts), most recent session, current focus, basic information and **simulated phone numbers** (labelled “Simulated”; non-dialable `+91 00000 …` placeholder strings, not `tel:` links; missing alternate number shown explicitly).
+  2. **Basic background & experience** (`#educator-background`) — simulated qualifications, prior experience, languages, subjects/teaching focus and background.
+  3. **Teaching approach & methods** (`#teaching-approach`) — how the educator has taught, current teaching focus and method tags.
+  4. **Students taught** (`#students-taught`) — caseload cards with simulated student name, UID link, centre/standard, sessions taught, last session date, focus and a link to the student profile with a return path.
+  5. **Recent session & session history** (`#sessions`) — session summary tiles (sessions completed, students taught, recent log count, most recent date), a detailed most-recent-session card (date, weekday, subject, group, duration, students, approach, note) and the recent sample session log newest first.
+- **Sparse/newly joined example:** Arjun Menon (`SPK-EDU-007`) has no caseload, zero sessions, no recent session, a primary simulated phone only and explicit empty states throughout. His profile never infers caseload from other educators.
+- Session totals are sample caseload counts; the recent session log is explicitly a subset, not an exhaustive attendance history.
+
+### Data notes — `#/about`
+
+- Simulated-data notice, source notes, current dataset totals and coverage.
+- Full 54-field list (`fieldList`) with group, type and purpose.
+- New assumptions for UID lookup, profile ordering, marks/stages, custom progress date range, exams, tracker, media placeholders, educator profiles and phone numbers.
+- Earlier assumptions for attendance, learning levels, periodic assessments, observations and school standard vs learning level.
+- Scope and remaining limitations.
 
 ---
 
-## Simulated data and chosen fields
+## Simulated data — schema 3.0
 
-The single source of truth is [`src/data/students.json`](src/data/students.json) (`schemaVersion: "2.0"`). It contains the field list, skill-grade ladders, assumption notes and:
+`src/data/students.json` contains:
 
-- **12 simulated students** across **6 Need Base India centres** in Bengaluru (2 per centre).
-- **3 academic years** on record: **2025–26, 2024–25 and 2023–24** (32 academic-year records in total).
-- **Attendance:** 256 simulated session entries across selected students and academic years, with `attended` and `missed` statuses grouped by calendar month and academic year (June–April).
-- **Learning progress:** 11 students have an explicit 2025–26 progress record with starting/ending levels for Kannada, English and Maths and three periodic assessment entries.
-- **Observations:** 16 sample observations covering all six brief categories, tied to dates and simulated student records.
+- **12 simulated students** across **6 Need Base India centres** (2 per centre), **3 academic years** (2025–26, 2024–25, 2023–24) and 32 academic-year records.
+- **54 field definitions**, skill-grade ladders, observation categories, `task3Assumptions` and `profileAssumptions`.
+- **Student additions:** `startedSchoolYear`, `joinedOn`, `joinedAcademicYear`, `currentStatus`, `currentStage`, `currentMarks`, `exams`, `trackerEntries`, `mediaItems`.
+- **Exams:** 60 simulated exams (Term 1 tests and Annual exams; 6 for three-year students, 4 for two-year students; none for the sparse example) with per-subject marks/grade/remark and overall totals.
+- **Tracker:** 48 dated tracker rows with focus and specific remark.
+- **Media placeholders:** 41 labelled placeholder slots (photos and videos) with no files or URLs.
+- **Earlier records retained:** 256 attendance sessions, 11 learning-progress records, 16 sample observations.
+- **7 simulated educators** with roles, centres, start dates, simulated phone numbers, qualifications, prior experience, languages, subject labels, backgrounds, teaching approaches/methods, caseloads and recent session logs. Caseload counts total **232 sample sessions**; recent logs contain 6 × 4 = **24 session entries** and Arjun has 0.
 
 ### Deliberate missing-data examples
 
-- **Deepa Nair (SPK-FB-002)** — no attendance entries, no learning-progress record and no sample observations; opening her profile shows helpful empty states for all three sections.
-- **Imran Pasha (SPK-SK-002)** — attendance is recorded only for 2024–25; the default 2025–26 year shows a friendly empty state with a button to view 2024–25.
-- **Sagar Kumar (SPK-CH-002)** — no Kannada starting/ending level or periodic result, shown as “No record”.
-- **Rohan Verma (SPK-SN-002)** — Period 2 English result is missing; other periods show the recorded result.
-- **Naveen Patil (SPK-LU-002)** — Period 3 Maths result is missing.
-- **Kiran Gowda (SPK-SK-001)** and **Bhavana Shetty (SPK-RB-002)** — no sample observations, showing the observations empty state.
-- Students new to the programme have no 2023–24 record; Earlier directory and academic-year missing-data cases remain intact.
+- **Deepa Nair (`SPK-FB-002`)** — sparse/new-record example: no exams, no tracker remarks, no media placeholders, no attendance, no learning-progress record and no observations. Profile shows helpful empty states in all of those sections while still showing overview, marks, joined/started years and missing 2023–24 academic year.
+- **Sagar Kumar (`SPK-CH-002`)** — no Kannada current mark/remark and missing Kannada results in both 2025–26 exams; 2024–25 Kannada results still show. Overall marks/percent use recorded subjects only.
+- **Rohan Verma (`SPK-SN-002`)** — missing English results in both 2024–25 exams; exam cards and English performance show missing results explicitly.
+- **Imran Pasha (`SPK-SK-002`)** — attendance is recorded only for 2024–25; tracker has 2 entries; attendance default year shows an empty state with a switch action.
+- **Naveen Patil (`SPK-LU-002`)** — missing 2024–25 Maths result remains explicit.
+- **Arjun Menon (`SPK-EDU-007`)** — newly joined simulated educator with zero caseload/sessions and only a primary simulated phone number.
+- Students new to the programme have no 2023–24 academic-year record; missing years and subjects are always marked, never invented.
 
-### Attendance, learning and observation fields
+### Placeholder assumptions to confirm with SparkL staff
 
-| Group | Field | Purpose |
-|---|---|---|
-| Attendance | `attendanceSessions[]` | Session `date` and `status` (`attended` or `missed`); empty means not recorded, not absent |
-| Learning | `learningProgress[]` | Per academic year: `startingLevels`, `endingLevels` and `periodicAssessments` |
-| Learning | `startingLevels.<subject>`, `endingLevels.<subject>` | Stored `level`, `levelName`, `recordedOn`; `null` means no record |
-| Assessment | `periodicAssessments[]` | `periodId`, placeholder `periodLabel`, `windowStart`, `windowEnd`, `assessedOn`, per-subject `results` |
-| Observations | `observations[]` | `date`, one of six `category` ids, plain-language `note`, simulated `recordedBy` |
-| Metadata | `observationCategories`, `task3Assumptions` | Category labels and recorded assumptions/placeholders |
-
-**Not included:** photographs, videos, guardian names, phone numbers, addresses, date of birth and case notes.
-
-Approved real SparkL student records, assessment materials and record formats were not provided for this prototype, so all student, attendance, learning, assessment and observation data are fictional. Centre names and areas follow the earlier public centre research; they are organisational facts, not child data.
-
----
-
-## attendance, learning and observation assumptions and placeholders
-
-These assumptions are also shown in the prototype and on **Data notes** (`#/about`):
-
-1. **Attendance** — one entry per scheduled session with only `attended` or `missed` status. Monthly totals group by calendar month; yearly totals group by academic year (June–April). Months/years with no entries are shown as not recorded, never assumed absent. Partial attendance, late arrival and excused-absence codes were not provided, so they are not invented.
-2. **Starting and ending levels** — stored explicit sample fields, not calculated. Level numbers and names follow the six-level ladder labels from the earlier SparkL Lens prototype and are marked as placeholders pending confirmation of current SparkL materials, terminology and capture rules.
-3. **Periodic assessment periods** — **Period 1**, **Period 2** and **Period 3** are placeholder period labels with sample dates and windows. They are not presented as confirmed SparkL assessment periods, and results are not inferred from starting/ending levels or attendance.
-4. **School standard is not a learning level** — the enrolled standard (Std 1–8) is shown only as school-grade context; the prototype never equates standard with a skill level or uses it to compute a grade.
-5. **Observations** — category labels are exactly the six observation categories shown in the prototype. Sample notes are fictional, plain-language examples with no identifying or sensitive details. Observations added in the prototype are stored only in the browser’s `localStorage` under `sparkl-lens-task3-observations-v1`.
-6. **Confirmation needed from SparkL/staff** — current ladder/level labels, the actual starting/ending level capture process, official periodic assessment period names and windows, attendance status definitions, and approved record formats.
-
----
-
-## Skill-grade method
-
-The prototype represents the earlier skill-grade ladder approach instead of replacing it with letter grades or percentages. These ladder labels are used as **clearly labelled placeholders** and no new skill-grade calculation is added:
-
-| Level | Kannada | English | Maths | Benchmark standard |
-|---:|---|---|---|---|
-| 1 | Akshara | Letters | Numbers to 9 | Std 1 |
-| 2 | Kagunita | Sounds | Numbers to 99 | Std 1 |
-| 3 | Words | Words | Add & subtract | Std 1 for Kannada/English; Std 2 for Maths |
-| 4 | Clusters | Paragraph | Borrowing | Std 2 |
-| 5 | Paragraph | Story | Multiplication | Std 2 for Kannada/English; Std 3 for Maths |
-| 6 | Story | Comprehension | Division | Std 3 for Kannada/English; Std 4 for Maths |
-
-The benchmark shown for a year is the highest level whose benchmark standard is at or below the student’s standard in that academic year. Missing subject entries are shown as missing and are never filled in.
+1. **UID lookup** — UID is the primary student lookup; educator profiles use a separate simulated Educator ID.
+2. **Started-school year** — sample placeholder derived from current standard and academic year.
+3. **Current stages** — Foundation, Skill building, Guided application and Independent learning are sample labels pending confirmation.
+4. **Term, marks, grade bands and remarks** — sample Term 2 report, marks out of 100, grade bands (A+ 90–100, A 80–89, B 65–79, C 50–64, D 35–49, E below 35) and remarks are placeholders.
+5. **Exams** — Term 1 test and Annual exam names, dates and subject results are simulated sample structures. Ranges are view-only and reset on reload.
+6. **Tracker** — rows are simulated samples with a date, focus and specific remark; no live connection or import exists yet.
+7. **Photos & videos** — placeholder tiles only; no real media files are stored. Real uploads require consent, moderation, secure storage and access controls.
+8. **Educator profiles** — backgrounds, qualifications, caseloads, session totals and recent session logs are fictional. Session totals come from caseload counts; recent log entries are not exhaustive.
+9. **Phone numbers** — deliberately non-dialable sample strings (for example `+91 00000 01001`), never linked with `tel:`.
+10. **Earlier placeholder labels** — six-level ladder labels, Period 1/2/3 labels, starting/ending levels and the June–April attendance grouping still need confirmation.
 
 ---
 
@@ -162,34 +143,46 @@ npm run build
 npm run preview
 ```
 
-Open **http://localhost:4180**. Load once online to register the service worker, then the app shell and bundled simulated records work offline.
+Open **http://localhost:4180**. Load once online to register the service worker; then the app shell, simulated student and educator records, marks, exams, tracker samples and media placeholders work offline.
 
 Suggested checks:
 
-- **Ananya Rao (`SPK-RB-001`)**: year/month attendance views, starting/ending levels and three periods, sample observations; add an observation and reload to confirm persistence.
-- **Rohan Verma (`SPK-SN-002`)**: different attendance totals and a missing Period 2 English result.
-- **Deepa Nair (`SPK-FB-002`)**: all three sections empty but helpful; add an observation.
-- **Imran Pasha (`SPK-SK-002`)**: no attendance in 2025–26; switch to 2024–25 to see entries.
-- **Sagar Kumar (`SPK-CH-002`)**: missing Kannada starting/ending level and periodic result.
+- **UID lookup:** `SPK-RB-001`, `SPK-SN-002`, `SPK-FB-002`; try partial `SPK-RB`, lowercase `spk-sn-002` and unknown `SPK-XX-999`.
+- **Ananya Rao (`SPK-RB-001`):** full student profile, custom progress date range, exam performance, tracker filter, media placeholders, retained attendance/learning/observation sections. Add an observation and reload.
+- **Deepa Nair (`SPK-FB-002`):** sparse empty states for exams, tracker, media and earlier records.
+- **Sagar Kumar (`SPK-CH-002`) / Rohan Verma (`SPK-SN-002`):** missing subject marks/results.
+- **Kavya Hegde (`SPK-EDU-001`):** full educator profile, simulated phones, 44 sessions, 2 students taught and recent session log.
+- **Arjun Menon (`SPK-EDU-007`):** newly joined educator empty caseload/session states and missing alternate phone state.
+
+---
+
+## Netlify deployment
+
+Repository-root `netlify.toml` configures:
+
+- Base directory: `datahub`
+- Build command: `npm run build`
+- Publish directory: `dist` (relative to `datahub`, i.e. `datahub/dist`)
+- Node environment: `22`
+
+The live project was created in the Netlify UI with the Ego Lite browser and published as a **Netlify Drop** deployment from a zip of the production build (`datahub/dist`):
+
+- **Project:** `sparkl-lens` in `aashrith’s team`
+- **Live URL:** `https://sparkl-lens.netlify.app`
+- **Visibility:** Public (production and Deploy Previews)
+- **Project overview:** `https://app.netlify.com/projects/sparkl-lens/overview`
+- **Last deploy source:** Netlify Drop (`datahub/dist` zip)
+
+`netlify.toml` is included for future Git-linked builds or CLI deploys; the Drop deployment does not need it.
 
 ---
 
 ## Tested journeys
 
-Attendance, learning levels and observations were tested end-to-end with automated browser checks (78 assertions passed) plus manual screenshot review on desktop and mobile:
-
-- Directory → profile journey, record section jump navigation, preserved return link.
-- Attendance year view: totals and total row match sample entries; each monthly row matches JSON; months with no entries are marked “No entries recorded”.
-- Attendance month view: selected month is clear; summary tile totals and every session date/status match the sample data; empty month and empty year states do not show fake 0% attendance.
-- Changing academic year updates selected period and totals; empty-year state offers a year switch where entries exist.
-- Learning section: starting/ending level cards for Kannada, English and Maths match sample values and dates; three periodic period cards match stored results; placeholder labels and school-standard distinction are visible; missing year/subject states are explicit.
-- Observations: all six categories present; validation rejects an empty note; saving adds the entry with visible category, date and note; reload persists it; local additions are stored per student and do not leak to another record.
-- Missing-data case (Deepa Nair), second record with different entries (Rohan Verma), and missing subject/implicit empty cases were checked.
-- Data notes includes attendance, learning and observation assumptions, observation categories and new fields.
-- Desktop 1440px and mobile 390px have no horizontal page overflow and no console errors.
-- Existing directory and profile journeys (name/UID search, no-match state, centre filter, combined filter, profile opening/back links, missing data, mobile cards) still pass (62 assertions). Production PWA offline checks still pass (7 checks).
-
-Companion submission outputs are kept in `task3-submission/`: sample records JSON and PDF, field list CSV, prototype zip, report/test checklist PDF, test checklist CSV and limitations/assumptions note.
+- **155 automated desktop + mobile browser assertions passed** in `test-task4.cjs` (temporary local Playwright harness): dataset integrity; UID lookup exact/case-insensitive/partial/unknown/empty; browse name + centre filters and URL state; Back restore; all profile section order; overview, marks, exams, custom date range filtering/invalid/empty/reset/reload reset; tracker matching JSON; media placeholder checks and no real media elements; missing-data profiles; retained academic years, attendance, learning levels, observations (validation, persistence, isolation); educator directory/ID lookup/filters; educator profiles, phone safety, caseload links/back path, recent session and log, sparse educator; Data notes; unknown routes; duplicate IDs; zero horizontal overflow and zero console errors at 1440px and 390px.
+- **9 offline PWA assertions passed** in `test-task4-offline.cjs`: cached profile overview, marks, exam performance, tracker, media placeholders, date-range filtering, retained sections, client-side navigation to educator profile, and UID lookup to sparse profile all work offline with no unexpected console errors.
+- Build verified with `npm run build` (TypeScript `tsc --noEmit` + Vite production build + PWA service worker).
+- **Live Netlify verification (Ego Lite browser):** `https://sparkl-lens.netlify.app` returns the updated title, UID-first lookup and 12 simulated rows; entering `SPK-RB-001` opens Ananya Rao’s live profile with 3 performance cards, 6 exams, 5 tracker rows and 4 media placeholders; `#/educators/SPK-EDU-001` opens Kavya Hegde with 2 caseload cards, 4 session log rows and non-dialable simulated phone numbers; `/manifest.webmanifest` parses with no errors and the service worker is active and controlling the page.
 
 ---
 
@@ -203,40 +196,50 @@ datahub/
   public/                  fonts and PWA icons
   src/
     data/
-      students.json        personal, academic, attendance, learning and observation sample records
-      students.ts          typed access helpers
+      students.json        schema 3.0 simulated students, educators and metadata
+      students.ts          typed dataset access and helper functions
     lib/
       attendance.ts        academic-year/month grouping and attendance totals
       format.ts            date, academic-year, weekday and initials formatting
       observations.ts      local observation storage and category labels
+      progress.ts          date-range/exam/tracker filtering and subject summaries
       router.ts            hash router + return-link helpers
       skillGrades.ts       benchmark/level calculation and per-year snapshots
     components/
       AppShell.tsx         header, navigation, simulated-data labels, footer
-      AttendanceSection.tsx   monthly/yearly attendance views and empty states
-      LearningSection.tsx     starting/ending levels and periodic results
-      ObservationsSection.tsx form, validation and saved observation list
+      AcademicYearsSection.tsx  multi-year skill-grade cards
+      AttendanceSection.tsx     monthly/yearly attendance views and empty states
+      LearningSection.tsx       starting/ending levels and periodic results
+      ObservationsSection.tsx   form, validation and saved observation list
+      StudentOverview.tsx       started/joined/current snapshot + marks/remarks
+      StudentProgressSection.tsx  date-range control, exams/performance and tracker
+      MediaSection.tsx          photos & videos placeholder gallery
       Icon.tsx             inline icon set
       ui.tsx               page header, avatar, simulated banner, missing value
     pages/
-      Directory.tsx        search, centre filter, table + mobile cards, empty state
-      StudentProfile.tsx   personal fields, academic-year records, attendance, learning levels and observations
-      DataNotes.tsx        fields, skill-grade method, attendance, learning and observation assumptions, limitations
+      Directory.tsx        UID-first student lookup + secondary browse
+      StudentProfile.tsx   ordered profile composition and jump navigation
+      EducatorDirectory.tsx  Educator ID lookup + secondary browse
+      EducatorProfile.tsx    educator overview, background, approach, caseload, sessions
+      DataNotes.tsx        fields, assumptions, method, coverage and limitations
       NotFound.tsx         unknown-route recovery
     App.tsx
     main.tsx
     styles.css
     types.ts
-  docs/screens/            directory, profile, attendance, learning and observation screenshots
+  README.md
+netlify.toml               Netlify build config (base = datahub)
 ```
+
+Earlier task submission folders (`task2-submission/`, `task3-submission/`) are snapshots of the previous iterations and are not the current prototype.
 
 ---
 
 ## Prototype limits
 
-- Authentication and role-based access are not implemented; the “Authorised staff view” badge marks the intended audience only. Add staff sign-in, consent handling, audit logging and access controls before storing real child data.
-- Attendance and learning-progress sample records are read-only; the only saving workflow is adding observations, stored in this browser’s local storage for the prototype.
-- Level labels and Period 1/2/3 labels are placeholders pending confirmation from SparkL staff; no skill grade is calculated from attendance, observations or other subjects.
-- Attendance status codes are limited to attended/missed; no partial, late or excused status was provided.
-- The sample contains 12 simulated students; production use needs approved real records, validation rules, retention rules and a larger dataset.
-- Scope is intentionally limited to the student directory, profile, attendance, learning records and educator observations — no separate educator portal or donor portal is included.
+- Authentication, role-based access, consent handling and audit logging are not implemented; the staff badge marks the intended audience only.
+- Student, educator, exam, tracker and media records are read-only. Only observations added through the form are saved locally in this browser’s `localStorage` (`sparkl-lens-task3-observations-v1`).
+- The progress date range filters the current view only and is not saved. There is no live SparkL tracker or exam import connection.
+- No real photos, videos or phone numbers are stored; media tiles are placeholders and educator phone strings are non-dialable.
+- All stage labels, marks, grade bands, remarks, exams, tracker rows, started-school years, educator backgrounds, caseload totals and session logs are simulated placeholders pending confirmation from SparkL staff.
+- No separate donor portal is included.

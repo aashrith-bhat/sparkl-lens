@@ -9,10 +9,10 @@ export default defineConfig({
       registerType: "autoUpdate",
       includeAssets: ["icon-180.png", "icon-192.png", "icon-512.png", "icon-512-maskable.png"],
       manifest: {
-        name: "SparkL Lens — Student Directory",
+        name: "SparkL Lens — Student & Educator Records",
         short_name: "SparkL Lens",
         description:
-          "Student directory, profile, attendance, learning records and observations prototype for Project SparkL using simulated records.",
+          "UID-first student lookup, redesigned student and educator profiles, marks, exams, tracker remarks, media placeholders, attendance, learning records and observations prototype for Project SparkL using simulated records.",
         theme_color: "#17352B",
         background_color: "#F6F3EC",
         display: "standalone",

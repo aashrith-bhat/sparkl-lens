@@ -9,7 +9,6 @@ import { AcademicYearsSection } from "../components/AcademicYearsSection";
 import { AttendanceSection } from "../components/AttendanceSection";
 import { LearningSection } from "../components/LearningSection";
 import { ObservationsSection } from "../components/ObservationsSection";
-import { MediaSection } from "../components/MediaSection";
 
 function scrollToSection(id: string): void {
   const target = document.getElementById(id);
@@ -27,7 +26,6 @@ const SECTION_JUMPS: Array<{ id: string; label: string }> = [
   { id: "attendance", label: "Attendance" },
   { id: "learning-progress", label: "Learning levels" },
   { id: "observations", label: "Observations" },
-  { id: "photos-videos", label: "Photos & videos" },
 ];
 
 export function StudentProfilePage({ uid }: { uid: string }) {
@@ -101,9 +99,9 @@ export function StudentProfilePage({ uid }: { uid: string }) {
       />
 
       <SimulatedBanner>
-        Simulated student record — started-school year, current stage, marks, remarks, exams,
-        tracker entries and media placeholders are fictional sample data. No real child names,
-        photos, videos, phone numbers or contact details are stored.
+        Simulated student record — started-school year, current stage, marks, remarks, exams and
+        tracker entries are fictional sample data. No real child names, photos, videos, phone
+        numbers or contact details are stored.
       </SimulatedBanner>
 
       <nav className="record-jump" aria-label="Student record sections">
@@ -121,7 +119,6 @@ export function StudentProfilePage({ uid }: { uid: string }) {
         <AttendanceSection student={student} />
         <LearningSection student={student} />
         <ObservationsSection student={student} />
-        <MediaSection student={student} />
       </div>
     </>
   );

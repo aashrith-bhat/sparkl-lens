@@ -1,18 +1,18 @@
 {
   "schemaVersion": "3.0",
   "title": "SparkL Lens simulated student and educator records",
-  "task": "UID-first student lookup, redesigned student and educator profiles, attendance, learning records, exams, tracker remarks, media placeholders and observations",
+  "task": "UID-first student lookup, redesigned student and educator profiles, attendance, learning records, exams, tracker remarks and observations",
   "generatedOn": "2026-12-16",
   "dataStatus": "SIMULATED",
-  "notice": "All student and educator records in this file are fictional simulated data created for prototype testing. They do not describe real children or real staff. No real names, real photographs or videos, real phone numbers, contact details or other identifying information are included. Photos and videos are labelled placeholder tiles only; educator phone numbers are non-dialable placeholder strings.",
+  "notice": "All student and educator records in this file are fictional simulated data created for prototype testing. They do not describe real children or real staff. No real names, real photographs or videos, real phone numbers, contact details or other identifying information are included. Educator phone numbers are non-dialable placeholder strings.",
   "sourceNotes": [
-    "The team did not provide approved real student, educator, tracker, exam or media records for this prototype, so all student, educator, attendance, assessment, tracker, media and observation records are simulated.",
+    "The team did not provide approved real student, educator, tracker or exam records for this prototype, so all student, educator, attendance, assessment, tracker and observation records are simulated.",
     "Centre names and areas follow the six Need Base India homes recorded in the earlier SparkL Lens centre research; those centre facts are public organisational information, not child data.",
-    "UID is the primary lookup key for a student record in the directory and profile links. Earlier profile fields (stable UID, centre, enrolled standard, home language and subject learning levels over time) are retained alongside the new started-school, joined-SparkL, current-stage, marks/remarks, exam, tracker and media-placeholder fields.",
+    "UID is the primary lookup key for a student record in the directory and profile links. Earlier profile fields (stable UID, centre, enrolled standard, home language and subject learning levels over time) are retained alongside the new started-school, joined-SparkL, current-stage, marks/remarks, exam and tracker fields.",
     "Subject skill grades use the six-level ladder names and benchmark standards from the earlier assessment prototype. Level labels, starting/ending capture and Period 1/2/3 assessment periods are clearly marked as placeholders pending confirmation from SparkL staff. The prototype does not calculate or invent a new skill grade.",
     "Current stages, started-school years, term labels, grade bands, marks, exam names, tracker remarks and educator backgrounds/sessions are clearly labelled simulated placeholders pending confirmation from SparkL staff."
   ],
-  "scope": "Student UID lookup and directory, redesigned student profile, attendance, learning progress, educator observations, exam performance with a custom view date range, tracker remarks, photos/videos placeholder section, educator directory and profiles. There is no separate donor portal. All records are read-only except locally added observations in this browser.",
+  "scope": "Student UID lookup and directory, redesigned student profile, attendance, learning progress, educator observations, exam performance with a custom view date range, tracker remarks, educator directory and profiles. There is no separate donor portal. All records are read-only except locally added observations in this browser. The temporary photos/videos placeholder section has been removed for now.",
   "currentAcademicYear": "2025-26",
   "defaultProgressRange": {
     "start": "2023-06-01",
@@ -357,27 +357,6 @@
       "description": "Specific simulated remark recorded for that date."
     },
     {
-      "key": "mediaItems",
-      "group": "Photos & videos",
-      "type": "array",
-      "required": false,
-      "description": "Simulated photo/video placeholder slots. No real child photos, videos or media files are stored."
-    },
-    {
-      "key": "mediaItems[].type",
-      "group": "Photos & videos",
-      "type": "\"photo\" | \"video\"",
-      "required": true,
-      "description": "Whether the placeholder tile represents a photo or a video."
-    },
-    {
-      "key": "mediaItems[].placeholder",
-      "group": "Photos & videos",
-      "type": "literal true",
-      "required": true,
-      "description": "Explicit label confirming the media tile is a simulated placeholder, not a real image or recording."
-    },
-    {
       "key": "educatorId",
       "group": "Educator",
       "type": "string",
@@ -591,12 +570,11 @@
   "profileAssumptions": {
     "status": "SIMULATED_PLACEHOLDERS_PENDING_CONFIRMATION",
     "uidLookup": "UID is the primary lookup for student records: the directory leads with a UID lookup that opens a simulated profile directly, while name and centre controls remain as a secondary browse aid. Educator records use a separate simulated Educator ID.",
-    "studentProfile": "The student profile is ordered as requested: started school and basic information, year joined SparkL, what the student is doing now, centre, current academic year and school standard, current stage, current marks and remarks, recent exam subject performance, tracker remarks and photos/videos. Earlier academic-year, attendance, learning and observation sections are retained below the new snapshot.",
+    "studentProfile": "The student profile is ordered as requested: started school and basic information, year joined SparkL, what the student is doing now, centre, current academic year and school standard, current stage, current marks and remarks, recent exam subject performance and tracker remarks. Earlier academic-year, attendance, learning and observation sections are retained below the new snapshot. The temporary photos/videos placeholder section has been removed for now.",
     "marksAndStage": "Current stage labels (Foundation, Skill building, Guided application, Independent learning), term label, marks out of 100, grade bands (A+ 90–100, A 80–89, B 65–79, C 50–64, D 35–49, E below 35) and remarks are simulated placeholders pending SparkL confirmation. The started-school year is a sample placeholder derived from the current school standard and academic year.",
     "progressDateRange": "The beginning and end date controls are an examiner/admin view filter only. They filter the exam performance and tracker remarks shown below the controls; the selection is not saved to the record and resets when the page is reloaded.",
     "exams": "Term 1 tests and Annual exams are sample assessment names with simulated dates and subject marks. Missing subject results stay missing and are not estimated. Exam overall percentages use recorded subjects only and are shown with the number of subjects recorded.",
     "tracker": "Tracker remarks are simulated sample rows with a date, focus and specific remark. The prototype has no live connection to SparkL's tracker; the section is structured as a placeholder for future tracker imports or sync.",
-    "media": "No real child photos or videos are stored. The Photos and videos section shows clearly labelled simulated placeholder tiles only. Real media would require consent, moderation, secure storage and access controls before upload.",
     "educators": "Educator profiles, backgrounds, caseloads, session logs and qualifications are fictional simulated records. Session totals are sample caseload counts; the session log lists recent sample sessions and may not list every completed session. A newly joined sample educator demonstrates empty caseload and session states.",
     "phoneNumbers": "Educator phone numbers use deliberately non-dialable placeholder strings (for example +91 00000 01001) and are labelled simulated. No real staff, parent or child phone numbers are stored."
   },
@@ -892,45 +870,6 @@
           "focus": "Number practice",
           "remark": "Practised two-digit addition with place-value counters, got 6 of 8 sums right and checked one mistake independently.",
           "source": "Simulated tracker export"
-        }
-      ],
-      "mediaItems": [
-        {
-          "id": "media-spk-sn-001-1",
-          "type": "photo",
-          "title": "Reading circle",
-          "caption": "Reading corner set up with picture cards and a short Kannada story for group reading.",
-          "capturedOn": "2025-08-21",
-          "placeholder": true,
-          "tone": "sage"
-        },
-        {
-          "id": "media-spk-sn-001-2",
-          "type": "video",
-          "title": "Story retelling clip",
-          "caption": "Short sample video slot for a student retelling the main events of a story.",
-          "capturedOn": "2025-11-14",
-          "durationSeconds": 42,
-          "placeholder": true,
-          "tone": "blue"
-        },
-        {
-          "id": "media-spk-sn-001-3",
-          "type": "photo",
-          "title": "Maths practice table",
-          "caption": "Number cards and place-value counters arranged for a small-group practice task.",
-          "capturedOn": "2025-10-16",
-          "placeholder": true,
-          "tone": "amber"
-        },
-        {
-          "id": "media-spk-sn-001-4",
-          "type": "photo",
-          "title": "Writing wall",
-          "caption": "Display of short guided-writing sentences from the after-school session.",
-          "capturedOn": "2025-12-04",
-          "placeholder": true,
-          "tone": "rose"
         }
       ],
       "academicRecords": [
@@ -1522,45 +1461,6 @@
           "source": "Simulated tracker export"
         }
       ],
-      "mediaItems": [
-        {
-          "id": "media-spk-sn-002-1",
-          "type": "photo",
-          "title": "Maths practice table",
-          "caption": "Number cards and place-value counters arranged for a small-group practice task.",
-          "capturedOn": "2025-10-17",
-          "placeholder": true,
-          "tone": "amber"
-        },
-        {
-          "id": "media-spk-sn-002-2",
-          "type": "video",
-          "title": "Number talk moment",
-          "caption": "Short sample video slot for explaining a mental-maths strategy with counters.",
-          "capturedOn": "2026-01-24",
-          "durationSeconds": 36,
-          "placeholder": true,
-          "tone": "teal"
-        },
-        {
-          "id": "media-spk-sn-002-3",
-          "type": "photo",
-          "title": "Writing wall",
-          "caption": "Display of short guided-writing sentences from the after-school session.",
-          "capturedOn": "2025-12-05",
-          "placeholder": true,
-          "tone": "rose"
-        },
-        {
-          "id": "media-spk-sn-002-4",
-          "type": "photo",
-          "title": "Library corner",
-          "caption": "Book display and reading log station used during quiet reading time.",
-          "capturedOn": "2026-02-13",
-          "placeholder": true,
-          "tone": "plum"
-        }
-      ],
       "academicRecords": [
         {
           "academicYear": "2023-24",
@@ -2150,45 +2050,6 @@
           "source": "Simulated tracker export"
         }
       ],
-      "mediaItems": [
-        {
-          "id": "media-spk-sk-001-1",
-          "type": "photo",
-          "title": "Writing wall",
-          "caption": "Display of short guided-writing sentences from the after-school session.",
-          "capturedOn": "2025-12-06",
-          "placeholder": true,
-          "tone": "rose"
-        },
-        {
-          "id": "media-spk-sk-001-2",
-          "type": "video",
-          "title": "Story retelling clip",
-          "caption": "Short sample video slot for a student retelling the main events of a story.",
-          "capturedOn": "2025-11-16",
-          "durationSeconds": 42,
-          "placeholder": true,
-          "tone": "blue"
-        },
-        {
-          "id": "media-spk-sk-001-3",
-          "type": "photo",
-          "title": "Library corner",
-          "caption": "Book display and reading log station used during quiet reading time.",
-          "capturedOn": "2026-02-14",
-          "placeholder": true,
-          "tone": "plum"
-        },
-        {
-          "id": "media-spk-sk-001-4",
-          "type": "photo",
-          "title": "Reading circle",
-          "caption": "Reading corner set up with picture cards and a short Kannada story for group reading.",
-          "capturedOn": "2025-08-23",
-          "placeholder": true,
-          "tone": "sage"
-        }
-      ],
       "academicRecords": [
         {
           "academicYear": "2023-24",
@@ -2683,36 +2544,6 @@
           "focus": "Goal check",
           "remark": "Reviewed the term goal together; the student felt confident in number work and wants more practice writing answers.",
           "source": "Simulated tracker export"
-        }
-      ],
-      "mediaItems": [
-        {
-          "id": "media-spk-sk-002-1",
-          "type": "photo",
-          "title": "Library corner",
-          "caption": "Book display and reading log station used during quiet reading time.",
-          "capturedOn": "2026-02-15",
-          "placeholder": true,
-          "tone": "plum"
-        },
-        {
-          "id": "media-spk-sk-002-2",
-          "type": "video",
-          "title": "Number talk moment",
-          "caption": "Short sample video slot for explaining a mental-maths strategy with counters.",
-          "capturedOn": "2026-01-26",
-          "durationSeconds": 36,
-          "placeholder": true,
-          "tone": "teal"
-        },
-        {
-          "id": "media-spk-sk-002-3",
-          "type": "photo",
-          "title": "Reading circle",
-          "caption": "Reading corner set up with picture cards and a short Kannada story for group reading.",
-          "capturedOn": "2025-08-24",
-          "placeholder": true,
-          "tone": "sage"
         }
       ],
       "academicRecords": [
@@ -3219,45 +3050,6 @@
           "source": "Simulated tracker export"
         }
       ],
-      "mediaItems": [
-        {
-          "id": "media-spk-lu-001-1",
-          "type": "photo",
-          "title": "Reading circle",
-          "caption": "Reading corner set up with picture cards and a short Kannada story for group reading.",
-          "capturedOn": "2025-08-25",
-          "placeholder": true,
-          "tone": "sage"
-        },
-        {
-          "id": "media-spk-lu-001-2",
-          "type": "video",
-          "title": "Story retelling clip",
-          "caption": "Short sample video slot for a student retelling the main events of a story.",
-          "capturedOn": "2025-11-14",
-          "durationSeconds": 42,
-          "placeholder": true,
-          "tone": "blue"
-        },
-        {
-          "id": "media-spk-lu-001-3",
-          "type": "photo",
-          "title": "Maths practice table",
-          "caption": "Number cards and place-value counters arranged for a small-group practice task.",
-          "capturedOn": "2025-10-20",
-          "placeholder": true,
-          "tone": "amber"
-        },
-        {
-          "id": "media-spk-lu-001-4",
-          "type": "photo",
-          "title": "Writing wall",
-          "caption": "Display of short guided-writing sentences from the after-school session.",
-          "capturedOn": "2025-12-08",
-          "placeholder": true,
-          "tone": "rose"
-        }
-      ],
       "academicRecords": [
         {
           "academicYear": "2023-24",
@@ -3753,36 +3545,6 @@
           "focus": "Homework follow-up",
           "remark": "Reviewed the maths worksheet from school, completed corrections together and the student explained one sum.",
           "source": "Simulated tracker export"
-        }
-      ],
-      "mediaItems": [
-        {
-          "id": "media-spk-lu-002-1",
-          "type": "photo",
-          "title": "Maths practice table",
-          "caption": "Number cards and place-value counters arranged for a small-group practice task.",
-          "capturedOn": "2025-10-16",
-          "placeholder": true,
-          "tone": "amber"
-        },
-        {
-          "id": "media-spk-lu-002-2",
-          "type": "video",
-          "title": "Number talk moment",
-          "caption": "Short sample video slot for explaining a mental-maths strategy with counters.",
-          "capturedOn": "2026-01-24",
-          "durationSeconds": 36,
-          "placeholder": true,
-          "tone": "teal"
-        },
-        {
-          "id": "media-spk-lu-002-3",
-          "type": "photo",
-          "title": "Writing wall",
-          "caption": "Display of short guided-writing sentences from the after-school session.",
-          "capturedOn": "2025-12-04",
-          "placeholder": true,
-          "tone": "rose"
         }
       ],
       "academicRecords": [
@@ -4302,45 +4064,6 @@
           "source": "Simulated tracker export"
         }
       ],
-      "mediaItems": [
-        {
-          "id": "media-spk-ch-001-1",
-          "type": "photo",
-          "title": "Writing wall",
-          "caption": "Display of short guided-writing sentences from the after-school session.",
-          "capturedOn": "2025-12-05",
-          "placeholder": true,
-          "tone": "rose"
-        },
-        {
-          "id": "media-spk-ch-001-2",
-          "type": "video",
-          "title": "Story retelling clip",
-          "caption": "Short sample video slot for a student retelling the main events of a story.",
-          "capturedOn": "2025-11-16",
-          "durationSeconds": 42,
-          "placeholder": true,
-          "tone": "blue"
-        },
-        {
-          "id": "media-spk-ch-001-3",
-          "type": "photo",
-          "title": "Library corner",
-          "caption": "Book display and reading log station used during quiet reading time.",
-          "capturedOn": "2026-02-13",
-          "placeholder": true,
-          "tone": "plum"
-        },
-        {
-          "id": "media-spk-ch-001-4",
-          "type": "photo",
-          "title": "Reading circle",
-          "caption": "Reading corner set up with picture cards and a short Kannada story for group reading.",
-          "capturedOn": "2025-08-22",
-          "placeholder": true,
-          "tone": "sage"
-        }
-      ],
       "academicRecords": [
         {
           "academicYear": "2023-24",
@@ -4834,36 +4557,6 @@
           "focus": "Goal check",
           "remark": "Completed the two-week reading goal and chose a new target: read a full page aloud with fewer than three prompts.",
           "source": "Simulated tracker export"
-        }
-      ],
-      "mediaItems": [
-        {
-          "id": "media-spk-ch-002-1",
-          "type": "photo",
-          "title": "Library corner",
-          "caption": "Book display and reading log station used during quiet reading time.",
-          "capturedOn": "2026-02-14",
-          "placeholder": true,
-          "tone": "plum"
-        },
-        {
-          "id": "media-spk-ch-002-2",
-          "type": "video",
-          "title": "Number talk moment",
-          "caption": "Short sample video slot for explaining a mental-maths strategy with counters.",
-          "capturedOn": "2026-01-26",
-          "durationSeconds": 36,
-          "placeholder": true,
-          "tone": "teal"
-        },
-        {
-          "id": "media-spk-ch-002-3",
-          "type": "photo",
-          "title": "Reading circle",
-          "caption": "Reading corner set up with picture cards and a short Kannada story for group reading.",
-          "capturedOn": "2025-08-23",
-          "placeholder": true,
-          "tone": "sage"
         }
       ],
       "academicRecords": [
@@ -5363,45 +5056,6 @@
           "focus": "Exam review",
           "remark": "Reviewed the last test paper together; the student corrected calculation mistakes and chose one question to redo.",
           "source": "Simulated tracker export"
-        }
-      ],
-      "mediaItems": [
-        {
-          "id": "media-spk-rb-001-1",
-          "type": "photo",
-          "title": "Reading circle",
-          "caption": "Reading corner set up with picture cards and a short Kannada story for group reading.",
-          "capturedOn": "2025-08-24",
-          "placeholder": true,
-          "tone": "sage"
-        },
-        {
-          "id": "media-spk-rb-001-2",
-          "type": "video",
-          "title": "Story retelling clip",
-          "caption": "Short sample video slot for a student retelling the main events of a story.",
-          "capturedOn": "2025-11-14",
-          "durationSeconds": 42,
-          "placeholder": true,
-          "tone": "blue"
-        },
-        {
-          "id": "media-spk-rb-001-3",
-          "type": "photo",
-          "title": "Maths practice table",
-          "caption": "Number cards and place-value counters arranged for a small-group practice task.",
-          "capturedOn": "2025-10-19",
-          "placeholder": true,
-          "tone": "amber"
-        },
-        {
-          "id": "media-spk-rb-001-4",
-          "type": "photo",
-          "title": "Writing wall",
-          "caption": "Display of short guided-writing sentences from the after-school session.",
-          "capturedOn": "2025-12-07",
-          "placeholder": true,
-          "tone": "rose"
         }
       ],
       "academicRecords": [
@@ -6001,45 +5655,6 @@
           "source": "Simulated tracker export"
         }
       ],
-      "mediaItems": [
-        {
-          "id": "media-spk-rb-002-1",
-          "type": "photo",
-          "title": "Maths practice table",
-          "caption": "Number cards and place-value counters arranged for a small-group practice task.",
-          "capturedOn": "2025-10-20",
-          "placeholder": true,
-          "tone": "amber"
-        },
-        {
-          "id": "media-spk-rb-002-2",
-          "type": "video",
-          "title": "Number talk moment",
-          "caption": "Short sample video slot for explaining a mental-maths strategy with counters.",
-          "capturedOn": "2026-01-24",
-          "durationSeconds": 36,
-          "placeholder": true,
-          "tone": "teal"
-        },
-        {
-          "id": "media-spk-rb-002-3",
-          "type": "photo",
-          "title": "Writing wall",
-          "caption": "Display of short guided-writing sentences from the after-school session.",
-          "capturedOn": "2025-12-08",
-          "placeholder": true,
-          "tone": "rose"
-        },
-        {
-          "id": "media-spk-rb-002-4",
-          "type": "photo",
-          "title": "Library corner",
-          "caption": "Book display and reading log station used during quiet reading time.",
-          "capturedOn": "2026-02-16",
-          "placeholder": true,
-          "tone": "plum"
-        }
-      ],
       "academicRecords": [
         {
           "academicYear": "2023-24",
@@ -6613,45 +6228,6 @@
           "source": "Simulated tracker export"
         }
       ],
-      "mediaItems": [
-        {
-          "id": "media-spk-fb-001-1",
-          "type": "photo",
-          "title": "Writing wall",
-          "caption": "Display of short guided-writing sentences from the after-school session.",
-          "capturedOn": "2025-12-04",
-          "placeholder": true,
-          "tone": "rose"
-        },
-        {
-          "id": "media-spk-fb-001-2",
-          "type": "video",
-          "title": "Story retelling clip",
-          "caption": "Short sample video slot for a student retelling the main events of a story.",
-          "capturedOn": "2025-11-16",
-          "durationSeconds": 42,
-          "placeholder": true,
-          "tone": "blue"
-        },
-        {
-          "id": "media-spk-fb-001-3",
-          "type": "photo",
-          "title": "Library corner",
-          "caption": "Book display and reading log station used during quiet reading time.",
-          "capturedOn": "2026-02-12",
-          "placeholder": true,
-          "tone": "plum"
-        },
-        {
-          "id": "media-spk-fb-001-4",
-          "type": "photo",
-          "title": "Reading circle",
-          "caption": "Reading corner set up with picture cards and a short Kannada story for group reading.",
-          "capturedOn": "2025-08-21",
-          "placeholder": true,
-          "tone": "sage"
-        }
-      ],
       "academicRecords": [
         {
           "academicYear": "2023-24",
@@ -6959,7 +6535,6 @@
       },
       "exams": [],
       "trackerEntries": [],
-      "mediaItems": [],
       "academicRecords": [
         {
           "academicYear": "2024-25",

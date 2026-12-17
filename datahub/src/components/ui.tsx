@@ -51,10 +51,10 @@ export function SimulatedBanner({ children }: { children?: ReactNode }) {
       <span>
         {children ?? (
           <>
-            All student and educator records, marks, exams, tracker remarks and media placeholders
-            in this prototype are fictional and clearly labelled as simulated. No real child or
-            staff names, photographs, videos, phone numbers, contact details or identifying
-            information are used.
+            All student and educator records, marks, exams and tracker remarks in this prototype
+            are fictional and clearly labelled as simulated. No real child or staff names,
+            photographs, videos, phone numbers, contact details or identifying information are
+            used.
           </>
         )}
       </span>

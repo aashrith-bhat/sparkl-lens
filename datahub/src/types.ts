@@ -77,7 +77,7 @@ export interface Task3Assumptions {
   schoolStandard: string;
 }
 
-/* ── Student snapshot, marks, exams, tracker and media ─────────────── */
+/* ── Student snapshot, marks, exams and tracker ────────────────────── */
 
 export interface SubjectMark {
   marksObtained: number | null;
@@ -138,20 +138,6 @@ export interface TrackerEntry {
   source: string;
 }
 
-export type MediaType = "photo" | "video";
-export type MediaTone = "sage" | "amber" | "blue" | "rose" | "teal" | "plum";
-
-export interface MediaItem {
-  id: string;
-  type: MediaType;
-  title: string;
-  caption: string;
-  capturedOn: string;
-  durationSeconds?: number;
-  placeholder: true;
-  tone: MediaTone;
-}
-
 export interface Student {
   uid: string;
   displayName: string;
@@ -170,7 +156,6 @@ export interface Student {
   currentMarks: CurrentMarks;
   exams: ExamRecord[];
   trackerEntries: TrackerEntry[];
-  mediaItems: MediaItem[];
   academicRecords: AcademicYearRecord[];
   attendanceSessions: AttendanceSession[];
   learningProgress: LearningProgressRecord[];
@@ -262,7 +247,6 @@ export interface ProfileAssumptions {
   progressDateRange: string;
   exams: string;
   tracker: string;
-  media: string;
   educators: string;
   phoneNumbers: string;
 }

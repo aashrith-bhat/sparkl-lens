@@ -2,7 +2,7 @@
 
 > **Two versions live in this repository**
 >
-> - **v2 — SparkL Lens student directory, profile & learning records (`datahub/`, current NGO focus):** a separate offline-ready prototype with student search and multi-year profiles, monthly/yearly attendance, starting/ending learning levels, periodic assessment results and structured educator observations using simulated records. See [`datahub/README.md`](datahub/README.md).
+> - **v2 — SparkL Lens Data Hub (`datahub/`, current NGO focus):** an offline-ready prototype with UID-first student lookup, student/educator/centre directories and profiles, current marks and remarks, exam subject performance with a custom progress date range, dated tracker remarks, and retained multi-year academic, attendance, learning-level and observation views using simulated records. Live at [sparkl-lens.netlify.app](https://sparkl-lens.netlify.app). See [`datahub/README.md`](datahub/README.md).
 > - **v1 — SparkL Lens assessment app (this root app):** the earlier verbal + written assessment prototype, preserved here unchanged.
 >
 > Run v2 with `cd datahub && npm install && npm run dev` (port 5180). Run the assessment app below with `npm run dev` (port 5173).
@@ -35,7 +35,31 @@ A written check is three short tasks and should take roughly **8–10 minutes pe
 
 ## Screens
 
-### Verbal assessment
+### Data Hub (v2) — student, educator & centre records
+
+Live prototype: [sparkl-lens.netlify.app](https://sparkl-lens.netlify.app) · [Data Hub README](datahub/README.md)
+
+<p align="center">
+  <img src="datahub/docs/screens/datahub-directory.png" alt="UID-first student directory with UID lookup panel, summary tiles and secondary browse list" width="920" />
+</p>
+
+| | |
+|:---:|:---:|
+| <img src="datahub/docs/screens/datahub-student-overview.png" alt="Student profile snapshot: started school, joined SparkL, current year, stage, centre and what they are doing now" width="440" /> | <img src="datahub/docs/screens/datahub-student-marks.png" alt="Current marks and remarks by subject with overall grade and class remark" width="440" /> |
+| <img src="datahub/docs/screens/datahub-student-progress.png" alt="Custom progress date range and recent exam subject performance" width="440" /> | <img src="datahub/docs/screens/datahub-student-tracker.png" alt="Date-wise tracker remarks filtered by the progress date range" width="440" /> |
+| <img src="datahub/docs/screens/datahub-educator-directory.png" alt="Educator directory with Educator ID lookup, summary tiles and browse list" width="440" /> | <img src="datahub/docs/screens/datahub-educator-profile.png" alt="Educator profile with start date, role, simulated phone numbers, caseload and sessions" width="440" /> |
+| <img src="datahub/docs/screens/datahub-centre-directory.png" alt="Centre directory listing all six Need Base India partner homes with students, educators and session totals" width="440" /> | <img src="datahub/docs/screens/datahub-centre-profile.png" alt="Rainbow Home for Girls centre profile with linked simulated students and educators" width="440" /> |
+
+<p align="center">
+  <em>Mobile — UID-first student lookup and student profile</em><br />
+  <img src="datahub/docs/screens/datahub-mobile-directory.png" alt="UID-first student lookup on mobile" width="230" />
+  &nbsp;&nbsp;
+  <img src="datahub/docs/screens/datahub-mobile-profile.png" alt="Ananya Rao student profile on mobile" width="230" />
+</p>
+
+### Assessment app (v1)
+
+#### Verbal assessment
 
 <p align="center">
   <img src="docs/screens/overview.png" alt="Cohort overview" width="920" />
@@ -48,14 +72,14 @@ A written check is three short tasks and should take roughly **8–10 minutes pe
 | <img src="docs/screens/reports.png" alt="Reports dashboard" width="440" /> | <img src="docs/screens/report.png" alt="Detailed verbal report" width="440" /> |
 | <img src="docs/screens/session.png" alt="Educator-assisted item" width="440" /> | <img src="docs/screens/result.png" alt="Educator result screen" width="440" /> |
 
-### Written assessment
+#### Written assessment
 
 | | |
 |:---:|:---:|
 | <img src="docs/screens/written-home.png" alt="Written checks home with history and sync status" width="440" /> | <img src="docs/screens/written-setup.png" alt="Written check setup with learner and task preview" width="440" /> |
 | <img src="docs/screens/written-session.png" alt="Written task with page photo and teacher rubric" width="440" /> | <img src="docs/screens/written-report.png" alt="Written report with page photos and rubric" width="440" /> |
 
-### Evidence
+#### Evidence
 
 | | |
 |:---:|:---:|

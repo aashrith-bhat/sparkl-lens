@@ -11,6 +11,28 @@ This app lives in `datahub/`. The earlier assessment app at the repository root 
 
 ---
 
+## Screens
+
+<p align="center">
+  <img src="docs/screens/datahub-directory.png" alt="UID-first student directory with UID lookup panel, summary tiles and secondary browse list" width="920" />
+</p>
+
+| | |
+|:---:|:---:|
+| <img src="docs/screens/datahub-student-overview.png" alt="Student profile snapshot: started school, joined SparkL, current year, stage, centre and what they are doing now" width="440" /> | <img src="docs/screens/datahub-student-marks.png" alt="Current marks and remarks by subject with overall grade and class remark" width="440" /> |
+| <img src="docs/screens/datahub-student-progress.png" alt="Custom progress date range and recent exam subject performance" width="440" /> | <img src="docs/screens/datahub-student-tracker.png" alt="Date-wise tracker remarks filtered by the progress date range" width="440" /> |
+| <img src="docs/screens/datahub-educator-directory.png" alt="Educator directory with Educator ID lookup, summary tiles and browse list" width="440" /> | <img src="docs/screens/datahub-educator-profile.png" alt="Educator profile with start date, role, simulated phone numbers, caseload and sessions" width="440" /> |
+| <img src="docs/screens/datahub-centre-directory.png" alt="Centre directory listing all six Need Base India partner homes with students, educators and session totals" width="440" /> | <img src="docs/screens/datahub-centre-profile.png" alt="Rainbow Home for Girls centre profile with linked simulated students and educators" width="440" /> |
+
+<p align="center">
+  <em>Mobile — UID-first student lookup and student profile</em><br />
+  <img src="docs/screens/datahub-mobile-directory.png" alt="UID-first student lookup on mobile" width="230" />
+  &nbsp;&nbsp;
+  <img src="docs/screens/datahub-mobile-profile.png" alt="Ananya Rao student profile on mobile" width="230" />
+</p>
+
+---
+
 ## What it does
 
 ### UID-first student lookup — `#/students`

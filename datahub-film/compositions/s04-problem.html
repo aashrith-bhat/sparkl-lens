@@ -1,0 +1,233 @@
+<template>
+  <style>
+    @font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-sans.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
+    @font-face { font-family: "Literata"; src: url("assets/fonts/literata.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: block; }
+    #root { position: absolute; inset: 0; }
+    .stage { position: absolute; inset: 0; overflow: hidden; background: #2B2929; color: #FDF6F0; font-family: "Instrument Sans", sans-serif; }
+    .bg-glow { position: absolute; inset: 0; background: radial-gradient(circle at 67% 48%, rgba(205,153,153,.18), transparent 44%), radial-gradient(circle at 18% 88%, rgba(235,215,111,.08), transparent 38%), linear-gradient(145deg, #2D2B2B 0%, #262424 100%); }
+    .grid { position: absolute; inset: 0; background-image: repeating-linear-gradient(to right, rgba(253,246,240,.045) 0 1px, transparent 1px 120px); opacity: .65; }
+    .mono { font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+    .top { position: absolute; left: 96px; right: 96px; top: 52px; display: flex; justify-content: space-between; color: rgba(253,246,240,.66); z-index: 4; }
+    .top strong { color: #FDF6F0; letter-spacing: .16em; }
+    .foot { position: absolute; left: 96px; right: 96px; bottom: 46px; display: flex; justify-content: space-between; color: rgba(253,246,240,.6); z-index: 4; }
+
+    .left { position: absolute; left: 96px; top: 122px; width: 586px; z-index: 3; }
+    .kicker { display: flex; align-items: center; gap: 12px; color: #DDB0B0; margin-bottom: 12px; }
+    .kicker .line { width: 50px; height: 1px; background: #DDB0B0; }
+    .headline { font-family: "Literata", serif; font-weight: 500; font-size: 108px; line-height: .94; letter-spacing: -.055em; color: #FDF6F0; }
+    .headline .hl { color: #EBD76F; }
+    .head-rule { margin-top: 22px; height: 1px; background: rgba(253,246,240,.16); position: relative; }
+    .head-rule .fill { position: absolute; left: 0; top: -1px; width: 200px; height: 3px; background: #CD9999; transform-origin: left center; border-radius: 4px; }
+
+    .lede-wrap { position: relative; margin-top: 24px; min-height: 180px; }
+    .lede { font-family: "Literata", serif; font-size: 31px; line-height: 1.36; letter-spacing: -.015em; color: rgba(253,246,240,.86); }
+    .lede strong { color: #EBD76F; font-weight: 600; }
+    .lede-2 { margin-top: 18px; font-size: 27px; color: rgba(253,246,240,.72); }
+    .lede-2 em { color: #DDB0B0; font-style: italic; }
+    .six-row { display: flex; align-items: center; gap: 10px; margin-top: 18px; color: #EBD76F; }
+    .six-row .dot { width: 9px; height: 9px; border-radius: 50%; background: #CD9999; box-shadow: 0 0 0 3px rgba(205,153,153,.15); }
+    .six-row .txt { color: #EBD76F; font-size: 12px; font-weight: 650; letter-spacing: .16em; text-transform: uppercase; margin-left: 4px; }
+
+    .consequences { position: absolute; left: 0; top: 566px; width: 576px; display: flex; flex-direction: column; gap: 8px; }
+    .consequence { display: flex; align-items: center; gap: 16px; padding: 4px 0; opacity: 0; }
+    .consequence .cnum { color: #CD9999; font-family: "Literata", serif; font-size: 28px; font-style: italic; width: 34px; }
+    .consequence .ctext { font-family: "Literata", serif; font-size: 33px; letter-spacing: -.02em; color: #FDF6F0; }
+    .consequence .ctext em { color: #DDB0B0; font-style: italic; }
+
+    .question { position: absolute; left: 0; top: 560px; width: 580px; padding: 24px 26px 25px; border-left: 3px solid #EBD76F; border-radius: 0 16px 16px 0; background: rgba(253,246,240,.07); opacity: 0; }
+    .question .qlabel { color: #EBD76F; margin-bottom: 9px; }
+    .question .qtext { font-family: "Literata", serif; font-size: 32px; line-height: 1.32; letter-spacing: -.02em; color: #FDF6F0; }
+    .question .qtext em { color: #EBD76F; font-style: italic; }
+
+    .records { position: absolute; inset: 0; }
+    .lines { position: absolute; inset: 0; width: 1920px; height: 1080px; z-index: 1; pointer-events: none; }
+    .line-path { fill: none; stroke: rgba(235,215,111,.5); stroke-width: 2; stroke-dasharray: 4 8; stroke-linecap: round; }
+    .tangle-path { fill: none; stroke: rgba(205,153,153,.62); stroke-width: 2.2; stroke-dasharray: 7 9; stroke-linecap: round; opacity: 0; }
+
+    .center-halo { position: absolute; left: 1150px; top: 382px; width: 520px; height: 276px; border-radius: 50%; background: radial-gradient(ellipse, rgba(235,215,111,.24), rgba(205,153,153,.08) 55%, transparent 72%); z-index: 1; }
+    .child-card { position: absolute; left: 1080px; top: 420px; width: 360px; height: 200px; padding: 22px 24px; border-radius: 20px; background: linear-gradient(150deg, #3A3433, #2D2B2B); border: 1px solid rgba(235,215,111,.46); box-shadow: 0 22px 46px rgba(0,0,0,.28); z-index: 3; }
+    .child-card .row { display: flex; align-items: center; justify-content: space-between; }
+    .child-card .one { color: #EBD76F; }
+    .child-card .spark { width: 20px; height: 20px; color: #EBD76F; }
+    .child-card .avatar { margin-top: 18px; display: flex; align-items: center; gap: 12px; }
+    .child-card .ava { display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: #CD9999; color: #2D2B2B; font-size: 15px; font-weight: 700; letter-spacing: .02em; }
+    .child-card .who strong { display: block; font-family: "Literata", serif; font-size: 23px; font-weight: 500; letter-spacing: -.02em; color: #FDF6F0; line-height: 1.1; }
+    .child-card .who span { display: block; margin-top: 4px; color: #DDB0B0; font-size: 12px; font-weight: 600; letter-spacing: .08em; }
+    .child-card .status { position: absolute; left: 24px; right: 24px; bottom: 18px; display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid rgba(253,246,240,.14); color: rgba(253,246,240,.64); font-size: 12px; }
+    .child-card .status b { color: #EBD76F; font-weight: 650; }
+
+    .rec-card { position: absolute; width: 344px; height: 154px; padding: 18px 20px 16px; border-radius: 18px; background: #FDF8F3; color: #2D2B2B; box-shadow: 0 18px 40px rgba(0,0,0,.24); border: 1px solid rgba(45,43,43,.10); z-index: 2; overflow: hidden; }
+    .rec-card .tag { display: flex; align-items: center; gap: 8px; color: #8A4E59; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 10px; }
+    .rec-card .tag i { width: 8px; height: 8px; border-radius: 50%; background: #CD9999; display: inline-block; }
+    .rec-card .title { font-family: "Literata", serif; font-size: 25px; font-weight: 500; letter-spacing: -.03em; line-height: 1.12; color: #2D2B2B; }
+    .rec-card .preview { margin-top: 9px; color: #6B5F5F; font-size: 13.5px; line-height: 1.4; }
+    .rec-card .preview b { color: #3E3C3C; font-weight: 650; }
+    .rec-card .ghost { position: absolute; right: 12px; bottom: -12px; font-family: "Literata", serif; font-size: 66px; font-weight: 600; line-height: 1; color: #EDE5E0; }
+    .rec-att { left: 712px; top: 172px; transform-origin: 100% 100%; }
+    .rec-marks { left: 1430px; top: 164px; transform-origin: 0 100%; }
+    .rec-exam { left: 1466px; top: 470px; transform-origin: 0 50%; }
+    .rec-tracker { left: 1432px; top: 806px; transform-origin: 0 0; }
+    .rec-obs { left: 706px; top: 800px; transform-origin: 100% 0; }
+
+    .dim-cover { position: absolute; inset: 0; background: rgba(43,41,41,.38); opacity: 0; z-index: 2; pointer-events: none; }
+  </style>
+
+  <div id="root" data-composition-id="s04-problem" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div class="bg-glow"></div>
+      <div class="grid"></div>
+
+      <div class="top mono">
+        <div><strong>SPARKL LENS</strong> &nbsp;·&nbsp; Data Hub</div>
+        <div>03 / The problem</div>
+      </div>
+
+      <div class="left">
+        <div class="kicker mono"><span class="line"></span><span>The problem</span></div>
+        <div class="headline" id="headline">Here's the<br/><span class="hl">problem.</span></div>
+        <div class="head-rule"><div class="fill" id="headFill"></div></div>
+
+        <div class="lede-wrap">
+          <div class="lede" id="lede1">A child's learning story is <strong>scattered</strong> across five places.</div>
+          <div class="lede lede-2" id="lede2">Across six partner homes, staff piece that story together <em>by hand.</em></div>
+          <div class="six-row" id="sixRow">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="txt">6 partner homes</span>
+          </div>
+        </div>
+
+        <div class="consequences" id="consequences">
+          <div class="consequence" id="c1"><span class="cnum">01</span><span class="ctext">It takes time.</span></div>
+          <div class="consequence" id="c2"><span class="cnum">02</span><span class="ctext"><em>Gaps stay hidden.</em></span></div>
+          <div class="consequence" id="c3"><span class="cnum">03</span><span class="ctext">Support arrives late.</span></div>
+        </div>
+
+        <div class="question" id="question">
+          <div class="qlabel mono">The question that matters</div>
+          <div class="qtext">What has this child achieved — <em>and what support do they need next?</em></div>
+        </div>
+      </div>
+
+      <div class="records" data-layout-allow-overlap>
+        <div class="center-halo" id="halo" data-layout-ignore></div>
+
+        <svg class="lines" id="lines" viewBox="0 0 1920 1080" aria-hidden="true" data-layout-ignore>
+          <path class="line-path" id="lineAtt" d="M1040 292 C1076 340, 1086 398, 1122 438" />
+          <path class="line-path" id="lineMarks" d="M1440 290 C1418 338, 1428 398, 1390 438" />
+          <path class="line-path" id="lineExam" d="M1466 548 C1452 546, 1446 542, 1432 540" />
+          <path class="line-path" id="lineTracker" d="M1458 806 C1430 744, 1426 678, 1398 618" />
+          <path class="line-path" id="lineObs" d="M1028 806 C1062 746, 1080 684, 1122 620" />
+          <path class="tangle-path" id="tangle1" d="M1040 300 C1240 380, 1360 760, 1600 920" />
+          <path class="tangle-path" id="tangle2" d="M1760 290 C1500 420, 1040 500, 770 900" />
+          <path class="tangle-path" id="tangle3" d="M730 310 C1120 380, 1420 660, 1780 790" />
+          <path class="tangle-path" id="tangle4" d="M1030 900 C1220 720, 1300 500, 1770 250" />
+        </svg>
+
+        <div class="child-card" id="childCard">
+          <div class="row">
+            <span class="one mono">One child</span>
+            <svg class="spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 C22 13 27 18 40 20 C27 22 22 27 20 40 C18 27 13 22 0 20 C13 18 18 13 20 0 Z" fill="currentColor"/></svg>
+          </div>
+          <div class="avatar">
+            <span class="ava">AR</span>
+            <div class="who"><strong>A learning story</strong><span>UID · SPK-RB-001</span></div>
+          </div>
+          <div class="status"><span>record across five systems</span><b>?</b></div>
+        </div>
+
+        <div class="rec-card rec-att" id="recAtt">
+          <div class="tag"><i></i>Record 01</div>
+          <div class="title">Attendance registers</div>
+          <div class="preview"><b>Attended · Missed · Attended</b><br/>Monthly pages, kept by hand.</div>
+          <div class="ghost" data-layout-ignore aria-hidden="true">01</div>
+        </div>
+        <div class="rec-card rec-marks" id="recMarks">
+          <div class="tag"><i></i>Record 02</div>
+          <div class="title">Mark sheets</div>
+          <div class="preview"><b>Kannada 88 · English 91 · Maths 94</b><br/>Marks and teacher remarks.</div>
+          <div class="ghost" data-layout-ignore aria-hidden="true">02</div>
+        </div>
+        <div class="rec-card rec-exam" id="recExam">
+          <div class="tag"><i></i>Record 03</div>
+          <div class="title">Exam papers</div>
+          <div class="preview"><b>Term tests · Annual exams</b><br/>Results in different formats.</div>
+          <div class="ghost" data-layout-ignore aria-hidden="true">03</div>
+        </div>
+        <div class="rec-card rec-tracker" id="recTracker">
+          <div class="tag"><i></i>Record 04</div>
+          <div class="title">Tracker notes</div>
+          <div class="preview"><b>“Read a short passage and retold the main event.”</b><br/>One remark for each date.</div>
+          <div class="ghost" data-layout-ignore aria-hidden="true">04</div>
+        </div>
+        <div class="rec-card rec-obs" id="recObs">
+          <div class="tag"><i></i>Record 05</div>
+          <div class="title">Educator observations</div>
+          <div class="preview"><b>Memory · Comprehension</b><br/>Notes from sessions and follow-ups.</div>
+          <div class="ghost" data-layout-ignore aria-hidden="true">05</div>
+        </div>
+
+        <div class="dim-cover" id="dimCover" data-layout-ignore></div>
+      </div>
+
+      <div class="foot mono">
+        <span>Project SparkL &nbsp;×&nbsp; Team Syndicate</span>
+        <span>Fragmented records &nbsp;·&nbsp; Hidden gaps &nbsp;·&nbsp; Slower support</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const E = "power4.out";
+
+    tl.fromTo(".top, .foot", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 0.05);
+    tl.fromTo("#headline", { opacity: 0, y: 42, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.78, ease: E }, 0.28);
+    tl.fromTo("#headFill", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 3.2);
+    tl.fromTo("#lede1", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.58, ease: E }, 3.85);
+
+    // the child card and five scattered records
+    tl.fromTo("#childCard", { opacity: 0, scale: .86, y: 16 }, { opacity: 1, scale: 1, y: 0, duration: 0.65, ease: E }, 4.25);
+    tl.fromTo("#halo", { opacity: 0, scale: .8 }, { opacity: 1, scale: 1, duration: 0.8, ease: "power3.out" }, 4.25);
+
+    const recs = [
+      ["#recAtt", "#lineAtt", 6.22, -3.2],
+      ["#recMarks", "#lineMarks", 7.7, 2.8],
+      ["#recExam", "#lineExam", 8.74, -2.2],
+      ["#recTracker", "#lineTracker", 9.56, 2.3],
+      ["#recObs", "#lineObs", 10.52, -2.5],
+    ];
+    recs.forEach(function (r) {
+      tl.fromTo(r[0], { opacity: 0, scale: .78, rotate: 0 }, { opacity: 1, scale: 1, rotate: r[3], duration: 0.52, ease: "back.out(1.35)" }, r[2]);
+      tl.fromTo(r[1], { opacity: 0, strokeDashoffset: 160 }, { opacity: 1, strokeDashoffset: 0, duration: 0.6, ease: "power2.out" }, r[2] + 0.08);
+    });
+
+    tl.fromTo("#lede2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: E }, 11.62);
+    tl.fromTo("#sixRow", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 12.42);
+
+    // staff piecing it together by hand: tangle lines + cards drift
+    tl.to("#tangle1, #tangle2, #tangle3, #tangle4", { opacity: 1, duration: 0.3 }, 14.3);
+    tl.fromTo(".tangle-path", { strokeDashoffset: 420 }, { strokeDashoffset: 0, duration: 3.4, ease: "power1.inOut", stagger: 0.12 }, 14.35);
+    tl.to("#recAtt", { rotate: -5.2, x: -10, y: 4, duration: 1.6, ease: "power2.inOut" }, 14.35);
+    tl.to("#recMarks", { rotate: 4.8, x: 8, y: -4, duration: 1.6, ease: "power2.inOut" }, 14.4);
+    tl.to("#recExam", { rotate: -4.4, x: 10, y: 8, duration: 1.6, ease: "power2.inOut" }, 14.5);
+    tl.to("#recTracker", { rotate: 4.2, x: 8, y: 2, duration: 1.6, ease: "power2.inOut" }, 14.55);
+    tl.to("#recObs", { rotate: -4.6, x: -8, y: -2, duration: 1.6, ease: "power2.inOut" }, 14.6);
+    tl.to("#childCard .status b", { scale: 1.22, color: "#DDB0B0", duration: 0.35, ease: "back.out(2)" }, 16.7);
+
+    // consequences
+    tl.fromTo("#c1", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.48, ease: E }, 18.98);
+    tl.fromTo("#c2", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.48, ease: E }, 20.1);
+    tl.fromTo("#c3", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.48, ease: E }, 21.68);
+
+    // final question
+    tl.to("#consequences", { opacity: 0, y: -8, duration: 0.35, ease: "power2.in" }, 23.2);
+    tl.fromTo("#question", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.6, ease: E }, 23.76);
+    tl.to("#dimCover", { opacity: 1, duration: 0.7, ease: "power2.out" }, 23.76);
+    tl.to(".rec-card", { scale: .97, duration: 0.7, ease: "power2.out" }, 23.76);
+
+    tl.to(".left, .records", { opacity: 0, y: -12, duration: 0.25, ease: "power2.in" }, 26.92);
+    tl.to(".top, .foot", { opacity: 0, duration: 0.2 }, 26.95);
+
+    window.__timelines["s04-problem"] = tl;
+  </script>
+</template>

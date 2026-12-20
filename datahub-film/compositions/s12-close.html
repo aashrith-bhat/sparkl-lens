@@ -1,0 +1,158 @@
+<template>
+  <style>
+    @font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-sans.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
+    @font-face { font-family: "Literata"; src: url("assets/fonts/literata.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: block; }
+    #root { position: absolute; inset: 0; }
+    .stage { position: absolute; inset: 0; overflow: hidden; background: #FDF6F0; color: #2D2B2B; font-family: "Instrument Sans", sans-serif; }
+    .grid { position: absolute; inset: 0; background-image: repeating-linear-gradient(to right, rgba(45,43,43,.045) 0 1px, transparent 1px 120px); }
+    .blob-rose { position: absolute; right: -200px; bottom: -220px; width: 760px; height: 760px; border-radius: 50%; background: radial-gradient(circle, rgba(205,153,153,.30), transparent 66%); }
+    .blob-gold { position: absolute; left: -220px; top: -240px; width: 760px; height: 760px; border-radius: 50%; background: radial-gradient(circle, rgba(235,215,111,.32), transparent 66%); }
+    .ring { position: absolute; left: 50%; top: 240px; border-radius: 50%; border: 1px solid rgba(45,43,43,.07); pointer-events: none; }
+    .ring.r1 { width: 960px; height: 960px; margin: -480px 0 0 -480px; }
+    .ring.r2 { width: 640px; height: 640px; margin: -320px 0 0 -320px; border-color: rgba(138,78,89,.11); }
+    .mono { font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+    .top { position: absolute; left: 96px; right: 96px; top: 52px; display: flex; justify-content: space-between; color: rgba(45,43,43,.70); z-index: 5; }
+    .top strong { color: #2D2B2B; letter-spacing: .16em; }
+    .foot { position: absolute; left: 96px; right: 96px; bottom: 46px; display: flex; justify-content: space-between; color: rgba(45,43,43,.74); z-index: 5; }
+
+    .center { position: absolute; left: 0; right: 0; top: 118px; text-align: center; z-index: 3; }
+    .brand-lockup { display: flex; align-items: center; justify-content: center; gap: 26px; }
+    .brand-spark { width: 98px; height: 98px; color: #EBD76F; filter: drop-shadow(0 10px 26px rgba(235,215,111,.34)); flex: none; }
+    .brand-title { font-family: "Literata", serif; font-size: 166px; font-weight: 500; letter-spacing: -.058em; line-height: .95; color: #2D2B2B; white-space: nowrap; }
+    .brand-sub { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 10px; }
+    .brand-sub .line { width: 82px; height: 1px; background: rgba(45,43,43,.26); transform-origin: center; }
+    .brand-sub .txt { font-size: 31px; font-weight: 650; letter-spacing: .26em; text-transform: uppercase; color: #8A4E59; padding-left: .26em; }
+
+    .story { margin-top: 26px; font-family: "Literata", serif; font-size: 38px; line-height: 1.34; letter-spacing: -.02em; color: #3E3C3C; }
+    .story em { color: #8A4E59; font-style: italic; }
+    .story .s1 { display: inline-block; margin-right: 10px; }
+    .story .s2 { display: inline-block; }
+
+    .cta { margin-top: 42px; display: flex; flex-direction: column; align-items: center; gap: 15px; }
+    .cta-label { color: #6B5F5F; }
+    .url-pill { position: relative; display: inline-flex; align-items: center; gap: 18px; height: 96px; padding: 0 20px 0 28px; border-radius: 99px; background: #2D2B2B; color: #FDF6F0; box-shadow: 0 24px 52px rgba(45,43,43,.24); overflow: hidden; }
+    .url-pill .uscale { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(90deg, rgba(235,215,111,.24), rgba(205,153,153,.2)); }
+    .url-pill .spark { width: 28px; height: 28px; color: #EBD76F; position: relative; z-index: 1; }
+    .url-pill .url { font-size: 46px; font-weight: 650; letter-spacing: -.025em; color: #FDF6F0; position: relative; z-index: 1; white-space: nowrap; }
+    .url-pill .url b { color: #EBD76F; font-weight: 650; }
+    .url-pill .arrow { display: inline-flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 50%; background: #EBD76F; color: #2D2B2B; position: relative; z-index: 1; flex: none; }
+    .cta-note { display: inline-flex; align-items: center; gap: 8px; color: #6B5F5F; font-size: 14px; font-weight: 550; letter-spacing: .01em; }
+    .cta-note i { width: 6px; height: 6px; border-radius: 50%; background: #CD9999; display: inline-block; }
+
+    .slogan { position: absolute; left: 0; right: 0; top: 824px; text-align: center; z-index: 3; }
+    .slogan-row { display: flex; align-items: baseline; justify-content: center; gap: 26px; font-family: "Literata", serif; font-size: 65px; font-weight: 500; letter-spacing: -.045em; line-height: 1.05; color: #2D2B2B; white-space: nowrap; }
+    .slogan-row .sp { display: inline-block; }
+    .slogan-row .sp.mid { color: #8A4E59; font-style: italic; font-weight: 500; }
+    .slogan-row .sp.last { color: #2D2B2B; }
+    .slogan-rule { width: 240px; height: 3px; margin: 24px auto 0; border-radius: 99px; background: linear-gradient(90deg, #EBD76F, #CD9999, #8A4E59); transform-origin: center; }
+    .dots { position: absolute; z-index: 2; pointer-events: none; }
+    .dots.d1 { left: 190px; top: 420px; width: 92px; height: 92px; color: #CD9999; opacity: .5; }
+    .dots.d2 { right: 190px; top: 480px; width: 58px; height: 58px; color: #EBD76F; opacity: .85; }
+    .dots.d3 { left: 280px; top: 740px; width: 38px; height: 38px; color: #EBD76F; opacity: .7; }
+    .dots.d4 { right: 260px; top: 730px; width: 70px; height: 70px; color: #CD9999; opacity: .45; }
+  </style>
+
+  <div id="root" data-composition-id="s12-close" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div class="grid"></div>
+      <div class="blob-rose" data-layout-allow-overflow></div>
+      <div class="blob-gold" data-layout-allow-overflow></div>
+      <div class="ring r1" data-layout-allow-overflow></div>
+      <div class="ring r2" data-layout-allow-overflow></div>
+
+      <div class="top mono">
+        <div><strong>SPARKL LENS</strong> &nbsp;·&nbsp; Data Hub</div>
+        <div>11 / Thank you</div>
+      </div>
+
+      <svg class="dots d1" id="dot1" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 C22 13 27 18 40 20 C27 22 22 27 20 40 C18 27 13 22 0 20 C13 18 18 13 20 0 Z" fill="currentColor"/></svg>
+      <svg class="dots d2" id="dot2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 C22 13 27 18 40 20 C27 22 22 27 20 40 C18 27 13 22 0 20 C13 18 18 13 20 0 Z" fill="currentColor"/></svg>
+      <svg class="dots d3" id="dot3" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 C22 13 27 18 40 20 C27 22 22 27 20 40 C18 27 13 22 0 20 C13 18 18 13 20 0 Z" fill="currentColor"/></svg>
+      <svg class="dots d4" id="dot4" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 C22 13 27 18 40 20 C27 22 22 27 20 40 C18 27 13 22 0 20 C13 18 18 13 20 0 Z" fill="currentColor"/></svg>
+
+      <div class="center">
+        <div class="brand-lockup">
+          <svg class="brand-spark" id="brandSpark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 C22 13 27 18 40 20 C27 22 22 27 20 40 C18 27 13 22 0 20 C13 18 18 13 20 0 Z" fill="currentColor"/></svg>
+          <div class="brand-title" id="brandTitle" data-layout-allow-overlap>SparkL Lens</div>
+        </div>
+        <div class="brand-sub">
+          <span class="line" id="subLineL"></span>
+          <span class="txt" id="brandSub">Data Hub</span>
+          <span class="line" id="subLineR"></span>
+        </div>
+
+        <div class="story" id="story">
+          <span class="s1" id="story1">Built with Project SparkL,</span>
+          <span class="s2" id="story2">for <em>every child's</em> learning journey.</span>
+        </div>
+
+        <div class="cta">
+          <div class="cta-label mono" id="ctaLabel">Explore the live prototype</div>
+          <div class="url-pill" id="urlPill">
+            <span class="uscale" id="urlSweep"></span>
+            <svg class="spark" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 C22 13 27 18 40 20 C27 22 22 27 20 40 C18 27 13 22 0 20 C13 18 18 13 20 0 Z" fill="currentColor"/></svg>
+            <span class="url" id="urlText">sparkl-lens<b>.netlify.app</b></span>
+            <span class="arrow" id="urlArrow">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+            </span>
+          </div>
+          <div class="cta-note" id="ctaNote"><i></i>Simulated records &nbsp;·&nbsp; responsive &nbsp;·&nbsp; offline-ready</div>
+        </div>
+      </div>
+
+      <div class="slogan" id="slogan">
+        <div class="slogan-row">
+          <span class="sp" id="sp1">Clear records.</span>
+          <span class="sp mid" id="sp2">Better support.</span>
+          <span class="sp last" id="sp3">Every child.</span>
+        </div>
+        <div class="slogan-rule" id="sloganRule"></div>
+      </div>
+
+      <div class="foot mono">
+        <span>Team Syndicate &nbsp;×&nbsp; Project SparkL</span>
+        <span>Simulated records only &nbsp;·&nbsp; 2026</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const E = "power4.out";
+
+    tl.fromTo(".top, .foot", { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 0.08);
+    tl.fromTo(".blob-rose, .blob-gold", { opacity: 0, scale: .86 }, { opacity: 1, scale: 1, duration: 1.1, ease: "power3.out" }, 0.05);
+    tl.fromTo(".ring", { opacity: 0, scale: .82 }, { opacity: 1, scale: 1, duration: 1.2, stagger: .1, ease: "power2.out" }, 0.2);
+
+    tl.fromTo("#brandSpark", { opacity: 0, scale: .2, rotate: -70 }, { opacity: 1, scale: 1, rotate: 0, duration: 0.85, ease: "back.out(1.6)" }, 0.5);
+    tl.fromTo("#brandTitle", { opacity: 0, y: 38, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.75, ease: E }, 0.62);
+    tl.fromTo("#brandSub", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.65, ease: E }, 1.56);
+    tl.fromTo("#subLineL, #subLineR", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.58, ease: "power2.out" }, 1.72);
+
+    tl.fromTo("#story1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: E }, 2.44);
+    tl.fromTo("#story2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, ease: E }, 3.94);
+
+    tl.fromTo("#ctaLabel", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 6.7);
+    tl.fromTo("#urlPill", { opacity: 0, y: 26, scale: .93, filter: "blur(7px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.68, ease: "back.out(1.4)" }, 7.56);
+    tl.to("#urlSweep", { width: "100%", duration: 1.5, ease: "power2.inOut" }, 8.7);
+    tl.fromTo("#ctaNote", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 9.9);
+    tl.to("#urlArrow", { x: 4, duration: .35, yoyo: true, repeat: 1, ease: "power2.out" }, 9.94);
+
+    tl.fromTo("#sp1", { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: E }, 11.25);
+    tl.fromTo("#sp2", { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: E }, 12.84);
+    tl.fromTo("#sp3", { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: E }, 13.98);
+    tl.fromTo("#sloganRule", { scaleX: 0 }, { scaleX: 1, duration: 0.7, ease: "power2.out" }, 14.28);
+
+    tl.fromTo("#dot1", { opacity: 0, scale: .4, rotate: -40 }, { opacity: .5, scale: 1, rotate: 0, duration: .8, ease: "back.out(1.5)" }, 5.2);
+    tl.fromTo("#dot2", { opacity: 0, scale: .4, rotate: 30 }, { opacity: .85, scale: 1, rotate: 0, duration: .8, ease: "back.out(1.5)" }, 7.2);
+    tl.fromTo("#dot3", { opacity: 0, scale: .4 }, { opacity: .7, scale: 1, duration: .7, ease: "back.out(1.5)" }, 11.4);
+    tl.fromTo("#dot4", { opacity: 0, scale: .4 }, { opacity: .45, scale: 1, duration: .7, ease: "back.out(1.5)" }, 14.2);
+    tl.to("#dot1", { rotate: 14, duration: 3.4, ease: "power1.out" }, 6.0);
+    tl.to("#dot2", { rotate: -12, duration: 3.2, ease: "power1.out" }, 8.0);
+
+    // gentle final fade to cream
+    tl.to(".center, .slogan, .dots, .top, .foot", { opacity: 0, duration: 0.32, ease: "power2.in" }, 16.68);
+
+    window.__timelines["s12-close"] = tl;
+  </script>
+</template>

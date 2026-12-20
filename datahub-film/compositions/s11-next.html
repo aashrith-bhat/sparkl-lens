@@ -1,0 +1,235 @@
+<template>
+  <style>
+    @font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-sans.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
+    @font-face { font-family: "Literata"; src: url("assets/fonts/literata.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: block; }
+    #root { position: absolute; inset: 0; }
+    .stage { position: absolute; inset: 0; overflow: hidden; background: #FDF6F0; color: #2D2B2B; font-family: "Instrument Sans", sans-serif; }
+    .grid { position: absolute; inset: 0; background-image: repeating-linear-gradient(to right, rgba(45,43,43,.045) 0 1px, transparent 1px 120px); }
+    .blob { position: absolute; right: -240px; top: -260px; width: 860px; height: 860px; border-radius: 50%; background: radial-gradient(circle, rgba(205,153,153,.25), transparent 66%); }
+    .blob2 { position: absolute; left: -260px; bottom: -320px; width: 880px; height: 880px; border-radius: 50%; background: radial-gradient(circle, rgba(235,215,111,.26), transparent 66%); }
+    .mono { font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+    .top { position: absolute; left: 96px; right: 96px; top: 52px; display: flex; justify-content: space-between; color: rgba(45,43,43,.70); z-index: 6; }
+    .top strong { color: #2D2B2B; letter-spacing: .16em; }
+    .foot { position: absolute; left: 96px; right: 96px; bottom: 46px; display: flex; justify-content: space-between; color: rgba(45,43,43,.66); z-index: 6; }
+
+    .head { position: absolute; left: 138px; top: 118px; z-index: 4; }
+    .kicker { display: flex; align-items: center; gap: 12px; color: #8A4E59; margin-bottom: 10px; }
+    .kicker .line { width: 48px; height: 1px; background: #8A4E59; }
+    .h1 { font-family: "Literata", serif; font-size: 76px; font-weight: 500; letter-spacing: -.052em; line-height: 1.0; color: #2D2B2B; white-space: nowrap; }
+    .h1 em { font-style: italic; color: #8A4E59; }
+    .head-pill { position: absolute; right: 138px; top: 160px; display: inline-flex; align-items: center; gap: 10px; padding: 12px 17px; border-radius: 99px; border: 1px solid rgba(45,43,43,.14); background: rgba(255,253,251,.78); color: #3E3C3C; font-size: 13.5px; font-weight: 600; letter-spacing: .02em; box-shadow: 0 8px 22px rgba(45,43,43,.05); }
+    .head-pill i { width: 7px; height: 7px; border-radius: 50%; background: #EBD76F; display: inline-block; }
+
+    .cards { position: absolute; left: 138px; top: 344px; width: 1640px; height: 446px; z-index: 3; }
+    .phase-card { position: absolute; top: 0; width: 522px; height: 446px; padding: 26px 28px 24px; border-radius: 22px; border: 1px solid rgba(45,43,43,.12); background: rgba(255,253,251,.80); box-shadow: 0 14px 36px rgba(45,43,43,.055); overflow: hidden; opacity: 0; }
+    .phase-card.p1 { left: 0; }
+    .phase-card.p2 { left: 558px; }
+    .phase-card.p3 { left: 1116px; }
+    .phase-card .top-accent { position: absolute; left: 0; top: 0; width: 100%; height: 6px; background: #EBD76F; transform-origin: left center; }
+    .phase-card.p2 .top-accent { background: #CD9999; }
+    .phase-card.p3 .top-accent { background: #8A4E59; }
+    .phase-card .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 6px; }
+    .phase-card .num { font-family: "Literata", serif; font-style: italic; font-size: 34px; color: #8A4E59; line-height: 1; }
+    .phase-card .icon-box { width: 54px; height: 54px; border-radius: 16px; display: inline-flex; align-items: center; justify-content: center; background: #FBF2D2; color: #755606; flex: none; }
+    .phase-card.p2 .icon-box { background: #F6E9E8; color: #8A4E59; }
+    .phase-card.p3 .icon-box { background: #2D2B2B; color: #EBD76F; }
+    .phase-card .tag { display: inline-flex; align-items: center; height: 25px; margin-top: 22px; padding: 0 10px; border-radius: 99px; background: #FBF2D2; color: #755606; font-size: 10.5px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+    .phase-card.p2 .tag { background: #F6E9E8; color: #8A4E59; }
+    .phase-card.p3 .tag { background: #EFE5E4; color: #2D2B2B; }
+    .phase-card h3 { margin-top: 11px; font-family: "Literata", serif; font-size: 41px; font-weight: 500; letter-spacing: -.035em; line-height: 1.08; color: #2D2B2B; }
+    .phase-card p { margin-top: 10px; font-size: 19px; line-height: 1.42; color: #504646; max-width: 450px; }
+    .phase-card p em { color: #8A4E59; font-style: italic; }
+    .phase-card p em.em2 { position: relative; display: inline-block; }
+    .phase-card p em.em2 .mark2 { position: absolute; left: -4px; right: -4px; bottom: 1px; height: 11px; background: rgba(235,215,111,.72); border-radius: 3px; transform-origin: left center; z-index: 0; }
+    .phase-card p em.em2 .t2 { position: relative; z-index: 1; }
+    .phase-card .ghost { position: absolute; right: -12px; bottom: -34px; font-family: "Literata", serif; font-size: 190px; font-weight: 600; line-height: 1; color: #F0EAE5; letter-spacing: -.06em; pointer-events: none; }
+    .privacy-chip { display: inline-flex; align-items: center; gap: 9px; margin-top: 14px; padding: 10px 13px; border-radius: 12px; background: #EBD76F; color: #2D2B2B; font-size: 14.5px; font-weight: 700; box-shadow: 0 8px 20px rgba(45,43,43,.10); opacity: 0; }
+    .privacy-chip svg { width: 16px; height: 16px; }
+    .mini-steps { display: flex; align-items: center; gap: 7px; margin-top: 16px; color: #6B5F5F; font-size: 12.5px; font-weight: 600; letter-spacing: .02em; }
+    .mini-steps i { width: 5px; height: 5px; border-radius: 50%; background: #CD9999; display: inline-block; }
+    .p3 .mini-steps i { background: #EBD76F; }
+
+    .roadmap { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 2; pointer-events: none; }
+    .road-base { stroke: rgba(45,43,43,.16); stroke-width: 3; fill: none; stroke-linecap: round; }
+    .road-fill { stroke: #EBD76F; stroke-width: 5; fill: none; stroke-linecap: round; }
+    .road-fill.pink { stroke: #CD9999; }
+    .road-fill.deep { stroke: #8A4E59; }
+    .stem { stroke: rgba(45,43,43,.24); stroke-width: 2; stroke-dasharray: 3 6; fill: none; opacity: 0; }
+    .node-base { fill: #FDF6F0; stroke: rgba(45,43,43,.28); stroke-width: 3; }
+    .node-core { fill: #EBD76F; opacity: 0; }
+    .node-ring { fill: none; stroke: #EBD76F; stroke-width: 3; opacity: 0; }
+    .node-label { font-family: "Instrument Sans", sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .16em; fill: #6B5F5F; }
+    .closing { position: absolute; left: 138px; right: 138px; top: 914px; display: flex; align-items: center; justify-content: space-between; z-index: 4; opacity: 0; }
+    .closing .linewrap { display: flex; align-items: center; gap: 11px; font-family: "Literata", serif; font-style: italic; font-size: 29px; letter-spacing: -.02em; color: #2D2B2B; }
+    .closing .linewrap svg { width: 18px; height: 18px; color: #C9A227; }
+    .closing .note { font-size: 13px; color: #6B5F5F; font-weight: 600; letter-spacing: .02em; }
+  </style>
+
+  <div id="root" data-composition-id="s11-next" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div class="grid"></div>
+      <div class="blob"></div>
+      <div class="blob2"></div>
+
+      <div class="top mono">
+        <div><strong>SPARKL LENS</strong> &nbsp;·&nbsp; Data Hub</div>
+        <div>10 / What's next</div>
+      </div>
+
+      <div class="head">
+        <div class="kicker mono"><span class="line"></span><span>Next steps</span></div>
+        <div class="h1" id="headline">From prototype<br/><em>to everyday system.</em></div>
+      </div>
+      <div class="head-pill" id="headPill"><i></i>Prototype &nbsp;→&nbsp; Integration &nbsp;→&nbsp; Data collection</div>
+
+      <!-- roadmap -->
+      <svg class="roadmap" viewBox="0 0 1920 1080" aria-hidden="true" data-layout-ignore>
+        <path class="road-base" d="M 138 842 H 1776" />
+        <path class="road-fill" id="seg1" d="M 138 842 H 399" />
+        <path class="road-fill pink" id="seg2" d="M 399 842 H 957" />
+        <path class="road-fill deep" id="seg3" d="M 957 842 H 1515" />
+        <path class="stem" id="stem1" d="M 399 792 V 832" />
+        <path class="stem" id="stem2" d="M 957 792 V 832" />
+        <path class="stem" id="stem3" d="M 1515 792 V 832" />
+
+        <circle class="node-base" cx="399" cy="842" r="11" />
+        <circle class="node-base" cx="957" cy="842" r="11" />
+        <circle class="node-base" cx="1515" cy="842" r="11" />
+        <circle class="node-core" id="core1" cx="399" cy="842" r="11" />
+        <circle class="node-core" id="core2" cx="957" cy="842" r="11" />
+        <circle class="node-core" id="core3" cx="1515" cy="842" r="11" />
+        <circle class="node-ring" id="ring1" cx="399" cy="842" r="19" />
+        <circle class="node-ring" id="ring2" cx="957" cy="842" r="19" />
+        <circle class="node-ring" id="ring3" cx="1515" cy="842" r="19" />
+      </svg>
+
+      <div class="cards">
+        <div class="phase-card p1" id="card1">
+          <div class="top-accent" id="accent1"></div>
+          <div class="card-top">
+            <span class="num">01</span>
+            <span class="icon-box">
+              <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 4l9 5.5-9 5.5-9-5.5Z"/><path d="M6.5 12v4.5c1.7 2.2 3.6 3.3 5.5 3.3s3.8-1.1 5.5-3.3V12"/><path d="M21 9.5V16"/></svg>
+            </span>
+          </div>
+          <span class="tag">From feedback</span>
+          <h3>Educator portal<br/>+ file imports</h3>
+          <p>Refine the educator portal and add <em>flexible file imports</em> — the two clear asks from Project SparkL.</p>
+          <div class="mini-steps"><i></i>Tweaks to educator records &nbsp;·&nbsp; import existing files</div>
+          <div class="ghost" data-layout-ignore aria-hidden="true">01</div>
+        </div>
+
+        <div class="phase-card p2" id="card2">
+          <div class="top-accent" id="accent2"></div>
+          <div class="card-top">
+            <span class="num">02</span>
+            <span class="icon-box">
+              <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H5a2 2 0 0 0-2 2v4"/><path d="M15 3h4a2 2 0 0 1 2 2v4"/><path d="M9 21H5a2 2 0 0 1-2-2v-4"/><path d="M15 21h4a2 2 0 0 0 2-2v-4"/><circle cx="12" cy="12" r="3"/></svg>
+            </span>
+          </div>
+          <span class="tag">Integration</span>
+          <h3>Merge with existing<br/>structures</h3>
+          <p>Design around Project SparkL's existing systems and workflows, so the system can <em class="em2"><span class="mark2" id="mark2"></span><span class="t2">merge with how they already work.</span></em></p>
+          <div class="mini-steps"><i></i>Fit existing data &nbsp;·&nbsp; fit existing processes</div>
+          <div class="ghost" data-layout-ignore aria-hidden="true">02</div>
+        </div>
+
+        <div class="phase-card p3" id="card3">
+          <div class="top-accent" id="accent3"></div>
+          <div class="card-top">
+            <span class="num">03</span>
+            <span class="icon-box">
+              <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
+            </span>
+          </div>
+          <span class="tag">Next phase</span>
+          <h3>Data collection<br/>in the app</h3>
+          <p>Build the next phase, where <em>most data collection</em> happens directly in the app.</p>
+          <div class="privacy-chip" id="privacyChip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.5 3.1 8 7.5 9.5 4.4-1.5 7.5-5 7.5-9.5V6L12 3Z"/><path d="m8.7 12.1 2.3 2.3 4.3-4.5"/></svg>
+            Privacy &amp; consent built in from the start
+          </div>
+          <div class="ghost" data-layout-ignore aria-hidden="true">03</div>
+        </div>
+      </div>
+
+      <div class="closing" id="closing">
+        <div class="linewrap">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 C22 13 27 18 40 20 C27 22 22 27 20 40 C18 27 13 22 0 20 C13 18 18 13 20 0 Z" fill="currentColor"/></svg>
+          Built to fit how Project SparkL already works.
+        </div>
+        <span class="note">Refine &nbsp;·&nbsp; Integrate &nbsp;·&nbsp; Collect</span>
+      </div>
+
+      <div class="foot mono">
+        <span>Project SparkL &nbsp;×&nbsp; Team Syndicate</span>
+        <span>Next: educator portal &nbsp;·&nbsp; imports &nbsp;·&nbsp; integration &nbsp;·&nbsp; in-app data collection</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const E = "power4.out";
+
+    tl.fromTo(".top, .foot", { opacity: 0 }, { opacity: 1, duration: 0.42, ease: "power2.out" }, 0.05);
+    tl.fromTo("#headline", { opacity: 0, y: 32, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: E }, 0.38);
+    tl.fromTo("#headPill", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 0.82);
+
+    // roadmap base
+    const base = document.querySelector(".road-base");
+    const baseLen = 1638;
+    tl.set(base, { strokeDasharray: baseLen, strokeDashoffset: baseLen }, 0.0);
+    tl.to(base, { strokeDashoffset: 0, duration: 0.9, ease: "power2.out" }, 0.62);
+
+    // segment 1 (prototype → refine)
+    tl.set("#seg1", { strokeDasharray: 261, strokeDashoffset: 261 }, 0.0);
+    tl.to("#seg1", { strokeDashoffset: 0, duration: 0.7, ease: "power2.inOut" }, 1.05);
+    tl.to("#stem1", { opacity: 1, duration: .35 }, 2.0);
+    tl.fromTo("#card1", { opacity: 0, y: 34, filter: "blur(7px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.62, ease: E }, 2.28);
+    tl.fromTo("#accent1", { scaleX: 0 }, { scaleX: 1, duration: .55, ease: "power2.out" }, 2.38);
+    tl.to("#core1", { opacity: 1, duration: .3 }, 2.55);
+    tl.fromTo("#ring1", { opacity: .8, scale: .5, transformOrigin: "399px 842px" }, { opacity: 0, scale: 1.7, duration: .8, ease: "power2.out" }, 2.55);
+
+    // segment 2 (integration)
+    tl.set("#seg2", { strokeDasharray: 558, strokeDashoffset: 558 }, 0.0);
+    tl.to("#seg2", { strokeDashoffset: 0, duration: 0.85, ease: "power2.inOut" }, 8.04);
+    tl.to("#stem2", { opacity: 1, duration: .35 }, 8.62);
+    tl.fromTo("#card2", { opacity: 0, y: 34, filter: "blur(7px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.62, ease: E }, 8.38);
+    tl.fromTo("#accent2", { scaleX: 0 }, { scaleX: 1, duration: .55, ease: "power2.out" }, 8.5);
+    tl.to("#core2", { opacity: 1, duration: .3 }, 8.74);
+    tl.fromTo("#ring2", { opacity: .8, scale: .5, transformOrigin: "957px 842px" }, { opacity: 0, scale: 1.7, duration: .8, ease: "power2.out" }, 8.74);
+
+    // keep the roadmap alive while the integration point is explained
+    tl.to("#card2 .tag", { scale: 1.08, transformOrigin: "left center", duration: .28, yoyo: true, repeat: 1, ease: "power2.out" }, 10.55);
+    tl.to("#card2 .icon-box svg", { rotate: 90, duration: .6, ease: "power2.inOut" }, 11.55);
+    tl.fromTo("#mark2", { scaleX: 0 }, { scaleX: 1, duration: .7, ease: "power2.out" }, 12.55);
+
+    // segment 3 (next phase)
+    tl.set("#seg3", { strokeDasharray: 558, strokeDashoffset: 558 }, 0.0);
+    tl.to("#seg3", { strokeDashoffset: 0, duration: 0.85, ease: "power2.inOut" }, 14.5);
+    tl.to("#stem3", { opacity: 1, duration: .35 }, 15.12);
+    tl.fromTo("#card3", { opacity: 0, y: 34, filter: "blur(7px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.62, ease: E }, 14.88);
+    tl.fromTo("#accent3", { scaleX: 0 }, { scaleX: 1, duration: .55, ease: "power2.out" }, 15.0);
+    tl.to("#core3", { opacity: 1, duration: .3 }, 15.3);
+    tl.fromTo("#ring3", { opacity: .8, scale: .5, transformOrigin: "1515px 842px" }, { opacity: 0, scale: 1.7, duration: .8, ease: "power2.out" }, 15.3);
+
+    // subtle emphasis on each card as the voice dwells
+    tl.to("#card1", { y: -7, duration: 0.45, ease: "power2.out" }, 4.8);
+    tl.to("#card1", { y: 0, duration: 0.45, ease: "power2.inOut" }, 7.9);
+    tl.to("#card2", { y: -7, duration: 0.45, ease: "power2.out" }, 10.0);
+    tl.to("#card2", { y: 0, duration: 0.45, ease: "power2.inOut" }, 14.1);
+    tl.to("#card3", { y: -7, duration: 0.45, ease: "power2.out" }, 17.0);
+
+    // privacy & consent chip
+    tl.fromTo("#privacyChip", { opacity: 0, y: 14, scale: .92 }, { opacity: 1, y: 0, scale: 1, duration: 0.52, ease: "back.out(1.6)" }, 19.5);
+    tl.to("#privacyChip", { scale: 1.035, duration: .22, yoyo: true, repeat: 1, ease: "power2.out" }, 20.64);
+
+    tl.fromTo("#closing", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.58, ease: E }, 21.95);
+
+    tl.to(".head, .cards, .roadmap, .closing, .head-pill", { opacity: 0, y: -10, duration: 0.24, ease: "power2.in" }, 24.15);
+    tl.to(".top, .foot", { opacity: 0, duration: 0.2 }, 24.18);
+
+    window.__timelines["s11-next"] = tl;
+  </script>
+</template>

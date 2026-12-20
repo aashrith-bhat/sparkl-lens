@@ -1,0 +1,194 @@
+<template>
+  <style>
+    @font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-sans.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
+    @font-face { font-family: "Literata"; src: url("assets/fonts/literata.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: block; }
+    #root { position: absolute; inset: 0; }
+    .stage { position: absolute; inset: 0; overflow: hidden; background: #2B2929; color: #FDF6F0; font-family: "Instrument Sans", sans-serif; }
+    .bg { position: absolute; inset: 0; background: radial-gradient(circle at 84% 18%, rgba(205,153,153,.20), transparent 38%), radial-gradient(circle at 8% 88%, rgba(235,215,111,.13), transparent 42%), linear-gradient(155deg, #2F2C2C 0%, #262424 100%); }
+    .grid { position: absolute; inset: 0; background-image: repeating-linear-gradient(to right, rgba(253,246,240,.045) 0 1px, transparent 1px 120px); opacity: .62; }
+    .mono { font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+    .top { position: absolute; left: 96px; right: 96px; top: 52px; display: flex; justify-content: space-between; z-index: 8; color: rgba(253,246,240,.62); }
+    .top .brand strong { color: #FDF6F0; letter-spacing: .16em; }
+    .foot { position: absolute; left: 96px; right: 96px; bottom: 46px; display: flex; justify-content: space-between; color: rgba(253,246,240,.64); z-index: 8; }
+
+    .panel { position: absolute; left: 96px; top: 126px; width: 556px; opacity: 0; z-index: 5; }
+    .kicker { display: flex; align-items: center; gap: 12px; color: #EBD76F; margin-bottom: 14px; }
+    .kicker .line { width: 46px; height: 1px; background: #EBD76F; }
+    .h2 { font-family: "Literata", serif; font-size: 66px; font-weight: 500; letter-spacing: -.05em; line-height: 1.0; color: #FDF6F0; }
+    .h2 em { font-style: italic; color: #DDB0B0; }
+    .p { margin-top: 18px; font-family: "Literata", serif; font-size: 23px; line-height: 1.4; letter-spacing: -.01em; color: rgba(253,246,240,.8); max-width: 528px; }
+    .item-list { margin-top: 20px; display: flex; flex-direction: column; gap: 0; max-width: 528px; }
+    .item { display: flex; align-items: center; gap: 12px; padding: 10px 10px; margin: 0 -10px; border-radius: 10px; border-top: 1px solid rgba(253,246,240,.13); opacity: 0; }
+    .item:first-child { border-top: none; }
+    .item .mark { width: 25px; height: 25px; flex: none; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: rgba(235,215,111,.14); color: #EBD76F; font-size: 10px; font-weight: 700; }
+    .item .copy { min-width: 0; }
+    .item .main { display: block; font-size: 19px; font-weight: 620; letter-spacing: -.01em; color: #FDF6F0; line-height: 1.25; }
+    .item .sub { display: block; margin-top: 2px; font-size: 13px; color: rgba(253,246,240,.62); line-height: 1.32; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+    .tag { display: inline-flex; align-items: center; gap: 7px; padding: 9px 13px; border-radius: 99px; border: 1px solid rgba(253,246,240,.2); background: rgba(253,246,240,.07); color: #FDF6F0; font-size: 14px; font-weight: 600; opacity: 0; }
+    .tag i { width: 6px; height: 6px; border-radius: 50%; background: #EBD76F; display: inline-block; }
+
+    /* product frames on dark */
+    .frame { position: absolute; border-radius: 20px; overflow: hidden; background: #FFFDFB; border: 1px solid rgba(253,246,240,.16); box-shadow: 0 28px 60px rgba(0,0,0,.32); opacity: 0; z-index: 2; }
+    .frame img { display: block; width: 100%; height: auto; }
+    .frame-bar { height: 38px; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 16px; background: #FAF3EE; border-bottom: 1px solid rgba(45,43,43,.09); color: #4B4040; font-size: 12px; font-weight: 600; letter-spacing: .04em; }
+    .frame-bar .left { display: flex; align-items: center; gap: 6px; }
+    .frame-bar i { width: 8px; height: 8px; border-radius: 50%; background: #CD9999; display: inline-block; }
+    .frame-bar i:nth-child(2) { background: #EBD76F; }
+    .frame-bar i:nth-child(3) { background: #C9B5AD; }
+    .frame-bar .tag-dark { padding: 4px 9px; border-radius: 99px; background: #2D2B2B; color: #EBD76F; font-size: 9.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+    .frame-clip { overflow: hidden; position: relative; }
+
+    /* Educators */
+    .edu-top { left: 710px; top: 150px; width: 1088px; }
+    .edu-top .frame-clip { max-height: 664px; }
+    .edu-stack { position: absolute; left: 724px; top: 160px; width: 1060px; z-index: 2; opacity: 0; }
+    .edu-card { border-radius: 18px; overflow: hidden; border: 1px solid rgba(253,246,240,.18); background: #FFFDFB; box-shadow: 0 22px 46px rgba(0,0,0,.3); margin-bottom: 16px; }
+    .edu-card img { width: 100%; height: auto; display: block; }
+    .edu-card.caseload { max-height: 324px; overflow: hidden; }
+    .edu-card.recent { max-height: 226px; overflow: hidden; }
+
+    /* Centres */
+    .centre-frame { left: 774px; top: 142px; width: 1000px; }
+    .centre-frame .frame-clip { height: 760px; }
+    .centre-frame img { width: 1000px; }
+
+    /* Centre profile */
+    .rainbow-stack { position: absolute; left: 708px; top: 142px; width: 1088px; z-index: 2; }
+    .rainbow-card { border-radius: 18px; overflow: hidden; border: 1px solid rgba(253,246,240,.18); background: #FFFDFB; box-shadow: 0 22px 46px rgba(0,0,0,.3); margin-bottom: 14px; opacity: 0; }
+    .rainbow-card img { width: 100%; height: auto; display: block; }
+    .rainbow-swap { position: relative; height: 304px; margin-bottom: 0; }
+    .rainbow-swap .rainbow-card { position: absolute; inset: 0; margin: 0; max-height: 304px; }
+    .rainbow-swap .rainbow-card img { width: 1088px; }
+    .rb-tag { position: absolute; right: 14px; top: 14px; z-index: 4; display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px; border-radius: 99px; background: #2D2B2B; color: #EBD76F; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .rb-tag svg { width: 12px; height: 12px; }
+  </style>
+
+  <div id="root" data-composition-id="s09-educators" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div class="bg"></div>
+      <div class="grid"></div>
+
+      <div class="top mono">
+        <div class="brand"><strong>SPARKL LENS</strong> &nbsp;·&nbsp; Data Hub</div>
+        <div>08 / Educators &amp; centres</div>
+      </div>
+
+      <!-- 1. Educators -->
+      <div class="panel" id="panelA">
+        <div class="kicker mono"><span class="line"></span><span>Educators</span></div>
+        <div class="h2">The people behind<br/><em>the progress.</em></div>
+        <div class="p">Find an educator by ID — start date, background, teaching approach, students and recent sessions.</div>
+        <div class="item-list">
+          <div class="item" id="ed1"><span class="mark">01</span><div class="copy"><span class="main">6 Jun 2022 · started with SparkL</span><span class="sub">Background and qualifications</span></div></div>
+          <div class="item" id="ed2"><span class="mark">02</span><div class="copy"><span class="main">Teaching approach</span><span class="sub">Methods and languages</span></div></div>
+          <div class="item" id="ed3"><span class="mark">03</span><div class="copy"><span class="main">Students taught · 44 sessions</span><span class="sub">2 at Snehghar Home</span></div></div>
+          <div class="item" id="ed4"><span class="mark">04</span><div class="copy"><span class="main">Recent session · 18 Mar 2026</span><span class="sub">Focus, approach and notes</span></div></div>
+        </div>
+      </div>
+
+      <div class="frame edu-top" id="eduTop">
+        <div class="frame-bar"><span class="left"><i></i><i></i><i></i>&nbsp; sparkl-lens.netlify.app / educators / SPK-EDU-001</span><span class="tag-dark">Simulated educator</span></div>
+        <div class="frame-clip"><img src="assets/screens/educator-overview-panel.png" alt="Kavya Hegde educator profile snapshot and contact details" /></div>
+      </div>
+      <div class="edu-stack" id="eduBottom">
+        <div class="edu-card caseload"><img src="assets/screens/educator-caseload-panel.png" alt="Students taught cards for Kavya Hegde" /></div>
+        <div class="edu-card recent"><img src="assets/screens/educator-recent-session.png" alt="Most recent session details for Kavya Hegde" /></div>
+      </div>
+
+      <!-- 2. Centres -->
+      <div class="panel" id="panelB">
+        <div class="kicker mono"><span class="line"></span><span>Centres</span></div>
+        <div class="h2">Six homes.<br/><em>One connected view.</em></div>
+        <div class="p">A directory for every partner home — linking each centre to its students, educators and sample session totals.</div>
+        <div class="tag-row">
+          <span class="tag" id="ct1"><i></i>6 centres</span>
+          <span class="tag" id="ct2"><i></i>12 simulated students</span>
+          <span class="tag" id="ct3"><i></i>7 educators</span>
+          <span class="tag" id="ct4"><i></i>232 sample sessions</span>
+        </div>
+        <div class="item-list" style="margin-top:16px">
+          <div class="item" id="cp1"><span class="mark">01</span><div class="copy"><span class="main">Jalahalli · 2 students · 1 educator</span><span class="sub">47 sample sessions completed</span></div></div>
+          <div class="item" id="cp2"><span class="mark">02</span><div class="copy"><span class="main">Linked students</span><span class="sub">Ananya Rao · Bhavana Shetty</span></div></div>
+          <div class="item" id="cp3"><span class="mark">03</span><div class="copy"><span class="main">Linked educator</span><span class="sub">Lakshmi Nair · Early Literacy &amp; Kannada</span></div></div>
+        </div>
+      </div>
+
+      <div class="frame centre-frame" id="centreFrame">
+        <div class="frame-bar"><span class="left"><i></i><i></i><i></i>&nbsp; sparkl-lens.netlify.app / centres</span><span class="tag-dark">6 centres</span></div>
+        <div class="frame-clip"><img src="assets/screens/centre-grid.png" alt="Centre directory showing all six partner homes with linked students, educators and session totals" /></div>
+      </div>
+
+      <div class="rainbow-stack" id="rainbowStack">
+        <div class="rainbow-card" id="rbOverview"><div class="rb-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.2"/></svg>Centre overview</div><img src="assets/screens/centre-overview-panel.png" alt="Rainbow Home for Girls centre snapshot" /></div>
+        <div class="rainbow-swap">
+          <div class="rainbow-card" id="rbStudents"><img src="assets/screens/centre-students-panel.png" alt="Students at Rainbow Home for Girls" /></div>
+          <div class="rainbow-card" id="rbEducators"><img src="assets/screens/centre-educators-panel.png" alt="Educators at Rainbow Home for Girls" /></div>
+        </div>
+      </div>
+
+      <div class="foot mono">
+        <span>Project SparkL &nbsp;×&nbsp; Team Syndicate</span>
+        <span>Educators &nbsp;·&nbsp; Caseload &nbsp;·&nbsp; Recent sessions &nbsp;·&nbsp; Centres</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const E = "power4.out";
+
+    tl.fromTo(".top, .foot", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 0.03);
+
+    function panelIn(id, at) {
+      tl.fromTo(id, { opacity: 0, y: 26, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.58, ease: E }, at);
+    }
+    function panelOut(id, at) {
+      tl.to(id, { opacity: 0, y: -14, duration: 0.28, ease: "power2.in" }, at);
+    }
+    function itemIn(id, at) {
+      tl.fromTo(id, { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.45, ease: E }, at);
+    }
+    function tagIn(id, at) {
+      tl.fromTo(id, { opacity: 0, y: 10, scale: .94 }, { opacity: 1, y: 0, scale: 1, duration: .42, ease: "back.out(1.5)" }, at);
+    }
+
+    // ── Beat 1: Educators (0.0–11.0)
+    panelIn("#panelA", 0.10);
+    tl.fromTo("#eduTop", { opacity: 0, y: 28, scale: .984 }, { opacity: 1, y: 0, scale: 1, duration: .6, ease: E }, 0.18);
+    tl.to("#eduTop", { scale: 1.012, duration: 7.5, ease: "power1.out" }, 0.82);
+    itemIn("#ed1", 5.78);
+    itemIn("#ed2", 6.86);
+    itemIn("#ed3", 7.72);
+    itemIn("#ed4", 8.56);
+    tl.to("#eduTop", { opacity: 0, y: -18, duration: 0.3, ease: "power2.in" }, 8.14);
+    tl.fromTo("#eduBottom", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.55, ease: E }, 8.28);
+    panelOut("#panelA", 10.92);
+    tl.to("#eduBottom", { opacity: 0, y: -18, duration: 0.3, ease: "power2.in" }, 10.92);
+
+    // ── Beat 2: Centres + Rainbow profile (11.0–22.2)
+    panelIn("#panelB", 11.04);
+    tl.fromTo("#centreFrame", { opacity: 0, y: 28, scale: .985 }, { opacity: 1, y: 0, scale: 1, duration: .6, ease: E }, 11.14);
+    tagIn("#ct1", 11.25);
+    tl.to("#centreFrame", { scale: 1.018, duration: 3.3, ease: "power1.inOut" }, 11.78);
+    tl.to("#centreFrame", { opacity: 0, x: -26, duration: 0.32, ease: "power2.in" }, 15.10);
+
+    tagIn("#ct2", 15.95);
+    tagIn("#ct3", 17.15);
+    tagIn("#ct4", 18.55);
+    tl.fromTo("#rbOverview", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: .55, ease: E }, 15.22);
+    tl.fromTo("#rbStudents", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: .55, ease: E }, 15.52);
+    itemIn("#cp1", 15.78);
+    itemIn("#cp2", 16.42);
+    itemIn("#cp3", 17.30);
+    tl.to("#rbStudents", { opacity: 0, y: -14, duration: 0.3, ease: "power2.in" }, 17.28);
+    tl.fromTo("#rbEducators", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 17.42);
+    tl.to("#cp3", { backgroundColor: "rgba(235,215,111,.10)", duration: .4, ease: "power1.out" }, 17.95);
+    tl.to("#rbEducators", { scale: 1.008, duration: 2.4, ease: "power1.out", transformOrigin: "left center" }, 17.95);
+
+    panelOut("#panelB", 21.78);
+    tl.to("#rainbowStack, .top, .foot", { opacity: 0, duration: 0.24, ease: "power2.in" }, 21.84);
+
+    window.__timelines["s09-educators"] = tl;
+  </script>
+</template>

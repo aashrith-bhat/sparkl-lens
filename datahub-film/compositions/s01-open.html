@@ -1,0 +1,123 @@
+<template>
+  <style>
+    @font-face { font-family: "Instrument Sans"; src: url("assets/fonts/instrument-sans.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: block; }
+    @font-face { font-family: "Literata"; src: url("assets/fonts/literata.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: block; }
+    #root { position: absolute; inset: 0; }
+    .stage { position: absolute; inset: 0; overflow: hidden; background: #262424; color: #FDF6F0; font-family: "Instrument Sans", sans-serif; }
+    .bg-glow { position: absolute; inset: 0; background: radial-gradient(circle at 84% 38%, rgba(205,153,153,.30) 0%, rgba(205,153,153,.10) 24%, transparent 52%), radial-gradient(circle at 78% 88%, rgba(235,215,111,.16) 0%, transparent 40%), linear-gradient(135deg, #2D2B2B 0%, #262424 60%, #1F1E1E 100%); }
+    .grid { position: absolute; inset: 0; background-image: repeating-linear-gradient(to right, rgba(253,246,240,.05) 0 1px, transparent 1px 120px); opacity: .7; }
+    .vignette { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, transparent 45%, rgba(0,0,0,.32) 100%); }
+    .mono { font-size: 13px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
+    .top { position: absolute; left: 96px; right: 96px; top: 52px; display: flex; justify-content: space-between; align-items: center; color: rgba(253,246,240,.58); }
+    .top-left { display: flex; align-items: center; gap: 12px; }
+    .top-left strong { color: #FDF6F0; letter-spacing: .16em; }
+    .foot { position: absolute; left: 96px; right: 96px; bottom: 48px; display: flex; justify-content: space-between; color: rgba(253,246,240,.42); }
+
+    .copy { position: absolute; left: 128px; top: 178px; width: 1280px; }
+    .kicker { display: flex; align-items: center; gap: 14px; color: #EBD76F; margin-bottom: 28px; }
+    .kicker .line { width: 54px; height: 1px; background: #EBD76F; }
+    .a-lead { font-size: 54px; font-weight: 500; letter-spacing: -.035em; color: #DDB0B0; line-height: 1.05; }
+    .a-big { font-family: "Literata", serif; font-size: 168px; font-weight: 500; letter-spacing: -.045em; line-height: .98; color: #FDF6F0; margin-top: 2px; white-space: nowrap; }
+    .b-block { margin-top: 22px; }
+    .b-lead { font-size: 42px; font-weight: 500; letter-spacing: -.02em; color: rgba(253,246,240,.72); line-height: 1.1; }
+    .b-big { position: relative; display: inline-block; font-family: "Literata", serif; font-size: 136px; font-weight: 500; letter-spacing: -.045em; line-height: 1; color: #EBD76F; margin-top: 2px; white-space: nowrap; }
+    .b-rule { position: absolute; left: 2px; right: 2px; bottom: 8px; height: 3px; background: linear-gradient(90deg, #EBD76F, #CD9999); transform-origin: left center; border-radius: 4px; opacity: .75; }
+    .c-line { display: flex; align-items: center; gap: 22px; margin-top: 30px; }
+    .c-line .bar { width: 96px; height: 1px; background: rgba(253,246,240,.35); transform-origin: left center; }
+    .c-text { font-family: "Literata", serif; font-style: italic; font-size: 66px; font-weight: 400; letter-spacing: -.025em; color: #FDF6F0; line-height: 1.1; }
+    .c-text em { color: #DDB0B0; font-style: italic; }
+
+    .orb-wrap { position: absolute; left: 1420px; top: 348px; width: 420px; height: 420px; }
+    .ring { position: absolute; border-radius: 50%; border: 1px solid rgba(253,246,240,.16); }
+    .ring-1 { inset: 0; }
+    .ring-2 { inset: 56px; border-color: rgba(235,215,111,.28); }
+    .ring-3 { inset: 118px; border-color: rgba(205,153,153,.35); }
+    .orb-fill { position: absolute; inset: 122px; border-radius: 50%; background: radial-gradient(circle at 38% 32%, rgba(235,215,111,.55), rgba(205,153,153,.28) 62%, rgba(205,153,153,.08)); box-shadow: 0 0 80px rgba(235,215,111,.15); }
+    .spark-big { position: absolute; left: 50%; top: 50%; width: 124px; height: 124px; margin: -62px 0 0 -62px; color: #EBD76F; }
+    .dot { position: absolute; width: 10px; height: 10px; border-radius: 50%; background: #EBD76F; box-shadow: 0 0 18px rgba(235,215,111,.6); }
+    .dot-1 { left: 42px; top: 118px; }
+    .dot-2 { right: 24px; top: 184px; width: 7px; height: 7px; background: #CD9999; }
+    .dot-3 { left: 178px; bottom: 0; width: 8px; height: 8px; background: #DDB0B0; }
+    .orb-caption { position: absolute; left: 1420px; top: 790px; width: 420px; text-align: center; color: rgba(253,246,240,.45); }
+  </style>
+
+  <div id="root" data-composition-id="s01-open" data-width="1920" data-height="1080">
+    <div class="stage">
+      <div class="bg-glow"></div>
+      <div class="grid"></div>
+      <div class="vignette"></div>
+
+      <div class="top mono">
+        <div class="top-left">
+          <svg width="16" height="16" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 C22 13 27 18 40 20 C27 22 22 27 20 40 C18 27 13 22 0 20 C13 18 18 13 20 0 Z" fill="#EBD76F"/></svg>
+          <span><strong>SPARKL LENS</strong> &nbsp;·&nbsp; Data Hub</span>
+        </div>
+        <div>Team Syndicate &nbsp;×&nbsp; Project SparkL</div>
+      </div>
+
+      <div class="copy" id="copy">
+        <div class="kicker mono"><span class="line"></span><span>A learning story, seen clearly</span></div>
+
+        <div class="a-lead" id="a-lead">What if every child's</div>
+        <div class="a-big" id="a-big">learning story</div>
+
+        <div class="b-block">
+          <div class="b-lead" id="b-lead">could be seen</div>
+          <div class="b-big" id="b-big">in one place.<span class="b-rule" id="b-rule"></span></div>
+        </div>
+
+        <div class="c-line">
+          <span class="bar" id="c-bar"></span>
+          <div class="c-text" id="c-text">clearly, <em>from day one.</em></div>
+        </div>
+      </div>
+
+      <div class="orb-wrap" id="orb">
+        <div class="ring ring-1" id="ring1"></div>
+        <div class="ring ring-2" id="ring2"></div>
+        <div class="ring ring-3" id="ring3"></div>
+        <div class="orb-fill" id="orbFill"></div>
+        <svg class="spark-big" id="sparkBig" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 C22 13 27 18 40 20 C27 22 22 27 20 40 C18 27 13 22 0 20 C13 18 18 13 20 0 Z" fill="currentColor"/></svg>
+        <span class="dot dot-1" id="dot1"></span>
+        <span class="dot dot-2" id="dot2"></span>
+        <span class="dot dot-3" id="dot3"></span>
+      </div>
+      <div class="orb-caption mono" id="orbCaption">UID-first &nbsp;·&nbsp; student, educator &amp; centre records</div>
+
+      <div class="foot mono">
+        <span>Live prototype &nbsp;·&nbsp; sparkl-lens.netlify.app</span>
+        <span>Simulated records only</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const E = "power4.out";
+
+    tl.fromTo(".top, .foot", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power2.out" }, 0.05);
+    tl.fromTo("#a-lead", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.55, ease: E }, 0.32);
+    tl.fromTo("#a-big", { opacity: 0, y: 42, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.75, ease: E }, 1.78);
+    tl.fromTo("#b-lead", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: E }, 2.52);
+    tl.fromTo("#b-big", { opacity: 0, y: 38, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: E }, 3.06);
+    tl.fromTo("#b-rule", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: .75, duration: 0.55, ease: "power2.out" }, 3.42);
+    tl.fromTo("#c-bar", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, 4.42);
+    tl.fromTo("#c-text", { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.6, ease: E }, 4.5);
+
+    tl.fromTo("#orb", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.9, ease: "power3.out" }, 0.25);
+    tl.fromTo("#ring1", { scale: 0.78 }, { scale: 1, duration: 1.0, ease: "power2.out" }, 0.3);
+    tl.fromTo("#ring2", { scale: 0.84 }, { scale: 1, duration: 1.0, ease: "power2.out" }, 0.42);
+    tl.fromTo("#ring3", { scale: 0.9 }, { scale: 1, duration: 1.0, ease: "power2.out" }, 0.54);
+    tl.fromTo("#orbFill", { opacity: 0, scale: 0.72 }, { opacity: 1, scale: 1, duration: 0.9, ease: "power3.out" }, 0.45);
+    tl.fromTo("#sparkBig", { opacity: 0, scale: 0.3, rotate: -50 }, { opacity: 1, scale: 1, rotate: 0, duration: 0.9, ease: "back.out(1.6)" }, 3.18);
+    tl.fromTo(".dot", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.45, stagger: 0.12, ease: "back.out(1.8)" }, 4.72);
+    tl.fromTo("#orbCaption", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 5.0);
+    tl.to("#sparkBig", { rotate: 18, duration: 1.8, ease: "power1.out" }, 5.22);
+
+    tl.to("#copy", { opacity: 0, y: -14, filter: "blur(6px)", duration: 0.28, ease: "power2.in" }, 6.9);
+    tl.to("#orb", { opacity: 0, scale: 1.05, duration: 0.28, ease: "power2.in" }, 6.9);
+    tl.to(".foot, .top", { opacity: 0, duration: 0.2 }, 6.95);
+
+    window.__timelines["s01-open"] = tl;
+  </script>
+</template>

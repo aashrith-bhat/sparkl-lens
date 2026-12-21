@@ -42,9 +42,10 @@ export function AppShell({ children }: { children: ReactNode }) {
       ? "#/sign-in"
       : `#/sign-in?next=${encodeURIComponent(currentLocalPath)}`;
   const roleLabel = roleSession.roleDef.label;
+  const canOpenEducatorView = roleSession.roleDef.canOpenEducatorView;
 
   const navItems: Array<{
-    id: Exclude<ShellSection, "sign-in" | null>;
+    id: Exclude<ShellSection, "sign-in" | "donor-portal" | null>;
     label: string;
     href: string;
     tag?: ReactNode;
@@ -52,18 +53,18 @@ export function AppShell({ children }: { children: ReactNode }) {
     { id: "students", label: "Students", href: "#/students" },
     { id: "educators", label: "Educators", href: "#/educators" },
     { id: "centres", label: "Centres", href: "#/centres" },
-    {
-      id: "educator-view",
-      label: "Educator view",
-      href: "#/educator-view",
-      tag: <span className="nav-tag">Head</span>,
-    },
-    {
-      id: "donor-portal",
-      label: DONOR_PORTAL_PLACEHOLDER.navLabel,
-      href: DONOR_PORTAL_PLACEHOLDER.route,
-      tag: <span className="nav-tag nav-tag--placeholder">{DONOR_PORTAL_PLACEHOLDER.navBadge}</span>,
-    },
+    // Menu visibility follows the simulated role. The route-level guard in
+    // App.tsx remains the access check for direct URLs and reloads.
+    ...(canOpenEducatorView
+      ? [
+          {
+            id: "educator-view" as const,
+            label: "Educator view",
+            href: "#/educator-view",
+            tag: <span className="nav-tag">Head</span>,
+          },
+        ]
+      : []),
     { id: "about", label: "Data notes", href: "#/about" },
   ];
 
@@ -112,6 +113,18 @@ export function AppShell({ children }: { children: ReactNode }) {
               <span className="role-switch">Switch</span>
             </a>
             <span className="sim-badge">Simulated records</span>
+            <a
+              className={`donor-chip${section === "donor-portal" ? " is-active" : ""}`}
+              href={DONOR_PORTAL_PLACEHOLDER.route}
+              aria-current={section === "donor-portal" ? "page" : undefined}
+              title="Donor portal placeholder — requirements not yet defined; no donor data, metrics or actions."
+              aria-label={`${DONOR_PORTAL_PLACEHOLDER.navLabel} — ${DONOR_PORTAL_PLACEHOLDER.navBadge.toLowerCase()} only, not a working feature`}
+            >
+              <span>{DONOR_PORTAL_PLACEHOLDER.navLabel}</span>
+              <span className="nav-tag nav-tag--placeholder">
+                {DONOR_PORTAL_PLACEHOLDER.navBadge}
+              </span>
+            </a>
           </div>
         </div>
       </header>

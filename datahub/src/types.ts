@@ -294,6 +294,7 @@ export interface Task4Assumptions {
 export interface DonorPortalPlaceholder {
   status: "placeholder-not-defined";
   route: string;
+  placement: string;
   navLabel: string;
   navBadge: string;
   eyebrow: string;

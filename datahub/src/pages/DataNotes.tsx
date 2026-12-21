@@ -92,9 +92,11 @@ export function DataNotesPage() {
               {MONITORING_FIELD_DEFINITIONS.length} monitoring field definitions,{" "}
               {EDUCATORS.filter((educator) => getMonitoringRecord(educator.educatorId)).length}{" "}
               simulated monitoring records and a simulated role model. A donor portal
-              placeholder at <code>{DONOR_PORTAL_PLACEHOLDER.route}</code> adds copy only — no
-              donor data, metrics or actions. The same JSON file drives the directory, profiles and
-              these notes.
+              placeholder chip at the top right of the header (<code>
+                {DONOR_PORTAL_PLACEHOLDER.route}
+              </code>
+              ) adds copy only — no donor data, metrics or actions. The same JSON file drives the
+              directory, profiles and these notes.
             </p>
           </section>
 
@@ -324,7 +326,10 @@ export function DataNotesPage() {
               Donor portal placeholder — undefined, no donor data
             </h3>
             <p className="side-copy">
-              <strong>Placeholder only (<code>{DONOR_PORTAL_PLACEHOLDER.route}</code>):</strong>{" "}
+              <strong>
+                Top-right placeholder chip (<code>{DONOR_PORTAL_PLACEHOLDER.route}</code>, not in
+                the main menu):
+              </strong>{" "}
               {DONOR_PORTAL_PLACEHOLDER.lead} {DONOR_PORTAL_PLACEHOLDER.panelBody}
             </p>
             <ul className="note-list">
@@ -341,21 +346,25 @@ export function DataNotesPage() {
             <ul className="note-list">
               <li>
                 <strong>Roles (simulated):</strong> Authorised head (can open the Educator view) ·
-                Educator (staff) (blocked) · General viewer (blocked; also the default when nobody
-                is signed in).
+                Educator (staff) (Educator view hidden from the menu and blocked) · General viewer
+                (Educator view hidden and blocked; also the default when nobody is signed in).
               </li>
               <li>
-                <strong>Sign-in / switch:</strong> <code>#/sign-in</code> is a prototype role
-                switch, not authentication. Choosing a role stores it in this browser tab only (
-                <code>sessionStorage</code>, key <code>{ROLE_MODEL.storageKey}</code>).
+                <strong>Sign-in / switch &amp; menu visibility:</strong> <code>#/sign-in</code> is a
+                prototype role switch, not authentication. Choosing a role stores it in this browser
+                tab only (<code>sessionStorage</code>, key <code>{ROLE_MODEL.storageKey}</code>). The
+                top navigation shows only sections the chosen role can open: Students, Educators,
+                Centres and Data notes for every role, plus Educator view with a HEAD tag only for
+                Authorised head. Switching away from Authorised head returns to Students instead of
+                an inaccessible page; the donor placeholder stays at the top right for every role.
               </li>
               <li>
                 <strong>Route-level check:</strong> the Educator view routes (
                 <code>#/educator-view</code> and <code>#/educator-view/&lt;educatorId&gt;</code>) are
-                checked when the route renders, before any monitoring content or data mounts. A
-                non-head opening either link directly, or reloading after switching away from
-                Authorised head, sees the head-access-denied page. The navigation item stays visible
-                with a HEAD tag rather than relying on a hidden link.
+                still checked when the route renders, before any monitoring content or data mounts. A
+                non-head opening either URL directly, or reloading after switching away from
+                Authorised head, sees the head-access-denied page. Hiding the menu link is not the
+                security check.
               </li>
               <li>
                 <strong>Not production security:</strong> {ROLE_MODEL.securityCaveat}
@@ -405,17 +414,20 @@ export function DataNotesPage() {
                 protected only by a simulated role switch stored in this browser tab
                 (sessionStorage, key <code>sparkl-lens-task4-role</code>). It is not authentication
                 and not production security: there are no passwords, accounts, server-side checks
-                or audit logs, and anyone can switch roles. The route-level check stops the view
-                rendering for non-head roles in the prototype, but real staff sign-in, server-side
-                authorisation, consent handling and audit logging are required before storing real
-                records. Only the Educator view is restricted; shared student, staff educator and
-                centre records stay open as before. The donor portal placeholder is open to every
-                role and contains no protected or donor data.
+                or audit logs, and anyone can switch roles. The menu lists only sections the chosen
+                role can open, and the route-level check stops the view rendering for non-head roles
+                in the prototype, but real staff sign-in, server-side authorisation, consent handling
+                and audit logging are required before storing real records. Only the Educator view is
+                restricted; shared student, staff educator and centre records (and Data notes) stay
+                open as before. The donor portal placeholder sits at the top right for every role and
+                contains no protected or donor data.
               </li>
               <li>
                 <strong>Donor portal placeholder:</strong> donor requirements and functions have
-                not yet been defined and need Project SparkL input. The placeholder at{" "}
-                <code>{DONOR_PORTAL_PLACEHOLDER.route}</code> intentionally contains no donor
+                not yet been defined and need Project SparkL input. The placeholder chip at the top
+                right links to{" "}
+                <code>{DONOR_PORTAL_PLACEHOLDER.route}</code> (not in the main menu) and
+                intentionally contains no donor
                 metrics, impact measures, records, dashboards, reports, sign-in, forms or actions,
                 and is kept separate from the working student, educator and centre records.
               </li>

@@ -120,3 +120,12 @@ export function safeNextPath(raw: string | null): string | null {
   if (value.startsWith("/sign-in")) return null;
   return value;
 }
+
+/** Whether a simulated role may open a local path (used when switching roles). */
+export function roleCanAccessPath(role: RoleId, path: string): boolean {
+  const pathname = path.split("?")[0].split("#")[0] || "/students";
+  if (pathname === "/educator-view" || pathname.startsWith("/educator-view/")) {
+    return getRoleDefinition(role).canOpenEducatorView;
+  }
+  return true;
+}

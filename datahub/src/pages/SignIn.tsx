@@ -1,5 +1,5 @@
 import { ROLE_MODEL } from "../data/students";
-import { getRoleDefinition, safeNextPath, useRoleSession } from "../lib/role";
+import { getRoleDefinition, roleCanAccessPath, safeNextPath, useRoleSession } from "../lib/role";
 import { navigate, useHashRoute } from "../lib/router";
 import type { RoleId } from "../types";
 import { Icon } from "../components/Icon";
@@ -13,7 +13,10 @@ export function SignInPage() {
 
   const chooseRole = (roleId: RoleId) => {
     setRole(roleId);
-    navigate(next ?? "/students");
+    // If the chosen role cannot open the page it came from (for example the
+    // Educator view), return to Students instead of landing on the denied page.
+    const destination = next && roleCanAccessPath(roleId, next) ? next : "/students";
+    navigate(destination);
   };
 
   return (
@@ -21,7 +24,7 @@ export function SignInPage() {
       <PageHeader
         eyebrow="Prototype role switch · Not real authentication"
         title="Sign in (simulated role switch)"
-        subline="Choose a simulated role to check how the prototype handles access to the Educator view. No passwords, accounts or real staff identities are used."
+        subline="Choose a simulated role to see the sections available to it. Only the chosen role's accessible sections appear in the top navigation, and the Educator view also stays blocked at route level. No passwords, accounts or real staff identities are used."
         actions={
           <a className="btn" href="#/students">
             <Icon name="arrow-left" size={14} /> Back to Students
@@ -53,7 +56,8 @@ export function SignInPage() {
         ) : null}
         {next ? (
           <span className="role-next-note">
-            Choosing a role returns you to <code>#{next}</code>.
+            Choosing a role returns you to <code>#{next}</code> when that role can open it;
+            otherwise it opens <code>#/students</code>.
           </span>
         ) : null}
       </div>
@@ -100,11 +104,14 @@ export function SignInPage() {
               <p className="section-kicker">Where the role is checked</p>
               <h2 id="role-route-rule-title">Access rule by route</h2>
               <p className="section-sub">
-                The prototype checks the simulated role on the Educator view routes themselves (
-                <code>#/educator-view</code> and <code>#/educator-view/&lt;educatorId&gt;</code>).
-                If a non-head role opens one of those links directly, the page shows an
-                access-denied message and no monitoring data is rendered. A hidden link is never
-                used as the security check.
+                Each simulated role sees only its accessible sections in the top navigation:{" "}
+                <strong>Students</strong>, <strong>Educators</strong>, <strong>Centres</strong>{" "}
+                and <strong>Data notes</strong> for every role, with{" "}
+                <strong>Educator view</strong> shown only to the Authorised head. The route
+                itself still checks the role ( <code>#/educator-view</code> and{" "}
+                <code>#/educator-view/&lt;educatorId&gt;</code>): opening one directly as a
+                non-head role shows an access-denied message and no monitoring data is rendered.
+                Hiding the menu link is never used as the security check.
               </p>
             </div>
           </div>
@@ -114,7 +121,7 @@ export function SignInPage() {
                 <tr>
                   <th scope="col">Simulated role</th>
                   <th scope="col">Shared student, educator &amp; centre records</th>
-                  <th scope="col">Educator view &amp; monitoring profile</th>
+                  <th scope="col">Educator view — menu link &amp; route</th>
                 </tr>
               </thead>
               <tbody>
@@ -146,7 +153,7 @@ export function SignInPage() {
                   </td>
                   <td>
                     <span className="access-pill access-pill--deny">
-                      <Icon name="alert" size={11} /> Blocked — denied page
+                      <Icon name="alert" size={11} /> Hidden from menu · denied page
                     </span>
                   </td>
                 </tr>
@@ -162,7 +169,7 @@ export function SignInPage() {
                   </td>
                   <td>
                     <span className="access-pill access-pill--deny">
-                      <Icon name="alert" size={11} /> Blocked — denied page
+                      <Icon name="alert" size={11} /> Hidden from menu · denied page
                     </span>
                   </td>
                 </tr>
@@ -176,9 +183,10 @@ export function SignInPage() {
         <strong>Prototype role switch only — not production security.</strong> The role is stored in
         this browser tab only (<code>{ROLE_MODEL.storageKey}</code>); there are no passwords,
         accounts, server-side checks or audit logs, and anyone can switch roles. Real
-        authentication and authorisation are required before storing real records. This rule limits
-        only the Educator view; shared student, educator and centre records and the separate donor
-        portal placeholder remain open to every simulated role.
+        authentication and authorisation are required before storing real records. Only the
+        Educator view is restricted: shared student, educator and centre records and Data notes stay
+        visible to every role, and the Donor portal placeholder sits at the top right of the header
+        for every role.
       </div>
     </>
   );

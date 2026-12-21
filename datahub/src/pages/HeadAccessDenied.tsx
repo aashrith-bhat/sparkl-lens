@@ -64,9 +64,10 @@ export function HeadAccessDeniedPage({
       <div className="mon-footnote">
         <strong>{copy.caveat}</strong> The denied page appears for the default visitor, General
         viewer and Educator (staff) on both <code>#/educator-view</code> and{" "}
-        <code>#/educator-view/&lt;educatorId&gt;</code>. Only the Authorised head role renders the
-        Educator view; no monitoring data was loaded for this route. See{" "}
-        <a href="#/about">Data notes</a> for the role and security limitations.
+        <code>#/educator-view/&lt;educatorId&gt;</code>. The Educator view link is hidden from
+        those roles in the top navigation, but direct URLs are still checked here. Only the
+        Authorised head role renders the Educator view; no monitoring data was loaded for this
+        route. See <a href="#/about">Data notes</a> for the role and security limitations.
       </div>
     </>
   );

@@ -5365,6 +5365,47 @@ a.role-chip {
   color: var(--ink);
 }
 
+/* Top-right donor portal placeholder chip (kept out of the main navigation). */
+
+a.donor-chip {
+  text-decoration: none;
+}
+
+.donor-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px dashed var(--line-strong);
+  border-radius: 99px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 9.8px;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.donor-chip .nav-tag {
+  height: 14px;
+  padding: 0 4px;
+  font-size: 7.2px;
+}
+
+.donor-chip:hover {
+  border-color: var(--amber);
+  background: var(--surface-2);
+}
+
+.donor-chip.is-active {
+  border-style: solid;
+  border-color: var(--amber);
+  background: var(--warning-bg);
+  color: var(--ink);
+}
+
 /* Head-only strip & shared monitoring bits */
 
 .head-only-strip {
@@ -5991,6 +6032,10 @@ a.role-chip {
   .role-chip {
     font-size: 9.4px;
   }
+
+  .donor-chip {
+    font-size: 9.2px;
+  }
 }
 
 /* ── Task 4: donor portal placeholder (no donor data, metrics or actions) ── */
@@ -6131,7 +6176,7 @@ a.role-chip {
   }
 }
 
-/* Keep the six-item header usable on tablet widths without horizontal overflow. */
+/* Keep the header usable on tablet widths without horizontal overflow. */
 @media (min-width: 761px) and (max-width: 1170px) {
   .site-header-inner {
     flex-wrap: wrap;
@@ -6155,9 +6200,10 @@ a.role-chip {
   }
 }
 
-/* Desktop header: keep the role chip on one line while the six-item nav fits. */
+/* Desktop header: keep each chip on one line while the role-aware nav fits. */
 @media (min-width: 1171px) {
-  .role-chip {
+  .role-chip,
+  .donor-chip {
     flex: none;
   }
 }

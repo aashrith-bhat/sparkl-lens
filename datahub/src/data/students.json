@@ -928,7 +928,35 @@
     "accessRule": "The Educator view (#/educator-view and #/educator-view/<educatorId>) is limited to the Authorised head role and checked when the route renders, not only in the navigation. Shared student, educator and centre records remain open in the prototype as before.",
     "security": "The simulated role switch is not authentication and this prototype is not production-secure. The role is stored in this browser tab (sessionStorage, key sparkl-lens-task4-role); anyone can switch roles. Real authentication, server-side authorisation, audit logging and consent handling are required before storing real records.",
     "existingRecords": "Existing simulated students, educators, centres, marks, exams, tracker, attendance, learning levels and observations are unchanged; Task 4 additions are additive only.",
-    "scopeNote": "No donor portal or donor placeholder is included in this prototype. The NGO advised that a donor portal can be handled separately, outside this prototype."
+    "scopeNote": "Donor portal: placeholder page only (#/donor-portal). Donor requirements and functions have not yet been defined and need Project SparkL input; no donor data, metrics, dashboards, records, sign-in or actions are included, and the placeholder stays separate from the working student, educator and centre records."
+  },
+  "donorPortalPlaceholder": {
+    "status": "placeholder-not-defined",
+    "route": "#/donor-portal",
+    "navLabel": "Donor portal",
+    "navBadge": "Placeholder",
+    "eyebrow": "PLACEHOLDER · NOT A WORKING FEATURE",
+    "title": "Donor portal — placeholder",
+    "lead": "This space is reserved for a future donor area. Donor requirements and functions have not yet been defined and need input from Project SparkL.",
+    "notice": "Placeholder page only. It is separate from the working student, educator and centre records and contains no donor data, metrics or actions.",
+    "panelHeadline": "Nothing is shown here on purpose.",
+    "panelBody": "This prototype makes no assumptions about donor needs. There are no donor metrics, records, dashboards, reports, sign-in or actions.",
+    "needsInput": [
+      "Who the donor audience is (if any) and how they would access anything.",
+      "What donors should be able to see — and what must stay private.",
+      "Privacy, consent and data-sharing rules for any aggregated information.",
+      "Reporting or update needs, and who at Project SparkL would maintain them."
+    ],
+    "notIncluded": [
+      "No donor metrics, impact figures or indicators.",
+      "No donor records, profiles, accounts or sign-in.",
+      "No dashboards, reports, charts, exports or downloads.",
+      "No donations, messages, forms or other actions."
+    ],
+    "closingNote": "When Project SparkL defines donor needs, this page will be replaced by a reviewed design. Until then it stays a labelled placeholder and is not connected to any student, educator or centre record.",
+    "boundaryNote": "Kept separate from the working student, educator, centre and head-only Educator view records.",
+    "records": [],
+    "actions": []
   },
   "students": [
     {

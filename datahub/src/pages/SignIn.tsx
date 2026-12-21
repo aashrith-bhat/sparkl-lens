@@ -176,7 +176,9 @@ export function SignInPage() {
         <strong>Prototype role switch only — not production security.</strong> The role is stored in
         this browser tab only (<code>{ROLE_MODEL.storageKey}</code>); there are no passwords,
         accounts, server-side checks or audit logs, and anyone can switch roles. Real
-        authentication and authorisation are required before storing real records.
+        authentication and authorisation are required before storing real records. This rule limits
+        only the Educator view; shared student, educator and centre records and the separate donor
+        portal placeholder remain open to every simulated role.
       </div>
     </>
   );

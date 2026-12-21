@@ -1,6 +1,7 @@
 import raw from "./students.json";
 import type {
   CentreInfo,
+  DonorPortalPlaceholder,
   Educator,
   EducatorMonitoringRecord,
   MonitoringFieldDefinition,
@@ -33,6 +34,8 @@ export const MONITORING_FIELD_DEFINITIONS: MonitoringFieldDefinition[] = [
 export const EDUCATOR_MONITORING: EducatorMonitoringRecord[] = STUDENT_DATA.educatorMonitoring;
 export const ROLE_MODEL: RoleModel = STUDENT_DATA.roleModel;
 export const TASK4_ASSUMPTIONS: Task4Assumptions = STUDENT_DATA.task4Assumptions;
+export const DONOR_PORTAL_PLACEHOLDER: DonorPortalPlaceholder =
+  STUDENT_DATA.donorPortalPlaceholder;
 
 export function getCentre(centreId: string): CentreInfo | undefined {
   const needle = centreId.trim().toLowerCase();

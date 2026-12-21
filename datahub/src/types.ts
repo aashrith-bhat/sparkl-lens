@@ -289,6 +289,27 @@ export interface Task4Assumptions {
   scopeNote: string;
 }
 
+/* ── Task 4: donor portal placeholder (no donor data) ───────────── */
+
+export interface DonorPortalPlaceholder {
+  status: "placeholder-not-defined";
+  route: string;
+  navLabel: string;
+  navBadge: string;
+  eyebrow: string;
+  title: string;
+  lead: string;
+  notice: string;
+  panelHeadline: string;
+  panelBody: string;
+  needsInput: string[];
+  notIncluded: string[];
+  closingNote: string;
+  boundaryNote: string;
+  records: [];
+  actions: [];
+}
+
 /* ── Dataset metadata ──────────────────────────────────────────────── */
 
 export interface CentreInfo {
@@ -359,6 +380,7 @@ export interface StudentDataset {
   educatorMonitoring: EducatorMonitoringRecord[];
   roleModel: RoleModel;
   task4Assumptions: Task4Assumptions;
+  donorPortalPlaceholder: DonorPortalPlaceholder;
   students: Student[];
   educators: Educator[];
 }

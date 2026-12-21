@@ -13,6 +13,7 @@ import { NotFoundPage } from "./pages/NotFound";
 import { SignInPage } from "./pages/SignIn";
 import { EducatorViewPage, EducatorMonitoringProfilePage } from "./pages/EducatorView";
 import { HeadAccessDeniedPage } from "./pages/HeadAccessDenied";
+import { DonorPortalPage } from "./pages/DonorPortal";
 
 export default function App() {
   const route = useHashRoute();
@@ -44,6 +45,10 @@ export default function App() {
     );
   } else if (root === "about") {
     page = <DataNotesPage />;
+  } else if (root === "donor-portal") {
+    // Donor portal placeholder only: no donor data, metrics or actions, and
+    // deliberately separate from the student, educator and centre records.
+    page = second ? <NotFoundPage /> : <DonorPortalPage />;
   } else if (root === "sign-in") {
     page = <SignInPage />;
   } else if (root === "educator-view") {

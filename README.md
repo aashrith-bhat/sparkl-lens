@@ -2,7 +2,7 @@
 
 > **Two versions live in this repository**
 >
-> - **v2 — SparkL Lens Data Hub (`datahub/`, current NGO focus):** an offline-ready prototype with UID-first student lookup, student/educator/centre directories and profiles, current marks and remarks, exam subject performance with a custom progress date range, dated tracker remarks, retained multi-year academic, attendance, learning-level and observation views, and a **head-only Educator view** with five simulated monitoring fields protected by a simulated role switch (not authentication). No donor portal is included. Live at [sparkl-lens.netlify.app](https://sparkl-lens.netlify.app). See [`datahub/README.md`](datahub/README.md).
+> - **v2 - SparkL Lens Data Hub (`datahub/`, current NGO focus):** an offline-ready prototype with UID-first student lookup, student/educator/centre directories and profiles, current marks and remarks, exam subject performance with a custom progress date range, dated tracker remarks, retained multi-year academic, attendance, learning-level and observation views, a **head-only Educator view** with five simulated monitoring fields protected by a simulated role switch (not authentication), and a separate labelled **donor portal placeholder** with no donor data, metrics or actions. Live at [sparkl-lens.netlify.app](https://sparkl-lens.netlify.app). See [`datahub/README.md`](datahub/README.md).
 > - **v1 — SparkL Lens assessment app (this root app):** the earlier verbal + written assessment prototype, preserved here unchanged.
 >
 > Run v2 with `cd datahub && npm install && npm run dev` (port 5180). Run the assessment app below with `npm run dev` (port 5173).
@@ -58,7 +58,7 @@ Live prototype: [sparkl-lens.netlify.app](https://sparkl-lens.netlify.app) · [D
 </p>
 
 <p align="center">
-  <em>Task 4 — head-only Educator view (simulated monitoring fields) and simulated role switch</em><br />
+  <em>Task 4 — head-only Educator view (simulated monitoring fields), simulated role switch &amp; donor portal placeholder</em><br />
   <img src="datahub/docs/screens/datahub-educator-view-list.png" alt="Authorised head Educator view list of seven simulated educators with monitoring record status" width="920" />
 </p>
 
@@ -73,6 +73,13 @@ Live prototype: [sparkl-lens.netlify.app](https://sparkl-lens.netlify.app) · [D
   <img src="datahub/docs/screens/datahub-mobile-educator-view.png" alt="Educator view list on mobile" width="230" />
   &nbsp;&nbsp;
   <img src="datahub/docs/screens/datahub-mobile-educator-profile.png" alt="Educator monitoring profile on mobile" width="230" />
+</p>
+
+<p align="center">
+  <em>Donor portal placeholder — donor requirements undefined; no donor data, metrics or actions</em><br />
+  <img src="datahub/docs/screens/datahub-donor-portal.png" alt="Donor portal placeholder stating donor requirements and functions are not yet defined and need Project SparkL input" width="920" />
+  &nbsp;&nbsp;
+  <img src="datahub/docs/screens/datahub-mobile-donor-portal.png" alt="Donor portal placeholder on mobile" width="230" />
 </p>
 
 ### Assessment app (v1)

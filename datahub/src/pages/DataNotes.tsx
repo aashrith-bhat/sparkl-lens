@@ -1,6 +1,7 @@
 import {
   ACADEMIC_YEARS,
   CENTRES,
+  DONOR_PORTAL_PLACEHOLDER,
   EDUCATORS,
   MONITORING_FIELD_DEFINITIONS,
   OBSERVATION_CATEGORIES,
@@ -53,7 +54,7 @@ export function DataNotesPage() {
       <PageHeader
         eyebrow="Prototype notes"
         title="Data notes & field list"
-        subline="How the simulated UID-first directory, student, educator and centre profiles, marks, exams, tracker remarks, earlier attendance, learning and observation records, and the head-only Educator monitoring view are structured; which labels are placeholders; and what still needs confirmation before real use."
+        subline="How the simulated UID-first directory, student, educator and centre profiles, marks, exams, tracker remarks, earlier attendance, learning and observation records, the head-only Educator monitoring view and the labelled donor portal placeholder are structured; which labels are placeholders; and what still needs confirmation before real use."
         actions={
           <a className="btn" href="#/students">
             <Icon name="arrow-left" size={14} /> Back to student directory
@@ -90,8 +91,10 @@ export function DataNotesPage() {
               {STUDENT_DATA.schemaVersion} educator monitoring fields:{" "}
               {MONITORING_FIELD_DEFINITIONS.length} monitoring field definitions,{" "}
               {EDUCATORS.filter((educator) => getMonitoringRecord(educator.educatorId)).length}{" "}
-              simulated monitoring records and a simulated role model. The same JSON file drives the
-              directory, profiles and these notes.
+              simulated monitoring records and a simulated role model. A donor portal
+              placeholder at <code>{DONOR_PORTAL_PLACEHOLDER.route}</code> adds copy only — no
+              donor data, metrics or actions. The same JSON file drives the directory, profiles and
+              these notes.
             </p>
           </section>
 
@@ -268,12 +271,14 @@ export function DataNotesPage() {
             <div className="section-head">
               <div>
                 <h2 id="task4-notes-title">
-                  Task 4 — Educator view, monitoring fields &amp; simulated roles
+                  Task 4 — Educator view, monitoring fields, simulated roles &amp; donor
+                  placeholder
                 </h2>
                 <p className="section-sub">
-                  The head-only Educator view, the five stated monitoring fields and the simulated
-                  role switch that protects it. All monitoring values are fictional sample
-                  placeholders.
+                  The head-only Educator view, the five stated monitoring fields, the simulated
+                  role switch that protects it, and the separate donor portal placeholder. All
+                  monitoring values are fictional sample placeholders; donor requirements are
+                  undefined.
                 </p>
               </div>
               <span className="sim-chip">Simulated</span>
@@ -315,6 +320,23 @@ export function DataNotesPage() {
               creativity, stored as not recorded and shown as “Not recorded”. Every record carries a
               simulated label; no scores, ratings, rankings or recommendations are calculated.
             </p>
+            <h3 className="notes-subtitle">
+              Donor portal placeholder — undefined, no donor data
+            </h3>
+            <p className="side-copy">
+              <strong>Placeholder only (<code>{DONOR_PORTAL_PLACEHOLDER.route}</code>):</strong>{" "}
+              {DONOR_PORTAL_PLACEHOLDER.lead} {DONOR_PORTAL_PLACEHOLDER.panelBody}
+            </p>
+            <ul className="note-list">
+              {DONOR_PORTAL_PLACEHOLDER.notIncluded.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+              <li>
+                <strong>Separate from working records:</strong> {DONOR_PORTAL_PLACEHOLDER.boundaryNote}{" "}
+                The placeholder opens in every simulated role and is not connected to any student,
+                educator or centre record.
+              </li>
+            </ul>
             <h3 className="notes-subtitle">Simulated roles &amp; head-only access rule</h3>
             <ul className="note-list">
               <li>
@@ -340,11 +362,12 @@ export function DataNotesPage() {
               </li>
               <li>
                 <strong>Scope:</strong> only the Educator view is head-only. Shared student, staff
-                educator and centre records remain open in this prototype as before. No monitoring
-                data entry, editing or export workflow is included.
+                educator and centre records remain open in this prototype as before. The donor
+                portal is a separate placeholder page with no donor or protected records. No
+                monitoring data entry, editing or export workflow is included.
               </li>
               <li>
-                <strong>No donor portal:</strong> {TASK4_ASSUMPTIONS.scopeNote}
+                <strong>Donor portal placeholder:</strong> {TASK4_ASSUMPTIONS.scopeNote}
               </li>
             </ul>
           </section>
@@ -361,9 +384,10 @@ export function DataNotesPage() {
                 Scope covers the UID-first student lookup and directory, redesigned student
                 profile, attendance, learning progress/assessments, structured observations, exam
                 performance with a view-only date range, tracker remark samples, educator
-                directory/profiles, the centre directory with linked centre profiles, and the
+                directory/profiles, the centre directory with linked centre profiles, the
                 head-only Educator view with five simulated monitoring fields and a simulated role
-                switch. No donor portal is included in this prototype.
+                switch, and a clearly labelled donor portal placeholder (no donor data, metrics or
+                actions).
               </li>
               <li>
                 Simulated records are read-only. Only newly added observations are saved, using
@@ -385,7 +409,15 @@ export function DataNotesPage() {
                 rendering for non-head roles in the prototype, but real staff sign-in, server-side
                 authorisation, consent handling and audit logging are required before storing real
                 records. Only the Educator view is restricted; shared student, staff educator and
-                centre records stay open as before.
+                centre records stay open as before. The donor portal placeholder is open to every
+                role and contains no protected or donor data.
+              </li>
+              <li>
+                <strong>Donor portal placeholder:</strong> donor requirements and functions have
+                not yet been defined and need Project SparkL input. The placeholder at{" "}
+                <code>{DONOR_PORTAL_PLACEHOLDER.route}</code> intentionally contains no donor
+                metrics, impact measures, records, dashboards, reports, sign-in, forms or actions,
+                and is kept separate from the working student, educator and centre records.
               </li>
               <li>
                 <strong>Educator monitoring placeholders:</strong> the five monitoring field

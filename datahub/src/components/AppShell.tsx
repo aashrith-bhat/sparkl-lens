@@ -1,9 +1,18 @@
 import type { ReactNode } from "react";
 import { useHashRoute } from "../lib/router";
 import { useRoleSession } from "../lib/role";
+import { DONOR_PORTAL_PLACEHOLDER } from "../data/students";
 import { Icon } from "./Icon";
 
-type ShellSection = "students" | "educators" | "centres" | "educator-view" | "about" | "sign-in" | null;
+type ShellSection =
+  | "students"
+  | "educators"
+  | "centres"
+  | "educator-view"
+  | "donor-portal"
+  | "about"
+  | "sign-in"
+  | null;
 
 export function AppShell({ children }: { children: ReactNode }) {
   const route = useHashRoute();
@@ -18,11 +27,13 @@ export function AppShell({ children }: { children: ReactNode }) {
           ? "centres"
           : root === "educator-view"
             ? "educator-view"
-            : root === "sign-in"
-              ? "sign-in"
-              : root === "students" || !root
-                ? "students"
-                : null;
+            : root === "donor-portal"
+              ? "donor-portal"
+              : root === "sign-in"
+                ? "sign-in"
+                : root === "students" || !root
+                  ? "students"
+                  : null;
 
   const queryString = route.query.toString();
   const currentLocalPath = `${route.path}${queryString ? `?${queryString}` : ""}`;
@@ -46,6 +57,12 @@ export function AppShell({ children }: { children: ReactNode }) {
       label: "Educator view",
       href: "#/educator-view",
       tag: <span className="nav-tag">Head</span>,
+    },
+    {
+      id: "donor-portal",
+      label: DONOR_PORTAL_PLACEHOLDER.navLabel,
+      href: DONOR_PORTAL_PLACEHOLDER.route,
+      tag: <span className="nav-tag nav-tag--placeholder">{DONOR_PORTAL_PLACEHOLDER.navBadge}</span>,
     },
     { id: "about", label: "Data notes", href: "#/about" },
   ];

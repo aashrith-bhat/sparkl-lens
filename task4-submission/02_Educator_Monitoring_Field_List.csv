@@ -27,8 +27,9 @@ task4Assumptions,Definitions,object,Yes,"Recorded assumptions to confirm with Sp
 task4Assumptions.scopeNote,Definitions,string,Yes,"Donor portal placeholder scope: requirements/functions not yet defined; no donor data, metrics, records, sign-in or actions; separate from working records."
 donorPortalPlaceholder.status,Donor portal placeholder,"literal ""placeholder-not-defined""",Yes,Confirms donor requirements and functions are undefined; the page is a placeholder only.
 donorPortalPlaceholder.route,Donor portal placeholder,"literal ""#/donor-portal""",Yes,Hash route for the labelled donor placeholder page.
-donorPortalPlaceholder.navLabel,Donor portal placeholder,string,Yes,Navigation label “Donor portal”.
-donorPortalPlaceholder.navBadge,Donor portal placeholder,string,Yes,Nav tag “Placeholder” so the item is clearly marked as a placeholder.
+donorPortalPlaceholder.placement,Donor portal placeholder,string,Yes,Top-right header chip (not main navigation) — where the labelled placeholder chip is shown.
+donorPortalPlaceholder.navLabel,Donor portal placeholder,string,Yes,Header chip label “Donor portal” (not a main-menu item).
+donorPortalPlaceholder.navBadge,Donor portal placeholder,string,Yes,Placeholder tag on the top-right header chip so it is clearly marked as a placeholder.
 donorPortalPlaceholder.lead,Donor portal placeholder,string,Yes,States donor requirements and functions have not yet been defined and need Project SparkL input.
 donorPortalPlaceholder.notice,Donor portal placeholder,string,Yes,"States the page is a placeholder only, separate from working student, educator and centre records, with no donor data, metrics or actions."
 donorPortalPlaceholder.panelHeadline,Donor portal placeholder,string,Yes,“Nothing is shown here on purpose.” — explains the page is deliberately empty.

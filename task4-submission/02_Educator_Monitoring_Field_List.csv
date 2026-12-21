@@ -23,6 +23,9 @@ roleModel.storageKey,Access (simulated),string,Yes,"sessionStorage key sparkl-le
 roleModel.protectedRoutes,Access (simulated),string[],Yes,#/educator-view and #/educator-view/<educatorId> — checked at route render time before any monitoring data mounts.
 roleModel.deniedPage,Access (simulated),object,Yes,"Denied-page copy: title, lead, why, actions and caveat, shown to non-head roles on both routes."
 roleModel.securityCaveat,Access (simulated),string,Yes,"States clearly that the role switch is simulated, client-side and not production security."
+roleModel.educatorsProtectedRoutes,Access (simulated),string[],Yes,#/educators and #/educators/<educatorId> — checked at route render time before any educator directory/profile data mounts.
+roleModel.educatorsDeniedPage,Access (simulated),object,Yes,"Denied-page copy for Educators directory/profiles: title, lead, why, actions and caveat, shown to non-head roles."
+roleModel.roles[].canOpenEducatorDirectory,Access (simulated),boolean,Yes,Authorised head true; Educator (staff) and General viewer false — hides Educators in the menu and blocks direct educator directory/profile routes.
 task4Assumptions,Definitions,object,Yes,"Recorded assumptions to confirm with SparkL for fields, sample values, period, roles, access, donor placeholder and existing records."
 task4Assumptions.scopeNote,Definitions,string,Yes,"Donor portal placeholder scope: requirements/functions not yet defined; no donor data, metrics, records, sign-in or actions; separate from working records."
 donorPortalPlaceholder.status,Donor portal placeholder,"literal ""placeholder-not-defined""",Yes,Confirms donor requirements and functions are undefined; the page is a placeholder only.

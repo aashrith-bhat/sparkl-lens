@@ -1,23 +1,26 @@
 SparkL Lens — Task 4: Add educator and donor views
-Final report note — limitations, assumptions and scope (21 December 2026)
+Final report note — limitations, assumptions and scope (21 December 2026; revised after review feedback)
 
-STATUS: IMPLEMENTED & TESTED in the datahub/ prototype, deployed to https://sparkl-lens.netlify.app and pushed to GitHub main.
-Implementation commit: 518ea32ca16fe99019f9b98bc6c206864e2d5c6e (datahub/ schema 4.0; Netlify deploy 6b291894ed9397ddb8e58a24).
-Verification: 26/26 Task 4 browser, mobile, offline and live assertions passed; 0 console/page errors. See 05_Task4_Access_and_Content_Test_Checklist.csv (21 rows: 20 passed, 1 omitted by request).
+STATUS: IMPLEMENTED & TESTED in the datahub/ prototype, deployed to https://sparkl-lens.netlify.app and committed/pushed to GitHub main.
+Implementation commit: 3f67fc3c29229f4b817e182b6e55ebe422c1ef4c (datahub/ schema 4.0; Netlify deploy 6b2920e45a056f1f7ce4c9cc).
+Verification: 30/30 Task 4 browser, mobile, offline and live assertions passed; 0 console/page errors. See 05_Task4_Access_and_Content_Test_Checklist.csv (24 rows: 18 execution checks T01–T18 + 6 artefact checks D01–D06 — all passed).
 
-SCOPE DECISION — SUBTASK 4.4 (DONOR PORTAL PLACEHOLDER) OMITTED BY REQUEST
-- The donor portal placeholder was intentionally NOT built. Per your instruction and NGO guidance, a donor portal can be done separately — not now, not in this prototype.
-- There is no donor portal route, navigation item, placeholder page, donor data, metrics, dashboards, reports, sign-in or actions in the prototype. Opening #/donor-portal resolves to the generic "Page not found" route.
-- Scope is recorded in the in-app Data notes (Task 4 section and limitations), README and this submission (checklist row X01). Subtasks 4.1, 4.2, 4.3 and 4.5 are implemented and tested.
+SUBTASK 4.4 — DONOR PORTAL PLACEHOLDER (IMPLEMENTED AFTER REVIEW FEEDBACK)
+- The donor area is now implemented as a clearly labelled placeholder page at #/donor-portal, reachable from the header navigation item “Donor portal” with a “Placeholder” tag.
+- It states that donor requirements and functions have not yet been defined and need input from Project SparkL. It lists open questions (audience/access, what could be shown vs kept private, privacy/consent/data-sharing, reporting/ownership) and says nothing is shown on purpose.
+- It is not a donor dashboard or working donor area: no donor metrics, impact figures, records, profiles, accounts, sign-in, charts, dashboards, reports, exports, downloads, donations, messages, forms or other actions are included. donorPortalPlaceholder.records and .actions are empty arrays, and the page's only links are navigation links (Back to Students, Read data notes).
+- It is kept separate from the working educator and student views: it opens in every simulated role (default visitor, Educator (staff), Authorised head), is not affected by the head-only Educator view rule, and contains no student, educator, centre or monitoring data.
 
 WHAT WAS IMPLEMENTED (all records simulated)
-- Schema 4.0 additions to datahub/src/data/students.json: monitoringFieldDefinitions (5 fields), educatorMonitoring (6 sample records for SPK-EDU-001…006), roleModel (3 simulated roles, protected routes, denied-page copy, security caveat) and task4Assumptions. Existing students[] and educators[] records are unchanged.
+- Schema 4.0 additions to datahub/src/data/students.json: monitoringFieldDefinitions (5 fields), educatorMonitoring (6 sample records for SPK-EDU-001…006), roleModel (3 simulated roles, protected routes, denied-page copy, security caveat), task4Assumptions (including donor placeholder scopeNote) and donorPortalPlaceholder (placeholder status/route/nav copy, lead, notice, 4 needsInput questions, 4 notIncluded statements, closing/boundary notes, empty records and actions arrays). Existing students[] and educators[] records are unchanged.
 - Head-only Educator view: #/educator-view (list of 7 simulated educators, name/centre filters, neutral count tiles 7/6/1/5, monitoring record status column, links to profiles) and #/educator-view/<educatorId> (monitoring record & period panel + five field cards). Unknown IDs show an Educator not found panel; Back to Educator view restores list filters; Open staff profile opens the existing shared #/educators/<id> page. Mobile cards shown below 760 px.
 - Five stated monitoring fields, in order: Attendance; Language proficiency; Teaching creativity; Quality of documentation; Achievement of learning targets. Each card shows a Simulated chip, plain-language sample value (or “Not recorded”), detail note and placeholder caveat. No scores, ratings, stars, grades, rankings, averages or recommendations.
 - Sample coverage & states: 6 records (30 field entries: 29 recorded + 1 not-recorded); SPK-EDU-006 Farah Begum — Teaching creativity is “Not recorded” while four fields remain recorded; SPK-EDU-007 Arjun Menon — “No monitoring record yet” empty state listing the five field labels as “Not recorded”, no zeroes or invented values.
 - Simulated role switch & head-only guard: #/sign-in role cards (Authorised head allowed; Educator (staff) and General viewer blocked; not signed in = General viewer default) stored in sessionStorage key sparkl-lens-task4-role. Header role chip (lock icon + Role:/Not signed in + Switch) links to sign-in with a validated local next path. App.tsx checks the role when the route renders, before any Educator view component or monitoring data mounts. Non-head roles opening either route directly (or reloading after switching away from head) see the head-access-denied page naming the current role, with Switch role (simulated) and Back to Students. Navigation item stays visible with a HEAD tag.
-- Data notes (#/about): Task 4 section listing the five monitoring fields and placeholder caveats, coverage, simulated roles and head-only access rule, not-production-security caveat, and the no-donor-portal scope note; updated limitations.
-- Live deployment: production build (npm run build; PWA service worker) deployed to Netlify site sparkl-lens and verified live.
+- Donor portal placeholder: header nav item “Donor portal” with PLACEHOLDER tag; #/donor-portal renders DonorPortalPage with eyebrow “PLACEHOLDER · NOT A WORKING FEATURE”, title “Donor portal — placeholder”, lead “This space is reserved for a future donor area. Donor requirements and functions have not yet been defined and need input from Project SparkL.”, “Nothing is shown here on purpose.”, “Not yet defined”, 4 open questions and 4 “No …” statements; records/actions empty; only navigation links; role-independent; nested path shows generic Page not found.
+- Header / navigation updated to six items: Students, Educators, Centres, Educator view (HEAD), Donor portal (PLACEHOLDER), Data notes. Header spacing/responsive rules adjusted so all six fit at desktop and wrap cleanly on tablet/mobile without horizontal overflow.
+- Data notes (#/about): Task 4 section listing the five monitoring fields and placeholder caveats, coverage, donor portal placeholder notes (requirements undefined; no donor data, metrics or actions; separate), simulated roles and head-only access rule, not-production-security caveat; updated limitations.
+- Live deployment: production build (npm run build; PWA service worker) deployed to Netlify site sparkl-lens and verified live, including donor portal placeholder and the head-only Educator view flow.
 
 A. ASSUMPTIONS STILL TO CONFIRM WITH SPARKL / TEACHING STAFF
 
@@ -27,24 +30,24 @@ A. ASSUMPTIONS STILL TO CONFIRM WITH SPARKL / TEACHING STAFF
 4. Teaching creativity, quality of documentation and achievement of learning targets. Short qualitative sample notes only. Confirm SparkL's definitions, whether qualitative notes are appropriate, whether targets are set per monitoring period, how achievement is evidenced, and how missing entries should be handled.
 5. Monitoring period and dates. "Sample monitoring period · Term 2, 2025–26 (placeholder)" and the sample recorded date 24 Mar 2026 are placeholders. Confirm SparkL's real monitoring cycle, period names, windows and record format.
 6. Role model. Authorised head, Educator (staff) and General viewer are simulated prototype roles created to test the access rule. They do not correspond to real staff accounts, identities or SparkL's real permissions model. Confirm which real roles should exist and who counts as an "authorised head".
-7. Donor portal. Not built, as instructed; the NGO advised that a donor portal can be handled separately outside this prototype. No assumptions about donor requirements are recorded in the prototype.
+7. Donor portal placeholder. Donor requirements and functions have not yet been defined and need Project SparkL input. Audience, access, what donors could see, what must stay private, privacy/consent/data-sharing rules, reporting/update needs, ownership and any donor metrics or records are all undefined. The placeholder records no assumptions and includes no donor data, metrics, dashboards, sample donor records, sign-in or actions. Replace it with a reviewed design only after SparkL defines donor needs.
 
 B. KNOWN LIMITATIONS OF THE IMPLEMENTED PROTOTYPE
 
 1. Simulated role switch is NOT production security. The role is stored in this browser tab (sessionStorage, key sparkl-lens-task4-role); there are no passwords, accounts, server-side checks or audit logs, and anyone can switch roles. The route-level check prevents the Educator view rendering for a non-head role in the prototype (including direct URLs and reloads), but it is client-side only. Real staff sign-in, server-side authorisation, audit logging, retention rules and consent handling are required before storing real records. The sign-in page, denied page, Data notes and README state this clearly; the interface does not imply a hidden link is secure (the nav item stays visible with a HEAD tag and direct URLs are checked).
-2. Head-only scope. Only the new Educator view routes (#/educator-view and #/educator-view/<educatorId>) are restricted. The existing shared student, staff educator and centre directories/profiles remain open to every role as before.
+2. Head-only scope. Only the new Educator view routes (#/educator-view and #/educator-view/<educatorId>) are restricted. The existing shared student, staff educator and centre directories/profiles remain open to every role as before, and the donor portal placeholder is also open to every role (it contains no donor or protected data).
 3. Simulated monitoring values only. All six records and the missing/no-record examples are fictional placeholders for layout and state testing — not SparkL findings, appraisals, evaluations or judgements about any real educator. Field definitions, periods and any scales await SparkL confirmation.
 4. Display-only scope. No monitoring data entry, editing, approval workflow, export, notifications or history is included. No scores, ratings, rankings, averages or comparisons are calculated; list summary tiles are neutral counts only (7 simulated educators, 6 records, 1 no record, 5 fields).
-5. Donor portal not included. No donor portal or placeholder exists (subtask 4.4 omitted by request; NGO advised separate future work).
+5. Donor portal is a placeholder only — not a working donor area. It explains that donor requirements/functions are undefined and need Project SparkL input; it has no donor data, metrics, impact measures, dashboards, reports, sample donor records, sign-in, forms or actions; records and actions arrays are empty; it is not connected to any student, educator or centre record and does not change behaviour by role.
 6. Other existing limits unchanged: observations added through the form are saved locally in this browser (localStorage key sparkl-lens-task3-observations-v1); the progress date range is view-only and resets on reload; there is no live SparkL tracker/exam connection; photos/videos section remains removed; no real phone numbers are stored (educator phone strings are non-dialable placeholders).
 
 C. EVIDENCE IN THIS PACKAGE
 
-- 01_Educator_Monitoring_Sample_Records.json / .pdf — final sample data, field definitions, role model, scope exclusion and verification summary.
-- 02_Educator_Monitoring_Field_List.csv — 26 field rows (Field, Group, Type, Required, Why it is included).
-- 03_Task4_Educator_View_Prototype.zip — implementation source, production build, README, screenshots and READ_ME_FIRST.txt.
-- 04_Task4_Report_and_Test_Checklist.pdf — final report: what was built, live screenshots, results, assumptions, limitations.
-- 05_Task4_Access_and_Content_Test_Checklist.csv — executed checklist: T01–T13, X01 (donor omitted), T18 and artefact checks D01–D06.
-- 06_Task4_Live_Prototype_Screenshots.pdf — full-page live screenshots (list, profile, fields, missing, no record, sign-in, denied, data notes, mobile).
+- 01_Educator_Monitoring_Sample_Records.json / .pdf — final sample data, field definitions, role model, donor portal placeholder metadata and verification summary.
+- 02_Educator_Monitoring_Field_List.csv — 40 field rows (Field, Group, Type, Required, Why it is included), incl. donor placeholder fields and empty records/actions arrays.
+- 03_Task4_Educator_View_Prototype.zip — implementation source (incl. DonorPortal.tsx), production build, README, screenshots and READ_ME_FIRST.txt.
+- 04_Task4_Report_and_Test_Checklist.pdf — final report: what was built (4.1–4.5), live screenshots (incl. donor portal), results, assumptions, limitations.
+- 05_Task4_Access_and_Content_Test_Checklist.csv — executed checklist: T01–T13 (fields, Educator view, access rule), T14–T17 (donor placeholder), T18 (flow/regression) and artefact checks D01–D06 — 24 rows, all passed.
+- 06_Task4_Live_Prototype_Screenshots.pdf — full-page live screenshots (list, profile, fields, missing, no record, sign-in, denied, donor portal, data notes Task 4 section, mobile incl. donor placeholder).
 - 07_Remaining_Limitations_and_Assumptions_Note.txt — this note.
-- Subtask PDFs: Task4_Subtask_4.1…4.3, 4.4 (omission note) and 4.5 (connect & test).
+- Subtask PDFs: Task4_Subtask_4.1…4.5 — all implemented and tested; 4.4 is the implemented donor portal placeholder.

@@ -23,5 +23,19 @@ roleModel.storageKey,Access (simulated),string,Yes,"sessionStorage key sparkl-le
 roleModel.protectedRoutes,Access (simulated),string[],Yes,#/educator-view and #/educator-view/<educatorId> — checked at route render time before any monitoring data mounts.
 roleModel.deniedPage,Access (simulated),object,Yes,"Denied-page copy: title, lead, why, actions and caveat, shown to non-head roles on both routes."
 roleModel.securityCaveat,Access (simulated),string,Yes,"States clearly that the role switch is simulated, client-side and not production security."
-task4Assumptions,Definitions,object,Yes,"Recorded assumptions to confirm with SparkL for fields, sample values, period, roles, access and existing records."
-task4Assumptions.scopeNote,Definitions,string,Yes,Scope note: no donor portal or donor placeholder is included in this prototype (NGO advised a donor portal can be handled separately).
+task4Assumptions,Definitions,object,Yes,"Recorded assumptions to confirm with SparkL for fields, sample values, period, roles, access, donor placeholder and existing records."
+task4Assumptions.scopeNote,Definitions,string,Yes,"Donor portal placeholder scope: requirements/functions not yet defined; no donor data, metrics, records, sign-in or actions; separate from working records."
+donorPortalPlaceholder.status,Donor portal placeholder,"literal ""placeholder-not-defined""",Yes,Confirms donor requirements and functions are undefined; the page is a placeholder only.
+donorPortalPlaceholder.route,Donor portal placeholder,"literal ""#/donor-portal""",Yes,Hash route for the labelled donor placeholder page.
+donorPortalPlaceholder.navLabel,Donor portal placeholder,string,Yes,Navigation label “Donor portal”.
+donorPortalPlaceholder.navBadge,Donor portal placeholder,string,Yes,Nav tag “Placeholder” so the item is clearly marked as a placeholder.
+donorPortalPlaceholder.lead,Donor portal placeholder,string,Yes,States donor requirements and functions have not yet been defined and need Project SparkL input.
+donorPortalPlaceholder.notice,Donor portal placeholder,string,Yes,"States the page is a placeholder only, separate from working student, educator and centre records, with no donor data, metrics or actions."
+donorPortalPlaceholder.panelHeadline,Donor portal placeholder,string,Yes,“Nothing is shown here on purpose.” — explains the page is deliberately empty.
+donorPortalPlaceholder.panelBody,Donor portal placeholder,string,Yes,"States the prototype makes no assumptions about donor needs: no donor metrics, records, dashboards, reports, sign-in or actions."
+donorPortalPlaceholder.needsInput,Donor portal placeholder,string[] (4),Yes,"Open questions for Project SparkL: audience/access, what could be shown vs private, privacy/consent/data-sharing, reporting ownership."
+donorPortalPlaceholder.notIncluded,Donor portal placeholder,string[] (4),Yes,"Guard list: no donor metrics/impact figures, no donor records/profiles/accounts/sign-in, no dashboards/reports/charts/exports, no donations/messages/forms/actions."
+donorPortalPlaceholder.closingNote,Donor portal placeholder,string,Yes,Says page will be replaced by a reviewed design once Project SparkL defines donor needs.
+donorPortalPlaceholder.boundaryNote,Donor portal placeholder,string,Yes,"States placeholder is kept separate from working student, educator, centre and head-only Educator view records."
+donorPortalPlaceholder.records,Donor portal placeholder,empty array [],Yes,Deliberately empty — no donor data or sample donor records exist in the prototype.
+donorPortalPlaceholder.actions,Donor portal placeholder,empty array [],Yes,"Deliberately empty — no donor actions, forms, donations or messages exist in the prototype."

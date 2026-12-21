@@ -1,0 +1,30 @@
+﻿Field,Group,Type,Required,Why it is included
+monitoringRecordId,Monitoring record,string,Yes,Stable sample ID for the educator monitoring record (for example SPK-MON-001).
+educatorId,Monitoring record,string,Yes,Links to an existing simulated educator in students.json (SPK-EDU-001 to SPK-EDU-006). No new people are invented.
+educatorName,Monitoring record,string,Yes,Display name copied from the existing simulated educator record for readable tables (for example Kavya Hegde).
+recordType,Monitoring record,"literal ""simulated""",Yes,Explicit simulated label on every monitoring record; displayed in the UI.
+periodLabel,Monitoring record,string,Yes,"Placeholder monitoring period label — “Sample monitoring period · Term 2, 2025–26 (placeholder)” — pending SparkL confirmation."
+placeholderPeriod,Monitoring record,boolean true,Yes,"Marks the monitoring period as a placeholder, not a confirmed SparkL reporting cycle."
+recordedOn,Monitoring record,date (YYYY-MM-DD),Yes,Sample date the fictional monitoring record was entered (24 Mar 2026 placeholder).
+fields,Monitoring fields,object with 5 keys,Yes,"Container for exactly the five stated monitoring fields. No extra scores, ratings or rankings."
+fields.attendance,Monitoring fields,MonitoringFieldEntry,Yes,Attendance — sample record of the educator's attendance at scheduled sessions in the period.
+fields.languageProficiency,Monitoring fields,MonitoringFieldEntry,Yes,Language proficiency — languages used for teaching plus a plain-language context note; no rating scale.
+fields.teachingCreativity,Monitoring fields,MonitoringFieldEntry,Yes,Teaching creativity — short qualitative sample note on adapting activities and materials.
+fields.qualityOfDocumentation,Monitoring fields,MonitoringFieldEntry,Yes,Quality of documentation — short qualitative sample note on how session records and notes are kept.
+fields.achievementOfLearningTargets,Monitoring fields,MonitoringFieldEntry,Yes,Achievement of learning targets — short note naming sample targets and evidence recorded across the period.
+fields.*.state,Monitoring fields,"""recorded"" | ""not-recorded""",Yes,Explicit missing state. not-recorded shows “Not recorded” in the UI; nothing is estimated or set to zero.
+fields.*.value,Monitoring fields,string | null,Yes,Plain-language sample value for a recorded field; null when state is not-recorded.
+fields.*.detail,Monitoring fields,string | null,No,Short sample note or placeholder caveat shown below the value. Never used to calculate a score.
+fields.*.simulated,Monitoring fields,literal true,Yes,Every field entry is flagged simulated and shows a Simulated chip in the UI.
+monitoringFieldDefinitions,Definitions,array of 5 objects,Yes,"key, order, label, summary, sampleFormat, placeholderNote and notShown for each stated field."
+roleModel.roles,Access (simulated),array of 3 role objects,Yes,"Authorised head (Educator view allowed), Educator (staff) and General viewer (Educator view blocked)."
+roleModel.defaultRole,Access (simulated),"literal ""viewer""",Yes,Visitors who are not signed in are treated as General viewer (default).
+roleModel.protectedRoutes,Access (simulated),string[],Yes,"#/educator-view and #/educator-view/<educatorId> — checked at route render time, not only in navigation."
+roleModel.securityCaveat,Access (simulated),string,Yes,"States clearly that the role switch is simulated, client-side and not production security."
+roleModel.deniedPage,Access (simulated),object,Yes,"Copy for the head-access-denied page: title, current role, why, role-switch and back actions, caveat."
+donorPortalPlaceholder.status,Donor placeholder,"literal ""placeholder-not-defined""",Yes,Confirms donor requirements and functions are undefined; page is a placeholder only.
+donorPortalPlaceholder.lead,Donor placeholder,string,Yes,Page statement that donor requirements and functions have not yet been defined and need Project SparkL input.
+donorPortalPlaceholder.needsInput,Donor placeholder,string[],Yes,Open questions for Project SparkL — not assumed answers.
+donorPortalPlaceholder.notIncluded,Donor placeholder,string[],Yes,"Guard list: no donor metrics, records, dashboards, reports, sign-in or actions."
+donorPortalPlaceholder.records,Donor placeholder,empty array,Yes,Deliberately empty — no donor data exists in the prototype.
+task4Assumptions,Definitions,object,Yes,"Recorded assumptions to confirm with SparkL for fields, sample values, roles, access and the donor placeholder."

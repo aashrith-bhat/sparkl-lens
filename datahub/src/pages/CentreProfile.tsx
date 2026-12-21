@@ -10,6 +10,7 @@ import {
   plural,
 } from "../lib/format";
 import { safeFromPath, useHashRoute, withFrom } from "../lib/router";
+import { useRoleSession } from "../lib/role";
 import { Icon } from "../components/Icon";
 import { Avatar, PageHeader, SimulatedBanner } from "../components/ui";
 
@@ -28,6 +29,8 @@ const CENTRE_JUMPS: Array<{ id: string; label: string }> = [
 
 export function CentreProfilePage({ centreId }: { centreId: string }) {
   const route = useHashRoute();
+  const roleSession = useRoleSession();
+  const canOpenEducatorDirectory = roleSession.roleDef.canOpenEducatorDirectory;
   const centre = getCentre(centreId);
 
   if (!centre) {
@@ -165,8 +168,10 @@ export function CentreProfilePage({ centreId }: { centreId: string }) {
             <p>
               {centre.name} ({centre.shortName}) is one of the six Need Base India homes in the
               simulated SparkL Lens directory, located in {centre.area}. This centre profile groups
-              its {plural(students.length, "student")} and {plural(educators.length, "educator")} so
-              staff can move between the centre, student and educator records.
+              its {plural(students.length, "student")} and {plural(educators.length, "educator")}.{" "}
+              {canOpenEducatorDirectory
+                ? "Staff can move between the centre, student and educator records."
+                : "You can move between the centre and student records; full staff educator profiles are limited to the Authorised head role."}
             </p>
           </div>
 
@@ -269,6 +274,9 @@ export function CentreProfilePage({ centreId }: { centreId: string }) {
               <p className="section-sub">
                 Educator records based at {centre.name}, with sample sessions completed and
                 current teaching focus.
+                {!canOpenEducatorDirectory
+                  ? " Full staff educator profiles are limited to the Authorised head role."
+                  : ""}
               </p>
             </div>
             <span className="year-count">{plural(educators.length, "educator")}</span>
@@ -300,10 +308,14 @@ export function CentreProfilePage({ centreId }: { centreId: string }) {
                     <div className="caseload-head">
                       <Avatar name={educator.displayName} size={40} />
                       <div className="caseload-copy">
-                        <a className="caseload-link" href={educatorHref}>
-                          {educator.displayName}
-                          <Icon name="arrow-right" size={13} />
-                        </a>
+                        {canOpenEducatorDirectory ? (
+                          <a className="caseload-link" href={educatorHref}>
+                            {educator.displayName}
+                            <Icon name="arrow-right" size={13} />
+                          </a>
+                        ) : (
+                          <span className="caseload-static-name">{educator.displayName}</span>
+                        )}
                         <span className="mono caseload-uid">{educator.educatorId}</span>
                         <span className="caseload-meta">
                           {educator.role} · Joined {formatDate(educator.joinedOn)}
@@ -326,9 +338,13 @@ export function CentreProfilePage({ centreId }: { centreId: string }) {
                       <span>Current focus:</span> {educator.currentFocus}
                     </p>
 
-                    <a className="caseload-open" href={educatorHref}>
-                      Open educator profile <Icon name="arrow-right" size={13} />
-                    </a>
+                    {canOpenEducatorDirectory ? (
+                      <a className="caseload-open" href={educatorHref}>
+                        Open educator profile <Icon name="arrow-right" size={13} />
+                      </a>
+                    ) : (
+                      <span className="caseload-restricted">Staff profile: Authorised head only</span>
+                    )}
                   </article>
                 );
               })}
@@ -338,6 +354,9 @@ export function CentreProfilePage({ centreId }: { centreId: string }) {
           <p className="panel-footnote">
             Session totals are sample educator caseload counts. A newly joined educator can be
             linked to a centre with zero sessions; nothing is estimated.
+            {!canOpenEducatorDirectory
+              ? " Linked educator profiles are restricted to Authorised head; summary details remain part of this centre record."
+              : ""}
           </p>
         </section>
       </div>

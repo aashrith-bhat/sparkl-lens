@@ -32,11 +32,24 @@ export default function App() {
       <DirectoryPage />
     );
   } else if (root === "educators") {
-    page = second ? (
-      <EducatorProfilePage key={second} educatorId={decodeURIComponent(second)} />
-    ) : (
-      <EducatorDirectoryPage />
-    );
+    // Staff educator records (directory + profiles) are limited to Authorised
+    // head; checked before any educator page mounts. Simulated role switch only.
+    if (!roleSession.roleDef.canOpenEducatorDirectory) {
+      page = (
+        <HeadAccessDeniedPage
+          section="educators"
+          role={roleSession.role}
+          storedRole={roleSession.storedRole}
+          attemptedPath={route.path}
+        />
+      );
+    } else {
+      page = second ? (
+        <EducatorProfilePage key={second} educatorId={decodeURIComponent(second)} />
+      ) : (
+        <EducatorDirectoryPage />
+      );
+    }
   } else if (root === "centres") {
     page = second ? (
       <CentreProfilePage key={second} centreId={decodeURIComponent(second)} />
@@ -58,6 +71,7 @@ export default function App() {
     if (!roleSession.isHead) {
       page = (
         <HeadAccessDeniedPage
+          section="educator-view"
           role={roleSession.role}
           storedRole={roleSession.storedRole}
           attemptedPath={route.path}

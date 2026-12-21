@@ -2,7 +2,7 @@
 
 > **Two versions live in this repository**
 >
-> - **v2 - SparkL Lens Data Hub (`datahub/`, current NGO focus):** an offline-ready prototype with UID-first student lookup, student/educator/centre directories and profiles, current marks and remarks, exam subject performance with a custom progress date range, dated tracker remarks, retained multi-year academic, attendance, learning-level and observation views, a **head-only Educator view** with five simulated monitoring fields protected by a simulated role switch (not authentication) and a role-aware top menu that shows Educator view only to Authorised head, plus a separate labelled **donor portal placeholder** chip at the top right with no donor data, metrics or actions. Live at [sparkl-lens.netlify.app](https://sparkl-lens.netlify.app). See [`datahub/README.md`](datahub/README.md).
+> - **v2 - SparkL Lens Data Hub (`datahub/`, current NGO focus):** an offline-ready prototype with UID-first student lookup, student/educator/centre directories and profiles, current marks and remarks, exam subject performance with a custom progress date range, dated tracker remarks, retained multi-year academic, attendance, learning-level and observation views, a **head-only Educator view** with five simulated monitoring fields protected by a simulated role switch (not authentication) and a role-aware top menu, plus a separate labelled **donor portal placeholder** chip at the top right with no donor data, metrics or actions. Staff records — the Educators directory/profiles and Educator view — are shown only to Authorised head; Educator (staff) and General viewer see Students, Centres and Data notes (and cannot open Educators or Educator view, including direct URLs). Live at [sparkl-lens.netlify.app](https://sparkl-lens.netlify.app). See [`datahub/README.md`](datahub/README.md).
 > - **v1 — SparkL Lens assessment app (this root app):** the earlier verbal + written assessment prototype, preserved here unchanged.
 >
 > Run v2 with `cd datahub && npm install && npm run dev` (port 5180). Run the assessment app below with `npm run dev` (port 5173).
@@ -58,7 +58,7 @@ Live prototype: [sparkl-lens.netlify.app](https://sparkl-lens.netlify.app) · [D
 </p>
 
 <p align="center">
-  <em>Task 4 — head-only Educator view (simulated monitoring fields), simulated role switch &amp; donor portal placeholder</em><br />
+  <em>Task 4 — role-aware menu (Educators directory/profiles &amp; Educator view head-only), simulated monitoring fields, role switch &amp; donor portal placeholder</em><br />
   <img src="datahub/docs/screens/datahub-educator-view-list.png" alt="Authorised head Educator view list of seven simulated educators with monitoring record status" width="920" />
 </p>
 
@@ -67,6 +67,11 @@ Live prototype: [sparkl-lens.netlify.app](https://sparkl-lens.netlify.app) · [D
 | <img src="datahub/docs/screens/datahub-educator-view-profile.png" alt="Kavya Hegde monitoring profile with placeholder record and period" width="440" /> | <img src="datahub/docs/screens/datahub-educator-view-fields.png" alt="Five simulated monitoring field cards: Attendance, Language proficiency, Teaching creativity, Quality of documentation, Achievement of learning targets" width="440" /> |
 | <img src="datahub/docs/screens/datahub-signin-simulated.png" alt="Simulated role switch with Authorised head, Educator (staff) and General viewer" width="440" /> | <img src="datahub/docs/screens/datahub-head-denied.png" alt="Head-access-denied page for a non-head role on the Educator view routes" width="440" /> |
 | <img src="datahub/docs/screens/datahub-educator-view-missing.png" alt="Farah Begum profile showing Teaching creativity as Not recorded" width="440" /> | <img src="datahub/docs/screens/datahub-educator-view-norecord.png" alt="Arjun Menon profile showing No monitoring record yet with five Not recorded field labels" width="440" /> |
+
+<p align="center">
+  <em>Staff-record restriction — Educators directory/profiles limited to Authorised head (shown for General viewer)</em><br />
+  <img src="datahub/docs/screens/datahub-educators-denied.png" alt="Access-denied page for Educators directory when General viewer opens #/educators directly" width="920" />
+</p>
 
 <p align="center">
   <em>Mobile — Educator view list and monitoring profile</em><br />

@@ -2,10 +2,13 @@ import { allCentreSnapshots } from "../lib/centres";
 import { EDUCATORS, STUDENTS, totalSessionsForEducator } from "../data/students";
 import type { CentreSnapshot } from "../lib/centres";
 import { plural } from "../lib/format";
+import { useRoleSession } from "../lib/role";
 import { Icon } from "../components/Icon";
 import { PageHeader, SimulatedBanner } from "../components/ui";
 
 export function CentreDirectoryPage() {
+  const roleSession = useRoleSession();
+  const canOpenEducatorDirectory = roleSession.roleDef.canOpenEducatorDirectory;
   const centres = allCentreSnapshots();
   const totalSessions = EDUCATORS.reduce(
     (total, educator) => total + totalSessionsForEducator(educator),
@@ -23,9 +26,11 @@ export function CentreDirectoryPage() {
             <a className="btn" href="#/students">
               <Icon name="children" size={14} /> Student directory
             </a>
-            <a className="btn" href="#/educators">
-              <Icon name="educators" size={14} /> Educator directory
-            </a>
+            {canOpenEducatorDirectory ? (
+              <a className="btn" href="#/educators">
+                <Icon name="educators" size={14} /> Educator directory
+              </a>
+            ) : null}
             <a className="btn" href="#/about">
               <Icon name="book" size={14} /> Data notes
             </a>

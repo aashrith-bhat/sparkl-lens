@@ -1,7 +1,11 @@
 import { Icon } from "../components/Icon";
 import { PageHeader } from "../components/ui";
+import { useRoleSession } from "../lib/role";
 
 export function NotFoundPage() {
+  const roleSession = useRoleSession();
+  const canOpenEducatorDirectory = roleSession.roleDef.canOpenEducatorDirectory;
+
   return (
     <>
       <PageHeader
@@ -14,16 +18,16 @@ export function NotFoundPage() {
             <Icon name="search" size={24} />
           </span>
           <h2>Nothing to show here</h2>
-          <p>
-            Use one of the links below to return to the simulated student or educator directory.
-          </p>
+          <p>Use one of the links below to return to the simulated student or centre directory.</p>
           <div className="empty-actions">
             <a className="btn btn-primary" href="#/students">
               <Icon name="arrow-left" size={14} /> Back to student directory
             </a>
-            <a className="btn" href="#/educators">
-              <Icon name="educators" size={14} /> Educator directory
-            </a>
+            {canOpenEducatorDirectory ? (
+              <a className="btn" href="#/educators">
+                <Icon name="educators" size={14} /> Educator directory
+              </a>
+            ) : null}
             <a className="btn" href="#/centres">
               <Icon name="centres" size={14} /> Centre directory
             </a>

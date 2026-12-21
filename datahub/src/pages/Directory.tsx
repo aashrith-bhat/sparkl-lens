@@ -9,6 +9,7 @@ import {
 import type { Student } from "../types";
 import { formatAcademicYear } from "../lib/format";
 import { navigate, useHashRoute, withFrom } from "../lib/router";
+import { useRoleSession } from "../lib/role";
 import { Icon } from "../components/Icon";
 import { Avatar, PageHeader, SimulatedBanner } from "../components/ui";
 
@@ -16,6 +17,8 @@ const SAMPLE_UIDS = ["SPK-RB-001", "SPK-SN-002", "SPK-FB-002"];
 
 export function DirectoryPage() {
   const route = useHashRoute();
+  const roleSession = useRoleSession();
+  const canOpenEducatorDirectory = roleSession.roleDef.canOpenEducatorDirectory;
   const [uidQuery, setUidQuery] = useState(() => route.query.get("uid") ?? "");
   const [uidError, setUidError] = useState("");
   const [search, setSearch] = useState(() => route.query.get("q") ?? "");
@@ -128,9 +131,11 @@ export function DirectoryPage() {
         subline="UID is the primary way to find a student record. Enter a full UID to open the profile straight away, or use the secondary browse list below to filter by name and centre."
         actions={
           <>
-            <a className="btn" href="#/educators">
-              <Icon name="educators" size={14} /> Educator directory
-            </a>
+            {canOpenEducatorDirectory ? (
+              <a className="btn" href="#/educators">
+                <Icon name="educators" size={14} /> Educator directory
+              </a>
+            ) : null}
             <a className="btn" href="#/about">
               <Icon name="book" size={14} /> Data notes
             </a>

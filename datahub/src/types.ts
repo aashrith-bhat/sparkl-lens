@@ -218,6 +218,7 @@ export interface RoleDefinition {
   id: RoleId;
   label: string;
   summary: string;
+  canOpenEducatorDirectory: boolean;
   canOpenEducatorView: boolean;
   accessChip: string;
 }
@@ -237,7 +238,9 @@ export interface RoleModel {
   signInRoute: string;
   storageKey: string;
   protectedRoutes: string[];
+  educatorsProtectedRoutes: string[];
   deniedPage: DeniedPageCopy;
+  educatorsDeniedPage: DeniedPageCopy;
   securityCaveat: string;
   roles: RoleDefinition[];
 }

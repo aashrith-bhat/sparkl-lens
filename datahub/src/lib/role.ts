@@ -59,9 +59,10 @@ export function getRoleDefinition(role: RoleId): RoleDefinition {
     fallback ?? {
       id: "viewer",
       label: "General viewer",
-      summary: "Shared records only.",
+      summary: "Shared student and centre records only.",
+      canOpenEducatorDirectory: false,
       canOpenEducatorView: false,
-      accessChip: "Educator view: blocked",
+      accessChip: "Staff records: blocked",
     }
   );
 }
@@ -124,8 +125,12 @@ export function safeNextPath(raw: string | null): string | null {
 /** Whether a simulated role may open a local path (used when switching roles). */
 export function roleCanAccessPath(role: RoleId, path: string): boolean {
   const pathname = path.split("?")[0].split("#")[0] || "/students";
+  const roleDef = getRoleDefinition(role);
+  if (pathname === "/educators" || pathname.startsWith("/educators/")) {
+    return roleDef.canOpenEducatorDirectory;
+  }
   if (pathname === "/educator-view" || pathname.startsWith("/educator-view/")) {
-    return getRoleDefinition(role).canOpenEducatorView;
+    return roleDef.canOpenEducatorView;
   }
   return true;
 }

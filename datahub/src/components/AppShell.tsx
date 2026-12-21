@@ -42,6 +42,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       ? "#/sign-in"
       : `#/sign-in?next=${encodeURIComponent(currentLocalPath)}`;
   const roleLabel = roleSession.roleDef.label;
+  const canOpenEducatorDirectory = roleSession.roleDef.canOpenEducatorDirectory;
   const canOpenEducatorView = roleSession.roleDef.canOpenEducatorView;
 
   const navItems: Array<{
@@ -51,7 +52,11 @@ export function AppShell({ children }: { children: ReactNode }) {
     tag?: ReactNode;
   }> = [
     { id: "students", label: "Students", href: "#/students" },
-    { id: "educators", label: "Educators", href: "#/educators" },
+    // Staff educator records are limited to Authorised head (Educator (staff)
+    // cannot browse the staff directory; General viewer is also blocked).
+    ...(canOpenEducatorDirectory
+      ? [{ id: "educators" as const, label: "Educators", href: "#/educators" }]
+      : []),
     { id: "centres", label: "Centres", href: "#/centres" },
     // Menu visibility follows the simulated role. The route-level guard in
     // App.tsx remains the access check for direct URLs and reloads.

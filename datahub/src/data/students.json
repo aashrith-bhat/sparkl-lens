@@ -894,29 +894,47 @@
       ],
       "caveat": "Prototype role rule only — a simulated role switch is not production security."
     },
+    "educatorsDeniedPage": {
+      "eyebrow": "AUTHORISED HEAD ONLY · PROTOTYPE ROLE CHECK",
+      "title": "This section needs an authorised head",
+      "lead": "The Educators directory and educator profiles are limited to the Authorised head role in this prototype.",
+      "why": "The top navigation hides Educators for Educator (staff) and General viewer roles. This route still checks the simulated role itself, so opening the link directly does not bypass the check.",
+      "actions": [
+        "Switch role (simulated) → #/sign-in?next=<current path>",
+        "Back to Students → #/students"
+      ],
+      "caveat": "Prototype role rule only — a simulated role switch is not production security."
+    },
     "securityCaveat": "Simulated sign-in / role switch only. No passwords, accounts, server-side enforcement, audit log or consent handling exist. The role is stored in this browser tab and anyone can switch roles. Do not treat this prototype as production-secure and do not store real records in it.",
     "roles": [
       {
         "id": "head",
         "label": "Authorised head",
-        "summary": "Can open the Educator view (the five monitoring fields) as well as the shared student, educator and centre records.",
+        "summary": "Can open the Educators directory and profiles and the Educator view (the five monitoring fields), as well as the shared student and centre records and Data notes.",
+        "canOpenEducatorDirectory": true,
         "canOpenEducatorView": true,
-        "accessChip": "Educator view: allowed"
+        "accessChip": "Staff records: allowed"
       },
       {
         "id": "educator",
         "label": "Educator (staff)",
-        "summary": "Can view the shared student, educator and centre records. The Educator view is hidden from the menu and blocked on direct links.",
+        "summary": "Can view the student directory, centre records and Data notes. The Educators directory/profiles and Educator view are hidden from the menu and blocked on direct links.",
+        "canOpenEducatorDirectory": false,
         "canOpenEducatorView": false,
-        "accessChip": "Educator view: blocked"
+        "accessChip": "Staff records: blocked"
       },
       {
         "id": "viewer",
         "label": "General viewer",
-        "summary": "Can view the shared student, educator and centre records. The Educator view is hidden from the menu and blocked on direct links. This is also the default when nobody is signed in.",
+        "summary": "Can view the student directory, centre records and Data notes. The Educators directory/profiles and Educator view are hidden from the menu and blocked on direct links. This is also the default when nobody is signed in.",
+        "canOpenEducatorDirectory": false,
         "canOpenEducatorView": false,
-        "accessChip": "Educator view: blocked"
+        "accessChip": "Staff records: blocked"
       }
+    ],
+    "educatorsProtectedRoutes": [
+      "#/educators",
+      "#/educators/<educatorId>"
     ]
   },
   "task4Assumptions": {
@@ -924,9 +942,9 @@
     "fieldDefinitions": "The five monitoring field labels (Attendance, Language proficiency, Teaching creativity, Quality of documentation, Achievement of learning targets) follow the brief exactly. Their wording, evidence and any scale are placeholders pending SparkL confirmation; no rubric, score or ranking is invented.",
     "sampleValues": "All six monitoring records are fictional sample values for layout and state testing only. They are not SparkL monitoring results, appraisals or judgements about any real educator.",
     "monitoringPeriod": "“Sample monitoring period · Term 2, 2025–26 (placeholder)” and the sample recorded date 24 Mar 2026 are placeholders. SparkL's real monitoring cycle, period names and recording format are unconfirmed.",
-    "roleModel": "Authorised head, Educator (staff) and General viewer are simulated prototype roles created to demonstrate the head-only rule. They do not correspond to real staff accounts, identities or SparkL's permissions model.",
-    "accessRule": "The Educator view (#/educator-view and #/educator-view/<educatorId>) is limited to the Authorised head role. The top navigation shows Educator view only to that role; other roles see Students, Educators, Centres and Data notes, and direct URLs or reloads are still checked at route render time with a denied page. Shared student, educator and centre records remain open.",
-    "security": "The simulated role switch is not authentication and this prototype is not production-secure. The role is stored in this browser tab (sessionStorage, key sparkl-lens-task4-role); anyone can switch roles. Menu visibility follows the role, but hiding links is not the access check: direct Educator view URLs are still guarded at route level. Real authentication, server-side authorisation, audit logging and consent handling are required before storing real records.",
+    "roleModel": "Authorised head, Educator (staff) and General viewer are simulated prototype roles created to demonstrate the role-aware menu and staff-record access rule. The Educators directory/profiles and Educator view are limited to Authorised head; Educator (staff) and General viewer see only Students, Centres and Data notes in the menu. They do not correspond to real staff accounts, identities or SparkL's permissions model.",
+    "accessRule": "The Educators directory/profiles (#/educators, #/educators/<educatorId>) and Educator view (#/educator-view, #/educator-view/<educatorId>) are limited to the Authorised head role. The top navigation shows each only to Authorised head; Educator (staff) and General viewer see Students, Centres and Data notes. Direct URLs or reloads are still checked at route render time with a denied page. Shared student and centre records remain open.",
+    "security": "The simulated role switch is not authentication and this prototype is not production-secure. The role is stored in this browser tab (sessionStorage, key sparkl-lens-task4-role); anyone can switch roles. Menu visibility follows the role, but hiding links is not the access check: direct Educators and Educator view URLs are still guarded at route level. Real authentication, server-side authorisation, audit logging and consent handling are required before storing real records.",
     "existingRecords": "Existing simulated students, educators, centres, marks, exams, tracker, attendance, learning levels and observations are unchanged; Task 4 additions are additive only.",
     "scopeNote": "Donor portal: placeholder page only (#/donor-portal). Donor requirements and functions have not yet been defined and need Project SparkL input; no donor data, metrics, dashboards, records, sign-in or actions are included, and the placeholder stays separate from the working student, educator and centre records."
   },

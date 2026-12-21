@@ -4521,6 +4521,27 @@ code {
   color: var(--forest-3);
 }
 
+.caseload-static-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.caseload-restricted {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
 .caseload-uid {
   color: var(--amber-deep);
   font-size: 10px;

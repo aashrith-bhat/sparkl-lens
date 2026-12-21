@@ -18,6 +18,7 @@ import {
 } from "../data/students";
 import type { ProfileAssumptions } from "../types";
 import { formatAcademicYear } from "../lib/format";
+import { useRoleSession } from "../lib/role";
 import { Icon } from "../components/Icon";
 import { PageHeader, SimulatedBanner } from "../components/ui";
 
@@ -34,6 +35,8 @@ const PROFILE_ASSUMPTION_ROWS: Array<{ key: keyof ProfileAssumptions; label: str
 ];
 
 export function DataNotesPage() {
+  const roleSession = useRoleSession();
+  const canOpenEducatorDirectory = roleSession.roleDef.canOpenEducatorDirectory;
   const method = STUDENT_DATA.skillGradeMethod;
   const examCount = STUDENTS.reduce((total, student) => total + student.exams.length, 0);
   const trackerCount = STUDENTS.reduce(
@@ -54,7 +57,7 @@ export function DataNotesPage() {
       <PageHeader
         eyebrow="Prototype notes"
         title="Data notes & field list"
-        subline="How the simulated UID-first directory, student, educator and centre profiles, marks, exams, tracker remarks, earlier attendance, learning and observation records, the head-only Educator monitoring view and the labelled donor portal placeholder are structured; which labels are placeholders; and what still needs confirmation before real use."
+        subline="How the simulated UID-first directory, student, educator and centre profiles, marks, exams, tracker remarks, earlier attendance, learning and observation records, the Authorised-head Educators directory and Educator monitoring view, and the labelled donor portal placeholder are structured; which labels are placeholders; and what still needs confirmation before real use."
         actions={
           <a className="btn" href="#/students">
             <Icon name="arrow-left" size={14} /> Back to student directory
@@ -342,38 +345,49 @@ export function DataNotesPage() {
                 educator or centre record.
               </li>
             </ul>
-            <h3 className="notes-subtitle">Simulated roles &amp; head-only access rule</h3>
+            <h3 className="notes-subtitle">Simulated roles &amp; staff-record access rule</h3>
             <ul className="note-list">
               <li>
-                <strong>Roles (simulated):</strong> Authorised head (can open the Educator view) ·
-                Educator (staff) (Educator view hidden from the menu and blocked) · General viewer
-                (Educator view hidden and blocked; also the default when nobody is signed in).
+                <strong>Roles (simulated):</strong> Authorised head (can open the Educators directory
+                and profiles and the Educator view) · Educator (staff) (can view Students, Centres
+                and Data notes; Educators and Educator view hidden from the menu and blocked) ·
+                General viewer (same as Educator staff; also the default when nobody is signed in).
               </li>
               <li>
-                <strong>Sign-in / switch &amp; menu visibility:</strong> <code>#/sign-in</code> is a
+                <strong>Why Educator (staff) cannot open Educators:</strong> an Educator (staff)
+                user is one of the staff in that directory, so the Educators directory/profiles and
+                Educator view are reserved for Authorised head. Student directory and centre records
+                remain available. General viewer is also blocked from Educators and Educator view.
+              </li>
+              <li>
+                <strong>Sign-in / switch &amp; role-aware menu:</strong> <code>#/sign-in</code> is a
                 prototype role switch, not authentication. Choosing a role stores it in this browser
                 tab only (<code>sessionStorage</code>, key <code>{ROLE_MODEL.storageKey}</code>). The
-                top navigation shows only sections the chosen role can open: Students, Educators,
-                Centres and Data notes for every role, plus Educator view with a HEAD tag only for
-                Authorised head. Switching away from Authorised head returns to Students instead of
-                an inaccessible page; the donor placeholder stays at the top right for every role.
+                top navigation shows only sections the chosen role can open: Students, Centres and
+                Data notes for every role; Educators and Educator view (HEAD) only for Authorised
+                head. Switching away from a page the new role cannot open returns to Students; the
+                donor placeholder chip stays at the top right for every role.
               </li>
               <li>
-                <strong>Route-level check:</strong> the Educator view routes (
-                <code>#/educator-view</code> and <code>#/educator-view/&lt;educatorId&gt;</code>) are
-                still checked when the route renders, before any monitoring content or data mounts. A
-                non-head opening either URL directly, or reloading after switching away from
-                Authorised head, sees the head-access-denied page. Hiding the menu link is not the
-                security check.
+                <strong>Route-level check:</strong> Educator routes (
+                <code>#/educators</code>, <code>#/educators/&lt;educatorId&gt;</code>) and Educator
+                view routes (<code>#/educator-view</code>,{" "}
+                <code>#/educator-view/&lt;educatorId&gt;</code>) are still checked when the route
+                renders, before any staff or monitoring content mounts. A non-head opening any of
+                these URLs directly, or reloading, sees an access-denied page. Hiding the menu link
+                is not the security check. Centre pages still open for every role; for non-head
+                roles their linked educator profiles are shown as summary text only (no profile
+                links).
               </li>
               <li>
                 <strong>Not production security:</strong> {ROLE_MODEL.securityCaveat}
               </li>
               <li>
-                <strong>Scope:</strong> only the Educator view is head-only. Shared student, staff
-                educator and centre records remain open in this prototype as before. The donor
-                portal is a separate placeholder page with no donor or protected records. No
-                monitoring data entry, editing or export workflow is included.
+                <strong>Scope:</strong> Educators directory/profiles and the Educator view are
+                Authorised-head only. The student directory, centre records (including centre
+                summaries) and Data notes remain open to every role. The donor portal is a separate
+                top-right placeholder chip with no donor or protected records. No monitoring data
+                entry, editing or export workflow is included.
               </li>
               <li>
                 <strong>Donor portal placeholder:</strong> {TASK4_ASSUMPTIONS.scopeNote}
@@ -410,17 +424,19 @@ export function DataNotesPage() {
                 and access controls.
               </li>
               <li>
-                <strong>Educator view &amp; simulated roles:</strong> the head-only Educator view is
-                protected only by a simulated role switch stored in this browser tab
-                (sessionStorage, key <code>sparkl-lens-task4-role</code>). It is not authentication
-                and not production security: there are no passwords, accounts, server-side checks
-                or audit logs, and anyone can switch roles. The menu lists only sections the chosen
-                role can open, and the route-level check stops the view rendering for non-head roles
-                in the prototype, but real staff sign-in, server-side authorisation, consent handling
-                and audit logging are required before storing real records. Only the Educator view is
-                restricted; shared student, staff educator and centre records (and Data notes) stay
-                open as before. The donor portal placeholder sits at the top right for every role and
-                contains no protected or donor data.
+                <strong>Staff records, Educator view &amp; simulated roles:</strong> the Educators
+                directory/profiles and Educator view are limited to Authorised head and protected
+                only by a simulated role switch stored in this browser tab (sessionStorage, key{" "}
+                <code>sparkl-lens-task4-role</code>). It is not authentication and not production
+                security: there are no passwords, accounts, server-side checks or audit logs, and
+                anyone can switch roles. The menu lists only sections the chosen role can open, and
+                route-level checks still stop protected pages rendering for non-head roles in the
+                prototype, but real staff sign-in, server-side authorisation, consent handling and
+                audit logging are required before storing real records. Educator (staff) and
+                General viewer can still view the student directory, centre records and Data notes;
+                centre-linked educator profiles are summary-only (no profile links) for those roles.
+                The donor portal placeholder sits at the top right for every role and contains no
+                protected or donor data.
               </li>
               <li>
                 <strong>Donor portal placeholder:</strong> donor requirements and functions have
@@ -463,9 +479,11 @@ export function DataNotesPage() {
               <a className="btn btn-primary" href="#/students">
                 Open the student directory <Icon name="arrow-right" size={14} />
               </a>
-              <a className="btn" href="#/educators">
-                Open the educator directory <Icon name="arrow-right" size={14} />
-              </a>
+              {canOpenEducatorDirectory ? (
+                <a className="btn" href="#/educators">
+                  Open the educator directory <Icon name="arrow-right" size={14} />
+                </a>
+              ) : null}
               <a className="btn" href="#/centres">
                 Open the centre directory <Icon name="arrow-right" size={14} />
               </a>

@@ -1,22 +1,29 @@
 {
-  "schemaVersion": "task4-draft-1",
-  "title": "SparkL Lens — Educator monitoring fields & simulated sample records (Task 4 design draft)",
-  "task": "Task 4 — Add educator and donor views",
-  "draftStatus": "DESIGN DRAFT FOR REVIEW — prototype not yet modified",
-  "generatedOn": "2026-12-21",
+  "schemaVersion": "task4-final-1",
+  "title": "SparkL Lens — Educator monitoring fields & simulated sample records (Task 4 implemented)",
+  "task": "Task 4 — Add educator and donor views (educator view implemented; donor portal placeholder omitted by request)",
+  "status": "IMPLEMENTED & TESTED — 26/26 Task 4 checks passed; subtask 4.4 donor portal intentionally not built",
+  "implementedOn": "2026-12-21",
   "preparedFor": "Team Syndicate × Project SparkL",
-  "prototypeBaseline": {
+  "prototype": {
     "path": "datahub/",
     "dataset": "datahub/src/data/students.json",
-    "schemaVersion": "3.0",
+    "schemaVersion": "4.0",
+    "implementationCommit": "518ea32ca16fe99019f9b98bc6c206864e2d5c6e",
+    "liveUrl": "https://sparkl-lens.netlify.app",
+    "netlifyDeployId": "6b291894ed9397ddb8e58a24",
+    "deployedOn": "2026-12-21",
     "simulatedStudents": 12,
     "simulatedEducators": 7,
     "centres": 6,
-    "modifiedInThisStep": false,
-    "note": "No files under datahub/ were changed for this draft. After review and approval these records would be added to the dataset and the submission refreshed with live screenshots and executed test results."
+    "monitoringFields": 5,
+    "monitoringRecords": 6,
+    "educatorsWithoutRecord": 1,
+    "notRecordedFields": 1,
+    "note": "Records below are the implemented dataset entries driving #/educator-view and #/educator-view/<educatorId>."
   },
-  "dataStatus": "SIMULATED PLACEHOLDERS — fictional sample values for layout testing only; not SparkL monitoring findings",
-  "notice": "All educator monitoring values in this file are fictional sample placeholders for layout and state testing. The educators referenced are the existing simulated educator records; no real educator or child data is used. Nothing here is a SparkL result, appraisal or judgement about any person.",
+  "dataStatus": "SIMULATED PLACEHOLDERS — fictional sample values for layout and state testing only; not SparkL monitoring findings",
+  "notice": "All educator monitoring values are fictional sample placeholders for layout and state testing. The educators referenced are the existing simulated educator records; no real educator or child data is used. Nothing here is a SparkL result, appraisal or judgement about any person.",
   "monitoringFieldDefinitions": [
     {
       "key": "attendance",
@@ -326,32 +333,18 @@
       "centreName": "Snehghar Home",
       "joinedOn": "2026-01-12",
       "monitoringRecord": null,
-      "expectedDisplay": "No monitoring record yet — no values, zeroes or placeholder evaluation shown. The five field labels are still listed with a “Not recorded” status."
+      "displayedState": "No monitoring record yet — empty state lists the five field labels each as “Not recorded”; no values, zeroes or placeholder evaluation shown."
     }
   ],
   "roleModel": {
     "defaultRole": "viewer",
     "notSignedInLabel": "Not signed in · viewing as General viewer (default)",
-    "roleChipFormat": "Lock icon + “Role: <role label>” + “Switch” link when signed in; “Not signed in: General viewer” + “Switch” otherwise. Tooltip states the role switch is simulated and not authentication; the persistent “Simulated records” badge sits beside it.",
     "signInRoute": "#/sign-in",
     "storageKey": "sparkl-lens-task4-role",
-    "storageNote": "Prototype-only role choice kept in this browser tab (sessionStorage). Not authentication and not production security.",
     "protectedRoutes": [
       "#/educator-view",
       "#/educator-view/<educatorId>"
     ],
-    "publicRoutesUnchanged": [
-      "#/students",
-      "#/students/<UID>",
-      "#/educators",
-      "#/educators/<educatorId>",
-      "#/centres",
-      "#/centres/<centreId>",
-      "#/about",
-      "#/donor-portal",
-      "#/sign-in"
-    ],
-    "guardBehaviour": "Role check runs when the route renders, before any Educator view content or data is mounted. A visitor who is not signed in (default General viewer) or signed in as Educator (staff) sees the head-access-denied page on both Educator view routes, including when the URL is opened directly or reloaded.",
     "deniedPage": {
       "eyebrow": "HEAD ACCESS ONLY · PROTOTYPE ROLE CHECK",
       "title": "This view needs an authorised head",
@@ -388,52 +381,174 @@
       }
     ]
   },
-  "donorPortalPlaceholder": {
-    "status": "placeholder-not-defined",
-    "route": "#/donor-portal",
-    "navLabel": "Donor portal",
-    "navBadge": "Placeholder",
-    "eyebrow": "PLACEHOLDER · NOT A WORKING FEATURE",
-    "title": "Donor portal — placeholder",
-    "lead": "This space is reserved for a future donor area. Donor requirements and functions have not yet been defined and need input from Project SparkL.",
-    "panelHeadline": "Nothing is shown here on purpose.",
-    "panelBody": "This prototype makes no assumptions about donor needs. There are no donor metrics, records, dashboards, reports, sign-in or actions.",
-    "needsInput": [
-      "Who the donor audience is (if any) and how they would access anything.",
-      "What donors should be able to see — and what must stay private.",
-      "Privacy, consent and data-sharing rules for any aggregated information.",
-      "Reporting or update needs, and who at Project SparkL would maintain them."
-    ],
-    "notIncluded": [
-      "No donor metrics, impact figures or indicators.",
-      "No donor records, profiles, accounts or sign-in.",
-      "No dashboards, reports, charts, exports or downloads.",
-      "No donations, messages, forms or other actions."
-    ],
-    "closingNote": "When Project SparkL defines donor needs, this page will be replaced by a reviewed design. Until then it stays a labelled placeholder and is not connected to any student, educator or centre record.",
-    "records": [],
-    "actions": [
-      "Back to Students → #/students",
-      "Read data notes → #/about"
+  "scopeExclusion": {
+    "subtask": "4.4 — Add a donor-portal placeholder",
+    "status": "OMITTED BY REQUEST — NOT BUILT",
+    "reason": "You instructed that the donor portal placeholder not be implemented. The NGO advised that a donor portal can be done separately — not now, not in this prototype.",
+    "effect": "No donor portal route, navigation item, placeholder page, data, metrics or actions exist in the prototype.",
+    "verification": "Navigation contains only Students, Educators, Centres, Educator view (HEAD) and Data notes. Opening #/donor-portal shows the generic “Page not found” route, not a donor placeholder. Data notes records that no donor portal is included.",
+    "checklistRow": "X01"
+  },
+  "verificationSummary": {
+    "testDate": "2026-12-21",
+    "environment": "Chromium via Playwright against the production build (vite preview), desktop 1440 px and mobile 390×844, offline service-worker reload, plus live Netlify check",
+    "automatedAssertionsTotal": 26,
+    "automatedAssertionsPassed": 26,
+    "automatedAssertionsFailed": 0,
+    "consoleErrors": 0,
+    "checklistRows": 21,
+    "checklistPassed": 20,
+    "checklistOmittedByRequest": 1,
+    "checks": [
+      {
+        "id": "T18a",
+        "pass": true,
+        "observed": "nav = [\"Students\",\"Educators\",\"Centres\",\"Educator view HEAD\",\"Data notes\"]"
+      },
+      {
+        "id": "T09a",
+        "pass": true,
+        "observed": "chip=\"Not signed in: General viewerSwitch\""
+      },
+      {
+        "id": "T09b",
+        "pass": true,
+        "observed": "h1=\"This view needs an authorised head\"; role General viewer (default); monitoring nodes=0"
+      },
+      {
+        "id": "T09c",
+        "pass": true,
+        "observed": "denied page; monitoring nodes=0"
+      },
+      {
+        "id": "X01a",
+        "pass": true,
+        "observed": "#/donor-portal → \"Page not found\""
+      },
+      {
+        "id": "T13a",
+        "pass": true,
+        "observed": "notice text present; role cards=3"
+      },
+      {
+        "id": "T11a",
+        "pass": true,
+        "observed": "sessionStorage=head; chip=\"Role: Authorised headSwitch\""
+      },
+      {
+        "id": "T04",
+        "pass": true,
+        "observed": "rows=7; ids=SPK-EDU-001,SPK-EDU-002,SPK-EDU-003,SPK-EDU-004,SPK-EDU-005,SPK-EDU-006,SPK-EDU-007; simulated record chips=6; no-record chips=1; open links=7"
+      },
+      {
+        "id": "T06a",
+        "pass": true,
+        "observed": "summary=7/6/1/5; list note states no rankings/scores/comparisons; sorted by ID"
+      },
+      {
+        "id": "T08a",
+        "pass": true,
+        "observed": "list filter meta=\"1 of 7 simulated educators · sorted by Educator ID Name contains “Kavya”\"; profile hash has from=%2Feducator-view%3Fq%3DKavya"
+      },
+      {
+        "id": "T08b",
+        "pass": true,
+        "observed": "q=\"Kavya\"; visible rows=1"
+      },
+      {
+        "id": "T01/T05",
+        "pass": true,
+        "observed": "fields=ATTENDANCE · LANGUAGE PROFICIENCY · TEACHING CREATIVITY · QUALITY OF DOCUMENTATION · ACHIEVEMENT OF LEARNING TARGETS; attendance value=\"11 of 12 recorded sessions attended\""
+      },
+      {
+        "id": "T02",
+        "pass": true,
+        "observed": "simulated banner visible; field Simulated chips=5/5; no real-data claims"
+      },
+      {
+        "id": "T06b",
+        "pass": true,
+        "observed": "rating/rank elements=0; star glyphs=0; note states no scores/ratings/rankings/recommendations"
+      },
+      {
+        "id": "T08c",
+        "pass": true,
+        "observed": "href=#/educators/SPK-EDU-001; staff profile h1=\"Kavya Hegde\""
+      },
+      {
+        "id": "T08d",
+        "pass": true,
+        "observed": "h1=\"Educator not found\"; back link present"
+      },
+      {
+        "id": "T07a",
+        "pass": true,
+        "observed": "Teaching creativity = Not recorded (4 recorded field cards; no zero/estimate)"
+      },
+      {
+        "id": "T07b",
+        "pass": true,
+        "observed": "empty state visible; field rows=5 all \"Not recorded\"; no values/zeroes shown"
+      },
+      {
+        "id": "T12",
+        "pass": true,
+        "observed": "role-chip → sign-in.next preserved; after choosing General viewer: denied page, monitoring nodes=0; reload denied; sessionStorage=viewer"
+      },
+      {
+        "id": "T10",
+        "pass": true,
+        "observed": "chip=\"Role: Educator (staff)Switch\"; list & detail denied page naming Educator (staff); monitoring nodes=0/0"
+      },
+      {
+        "id": "T11",
+        "pass": true,
+        "observed": "list rows=7; profile fields=5"
+      },
+      {
+        "id": "T13b",
+        "pass": true,
+        "observed": "Task 4 section + roles/security/sessionStorage notes + \"No donor portal\" scope line present"
+      },
+      {
+        "id": "T18b",
+        "pass": true,
+        "observed": "students summary=12/7/6/3; educators summary=7/6/232/12; centre cards=6; centres summary=6/12/7/232"
+      },
+      {
+        "id": "T18c",
+        "pass": true,
+        "observed": "0 console/page errors"
+      },
+      {
+        "id": "T18d",
+        "pass": true,
+        "observed": "sign-in overflow=0px; mobile list cards=7, overflow=0px; profile fields=5, overflow=0px"
+      },
+      {
+        "id": "T18e",
+        "pass": true,
+        "observed": "offline list rows=7; profile fields=5"
+      }
     ]
   },
   "task4Assumptions": {
-    "status": "DESIGN_DRAFT_PENDING_REVIEW",
-    "fieldDefinitions": "The five monitoring field labels (Attendance, Language proficiency, Teaching creativity, Quality of documentation, Achievement of learning targets) follow the brief exactly. Their wording, definitions, evidence and any scales are placeholders pending SparkL confirmation.",
-    "sampleValues": "All six monitoring records are fictional sample values created only to check layout and states. They are not SparkL monitoring results, appraisals or judgements about any real educator.",
-    "monitoringPeriod": "“Sample monitoring period · Term 2, 2025–26 (placeholder)” and the sample recorded date 24 Mar 2026 are placeholders. SparkL's real monitoring cycle, period names and recording dates are unconfirmed.",
-    "roleSwitch": "Roles (Authorised head, Educator (staff), General viewer) and the simulated sign-in are a prototype device to demonstrate access rules. No real identities, credentials or staff accounts are involved.",
-    "accessRule": "The new Educator view (#/educator-view and #/educator-view/<educatorId>) is limited to the Authorised head role and checked at route render time. Shared student, educator and centre records remain open in the prototype as before.",
-    "security": "The simulated role switch is not authentication and the prototype is not production-secure. A hidden link is not used as security: direct URL access as a non-head shows an access-denied page. Real authentication, server-side authorisation, audit logging and consent handling are required before storing real records.",
-    "donorPortal": "The donor portal is a placeholder only. Donor requirements, audience, metrics, records, access and reporting are undefined and need input from Project SparkL. Nothing in the prototype assumes or invents donor needs.",
-    "existingRecords": "Existing simulated students, educators, centres, marks, exams, tracker, attendance, learning levels and observations are unchanged by this proposal; Task 4 additions are additive only."
+    "status": "SIMULATED_PLACEHOLDERS_PENDING_CONFIRMATION",
+    "fieldDefinitions": "The five monitoring field labels (Attendance, Language proficiency, Teaching creativity, Quality of documentation, Achievement of learning targets) follow the brief exactly. Their wording, evidence and any scale are placeholders pending SparkL confirmation; no rubric, score or ranking is invented.",
+    "sampleValues": "All six monitoring records are fictional sample values for layout and state testing only. They are not SparkL monitoring results, appraisals or judgements about any real educator.",
+    "monitoringPeriod": "“Sample monitoring period · Term 2, 2025–26 (placeholder)” and the sample recorded date 24 Mar 2026 are placeholders. SparkL's real monitoring cycle, period names and recording format are unconfirmed.",
+    "roleModel": "Authorised head, Educator (staff) and General viewer are simulated prototype roles created to demonstrate the head-only rule. They do not correspond to real staff accounts, identities or SparkL's permissions model.",
+    "accessRule": "The Educator view (#/educator-view and #/educator-view/<educatorId>) is limited to the Authorised head role and checked when the route renders, not only in the navigation. Shared student, educator and centre records remain open in the prototype as before.",
+    "security": "The simulated role switch is not authentication and this prototype is not production-secure. The role is stored in this browser tab (sessionStorage, key sparkl-lens-task4-role); anyone can switch roles. Real authentication, server-side authorisation, audit logging and consent handling are required before storing real records.",
+    "existingRecords": "Existing simulated students, educators, centres, marks, exams, tracker, attendance, learning levels and observations are unchanged; Task 4 additions are additive only.",
+    "scopeNote": "No donor portal or donor placeholder is included in this prototype. The NGO advised that a donor portal can be handled separately, outside this prototype."
   },
   "nonGoals": [
     "No scores, ratings, grades, rankings, averages or comparisons of educators.",
     "No invented SparkL rubrics, target scales, language-proficiency frameworks or monitoring cycles.",
     "No real educator names, photographs, phone numbers, contact details or personal data — only the existing simulated educators are referenced.",
-    "No donor metrics, donor records, donor sign-in, reports or actions.",
-    "No data-entry, editing or approval workflow for monitoring records in this scope.",
+    "No donor portal or donor placeholder is included (omitted by request; NGO advised a donor portal can be handled separately).",
+    "No data-entry, editing, approval or export workflow for monitoring records in this scope.",
     "No claim that the simulated role switch is secure authentication."
   ]
 }

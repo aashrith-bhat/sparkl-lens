@@ -1,13 +1,13 @@
 # SparkL Lens — UID-First Student, Educator & Centre Records Prototype
 
-An offline-ready React 19 + TypeScript + Vite web prototype for an **authorised staff user**. **UID is the primary way to find and open a student record.** The prototype includes redesigned student and educator profiles, a directory and profiles for the six partner centres, current marks and remarks, exam subject performance with a custom view date range, dated tracker remarks, and retained academic-year, attendance, learning and observation views.
+An offline-ready React 19 + TypeScript + Vite web prototype for an **authorised staff user**. **UID is the primary way to find and open a student record.** The prototype includes redesigned student and educator profiles, a directory and profiles for the six partner centres, current marks and remarks, exam subject performance with a custom view date range, dated tracker remarks, retained academic-year, attendance, learning and observation views, and a **head-only Educator view** with five simulated monitoring fields protected by a **simulated role switch**.
 
-> **All records are simulated.** No real child or staff names, photographs, videos, phone numbers, contact details or identifying information are used. Educator phone numbers are deliberately non-dialable placeholder strings. The “Authorised staff view” badge marks the intended audience only — authentication is not implemented.
+> **All records are simulated.** No real child or staff names, photographs, videos, phone numbers, contact details or identifying information are used. Educator phone numbers are deliberately non-dialable placeholder strings. The header’s role chip drives a **simulated role switch** (Authorised head / Educator (staff) / General viewer) used to demonstrate a head-only access rule for the Educator view only. It is **not authentication** and this prototype is **not production-secure** — see [Simulated roles & access rule](#simulated-roles--access-rule).
 
 This app lives in `datahub/`. The earlier assessment app at the repository root remains untouched.
 
 - **Live prototype:** [`https://sparkl-lens.netlify.app`](https://sparkl-lens.netlify.app) — Netlify project `sparkl-lens`, public production site
-- **Data source of truth:** [`src/data/students.json`](src/data/students.json) (`schemaVersion: "3.0"`)
+- **Data source of truth:** [`src/data/students.json`](src/data/students.json) (`schemaVersion: "4.0"`)
 
 ---
 
@@ -29,6 +29,26 @@ This app lives in `datahub/`. The earlier assessment app at the repository root 
   <img src="docs/screens/datahub-mobile-directory.png" alt="UID-first student lookup on mobile" width="230" />
   &nbsp;&nbsp;
   <img src="docs/screens/datahub-mobile-profile.png" alt="Ananya Rao student profile on mobile" width="230" />
+</p>
+
+### Task 4 — head-only Educator view & simulated role switch
+
+<p align="center">
+  <em>Authorised head — Educator view list with monitoring records</em><br />
+  <img src="docs/screens/datahub-educator-view-list.png" alt="Educator view list for the Authorised head role showing seven simulated educators and their monitoring record status" width="920" />
+</p>
+
+| | |
+|:---:|:---:|
+| <img src="docs/screens/datahub-educator-view-profile.png" alt="Kavya Hegde monitoring profile with placeholder record and period panel" width="440" /> | <img src="docs/screens/datahub-educator-view-fields.png" alt="Five Simulated monitoring field cards: Attendance, Language proficiency, Teaching creativity, Quality of documentation, Achievement of learning targets" width="440" /> |
+| <img src="docs/screens/datahub-educator-view-missing.png" alt="Farah Begum monitoring profile showing Teaching creativity as Not recorded while four fields remain recorded" width="440" /> | <img src="docs/screens/datahub-educator-view-norecord.png" alt="Arjun Menon monitoring profile showing No monitoring record yet with five Not recorded labels" width="440" /> |
+| <img src="docs/screens/datahub-signin-simulated.png" alt="Simulated role switch page with Authorised head, Educator (staff) and General viewer cards" width="440" /> | <img src="docs/screens/datahub-head-denied.png" alt="Head-access-denied page shown to a non-head role on the Educator view routes" width="440" /> |
+
+<p align="center">
+  <em>Mobile — Educator view list and monitoring profile</em><br />
+  <img src="docs/screens/datahub-mobile-educator-view.png" alt="Educator view on mobile with simulated educators and record status" width="230" />
+  &nbsp;&nbsp;
+  <img src="docs/screens/datahub-mobile-educator-profile.png" alt="Educator monitoring profile on mobile" width="230" />
 </p>
 
 ---
@@ -95,6 +115,23 @@ Retained earlier sections sit below the new profile snapshot:
 - **Sparse/newly joined example:** Arjun Menon (`SPK-EDU-007`) has no caseload, zero sessions, no recent session, a primary simulated phone only and explicit empty states throughout.
 - Session totals are sample caseload counts; the recent session log is explicitly a subset, not an exhaustive attendance history.
 
+### Head-only Educator view and simulated role switch — `#/educator-view`, `#/educator-view/<Educator ID>`, `#/sign-in`
+
+The Educator view is the Task 4 head-only monitoring area. It is separate from the shared staff educator directory above and is restricted to the **Authorised head** simulated role.
+
+- **Header role chip & simulated sign-in (`#/sign-in`):** the old static “Authorised staff view” pill is replaced by a clickable role chip (lock icon + `Role: …` or `Not signed in: General viewer` + `Switch` link). The sign-in page is a **prototype role switch, not authentication** — three cards: **Authorised head** (Educator view allowed), **Educator (staff)** (blocked) and **General viewer** (blocked; also the default when nobody is signed in), plus an access-rule-by-route table and a prominent “Not production security” notice. Choosing a role stores it in this tab only (`sessionStorage`, key `sparkl-lens-task4-role`) and returns to a validated local `next` path or Students. “Sign out (simulated)” clears the stored role.
+- **Route-level check:** both `#/educator-view` and `#/educator-view/<educatorId>` are checked in `App.tsx` when the route renders, before any Educator view component or monitoring data mounts. A visitor who is not signed in, General viewer or Educator (staff) sees the **head-access-denied page**: “This view needs an authorised head”, the current simulated role, why direct links do not bypass the check, “Switch role (simulated)” and “Back to Students”. The navigation item stays visible with a **HEAD** tag rather than relying on a hidden link. Switching away from Authorised head revokes access on the next render and on reload.
+- **Educator view list (`#/educator-view`):** simulated banner, head-only strip, four neutral count tiles (7 simulated educators · 6 monitoring records · 1 no record yet · 5 stated monitoring fields), name/centre filters and a table/cards sorted by Educator ID. Each row shows name + UID, centre, role, monitoring-record status (Simulated record · `SPK-MON-00x`, with “1 field Not recorded” where relevant, or “No record yet”), recorded date and an open link to the monitoring profile. No rankings, scores, averages or comparisons are shown.
+- **Monitoring profile (`#/educator-view/<Educator ID>`):** breadcrumb, educator identity (name, ID, role, centre, start date) with **Back to Educator view** (restores list filters via a safe `from` path) and **Open staff profile** (existing shared `#/educators/<id>` page). A simulated banner explains all values are fictional placeholders. The **Monitoring record & period** panel shows record ID, placeholder period (“Term 2, 2025–26”, from “Sample monitoring period · Term 2, 2025–26 (placeholder)”), placeholder recorded date (24 Mar 2026), field-set note and placeholder caveats. Below it, **five monitoring field cards** in order:
+  1. **Attendance** — sample count value plus detail note.
+  2. **Language proficiency** — languages used for teaching plus a plain-language note; no rating scale.
+  3. **Teaching creativity** — qualitative sample note; no score.
+  4. **Quality of documentation** — qualitative sample note; no score.
+  5. **Achievement of learning targets** — sample targets and recorded evidence; placeholders pending SparkL confirmation.
+  Each card carries a **Simulated** chip, a detail note and a placeholder caveat line. Missing entries show a dashed **“Not recorded”** box; nothing is estimated or set to zero.
+- **Sample coverage & states:** six fictional records for SPK-EDU-001 to SPK-EDU-006, plus **SPK-EDU-007 Arjun Menon** with no monitoring record — his profile shows “No monitoring record yet”, explains he joined on 12 Jan 2026, and lists the five field labels with “Not recorded”, never zeroes. **SPK-EDU-006 Farah Begum** has **Teaching creativity** stored as `not-recorded` and shown as “Not recorded” while the other four fields remain recorded. Unknown Educator IDs show a clear not-found panel with a link back to the Educator view.
+- **No donor portal is included in this prototype.** The NGO advised that a donor portal can be handled separately, outside this prototype; there is no donor route, nav item, placeholder page or donor data.
+
 ### Centre directory and profiles — `#/centres`, `#/centres/<centreId>`
 
 - **Centres** is now a primary navigation tab alongside Students, Educators and Data notes.
@@ -114,6 +151,7 @@ Retained earlier sections sit below the new profile snapshot:
 - Full 51-field list (`fieldList`) with group, type and purpose.
 - New assumptions for UID lookup, centre directory grouping, profile ordering, marks/stages, custom progress date range, exams, tracker, educator profiles and phone numbers.
 - Earlier assumptions for attendance, learning levels, periodic assessments, observations and school standard vs learning level.
+- **Task 4 notes:** the five monitoring fields with their placeholder caveats, coverage of the six simulated monitoring records and the no-record/missing-field examples, the simulated roles and head-only access rule (including the not-production-security caveat), and the scope note that no donor portal is included.
 - Scope and remaining limitations, including a note that the temporary photos/videos placeholder section has been removed for now.
 
 ---
@@ -136,12 +174,13 @@ Gold is used for primary call-to-action fills and focus accents, charcoal for da
 
 ---
 
-## Simulated data — schema 3.0
+## Simulated data — schema 4.0
 
 `src/data/students.json` contains:
 
 - **12 simulated students** across **6 Need Base India centres** (2 per centre), **3 academic years** (2025–26, 2024–25, 2023–24) and 32 academic-year records.
-- **51 field definitions**, skill-grade ladders, observation categories, `task3Assumptions` and `profileAssumptions`.
+- **51 original field definitions** plus **5 monitoring field definitions** (`monitoringFieldDefinitions`), skill-grade ladders, observation categories, `task3Assumptions`, `profileAssumptions`, `task4Assumptions` and `roleModel`.
+- **Task 4 additions (schema 4.0):** `monitoringFieldDefinitions` (Attendance, Language proficiency, Teaching creativity, Quality of documentation, Achievement of learning targets — with summary, sample format, placeholder note and what is not shown), `educatorMonitoring` (**6 simulated monitoring records** for `SPK-EDU-001` to `SPK-EDU-006`; 30 field entries = 29 `recorded` + 1 `not-recorded`), `roleModel` (three simulated roles, protected routes, denied-page copy and security caveat) and `task4Assumptions` (including the scope note that no donor portal is included). Existing students, educators and centres are unchanged.
 - **Student additions:** `startedSchoolYear`, `joinedOn`, `joinedAcademicYear`, `currentStatus`, `currentStage`, `currentMarks`, `exams`, `trackerEntries`.
 - **Exams:** 60 simulated exams (Term 1 tests and Annual exams; 6 for three-year students, 4 for two-year students; none for the sparse example) with per-subject marks/grade/remark and overall totals.
 - **Tracker:** 48 dated tracker rows with focus and specific remark.
@@ -157,7 +196,8 @@ Gold is used for primary call-to-action fills and focus accents, charcoal for da
 - **Rohan Verma (`SPK-SN-002`)** — missing English results in both 2024–25 exams; exam cards and English performance show missing results explicitly.
 - **Imran Pasha (`SPK-SK-002`)** — attendance is recorded only for 2024–25; tracker has 2 entries; attendance default year shows an empty state with a switch action.
 - **Naveen Patil (`SPK-LU-002`)** — missing 2024–25 Maths result remains explicit.
-- **Arjun Menon (`SPK-EDU-007`)** — newly joined simulated educator with zero caseload/sessions and only a primary simulated phone number.
+- **Arjun Menon (`SPK-EDU-007`)** — newly joined simulated educator with zero caseload/sessions and only a primary simulated phone number; also has **no monitoring record yet** in the Educator view (explicit empty state listing the five field labels as “Not recorded”).
+- **Farah Begum (`SPK-EDU-006`)** — monitoring record with **Teaching creativity** stored as `not-recorded` and shown as “Not recorded” while the other four fields remain recorded.
 - Students new to the programme have no 2023–24 academic-year record; missing years and subjects are always marked, never invented.
 
 ### Placeholder assumptions to confirm with SparkL staff
@@ -173,6 +213,8 @@ Gold is used for primary call-to-action fills and focus accents, charcoal for da
 9. **Phone numbers** — deliberately non-dialable sample strings (for example `+91 00000 01001`), never linked with `tel:`.
 10. **Earlier placeholder labels** — six-level ladder labels, Period 1/2/3 labels, starting/ending levels and the June–April attendance grouping still need confirmation.
 11. **Photos and videos** — intentionally removed for now; no real media files are stored or displayed.
+12. **Task 4 — Educator monitoring & simulated roles** — the five monitoring field labels follow the brief, but their meanings, evidence, who records them, any scales and the monitoring cycle are placeholders pending SparkL confirmation. All six monitoring records are fictional samples for layout/state testing only; no scores, ratings, rankings or recommendations are calculated. The role switch (Authorised head / Educator (staff) / General viewer) is simulated in `sessionStorage` (`sparkl-lens-task4-role`) and is **not authentication or production security**. The simulated monitoring period (“Term 2, 2025–26”) and recorded date (24 Mar 2026) are placeholders.
+13. **No donor portal** — no donor portal, donor placeholder, donor data, metrics or actions are included in this prototype; the NGO advised that a donor portal can be handled separately, outside this prototype.
 
 ---
 
@@ -230,10 +272,16 @@ The live project was created in the Netlify UI with the Ego Lite browser and pub
 
 ## Tested journeys
 
-- **189 automated desktop + mobile browser assertions passed** in `test-task4.cjs` (temporary local Playwright harness): dataset integrity and removal of media fields; UID lookup exact/case-insensitive/partial/unknown/empty; browse name + centre filters and URL state; Back restore; all profile section order; overview, marks, exams, custom date range filtering/invalid/empty/reset/reload reset; tracker matching JSON; absence of photos/videos section/links/media elements; Project SparkL colour palette tokens; missing-data profiles; retained academic years, attendance, learning levels, observations (validation, persistence, isolation); educator directory/ID lookup/filters; educator profiles, phone safety, caseload links/back path, recent session and log, sparse educator; **centre directory cards and summary, Rainbow and Snehghar centre profiles, linked student/educator journeys and return paths, centre inline links, unknown centre state**; Data notes including centre-directory assumptions; unknown routes; duplicate IDs; zero horizontal overflow and zero console errors at 1440px and 390px, including four-tab mobile navigation.
-- **12 offline PWA assertions passed** in `test-task4-offline.cjs`: cached profile overview, marks, exam performance, tracker, palette, date-range filtering, retained sections, client-side navigation to educator profile, centre directory and Rainbow centre profile offline, and UID lookup to sparse profile all work with no unexpected console errors.
+- **Task 4 implemented & checked (21 December 2026):** **26/26 checks passed** in the Task 4 verification harness (Playwright + production preview build + offline PWA reload):
+  - **4.1 fields & simulated records** — five stated monitoring fields in order on the profile; Simulated banner and a Simulated chip on all five cards; 6 sample records + 1 no-record educator + 1 `not-recorded` field; existing counts unchanged (12 students, 7 educators, 6 centres).
+  - **4.2 Educator view** — head opens the list (7 rows, record-status column, sorted by Educator ID, neutral count tiles 7/6/1/5) and any profile; row opens profile carrying `from` filters and Back restores the filtered list; unknown ID shows not-found; Open staff profile reaches `#/educators/SPK-EDU-001`; missing field (SPK-EDU-006) shows “Not recorded”; no-record educator (SPK-EDU-007) shows the empty state with five “Not recorded” labels and no zeroes; no ratings/stars/score elements.
+  - **4.3 head-only access** — default visitor, General viewer and Educator (staff) are denied on `#/educator-view` and `#/educator-view/SPK-EDU-001` (direct URLs, role named, no monitoring data mounted); Authorised head reaches both; switching from head to General viewer via the role chip → sign-in `next` round-trip returns to the URL denied, and reload stays denied; sign-in, denied page and Data notes show the “not authentication / not production security” notices.
+  - **4.5 & regression** — full flow with zero console/page errors; mobile 390px sign-in, Educator list (cards) and profile with no horizontal overflow; **production build reloads offline** (service worker) with Educator view list + profile working; `#/donor-portal` is not a feature and shows the generic page-not-found (no donor portal by request; NGO advised it can be handled separately).
+  - **Live screenshots captured** in `docs/screens/` for all Task 4 screens (`datahub-educator-view-list.png`, `datahub-educator-view-profile.png`, `datahub-educator-view-fields.png`, `datahub-educator-view-missing.png`, `datahub-educator-view-norecord.png`, `datahub-signin-simulated.png`, `datahub-head-denied.png`, mobile variants, and the Task 4 Data notes section); earlier screenshots were re-captured with the updated header.
+- **Earlier build — 189 automated desktop + mobile browser assertions passed** in `test-task4.cjs` (temporary local Playwright harness): dataset integrity and removal of media fields; UID lookup exact/case-insensitive/partial/unknown/empty; browse name + centre filters and URL state; Back restore; all profile section order; overview, marks, exams, custom date range filtering/invalid/empty/reset/reload reset; tracker matching JSON; absence of photos/videos section/links/media elements; Project SparkL colour palette tokens; missing-data profiles; retained academic years, attendance, learning levels, observations (validation, persistence, isolation); educator directory/ID lookup/filters; educator profiles, phone safety, caseload links/back path, recent session and log, sparse educator; **centre directory cards and summary, Rainbow and Snehghar centre profiles, linked student/educator journeys and return paths, centre inline links, unknown centre state**; Data notes including centre-directory assumptions; unknown routes; duplicate IDs; zero horizontal overflow and zero console errors at 1440px and 390px, including four-tab mobile navigation.
+- **12 offline PWA assertions passed** in `test-task4-offline.cjs` for the earlier build: cached profile overview, marks, exam performance, tracker, palette, date-range filtering, retained sections, client-side navigation to educator profile, centre directory and Rainbow centre profile offline, and UID lookup to sparse profile all work with no unexpected console errors.
 - Build verified with `npm run build` (TypeScript `tsc --noEmit` + Vite production build + PWA service worker).
-- **Live Netlify verification:** updated build redeployed to `https://sparkl-lens.netlify.app` via Netlify Drop, checked live for the centre navigation/directory/profile routes, removed photos/videos section, Project SparkL palette, UID-first lookup, profile sections, educator profiles and active service worker.
+- **Live Netlify deployment:** the Task 4 build is deployed to `https://sparkl-lens.netlify.app` (site `sparkl-lens`, Netlify API zip deploy of `dist/`) and checked live for the new header/role chip, simulated sign-in, head-only Educator view list/profile, denied page for non-head roles and the absence of any donor portal route.
 
 ---
 
@@ -247,14 +295,15 @@ datahub/
   public/                  fonts and PWA icons
   src/
     data/
-      students.json        schema 3.0 simulated students, educators and metadata
-      students.ts          typed dataset access and helper functions
+      students.json        schema 4.0 simulated students, educators, monitoring records, role model and metadata
+      students.ts          typed dataset access and helper functions (incl. monitoring records)
     lib/
       attendance.ts        academic-year/month grouping and attendance totals
       centres.ts           derives centre snapshots (students, educators, sessions)
       format.ts            date, academic-year, weekday and initials formatting
       observations.ts      local observation storage and category labels
       progress.ts          date-range/exam/tracker filtering and subject summaries
+      role.ts              simulated role switch session + safe next-path helper (not authentication)
       router.ts            hash router + return-link helpers
       skillGrades.ts       benchmark/level calculation and per-year snapshots
     components/
@@ -274,9 +323,12 @@ datahub/
       EducatorProfile.tsx    educator overview, background, approach, caseload, sessions
       CentreDirectory.tsx    six-centre directory cards and summary
       CentreProfile.tsx      centre overview, linked students and linked educators
-      DataNotes.tsx        fields, assumptions, method, coverage and limitations
+      EducatorView.tsx       head-only Educator view list + monitoring profile (five fields, missing/no-record states)
+      SignIn.tsx             simulated role switch (Authorised head / Educator (staff) / General viewer)
+      HeadAccessDenied.tsx   head-only access-denied page naming the current simulated role
+      DataNotes.tsx        fields, assumptions, method, coverage, Task 4 notes and limitations
       NotFound.tsx         unknown-route recovery
-    App.tsx
+    App.tsx                routes + route-level head-only guard for #/educator-view and #/educator-view/<id>
     main.tsx
     styles.css
     types.ts
@@ -290,9 +342,10 @@ Earlier task submission folders (`task2-submission/`, `task3-submission/`) are s
 
 ## Prototype limits
 
-- Authentication, role-based access, consent handling and audit logging are not implemented; the staff badge marks the intended audience only.
-- Student, educator, centre, exam and tracker records are read-only. Only observations added through the form are saved locally in this browser’s `localStorage` (`sparkl-lens-task3-observations-v1`).
+- **Simulated role switch only — not authentication / not production security.** The header role chip and `#/sign-in` page switch a simulated role stored in this browser tab (`sessionStorage`, key `sparkl-lens-task4-role`); there are no passwords, accounts, server-side checks or audit logs, and anyone can switch roles. The route-level check stops the Educator view rendering for non-head roles in the prototype (including direct URLs and reloads), and only the Educator view is restricted — shared student, staff educator and centre records stay open as before. Real staff sign-in, server-side authorisation, consent handling and audit logging are required before storing real records.
+- **Educator monitoring values are simulated placeholders.** The five monitoring field definitions, the placeholder monitoring period (Term 2, 2025–26; sample date 24 Mar 2026) and the six sample monitoring records are fictional samples pending SparkL confirmation; they are not SparkL findings, appraisals or judgements about any real educator. No scores, ratings, rankings or recommendations are calculated, and there is no monitoring data entry, editing or export. SPK-EDU-007 has no record yet; SPK-EDU-006 has Teaching creativity marked “Not recorded”.
+- Student, educator, centre, exam, tracker and monitoring records are read-only. Only observations added through the form are saved locally in this browser’s `localStorage` (`sparkl-lens-task3-observations-v1`).
 - The progress date range filters the current view only and is not saved. There is no live SparkL tracker or exam import connection.
 - The temporary photos/videos section is removed for now; no real photos, videos or phone numbers are stored. Educator phone strings are non-dialable.
 - All stage labels, marks, grade bands, remarks, exams, tracker rows, started-school years, educator backgrounds, caseload totals and session logs are simulated placeholders pending confirmation from SparkL staff.
-- No separate donor portal is included.
+- **No donor portal is included in this prototype.** The NGO advised that a donor portal can be handled separately, outside this prototype; there is no donor route, placeholder page, data, metrics or actions.

@@ -1,5 +1,4 @@
 {
-  "schemaVersion": "3.0",
   "title": "SparkL Lens simulated student and educator records",
   "task": "UID-first student lookup, redesigned student and educator profiles, attendance, learning records, exams, tracker remarks and observations",
   "generatedOn": "2026-12-16",
@@ -578,6 +577,358 @@
     "tracker": "Tracker remarks are simulated sample rows with a date, focus and specific remark. The prototype has no live connection to SparkL's tracker; the section is structured as a placeholder for future tracker imports or sync.",
     "educators": "Educator profiles, backgrounds, caseloads, session logs and qualifications are fictional simulated records. Session totals are sample caseload counts; the session log lists recent sample sessions and may not list every completed session. A newly joined sample educator demonstrates empty caseload and session states.",
     "phoneNumbers": "Educator phone numbers use deliberately non-dialable placeholder strings (for example +91 00000 01001) and are labelled simulated. No real staff, parent or child phone numbers are stored."
+  },
+  "schemaVersion": "4.0",
+  "monitoringFieldDefinitions": [
+    {
+      "key": "attendance",
+      "order": 1,
+      "label": "Attendance",
+      "summary": "Sample record of the educator's attendance at scheduled SparkL sessions during the monitoring period.",
+      "sampleFormat": "Short value line (sessions attended out of recorded sessions) plus a detail note. State not-recorded shows “Not recorded” with no zero or estimate.",
+      "placeholderNote": "The schedule definition, counting rules and whether SparkL already records educator attendance are unconfirmed. Sample counts are fictional placeholders for layout testing only.",
+      "notShown": "No attendance targets, penalties, percentages used as scores or judgements."
+    },
+    {
+      "key": "languageProficiency",
+      "order": 2,
+      "label": "Language proficiency",
+      "summary": "Languages the educator uses for teaching, with a plain-language note on how they are used.",
+      "sampleFormat": "Language list with context of use in the value line; detail note explains it draws on the existing simulated educator languages. No rating scale, level code or score.",
+      "placeholderNote": "SparkL's language framework, any proficiency scale and who records it are unconfirmed. No formal level, CEFR band or score is invented.",
+      "notShown": "No proficiency scores, bands, stars or comparisons between educators."
+    },
+    {
+      "key": "teachingCreativity",
+      "order": 3,
+      "label": "Teaching creativity",
+      "summary": "Short qualitative sample note on how the educator adapts activities and materials to help students learn.",
+      "sampleFormat": "One sentence of plain-language description, plus a detail note stating it is a simulated placeholder. May be Not recorded where no sample entry exists.",
+      "placeholderNote": "Definition, evidence and whether this is a head's note, observation or self-reflection are unconfirmed.",
+      "notShown": "No score, grade, rating, ranking or evaluative label."
+    },
+    {
+      "key": "qualityOfDocumentation",
+      "order": 4,
+      "label": "Quality of documentation",
+      "summary": "Short qualitative sample note on how session records and notes are kept for the period.",
+      "sampleFormat": "One descriptive sentence about what the sample session records contain, plus a detail note. May be Not recorded.",
+      "placeholderNote": "What counts as complete documentation, who reviews it and how often are unconfirmed.",
+      "notShown": "No documentation score, audit grade, compliance percentage or ranking."
+    },
+    {
+      "key": "achievementOfLearningTargets",
+      "order": 5,
+      "label": "Achievement of learning targets",
+      "summary": "Short note describing the learning targets set for the monitoring period and sample evidence towards them.",
+      "sampleFormat": "Value names the sample targets and what was recorded across the period; detail note marks targets and method as placeholders. May be Not recorded.",
+      "placeholderNote": "Target-setting method, target wording and how achievement is recorded are unconfirmed. Sample notes are not SparkL results.",
+      "notShown": "No target scores, percentage achieved, pass/fail grade or performance ranking."
+    }
+  ],
+  "educatorMonitoring": [
+    {
+      "monitoringRecordId": "SPK-MON-001",
+      "educatorId": "SPK-EDU-001",
+      "educatorName": "Kavya Hegde",
+      "recordType": "simulated",
+      "periodLabel": "Sample monitoring period · Term 2, 2025–26 (placeholder)",
+      "placeholderPeriod": true,
+      "recordedOn": "2026-03-24",
+      "fields": {
+        "attendance": {
+          "state": "recorded",
+          "value": "11 of 12 recorded sessions attended",
+          "detail": "Sample count for this monitoring period. One recorded absence in the sample; reasons are not stored.",
+          "simulated": true
+        },
+        "languageProficiency": {
+          "state": "recorded",
+          "value": "Kannada and English for classroom instruction; Hindi for family conversations",
+          "detail": "Sample note drawn from the simulated languages list (Kannada, English, Hindi). No formal proficiency level is assigned.",
+          "simulated": true
+        },
+        "teachingCreativity": {
+          "state": "recorded",
+          "value": "Uses picture-supported story maps and shared writing to move students from oral retelling to short written responses.",
+          "detail": "Sample qualitative note for layout testing only — not a score, grade or observation from SparkL.",
+          "simulated": true
+        },
+        "qualityOfDocumentation": {
+          "state": "recorded",
+          "value": "Session records are dated and include the approach used and a next step for each caseload student.",
+          "detail": "Sample note on records kept for this period. Documentation completeness is not scored.",
+          "simulated": true
+        },
+        "achievementOfLearningTargets": {
+          "state": "recorded",
+          "value": "Sample targets: Kannada reading fluency and short written answers for Std 4–5 students. Guided reading and picture sequencing were recorded across the period.",
+          "detail": "Target wording and how achievement is recorded are placeholders pending SparkL confirmation.",
+          "simulated": true
+        }
+      }
+    },
+    {
+      "monitoringRecordId": "SPK-MON-002",
+      "educatorId": "SPK-EDU-002",
+      "educatorName": "Prakash Shetty",
+      "recordType": "simulated",
+      "periodLabel": "Sample monitoring period · Term 2, 2025–26 (placeholder)",
+      "placeholderPeriod": true,
+      "recordedOn": "2026-03-24",
+      "fields": {
+        "attendance": {
+          "state": "recorded",
+          "value": "13 of 14 recorded sessions attended",
+          "detail": "Sample count for this monitoring period. One recorded absence in the sample; reasons are not stored.",
+          "simulated": true
+        },
+        "languageProficiency": {
+          "state": "recorded",
+          "value": "Kannada and English for classroom instruction; Tulu for one-to-one explanations",
+          "detail": "Sample note drawn from the simulated languages list (Kannada, English, Tulu). No formal proficiency level is assigned.",
+          "simulated": true
+        },
+        "teachingCreativity": {
+          "state": "recorded",
+          "value": "Uses counters, number talks and worked examples that move students from concrete groups to written division sentences.",
+          "detail": "Sample qualitative note for layout testing only — not a score, grade or observation from SparkL.",
+          "simulated": true
+        },
+        "qualityOfDocumentation": {
+          "state": "recorded",
+          "value": "Session records are dated and include the approach used and a clear next step.",
+          "detail": "Sample note on records kept for this period. Documentation completeness is not scored.",
+          "simulated": true
+        },
+        "achievementOfLearningTargets": {
+          "state": "recorded",
+          "value": "Sample targets: multiplication and division accuracy for Std 3–6 students. Division with equal groups and checking by multiplication were recorded across the period.",
+          "detail": "Target wording and how achievement is recorded are placeholders pending SparkL confirmation.",
+          "simulated": true
+        }
+      }
+    },
+    {
+      "monitoringRecordId": "SPK-MON-003",
+      "educatorId": "SPK-EDU-003",
+      "educatorName": "Sneha Kulkarni",
+      "recordType": "simulated",
+      "periodLabel": "Sample monitoring period · Term 2, 2025–26 (placeholder)",
+      "placeholderPeriod": true,
+      "recordedOn": "2026-03-24",
+      "fields": {
+        "attendance": {
+          "state": "recorded",
+          "value": "10 of 12 recorded sessions attended",
+          "detail": "Sample count for this monitoring period. Two recorded absences in the sample; reasons are not stored.",
+          "simulated": true
+        },
+        "languageProficiency": {
+          "state": "recorded",
+          "value": "Kannada and English for classroom instruction; Marathi for oral story circles",
+          "detail": "Sample note drawn from the simulated languages list (Marathi, Kannada, English). No formal proficiency level is assigned.",
+          "simulated": true
+        },
+        "teachingCreativity": {
+          "state": "recorded",
+          "value": "Uses phonics blending games, picture word cards and take-home reading cards built around short repeated routines.",
+          "detail": "Sample qualitative note for layout testing only — not a score, grade or observation from SparkL.",
+          "simulated": true
+        },
+        "qualityOfDocumentation": {
+          "state": "recorded",
+          "value": "Session records are dated and include a review card with familiar words for each student.",
+          "detail": "Sample note on records kept for this period. Documentation completeness is not scored.",
+          "simulated": true
+        },
+        "achievementOfLearningTargets": {
+          "state": "recorded",
+          "value": "Sample targets: English letter sounds, blending and confident oral reading for Std 2–7 students. Repeated reading and blending practice were recorded across the period.",
+          "detail": "Target wording and how achievement is recorded are placeholders pending SparkL confirmation.",
+          "simulated": true
+        }
+      }
+    },
+    {
+      "monitoringRecordId": "SPK-MON-004",
+      "educatorId": "SPK-EDU-004",
+      "educatorName": "Mohammed Irfan",
+      "recordType": "simulated",
+      "periodLabel": "Sample monitoring period · Term 2, 2025–26 (placeholder)",
+      "placeholderPeriod": true,
+      "recordedOn": "2026-03-24",
+      "fields": {
+        "attendance": {
+          "state": "recorded",
+          "value": "14 of 14 recorded sessions attended",
+          "detail": "Sample count for this monitoring period. No absences recorded in the sample.",
+          "simulated": true
+        },
+        "languageProficiency": {
+          "state": "recorded",
+          "value": "Kannada and English for classroom instruction; Urdu and Tamil for oral explanations",
+          "detail": "Sample note drawn from the simulated languages list (Urdu, Kannada, English, Tamil). No formal proficiency level is assigned.",
+          "simulated": true
+        },
+        "teachingCreativity": {
+          "state": "recorded",
+          "value": "Combines goal-setting check-ins, peer tutoring and weekly review cards so older students explain their thinking aloud.",
+          "detail": "Sample qualitative note for layout testing only — not a score, grade or observation from SparkL.",
+          "simulated": true
+        },
+        "qualityOfDocumentation": {
+          "state": "recorded",
+          "value": "Weekly goal reviews and session records are kept for both caseload students.",
+          "detail": "Sample note on records kept for this period. Documentation completeness is not scored.",
+          "simulated": true
+        },
+        "achievementOfLearningTargets": {
+          "state": "recorded",
+          "value": "Sample targets: Maths reasoning and weekly study routines for Std 3–5 students. Two-step word problems and weekly goal reviews were recorded across the period.",
+          "detail": "Target wording and how achievement is recorded are placeholders pending SparkL confirmation.",
+          "simulated": true
+        }
+      }
+    },
+    {
+      "monitoringRecordId": "SPK-MON-005",
+      "educatorId": "SPK-EDU-005",
+      "educatorName": "Lakshmi Nair",
+      "recordType": "simulated",
+      "periodLabel": "Sample monitoring period · Term 2, 2025–26 (placeholder)",
+      "placeholderPeriod": true,
+      "recordedOn": "2026-03-24",
+      "fields": {
+        "attendance": {
+          "state": "recorded",
+          "value": "11 of 12 recorded sessions attended",
+          "detail": "Sample count for this monitoring period. One recorded absence in the sample; reasons are not stored.",
+          "simulated": true
+        },
+        "languageProficiency": {
+          "state": "recorded",
+          "value": "Kannada and English for classroom instruction; Malayalam for occasional check-ins",
+          "detail": "Sample note drawn from the simulated languages list (Kannada, English, Malayalam). No formal proficiency level is assigned.",
+          "simulated": true
+        },
+        "teachingCreativity": {
+          "state": "recorded",
+          "value": "Uses read-alouds, story mapping and classroom word walls to connect new vocabulary to daily reading.",
+          "detail": "Sample qualitative note for layout testing only — not a score, grade or observation from SparkL.",
+          "simulated": true
+        },
+        "qualityOfDocumentation": {
+          "state": "recorded",
+          "value": "Session records include comprehension questions and new vocabulary for both caseload students.",
+          "detail": "Sample note on records kept for this period. Documentation completeness is not scored.",
+          "simulated": true
+        },
+        "achievementOfLearningTargets": {
+          "state": "recorded",
+          "value": "Sample targets: reading comprehension, vocabulary and oral retelling for Std 4–6 students. Why/how questions from a story were recorded across the period.",
+          "detail": "Target wording and how achievement is recorded are placeholders pending SparkL confirmation.",
+          "simulated": true
+        }
+      }
+    },
+    {
+      "monitoringRecordId": "SPK-MON-006",
+      "educatorId": "SPK-EDU-006",
+      "educatorName": "Farah Begum",
+      "recordType": "simulated",
+      "periodLabel": "Sample monitoring period · Term 2, 2025–26 (placeholder)",
+      "placeholderPeriod": true,
+      "recordedOn": "2026-03-24",
+      "fields": {
+        "attendance": {
+          "state": "recorded",
+          "value": "9 of 12 recorded sessions attended",
+          "detail": "Sample count for this monitoring period. Three recorded absences in the sample; reasons are not stored.",
+          "simulated": true
+        },
+        "languageProficiency": {
+          "state": "recorded",
+          "value": "English and Kannada for classroom instruction; Hindi and Urdu in oral warm-ups",
+          "detail": "Sample note drawn from the simulated languages list (Urdu, Hindi, English, Kannada). No formal proficiency level is assigned.",
+          "simulated": true
+        },
+        "teachingCreativity": {
+          "state": "not-recorded",
+          "value": null,
+          "detail": "No sample entry for this field in this monitoring record.",
+          "simulated": true
+        },
+        "qualityOfDocumentation": {
+          "state": "recorded",
+          "value": "Session records include the question-word focus, the approach used and a short note on each student's response.",
+          "detail": "Sample note on records kept for this period. Documentation completeness is not scored.",
+          "simulated": true
+        },
+        "achievementOfLearningTargets": {
+          "state": "recorded",
+          "value": "Sample targets: English oral confidence and short written comprehension answers for Std 3–5 students. Question-word routines and sentence frames were recorded across the period.",
+          "detail": "Target wording and how achievement is recorded are placeholders pending SparkL confirmation.",
+          "simulated": true
+        }
+      }
+    }
+  ],
+  "roleModel": {
+    "defaultRole": "viewer",
+    "notSignedInLabel": "Not signed in · viewing as General viewer (default)",
+    "signInRoute": "#/sign-in",
+    "storageKey": "sparkl-lens-task4-role",
+    "protectedRoutes": [
+      "#/educator-view",
+      "#/educator-view/<educatorId>"
+    ],
+    "deniedPage": {
+      "eyebrow": "HEAD ACCESS ONLY · PROTOTYPE ROLE CHECK",
+      "title": "This view needs an authorised head",
+      "lead": "The Educator view shows simulated educator monitoring fields and is limited to the Authorised head role in this prototype.",
+      "why": "The prototype checks the simulated role on this route itself, not only in the navigation menu. Opening this link directly does not bypass the check.",
+      "actions": [
+        "Switch role (simulated) → #/sign-in?next=<current path>",
+        "Back to Students → #/students"
+      ],
+      "caveat": "Prototype role rule only — a simulated role switch is not production security."
+    },
+    "securityCaveat": "Simulated sign-in / role switch only. No passwords, accounts, server-side enforcement, audit log or consent handling exist. The role is stored in this browser tab and anyone can switch roles. Do not treat this prototype as production-secure and do not store real records in it.",
+    "roles": [
+      {
+        "id": "head",
+        "label": "Authorised head",
+        "summary": "Can open the Educator view (the five monitoring fields) as well as the shared student, educator and centre records.",
+        "canOpenEducatorView": true,
+        "accessChip": "Educator view: allowed"
+      },
+      {
+        "id": "educator",
+        "label": "Educator (staff)",
+        "summary": "Can view the shared student, educator and centre records. Cannot open the Educator view.",
+        "canOpenEducatorView": false,
+        "accessChip": "Educator view: blocked"
+      },
+      {
+        "id": "viewer",
+        "label": "General viewer",
+        "summary": "Can view the shared student, educator and centre records. Cannot open the Educator view. This is also the default when nobody is signed in.",
+        "canOpenEducatorView": false,
+        "accessChip": "Educator view: blocked"
+      }
+    ]
+  },
+  "task4Assumptions": {
+    "status": "SIMULATED_PLACEHOLDERS_PENDING_CONFIRMATION",
+    "fieldDefinitions": "The five monitoring field labels (Attendance, Language proficiency, Teaching creativity, Quality of documentation, Achievement of learning targets) follow the brief exactly. Their wording, evidence and any scale are placeholders pending SparkL confirmation; no rubric, score or ranking is invented.",
+    "sampleValues": "All six monitoring records are fictional sample values for layout and state testing only. They are not SparkL monitoring results, appraisals or judgements about any real educator.",
+    "monitoringPeriod": "“Sample monitoring period · Term 2, 2025–26 (placeholder)” and the sample recorded date 24 Mar 2026 are placeholders. SparkL's real monitoring cycle, period names and recording format are unconfirmed.",
+    "roleModel": "Authorised head, Educator (staff) and General viewer are simulated prototype roles created to demonstrate the head-only rule. They do not correspond to real staff accounts, identities or SparkL's permissions model.",
+    "accessRule": "The Educator view (#/educator-view and #/educator-view/<educatorId>) is limited to the Authorised head role and checked when the route renders, not only in the navigation. Shared student, educator and centre records remain open in the prototype as before.",
+    "security": "The simulated role switch is not authentication and this prototype is not production-secure. The role is stored in this browser tab (sessionStorage, key sparkl-lens-task4-role); anyone can switch roles. Real authentication, server-side authorisation, audit logging and consent handling are required before storing real records.",
+    "existingRecords": "Existing simulated students, educators, centres, marks, exams, tracker, attendance, learning levels and observations are unchanged; Task 4 additions are additive only.",
+    "scopeNote": "No donor portal or donor placeholder is included in this prototype. The NGO advised that a donor portal can be handled separately, outside this prototype."
   },
   "students": [
     {

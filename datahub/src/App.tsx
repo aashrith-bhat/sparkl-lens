@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from "react";
 import { useHashRoute } from "./lib/router";
+import { useRoleSession } from "./lib/role";
 import { AppShell } from "./components/AppShell";
 import { DirectoryPage } from "./pages/Directory";
 import { StudentProfilePage } from "./pages/StudentProfile";
@@ -9,10 +10,14 @@ import { CentreDirectoryPage } from "./pages/CentreDirectory";
 import { CentreProfilePage } from "./pages/CentreProfile";
 import { DataNotesPage } from "./pages/DataNotes";
 import { NotFoundPage } from "./pages/NotFound";
+import { SignInPage } from "./pages/SignIn";
+import { EducatorViewPage, EducatorMonitoringProfilePage } from "./pages/EducatorView";
+import { HeadAccessDeniedPage } from "./pages/HeadAccessDenied";
 
 export default function App() {
   const route = useHashRoute();
   const [root, second] = route.segments;
+  const roleSession = useRoleSession();
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
@@ -39,6 +44,27 @@ export default function App() {
     );
   } else if (root === "about") {
     page = <DataNotesPage />;
+  } else if (root === "sign-in") {
+    page = <SignInPage />;
+  } else if (root === "educator-view") {
+    // Head-only access rule: checked here when the route renders, before any
+    // Educator view component or monitoring data is mounted. Simulated role
+    // switch only — not production authentication (see Data notes).
+    if (!roleSession.isHead) {
+      page = (
+        <HeadAccessDeniedPage
+          role={roleSession.role}
+          storedRole={roleSession.storedRole}
+          attemptedPath={route.path}
+        />
+      );
+    } else {
+      page = second ? (
+        <EducatorMonitoringProfilePage key={second} educatorId={decodeURIComponent(second)} />
+      ) : (
+        <EducatorViewPage />
+      );
+    }
   } else {
     page = <NotFoundPage />;
   }

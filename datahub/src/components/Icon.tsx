@@ -7,6 +7,7 @@ export type IconName =
   | "children"
   | "educators"
   | "settings"
+  | "lock"
   | "search"
   | "plus"
   | "chevron-right"
@@ -77,6 +78,13 @@ const paths: Record<IconName, React.ReactNode> = {
       <path d="M4 17h3" />
       <path d="M11 17h9" />
       <circle cx="9" cy="17" r="2" />
+    </>
+  ),
+  lock: (
+    <>
+      <rect x="5" y="10.5" width="14" height="9.5" rx="2" />
+      <path d="M8.2 10.5V7.6a3.8 3.8 0 0 1 7.6 0v2.9" />
+      <path d="M12 14.4v2.2" />
     </>
   ),
   search: (

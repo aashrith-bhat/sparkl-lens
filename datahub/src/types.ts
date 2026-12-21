@@ -210,6 +210,85 @@ export interface Educator {
   sessions: TeachingSession[];
 }
 
+/* ── Task 4: educator monitoring & simulated role model ──────────── */
+
+export type RoleId = "head" | "educator" | "viewer";
+
+export interface RoleDefinition {
+  id: RoleId;
+  label: string;
+  summary: string;
+  canOpenEducatorView: boolean;
+  accessChip: string;
+}
+
+export interface DeniedPageCopy {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  why: string;
+  actions: string[];
+  caveat: string;
+}
+
+export interface RoleModel {
+  defaultRole: RoleId;
+  notSignedInLabel: string;
+  signInRoute: string;
+  storageKey: string;
+  protectedRoutes: string[];
+  deniedPage: DeniedPageCopy;
+  securityCaveat: string;
+  roles: RoleDefinition[];
+}
+
+export type MonitoringFieldKey =
+  | "attendance"
+  | "languageProficiency"
+  | "teachingCreativity"
+  | "qualityOfDocumentation"
+  | "achievementOfLearningTargets";
+
+export interface MonitoringFieldDefinition {
+  key: MonitoringFieldKey;
+  order: number;
+  label: string;
+  summary: string;
+  sampleFormat: string;
+  placeholderNote: string;
+  notShown: string;
+}
+
+export interface MonitoringFieldEntry {
+  state: "recorded" | "not-recorded";
+  value: string | null;
+  detail: string;
+  simulated: true;
+}
+
+export interface EducatorMonitoringRecord {
+  monitoringRecordId: string;
+  educatorId: string;
+  educatorName: string;
+  recordType: "simulated";
+  periodLabel: string;
+  placeholderPeriod: true;
+  recordedOn: string;
+  fields: Record<MonitoringFieldKey, MonitoringFieldEntry>;
+}
+
+export interface Task4Assumptions {
+  status: string;
+  fieldDefinitions: string;
+  sampleValues: string;
+  monitoringPeriod: string;
+  roleModel: string;
+  accessRule: string;
+  security: string;
+  existingRecords: string;
+  scopeNote: string;
+}
+
 /* ── Dataset metadata ──────────────────────────────────────────────── */
 
 export interface CentreInfo {
@@ -276,6 +355,10 @@ export interface StudentDataset {
   observationCategories: ObservationCategory[];
   task3Assumptions: Task3Assumptions;
   profileAssumptions: ProfileAssumptions;
+  monitoringFieldDefinitions: MonitoringFieldDefinition[];
+  educatorMonitoring: EducatorMonitoringRecord[];
+  roleModel: RoleModel;
+  task4Assumptions: Task4Assumptions;
   students: Student[];
   educators: Educator[];
 }

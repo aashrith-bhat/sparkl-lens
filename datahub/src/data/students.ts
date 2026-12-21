@@ -2,13 +2,18 @@ import raw from "./students.json";
 import type {
   CentreInfo,
   Educator,
+  EducatorMonitoringRecord,
+  MonitoringFieldDefinition,
+  MonitoringFieldKey,
   ObservationCategory,
   ProfileAssumptions,
+  RoleModel,
   Student,
   StudentDataset,
   SubjectId,
   SubjectLadder,
   Task3Assumptions,
+  Task4Assumptions,
 } from "../types";
 
 export const STUDENT_DATA = raw as unknown as StudentDataset;
@@ -22,6 +27,12 @@ export const SUBJECT_IDS: SubjectId[] = ["kannada", "english", "maths"];
 export const OBSERVATION_CATEGORIES: ObservationCategory[] = STUDENT_DATA.observationCategories;
 export const TASK3_ASSUMPTIONS: Task3Assumptions = STUDENT_DATA.task3Assumptions;
 export const PROFILE_ASSUMPTIONS: ProfileAssumptions = STUDENT_DATA.profileAssumptions;
+export const MONITORING_FIELD_DEFINITIONS: MonitoringFieldDefinition[] = [
+  ...STUDENT_DATA.monitoringFieldDefinitions,
+].sort((a, b) => a.order - b.order);
+export const EDUCATOR_MONITORING: EducatorMonitoringRecord[] = STUDENT_DATA.educatorMonitoring;
+export const ROLE_MODEL: RoleModel = STUDENT_DATA.roleModel;
+export const TASK4_ASSUMPTIONS: Task4Assumptions = STUDENT_DATA.task4Assumptions;
 
 export function getCentre(centreId: string): CentreInfo | undefined {
   const needle = centreId.trim().toLowerCase();
@@ -49,4 +60,13 @@ export function totalSessionsForEducator(educator: Educator): number {
 export function recentSessionForEducator(educator: Educator) {
   if (!educator.sessions.length) return undefined;
   return [...educator.sessions].sort((a, b) => b.date.localeCompare(a.date))[0];
+}
+
+export function getMonitoringRecord(educatorId: string): EducatorMonitoringRecord | undefined {
+  const needle = educatorId.trim().toLowerCase();
+  return EDUCATOR_MONITORING.find((record) => record.educatorId.toLowerCase() === needle);
+}
+
+export function getMonitoringFieldDefinition(key: MonitoringFieldKey): MonitoringFieldDefinition | undefined {
+  return MONITORING_FIELD_DEFINITIONS.find((field) => field.key === key);
 }

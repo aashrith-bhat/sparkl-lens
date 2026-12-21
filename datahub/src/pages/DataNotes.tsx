@@ -2,13 +2,17 @@ import {
   ACADEMIC_YEARS,
   CENTRES,
   EDUCATORS,
+  MONITORING_FIELD_DEFINITIONS,
   OBSERVATION_CATEGORIES,
   PROFILE_ASSUMPTIONS,
+  ROLE_MODEL,
   STUDENT_DATA,
   STUDENTS,
   SUBJECT_IDS,
   TASK3_ASSUMPTIONS,
+  TASK4_ASSUMPTIONS,
   getLadder,
+  getMonitoringRecord,
   totalSessionsForEducator,
 } from "../data/students";
 import type { ProfileAssumptions } from "../types";
@@ -49,7 +53,7 @@ export function DataNotesPage() {
       <PageHeader
         eyebrow="Prototype notes"
         title="Data notes & field list"
-        subline="How the simulated UID-first directory, student, educator and centre profiles, marks, exams, tracker remarks and earlier attendance, learning and observation records are structured; which labels are placeholders; and what still needs confirmation before real use."
+        subline="How the simulated UID-first directory, student, educator and centre profiles, marks, exams, tracker remarks, earlier attendance, learning and observation records, and the head-only Educator monitoring view are structured; which labels are placeholders; and what still needs confirmation before real use."
         actions={
           <a className="btn" href="#/students">
             <Icon name="arrow-left" size={14} /> Back to student directory
@@ -82,7 +86,11 @@ export function DataNotesPage() {
               {ACADEMIC_YEARS.map(formatAcademicYear).join(", ")}), plus {EDUCATORS.length}{" "}
               simulated educators. It stores {examCount} exam records, {trackerCount} tracker
               remarks, {totalSessions} sample sessions across educator caseloads and{" "}
-              {sessionLogCount} recent session-log entries. The same JSON file drives the
+              {sessionLogCount} recent session-log entries. Task 4 adds schema{" "}
+              {STUDENT_DATA.schemaVersion} educator monitoring fields:{" "}
+              {MONITORING_FIELD_DEFINITIONS.length} monitoring field definitions,{" "}
+              {EDUCATORS.filter((educator) => getMonitoringRecord(educator.educatorId)).length}{" "}
+              simulated monitoring records and a simulated role model. The same JSON file drives the
               directory, profiles and these notes.
             </p>
           </section>
@@ -129,7 +137,9 @@ export function DataNotesPage() {
               placeholder section has been removed for now; no real media files are stored.
               Educator phone numbers are non-dialable placeholder strings. Missing values such as
               home language or a missing subject mark are stored as <code>null</code> and shown as
-              “Not recorded” rather than filled with guesses.
+              “Not recorded” rather than filled with guesses. The original{" "}
+              {STUDENT_DATA.fieldList.length} field definitions are unchanged; the five Task 4
+              monitoring fields are listed in the Task 4 section below.
             </p>
           </section>
 
@@ -254,6 +264,91 @@ export function DataNotesPage() {
             </p>
           </section>
 
+          <section className="panel" aria-labelledby="task4-notes-title">
+            <div className="section-head">
+              <div>
+                <h2 id="task4-notes-title">
+                  Task 4 — Educator view, monitoring fields &amp; simulated roles
+                </h2>
+                <p className="section-sub">
+                  The head-only Educator view, the five stated monitoring fields and the simulated
+                  role switch that protects it. All monitoring values are fictional sample
+                  placeholders.
+                </p>
+              </div>
+              <span className="sim-chip">Simulated</span>
+            </div>
+            <h3 className="notes-subtitle">Five stated monitoring fields</h3>
+            <div className="table-scroll">
+              <table className="field-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Field</th>
+                    <th scope="col">Key</th>
+                    <th scope="col">What it captures</th>
+                    <th scope="col">Placeholder note</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {MONITORING_FIELD_DEFINITIONS.map((field) => (
+                    <tr key={field.key}>
+                      <td>
+                        <strong>{field.label}</strong>
+                      </td>
+                      <td>
+                        <code>{field.key}</code>
+                      </td>
+                      <td>{field.summary}</td>
+                      <td>{field.placeholderNote}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="source-foot">
+              Coverage: {EDUCATORS.length} existing simulated educators;{" "}
+              {EDUCATORS.filter((educator) => getMonitoringRecord(educator.educatorId)).length}{" "}
+              simulated monitoring records (SPK-EDU-001 to SPK-EDU-006) and{" "}
+              {EDUCATORS.filter((educator) => !getMonitoringRecord(educator.educatorId)).length}{" "}
+              educator with no record yet (SPK-EDU-007, Arjun Menon — explicit “No monitoring record
+              yet” state, never zeroes). SPK-EDU-006 (Farah Begum) has one field, Teaching
+              creativity, stored as not recorded and shown as “Not recorded”. Every record carries a
+              simulated label; no scores, ratings, rankings or recommendations are calculated.
+            </p>
+            <h3 className="notes-subtitle">Simulated roles &amp; head-only access rule</h3>
+            <ul className="note-list">
+              <li>
+                <strong>Roles (simulated):</strong> Authorised head (can open the Educator view) ·
+                Educator (staff) (blocked) · General viewer (blocked; also the default when nobody
+                is signed in).
+              </li>
+              <li>
+                <strong>Sign-in / switch:</strong> <code>#/sign-in</code> is a prototype role
+                switch, not authentication. Choosing a role stores it in this browser tab only (
+                <code>sessionStorage</code>, key <code>{ROLE_MODEL.storageKey}</code>).
+              </li>
+              <li>
+                <strong>Route-level check:</strong> the Educator view routes (
+                <code>#/educator-view</code> and <code>#/educator-view/&lt;educatorId&gt;</code>) are
+                checked when the route renders, before any monitoring content or data mounts. A
+                non-head opening either link directly, or reloading after switching away from
+                Authorised head, sees the head-access-denied page. The navigation item stays visible
+                with a HEAD tag rather than relying on a hidden link.
+              </li>
+              <li>
+                <strong>Not production security:</strong> {ROLE_MODEL.securityCaveat}
+              </li>
+              <li>
+                <strong>Scope:</strong> only the Educator view is head-only. Shared student, staff
+                educator and centre records remain open in this prototype as before. No monitoring
+                data entry, editing or export workflow is included.
+              </li>
+              <li>
+                <strong>No donor portal:</strong> {TASK4_ASSUMPTIONS.scopeNote}
+              </li>
+            </ul>
+          </section>
+
           <section className="panel" aria-labelledby="limitations-title">
             <div className="section-head">
               <div>
@@ -266,8 +361,9 @@ export function DataNotesPage() {
                 Scope covers the UID-first student lookup and directory, redesigned student
                 profile, attendance, learning progress/assessments, structured observations, exam
                 performance with a view-only date range, tracker remark samples, educator
-                directory/profiles, and the centre directory with linked centre profiles. There is
-                no separate donor portal.
+                directory/profiles, the centre directory with linked centre profiles, and the
+                head-only Educator view with five simulated monitoring fields and a simulated role
+                switch. No donor portal is included in this prototype.
               </li>
               <li>
                 Simulated records are read-only. Only newly added observations are saved, using
@@ -281,9 +377,25 @@ export function DataNotesPage() {
                 and access controls.
               </li>
               <li>
-                Authentication is not implemented. The “Authorised staff view” badge marks the
-                intended audience, but a real deployment must add staff sign-in, role-based access,
-                consent handling and audit logging before any real child or staff data is stored.
+                <strong>Educator view &amp; simulated roles:</strong> the head-only Educator view is
+                protected only by a simulated role switch stored in this browser tab
+                (sessionStorage, key <code>sparkl-lens-task4-role</code>). It is not authentication
+                and not production security: there are no passwords, accounts, server-side checks
+                or audit logs, and anyone can switch roles. The route-level check stops the view
+                rendering for non-head roles in the prototype, but real staff sign-in, server-side
+                authorisation, consent handling and audit logging are required before storing real
+                records. Only the Educator view is restricted; shared student, staff educator and
+                centre records stay open as before.
+              </li>
+              <li>
+                <strong>Educator monitoring placeholders:</strong> the five monitoring field
+                definitions (Attendance, Language proficiency, Teaching creativity, Quality of
+                documentation, Achievement of learning targets), the sample monitoring period and
+                all six sample monitoring records are fictional placeholders pending SparkL
+                confirmation. They are not SparkL findings, appraisals or judgements about any real
+                educator. No monitoring score, rating, ranking or recommendation is calculated, and
+                there is no monitoring data entry or export. SPK-EDU-007 (Arjun Menon) has no
+                record yet and is shown with an explicit empty state.
               </li>
               <li>
                 Started-school years, current stages, marks, grade bands, remarks, exam names,

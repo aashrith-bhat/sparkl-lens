@@ -11,7 +11,7 @@
     "Subject skill grades use the six-level ladder names and benchmark standards from the earlier assessment prototype. Level labels, starting/ending capture and Period 1/2/3 assessment periods are clearly marked as placeholders pending confirmation from SparkL staff. The prototype does not calculate or invent a new skill grade.",
     "Current stages, started-school years, term labels, grade bands, marks, exam names, tracker remarks and educator backgrounds/sessions are clearly labelled simulated placeholders pending confirmation from SparkL staff."
   ],
-  "scope": "Student UID lookup and directory, redesigned student profile, attendance, learning progress, educator observations, exam performance with a custom view date range, tracker remarks, educator directory and profiles, and a centre directory with centre profiles linking each centre's simulated students and educators. There is no separate donor portal. All records are read-only except locally added observations in this browser. The temporary photos/videos placeholder section has been removed for now.",
+  "scope": "Student UID lookup and directory, redesigned student profile with a Photos & videos placeholder, attendance, learning progress, educator observations, exam performance with a custom view date range, tracker remarks, educator directory and profiles, a centre directory with centre profiles linking each centre's simulated students and educators, a shared-password staff login gate, an Authorised-head Educator view and a labelled donor portal placeholder. All records are simulated and read-only except locally added observations and browser-session demo gallery uploads. No real child photos or videos are stored.",
   "currentAcademicYear": "2025-26",
   "defaultProgressRange": {
     "start": "2023-06-01",
@@ -570,7 +570,7 @@
     "status": "SIMULATED_PLACEHOLDERS_PENDING_CONFIRMATION",
     "uidLookup": "UID is the primary lookup for student records: the directory leads with a UID lookup that opens a simulated profile directly, while name and centre controls remain as a secondary browse aid. Educator records use a separate simulated Educator ID.",
     "centres": "The centre directory and profiles group the existing simulated students, educators and sample session totals by the six Need Base India homes. Centre names and areas follow the earlier public centre research; all linked people, counts and session totals are simulated and read-only.",
-    "studentProfile": "The student profile is ordered as requested: started school and basic information, year joined SparkL, what the student is doing now, centre, current academic year and school standard, current stage, current marks and remarks, recent exam subject performance and tracker remarks. Earlier academic-year, attendance, learning and observation sections are retained below the new snapshot. The temporary photos/videos placeholder section has been removed for now.",
+    "studentProfile": "The student profile opens with started school and basic information, year joined SparkL, what the student is doing now, centre, current academic year and school standard, current stage, current marks and remarks, recent exam subject performance and tracker remarks. A Photos & videos gallery placeholder sits directly below the overview, and the earlier academic-year, attendance, learning and observation sections are retained below it. The gallery uses simulated sample media and browser-session-only demo uploads; no real media files are stored.",
     "marksAndStage": "Current stage labels (Foundation, Skill building, Guided application, Independent learning), term label, marks out of 100, grade bands (A+ 90–100, A 80–89, B 65–79, C 50–64, D 35–49, E below 35) and remarks are simulated placeholders pending SparkL confirmation. The started-school year is a sample placeholder derived from the current school standard and academic year.",
     "progressDateRange": "The beginning and end date controls are an examiner/admin view filter only. They filter the exam performance and tracker remarks shown below the controls; the selection is not saved to the record and resets when the page is reloaded.",
     "exams": "Term 1 tests and Annual exams are sample assessment names with simulated dates and subject marks. Missing subject results stay missing and are not estimated. Exam overall percentages use recorded subjects only and are shown with the number of subjects recorded.",
@@ -875,61 +875,52 @@
     }
   ],
   "roleModel": {
-    "defaultRole": "viewer",
-    "notSignedInLabel": "Not signed in · viewing as General viewer (default)",
     "signInRoute": "#/sign-in",
-    "storageKey": "sparkl-lens-task4-role",
+    "storageKey": "sparkl-lens-session-v1",
+    "sessionTtlMinutes": 60,
     "protectedRoutes": [
       "#/educator-view",
       "#/educator-view/<educatorId>"
     ],
     "deniedPage": {
-      "eyebrow": "HEAD ACCESS ONLY · PROTOTYPE ROLE CHECK",
+      "eyebrow": "HEAD ACCESS ONLY · STAFF ROLE CHECK",
       "title": "This view needs an authorised head",
       "lead": "The Educator view shows simulated educator monitoring fields and is limited to the Authorised head role in this prototype.",
-      "why": "The top navigation shows the Educator view only to the Authorised head. This route still checks the simulated role itself, so opening the link directly (or after switching role) does not bypass the check.",
+      "why": "The top navigation shows the Educator view only to the Authorised head. This route still checks the signed-in staff role itself, so opening the link directly (or signing in as an Educator) does not bypass the check.",
       "actions": [
-        "Switch role (simulated) → #/sign-in?next=<current path>",
+        "Switch role (prototype login) → #/sign-in?next=<current path>",
         "Back to Students → #/students"
       ],
-      "caveat": "Prototype role rule only — a simulated role switch is not production security."
+      "caveat": "Prototype role rule only — the shared-password login is not production security."
     },
     "educatorsDeniedPage": {
-      "eyebrow": "AUTHORISED HEAD ONLY · PROTOTYPE ROLE CHECK",
+      "eyebrow": "AUTHORISED HEAD ONLY · STAFF ROLE CHECK",
       "title": "This section needs an authorised head",
       "lead": "The Educators directory and educator profiles are limited to the Authorised head role in this prototype.",
-      "why": "The top navigation hides Educators for Educator (staff) and General viewer roles. This route still checks the simulated role itself, so opening the link directly does not bypass the check.",
+      "why": "The top navigation hides Educators for Educator (staff). This route still checks the signed-in staff role itself, so opening the link directly (or signing in as an Educator) does not bypass the check.",
       "actions": [
-        "Switch role (simulated) → #/sign-in?next=<current path>",
+        "Switch role (prototype login) → #/sign-in?next=<current path>",
         "Back to Students → #/students"
       ],
-      "caveat": "Prototype role rule only — a simulated role switch is not production security."
+      "caveat": "Prototype role rule only — the shared-password login is not production security."
     },
-    "securityCaveat": "Simulated sign-in / role switch only. No passwords, accounts, server-side enforcement, audit log or consent handling exist. The role is stored in this browser tab and anyone can switch roles. Do not treat this prototype as production-secure and do not store real records in it.",
+    "securityCaveat": "Shared-password prototype login only. The password and 60-minute session are checked in the browser; there are no real staff accounts, server-side enforcement, audit logs or consent handling. Anyone who knows the shared password can sign in and choose either staff role. Do not treat this prototype as production-secure and do not store real child media or records in it.",
     "roles": [
       {
         "id": "head",
         "label": "Authorised head",
-        "summary": "Can open the Educators directory and profiles and the Educator view (the five monitoring fields), as well as the shared student and centre records and Data notes.",
+        "summary": "NGO head / admin. Can open the Educators directory and profiles and the Educator view, as well as Students, Centres, Photos & videos for every child and Data notes.",
         "canOpenEducatorDirectory": true,
         "canOpenEducatorView": true,
-        "accessChip": "Staff records: allowed"
+        "accessChip": "Full staff access"
       },
       {
         "id": "educator",
         "label": "Educator (staff)",
-        "summary": "Can view the student directory, centre records and Data notes. The Educators directory/profiles and Educator view are hidden from the menu and blocked on direct links.",
+        "summary": "Can view Students, Centres, Data notes and Photos & videos for every child, and add demo photos/videos. The Educators directory/profiles and Educator view are hidden from the menu and blocked on direct links.",
         "canOpenEducatorDirectory": false,
         "canOpenEducatorView": false,
-        "accessChip": "Staff records: blocked"
-      },
-      {
-        "id": "viewer",
-        "label": "General viewer",
-        "summary": "Can view the student directory, centre records and Data notes. The Educators directory/profiles and Educator view are hidden from the menu and blocked on direct links. This is also the default when nobody is signed in.",
-        "canOpenEducatorDirectory": false,
-        "canOpenEducatorView": false,
-        "accessChip": "Staff records: blocked"
+        "accessChip": "Student records access"
       }
     ],
     "educatorsProtectedRoutes": [
@@ -942,11 +933,11 @@
     "fieldDefinitions": "The five monitoring field labels (Attendance, Language proficiency, Teaching creativity, Quality of documentation, Achievement of learning targets) follow the brief exactly. Their wording, evidence and any scale are placeholders pending SparkL confirmation; no rubric, score or ranking is invented.",
     "sampleValues": "All six monitoring records are fictional sample values for layout and state testing only. They are not SparkL monitoring results, appraisals or judgements about any real educator.",
     "monitoringPeriod": "“Sample monitoring period · Term 2, 2025–26 (placeholder)” and the sample recorded date 24 Mar 2026 are placeholders. SparkL's real monitoring cycle, period names and recording format are unconfirmed.",
-    "roleModel": "Authorised head, Educator (staff) and General viewer are simulated prototype roles created to demonstrate the role-aware menu and staff-record access rule. The Educators directory/profiles and Educator view are limited to Authorised head; Educator (staff) and General viewer see only Students, Centres and Data notes in the menu. They do not correspond to real staff accounts, identities or SparkL's permissions model.",
-    "accessRule": "The Educators directory/profiles (#/educators, #/educators/<educatorId>) and Educator view (#/educator-view, #/educator-view/<educatorId>) are limited to the Authorised head role. The top navigation shows each only to Authorised head; Educator (staff) and General viewer see Students, Centres and Data notes. Direct URLs or reloads are still checked at route render time with a denied page. Shared student and centre records remain open.",
-    "security": "The simulated role switch is not authentication and this prototype is not production-secure. The role is stored in this browser tab (sessionStorage, key sparkl-lens-task4-role); anyone can switch roles. Menu visibility follows the role, but hiding links is not the access check: direct Educators and Educator view URLs are still guarded at route level. Real authentication, server-side authorisation, audit logging and consent handling are required before storing real records.",
+    "roleModel": "Authorised head (NGO head / admin) and Educator (staff) are the two signed-in prototype staff roles. There is no public or signed-out viewer role: nobody can browse the app without signing in with the shared prototype password. Both signed-in roles can open Students, Centres, Data notes and Photos & videos for every child; the Educators directory/profiles and Educator view are limited to Authorised head. The roles are prototype access rules and do not correspond to real staff accounts or SparkL's permissions model.",
+    "accessRule": "Every app route requires the prototype login. After signing in, Authorised head can open the Educators directory/profiles and Educator view; Educator (staff) sees Students, Centres, Photos & videos and Data notes, and Educators/Educator view are hidden from the menu and blocked on direct URLs. Both roles can view every child's simulated gallery and use the browser-local demo upload. Direct URLs and reloads are still checked at route render time with a denied page for non-head roles.",
+    "security": "The shared-password login and 60-minute sliding session are a prototype gate only, not production authentication. The session role and expiry are stored in localStorage (key sparkl-lens-session-v1) so reloads and new tabs stay signed in until 60 minutes of inactivity or Sign out. There are no real staff accounts, server-side checks or audit logs. Anyone who knows the shared password can sign in and choose either role. Real Workspace authentication, server-side authorisation, audit logging, consent handling and secure media storage are required before storing real records or child media.",
     "existingRecords": "Existing simulated students, educators, centres, marks, exams, tracker, attendance, learning levels and observations are unchanged; Task 4 additions are additive only.",
-    "scopeNote": "Donor portal: placeholder page only (#/donor-portal). Donor requirements and functions have not yet been defined and need Project SparkL input; no donor data, metrics, dashboards, records, sign-in or actions are included, and the placeholder stays separate from the working student, educator and centre records."
+    "scopeNote": "Donor portal: placeholder page only (#/donor-portal), visible inside the signed-in app only. Donor requirements and functions have not yet been defined and need Project SparkL input; no donor data, metrics, dashboards, records, sign-in or actions are included, and the placeholder stays separate from the working student, educator, centre and gallery records."
   },
   "donorPortalPlaceholder": {
     "status": "placeholder-not-defined",
@@ -973,7 +964,7 @@
       "No donations, messages, forms or other actions."
     ],
     "closingNote": "When Project SparkL defines donor needs, this page will be replaced by a reviewed design. Until then it stays a labelled placeholder and is not connected to any student, educator or centre record.",
-    "boundaryNote": "Kept separate from the working student, educator, centre and head-only Educator view records.",
+    "boundaryNote": "Kept separate from the working student, educator, centre, photos & videos and head-only Educator view records.",
     "records": [],
     "actions": []
   },

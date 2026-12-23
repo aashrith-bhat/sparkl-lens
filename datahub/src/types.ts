@@ -210,9 +210,9 @@ export interface Educator {
   sessions: TeachingSession[];
 }
 
-/* ── Task 4: educator monitoring & simulated role model ──────────── */
+/* ── Task 4: educator monitoring & staff role model ───────────────── */
 
-export type RoleId = "head" | "educator" | "viewer";
+export type RoleId = "head" | "educator";
 
 export interface RoleDefinition {
   id: RoleId;
@@ -233,10 +233,9 @@ export interface DeniedPageCopy {
 }
 
 export interface RoleModel {
-  defaultRole: RoleId;
-  notSignedInLabel: string;
   signInRoute: string;
   storageKey: string;
+  sessionTtlMinutes: number;
   protectedRoutes: string[];
   educatorsProtectedRoutes: string[];
   deniedPage: DeniedPageCopy;
@@ -313,6 +312,51 @@ export interface DonorPortalPlaceholder {
   records: [];
   actions: [];
 }
+
+/* ── Photos & videos placeholder (simulated media + browser-local demo) ── */
+
+export type MediaKind = "photo" | "video";
+
+export type SimulatedScene =
+  | "reading"
+  | "classroom"
+  | "art"
+  | "play"
+  | "music"
+  | "garden"
+  | "numbers"
+  | "story";
+
+export type SimulatedPalette = "rose" | "sage" | "gold" | "sky" | "plum" | "terracotta";
+
+export interface SimulatedMediaItem {
+  id: string;
+  kind: MediaKind;
+  caption: string;
+  date: string;
+  uploadedBy: string;
+  recordType: "simulated";
+  scene: SimulatedScene;
+  palette: SimulatedPalette;
+  /** Present for videos, in seconds. */
+  durationSeconds?: number;
+}
+
+export interface LocalDemoMediaItem {
+  id: string;
+  kind: MediaKind;
+  caption: string;
+  date: string;
+  uploadedBy: string;
+  recordType: "local-demo";
+  /** Browser object URL for this session only — never uploaded or persisted. */
+  objectUrl: string;
+  fileName: string;
+  fileSize: number;
+  durationSeconds?: number;
+}
+
+export type MediaItem = SimulatedMediaItem | LocalDemoMediaItem;
 
 /* ── Dataset metadata ──────────────────────────────────────────────── */
 

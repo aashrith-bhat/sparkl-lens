@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { useHashRoute } from "../lib/router";
+import { navigate, useHashRoute } from "../lib/router";
 import { useRoleSession } from "../lib/role";
 import { DONOR_PORTAL_PLACEHOLDER } from "../data/students";
 import { Icon } from "./Icon";
@@ -37,13 +37,16 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   const queryString = route.query.toString();
   const currentLocalPath = `${route.path}${queryString ? `?${queryString}` : ""}`;
-  const signInHref =
-    section === "sign-in"
-      ? "#/sign-in"
-      : `#/sign-in?next=${encodeURIComponent(currentLocalPath)}`;
+  const sessionHref =
+    section === "sign-in" ? "#/sign-in" : `#/sign-in?next=${encodeURIComponent(currentLocalPath)}`;
   const roleLabel = roleSession.roleDef.label;
   const canOpenEducatorDirectory = roleSession.roleDef.canOpenEducatorDirectory;
   const canOpenEducatorView = roleSession.roleDef.canOpenEducatorView;
+
+  const handleSignOut = () => {
+    roleSession.signOut();
+    navigate("/sign-in", { replace: true });
+  };
 
   const navItems: Array<{
     id: Exclude<ShellSection, "sign-in" | "donor-portal" | null>;
@@ -52,14 +55,14 @@ export function AppShell({ children }: { children: ReactNode }) {
     tag?: ReactNode;
   }> = [
     { id: "students", label: "Students", href: "#/students" },
-    // Staff educator records are limited to Authorised head (Educator (staff)
-    // cannot browse the staff directory; General viewer is also blocked).
+    // Staff educator records are limited to Authorised head. Educator (staff)
+    // cannot browse the staff directory.
     ...(canOpenEducatorDirectory
       ? [{ id: "educators" as const, label: "Educators", href: "#/educators" }]
       : []),
     { id: "centres", label: "Centres", href: "#/centres" },
-    // Menu visibility follows the simulated role. The route-level guard in
-    // App.tsx remains the access check for direct URLs and reloads.
+    // Menu visibility follows the signed-in staff role. The route-level guard
+    // in App.tsx remains the access check for direct URLs and reloads.
     ...(canOpenEducatorView
       ? [
           {
@@ -104,20 +107,29 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="site-badges">
             <a
               className="role-chip"
-              href={signInHref}
-              title="Simulated role switch — not authentication. Not production security."
-              aria-label={`Simulated role: ${roleLabel}${
-                roleSession.storedRole ? "" : " (default)"
-              }. Switch role — prototype only, not authentication.`}
+              href={sessionHref}
+              title="Session and staff role — prototype login, not production security."
+              aria-label={`Signed in as ${roleLabel}. Open session and staff role settings.`}
             >
               <Icon name="lock" size={11} />
               <span>
-                {roleSession.storedRole ? "Role:" : "Not signed in:"}{" "}
+                <span className="role-chip-prefix">Signed in: </span>
                 <span className="role-name">{roleLabel}</span>
               </span>
-              <span className="role-switch">Switch</span>
+              <span className="role-switch">Session</span>
             </a>
-            <span className="sim-badge">Simulated records</span>
+            <button
+              type="button"
+              className="header-signout"
+              onClick={handleSignOut}
+              aria-label="Sign out of SparkL Lens"
+            >
+              <Icon name="logout" size={12} />
+              <span>Sign out</span>
+            </button>
+            <span className="sim-badge" title="All records and sample media are simulated">
+              Simulated
+            </span>
             <a
               className={`donor-chip${section === "donor-portal" ? " is-active" : ""}`}
               href={DONOR_PORTAL_PLACEHOLDER.route}

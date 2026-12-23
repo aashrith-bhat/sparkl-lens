@@ -111,8 +111,8 @@ export function EducatorViewPage() {
         subline="Educator profiles with the five stated monitoring fields: attendance, language proficiency, teaching creativity, quality of documentation, and achievement of learning targets. Simulated records only."
         actions={
           <>
-            <a className="btn" href="#/sign-in?next=%2Fi%2Feducator-view">
-              <Icon name="settings" size={14} /> Switch role (simulated)
+            <a className="btn" href="#/sign-in?next=%2Feducator-view">
+              <Icon name="settings" size={14} /> Session &amp; role
             </a>
             <a className="btn" href="#/about">
               <Icon name="book" size={14} /> Data notes
@@ -131,11 +131,11 @@ export function EducatorViewPage() {
           <Icon name="lock" size={14} />
         </span>
         <span>
-          <strong>Head-only view.</strong> The Educator view is available only when the simulated
-          role is <strong>Authorised head</strong>; the role is checked on the page itself, not only
-          in the navigation.
+          <strong>Head-only view.</strong> The Educator view is available only when the signed-in
+          staff role is <strong>Authorised head</strong>; the role is checked on the page itself, not
+          only in the navigation.
         </span>
-        <span className="tail">Prototype role switch — not production security</span>
+        <span className="tail">Prototype staff login — not production security</span>
       </div>
 
       <section className="summary-grid" aria-label="Simulated monitoring dataset summary">

@@ -33,7 +33,14 @@ export type IconName =
   | "offline"
   | "filter"
   | "upload"
-  | "chart";
+  | "chart"
+  | "eye"
+  | "eye-off"
+  | "play"
+  | "pause"
+  | "image"
+  | "video"
+  | "logout";
 
 const paths: Record<IconName, React.ReactNode> = {
   spark: (
@@ -235,6 +242,47 @@ const paths: Record<IconName, React.ReactNode> = {
       <path d="M10 20V4" />
       <path d="M16 20v-7" />
       <path d="M22 20H2" />
+    </>
+  ),
+  eye: (
+    <>
+      <path d="M2.5 12s3.5-6.2 9.5-6.2S21.5 12 21.5 12s-3.5 6.2-9.5 6.2S2.5 12 2.5 12Z" />
+      <circle cx="12" cy="12" r="2.8" />
+    </>
+  ),
+  "eye-off": (
+    <>
+      <path d="M3 3l18 18" />
+      <path d="M10.4 6.1c.5-.1 1-.2 1.6-.2 6 0 9.5 6.1 9.5 6.1a17 17 0 0 1-2.8 3.6" />
+      <path d="M6.3 7.4A16 16 0 0 0 2.5 12s3.5 6.1 9.5 6.1c1.4 0 2.7-.3 3.8-.8" />
+      <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+    </>
+  ),
+  play: <path d="M8 5.2v13.6L19 12 8 5.2Z" fill="currentColor" stroke="none" />,
+  pause: (
+    <>
+      <rect x="6.5" y="5" width="3.8" height="14" rx="1" fill="currentColor" stroke="none" />
+      <rect x="13.7" y="5" width="3.8" height="14" rx="1" fill="currentColor" stroke="none" />
+    </>
+  ),
+  image: (
+    <>
+      <rect x="3" y="4.5" width="18" height="15" rx="2.2" />
+      <circle cx="8.5" cy="9.5" r="1.5" />
+      <path d="m4 17 4.8-4.6 3.4 3.2 2.8-2.5L20 17.2" />
+    </>
+  ),
+  video: (
+    <>
+      <rect x="3" y="6" width="12.5" height="12" rx="2.2" />
+      <path d="m15.5 10.2 5-3v9.6l-5-3" />
+    </>
+  ),
+  logout: (
+    <>
+      <path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4" />
+      <path d="M15 8l4 4-4 4" />
+      <path d="M19 12H9" />
     </>
   ),
 };

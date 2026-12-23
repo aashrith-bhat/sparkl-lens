@@ -2,7 +2,7 @@
 
 > **Two versions live in this repository**
 >
-> - **v2 - SparkL Lens Data Hub (`datahub/`, current NGO focus):** an offline-ready prototype with UID-first student lookup, student/educator/centre directories and profiles, current marks and remarks, exam subject performance with a custom progress date range, dated tracker remarks, retained multi-year academic, attendance, learning-level and observation views, a **head-only Educator view** with five simulated monitoring fields protected by a simulated role switch (not authentication) and a role-aware top menu, plus a separate labelled **donor portal placeholder** chip at the top right with no donor data, metrics or actions. Staff records — the Educators directory/profiles and Educator view — are shown only to Authorised head; Educator (staff) and General viewer see Students, Centres and Data notes (and cannot open Educators or Educator view, including direct URLs). Live at [sparkl-lens.netlify.app](https://sparkl-lens.netlify.app). See [`datahub/README.md`](datahub/README.md).
+> - **v2 - SparkL Lens Data Hub (`datahub/`, current NGO focus):** a login-protected, offline-ready prototype with UID-first student lookup, student/educator/centre directories and profiles, current marks and remarks, exam subject performance with a custom progress date range, dated tracker remarks, retained multi-year academic, attendance, learning-level and observation views, a **Photos & videos placeholder gallery** on every student profile (simulated sample media plus browser-session-only demo upload from phone or PC), a **head-only Educator view** with five simulated monitoring fields protected by a role-aware menu, and a separate labelled **donor portal placeholder** chip at the top right inside the app. There is **no General viewer**: every route requires sign-in with the shared prototype password and a choice of **Educator (staff)** or **Authorised head (NGO head / admin)**; sessions last 60 minutes after the last activity. Staff records — Educators directory/profiles and Educator view — are shown only to Authorised head. All records and gallery media are simulated; the login is a prototype gate, not production security. Live at [sparkl-lens.netlify.app](https://sparkl-lens.netlify.app). See [`datahub/README.md`](datahub/README.md).
 > - **v1 — SparkL Lens assessment app (this root app):** the earlier verbal + written assessment prototype, preserved here unchanged.
 >
 > Run v2 with `cd datahub && npm install && npm run dev` (port 5180). Run the assessment app below with `npm run dev` (port 5173).
@@ -57,20 +57,42 @@ Live prototype: [sparkl-lens.netlify.app](https://sparkl-lens.netlify.app) · [D
   <img src="datahub/docs/screens/datahub-mobile-profile.png" alt="Ananya Rao student profile on mobile" width="230" />
 </p>
 
+### Build 5 — staff login, 60-minute session & Photos and videos placeholder
+
 <p align="center">
-  <em>Task 4 — role-aware menu (Educators directory/profiles &amp; Educator view head-only), simulated monitoring fields, role switch &amp; donor portal placeholder</em><br />
-  <img src="datahub/docs/screens/datahub-educator-view-list.png" alt="Authorised head Educator view list of seven simulated educators with monitoring record status" width="920" />
+  <img src="datahub/docs/screens/datahub-login.png" alt="SparkL Lens login screen with shared prototype password field and Educator / Authorised head role choice" width="920" />
 </p>
 
 | | |
 |:---:|:---:|
-| <img src="datahub/docs/screens/datahub-educator-view-profile.png" alt="Kavya Hegde monitoring profile with placeholder record and period" width="440" /> | <img src="datahub/docs/screens/datahub-educator-view-fields.png" alt="Five simulated monitoring field cards: Attendance, Language proficiency, Teaching creativity, Quality of documentation, Achievement of learning targets" width="440" /> |
-| <img src="datahub/docs/screens/datahub-signin-simulated.png" alt="Simulated role switch with Authorised head, Educator (staff) and General viewer" width="440" /> | <img src="datahub/docs/screens/datahub-head-denied.png" alt="Head-access-denied page for a non-head role on the Educator view routes" width="440" /> |
+| <img src="datahub/docs/screens/datahub-media-gallery.png" alt="Photos and videos gallery placeholder on a student profile with simulated samples and filter tabs" width="440" /> | <img src="datahub/docs/screens/datahub-media-upload.png" alt="Demo Add photo or video dialog with child search, local preview, caption and Demo only notice" width="440" /> |
+| <img src="datahub/docs/screens/datahub-media-lightbox.png" alt="Photo lightbox preview with simulated placeholder details" width="440" /> | <img src="datahub/docs/screens/datahub-media-empty.png" alt="Empty Photos and videos state for a simulated student" width="440" /> |
+
+<p align="center">
+  <em>Mobile — login, gallery placeholder and demo upload</em><br />
+  <img src="datahub/docs/screens/datahub-mobile-login.png" alt="Staff login on mobile" width="230" />
+  &nbsp;&nbsp;
+  <img src="datahub/docs/screens/datahub-mobile-gallery.png" alt="Photos and videos gallery placeholder on mobile" width="230" />
+  &nbsp;&nbsp;
+  <img src="datahub/docs/screens/datahub-mobile-media-upload.png" alt="Demo upload dialog on mobile" width="230" />
+</p>
+
+### Task 4 — head-only Educator view, sign-in & donor portal placeholder
+
+<p align="center">
+  <em>Signed-in Authorised head — Educator view list with monitoring records</em><br />
+  <img src="datahub/docs/screens/datahub-educator-view-list.png" alt="Signed-in Authorised head Educator view list of seven simulated educators with monitoring record status" width="920" />
+</p>
+
+| | |
+|:---:|:---:|
+| <img src="datahub/docs/screens/datahub-educator-view-profile.png" alt="Kavya Hegde monitoring profile with placeholder record and period" width="440" /> | <img src="datahub/docs/screens/datahub-session.png" alt="Session and staff role page showing 60-minute inactivity limit and two-role access table" width="440" /> |
+| <img src="datahub/docs/screens/datahub-head-denied.png" alt="Access-denied page for Educator (staff) on the Educator view routes" width="440" /> | <img src="datahub/docs/screens/datahub-educators-denied.png" alt="Access-denied page for Educator (staff) on the Educators directory" width="440" /> |
 | <img src="datahub/docs/screens/datahub-educator-view-missing.png" alt="Farah Begum profile showing Teaching creativity as Not recorded" width="440" /> | <img src="datahub/docs/screens/datahub-educator-view-norecord.png" alt="Arjun Menon profile showing No monitoring record yet with five Not recorded field labels" width="440" /> |
 
 <p align="center">
-  <em>Staff-record restriction — Educators directory/profiles limited to Authorised head (shown for General viewer)</em><br />
-  <img src="datahub/docs/screens/datahub-educators-denied.png" alt="Access-denied page for Educators directory when General viewer opens #/educators directly" width="920" />
+  <em>Donor portal placeholder — inside the signed-in app only; no donor data, metrics or actions</em><br />
+  <img src="datahub/docs/screens/datahub-donor-portal.png" alt="Donor portal placeholder stating donor requirements and functions are not yet defined and need Project SparkL input" width="920" />
 </p>
 
 <p align="center">
@@ -78,13 +100,6 @@ Live prototype: [sparkl-lens.netlify.app](https://sparkl-lens.netlify.app) · [D
   <img src="datahub/docs/screens/datahub-mobile-educator-view.png" alt="Educator view list on mobile" width="230" />
   &nbsp;&nbsp;
   <img src="datahub/docs/screens/datahub-mobile-educator-profile.png" alt="Educator monitoring profile on mobile" width="230" />
-</p>
-
-<p align="center">
-  <em>Donor portal placeholder — donor requirements undefined; no donor data, metrics or actions</em><br />
-  <img src="datahub/docs/screens/datahub-donor-portal.png" alt="Donor portal placeholder stating donor requirements and functions are not yet defined and need Project SparkL input" width="920" />
-  &nbsp;&nbsp;
-  <img src="datahub/docs/screens/datahub-mobile-donor-portal.png" alt="Donor portal placeholder on mobile" width="230" />
 </p>
 
 ### Assessment app (v1)

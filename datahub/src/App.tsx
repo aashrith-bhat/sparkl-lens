@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from "react";
 import { useHashRoute } from "./lib/router";
-import { useRoleSession } from "./lib/role";
+import { touchStaffSession } from "./lib/auth";
+import { safeNextPath, useRoleSession } from "./lib/role";
 import { AppShell } from "./components/AppShell";
 import { DirectoryPage } from "./pages/Directory";
 import { StudentProfilePage } from "./pages/StudentProfile";
@@ -11,6 +12,7 @@ import { CentreProfilePage } from "./pages/CentreProfile";
 import { DataNotesPage } from "./pages/DataNotes";
 import { NotFoundPage } from "./pages/NotFound";
 import { SignInPage } from "./pages/SignIn";
+import { LoginPage } from "./pages/Login";
 import { EducatorViewPage, EducatorMonitoringProfilePage } from "./pages/EducatorView";
 import { HeadAccessDeniedPage } from "./pages/HeadAccessDenied";
 import { DonorPortalPage } from "./pages/DonorPortal";
@@ -19,10 +21,40 @@ export default function App() {
   const route = useHashRoute();
   const [root, second] = route.segments;
   const roleSession = useRoleSession();
+  const isAuthenticated = roleSession.isAuthenticated;
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   }, [route.path]);
+
+  // Sliding 60-minute session: navigation and normal activity renew the expiry.
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    const renew = () => {
+      touchStaffSession();
+    };
+    renew();
+    window.addEventListener("pointerdown", renew, { passive: true });
+    window.addEventListener("keydown", renew);
+    window.addEventListener("touchstart", renew, { passive: true });
+    window.addEventListener("focus", renew);
+    return () => {
+      window.removeEventListener("pointerdown", renew);
+      window.removeEventListener("keydown", renew);
+      window.removeEventListener("touchstart", renew);
+      window.removeEventListener("focus", renew);
+    };
+  }, [isAuthenticated, route.path]);
+
+  const queryString = route.query.toString();
+  const currentLocalPath = `${route.path}${queryString ? `?${queryString}` : ""}`;
+
+  // Every route is locked until staff sign in. No app shell or record data is
+  // mounted for a signed-out visitor, including in a fresh/incognito tab.
+  if (!isAuthenticated) {
+    const rawNext = root === "sign-in" ? route.query.get("next") : currentLocalPath;
+    return <LoginPage nextPath={safeNextPath(rawNext)} />;
+  }
 
   let page: ReactNode;
   if (!root || root === "students") {
@@ -33,13 +65,12 @@ export default function App() {
     );
   } else if (root === "educators") {
     // Staff educator records (directory + profiles) are limited to Authorised
-    // head; checked before any educator page mounts. Simulated role switch only.
+    // head; checked before any educator page mounts.
     if (!roleSession.roleDef.canOpenEducatorDirectory) {
       page = (
         <HeadAccessDeniedPage
           section="educators"
           role={roleSession.role}
-          storedRole={roleSession.storedRole}
           attemptedPath={route.path}
         />
       );
@@ -63,17 +94,15 @@ export default function App() {
     // deliberately separate from the student, educator and centre records.
     page = second ? <NotFoundPage /> : <DonorPortalPage />;
   } else if (root === "sign-in") {
-    page = <SignInPage />;
+    page = second ? <NotFoundPage /> : <SignInPage />;
   } else if (root === "educator-view") {
     // Head-only access rule: checked here when the route renders, before any
-    // Educator view component or monitoring data is mounted. Simulated role
-    // switch only — not production authentication (see Data notes).
-    if (!roleSession.isHead) {
+    // Educator view component or monitoring data is mounted.
+    if (!roleSession.roleDef.canOpenEducatorView) {
       page = (
         <HeadAccessDeniedPage
           section="educator-view"
           role={roleSession.role}
-          storedRole={roleSession.storedRole}
           attemptedPath={route.path}
         />
       );

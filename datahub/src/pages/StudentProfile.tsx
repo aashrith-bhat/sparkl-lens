@@ -1,9 +1,11 @@
+import { useEffect } from "react";
 import { getStudent } from "../data/students";
 import { formatAcademicYear } from "../lib/format";
 import { safeFromPath, useHashRoute } from "../lib/router";
 import { Icon } from "../components/Icon";
 import { PageHeader, SimulatedBanner } from "../components/ui";
 import { StudentOverviewSection } from "../components/StudentOverview";
+import { StudentMediaSection } from "../components/StudentMediaSection";
 import { StudentProgressSection } from "../components/StudentProgressSection";
 import { AcademicYearsSection } from "../components/AcademicYearsSection";
 import { AttendanceSection } from "../components/AttendanceSection";
@@ -19,6 +21,7 @@ function scrollToSection(id: string): void {
 
 const SECTION_JUMPS: Array<{ id: string; label: string }> = [
   { id: "overview", label: "Overview" },
+  { id: "photos-videos", label: "Photos & videos" },
   { id: "marks-remarks", label: "Marks & remarks" },
   { id: "exam-performance", label: "Exams" },
   { id: "tracker", label: "Tracker" },
@@ -31,6 +34,21 @@ const SECTION_JUMPS: Array<{ id: string; label: string }> = [
 export function StudentProfilePage({ uid }: { uid: string }) {
   const route = useHashRoute();
   const student = getStudent(uid);
+
+  useEffect(() => {
+    const routeUid =
+      route.segments[0] === "students" && route.segments[1]
+        ? decodeURIComponent(route.segments[1])
+        : "";
+    if (routeUid.toUpperCase() !== uid.toUpperCase()) return;
+    const requested = route.query.get("section");
+    if (!requested || !SECTION_JUMPS.some((item) => item.id === requested)) return;
+    const timer = window.setTimeout(() => {
+      const target = document.getElementById(requested);
+      if (target) target.scrollIntoView({ behavior: "auto", block: "start" });
+    }, 90);
+    return () => window.clearTimeout(timer);
+  }, [route.hash, route.query, route.segments, uid]);
 
   if (!student) {
     return (
@@ -116,6 +134,7 @@ export function StudentProfilePage({ uid }: { uid: string }) {
 
       <div className="profile-stack">
         <StudentOverviewSection student={student} />
+        <StudentMediaSection student={student} />
         <StudentProgressSection student={student} />
         <AcademicYearsSection student={student} />
         <AttendanceSection student={student} />

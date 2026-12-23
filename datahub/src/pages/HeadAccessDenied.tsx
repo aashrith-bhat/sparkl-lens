@@ -1,5 +1,6 @@
 import { ROLE_MODEL } from "../data/students";
-import { getRoleDefinition } from "../lib/role";
+import { getRoleDefinition, useRoleSession } from "../lib/role";
+import { navigate } from "../lib/router";
 import type { RoleId } from "../types";
 import { Icon } from "../components/Icon";
 import { PageHeader } from "../components/ui";
@@ -8,24 +9,24 @@ type ProtectedSection = "educator-view" | "educators";
 
 export function HeadAccessDeniedPage({
   role,
-  storedRole,
   attemptedPath,
   section = "educator-view",
 }: {
   role: RoleId;
-  storedRole: RoleId | null;
   attemptedPath: string;
   section?: ProtectedSection;
 }) {
+  const { signOut } = useRoleSession();
   const roleDef = getRoleDefinition(role);
-  const roleLabel = storedRole ? roleDef.label : `${roleDef.label} (default)`;
-  const roleDetail = storedRole
-    ? `Signed in (simulated) as ${roleDef.label}`
-    : "Not signed in — visits use the default General viewer role";
-  const signInHref = `#/sign-in?next=${encodeURIComponent(attemptedPath)}`;
+  const roleLabel = roleDef.label;
   const copy = section === "educators" ? ROLE_MODEL.educatorsDeniedPage : ROLE_MODEL.deniedPage;
   const blockedLabel =
     section === "educators" ? "Educators directory: blocked" : "Educator view: blocked";
+
+  const switchRole = () => {
+    signOut();
+    navigate(`/sign-in?next=${encodeURIComponent(attemptedPath)}`, { replace: true });
+  };
 
   return (
     <>
@@ -34,7 +35,7 @@ export function HeadAccessDeniedPage({
         title={copy.title}
         subline={
           <>
-            {copy.lead} Your current simulated role is <strong>{roleLabel}</strong>.
+            {copy.lead} You are signed in as <strong>{roleLabel}</strong>.
           </>
         }
       />
@@ -48,18 +49,18 @@ export function HeadAccessDeniedPage({
           <p>{copy.why}</p>
           <div className="denied-role-box">
             <div>
-              <div className="k">Current simulated role</div>
+              <div className="k">Current signed-in role</div>
               <div className="v">{roleLabel}</div>
-              <div className="s">{roleDetail}</div>
+              <div className="s">Signed in with the shared prototype password</div>
             </div>
             <span className="access-pill access-pill--deny">
               <Icon name="alert" size={11} /> {blockedLabel}
             </span>
           </div>
           <div className="denied-actions">
-            <a className="btn btn-primary" href={signInHref}>
-              <Icon name="settings" size={14} /> Switch role (simulated)
-            </a>
+            <button type="button" className="btn btn-primary" onClick={switchRole}>
+              <Icon name="settings" size={14} /> Switch to Authorised head
+            </button>
             <a className="btn" href="#/students">
               Back to Students
             </a>
@@ -71,21 +72,21 @@ export function HeadAccessDeniedPage({
         <strong>{copy.caveat}</strong>{" "}
         {section === "educators" ? (
           <>
-            The denied page appears for the default visitor, General viewer and Educator (staff)
-            on both <code>#/educators</code> and <code>#/educators/&lt;educatorId&gt;</code>. The
-            Educators directory link is hidden from those roles in the top navigation, but direct
-            URLs are still checked here. Only the Authorised head role renders educator directory
-            and profile records; no educator data was loaded for this route. See{" "}
-            <a href="#/about">Data notes</a> for the role and security limitations.
+            The denied page appears for signed-in Educator (staff) on both{" "}
+            <code>#/educators</code> and <code>#/educators/&lt;educatorId&gt;</code>. The Educators
+            directory link is hidden from that role in the top navigation, but direct URLs are still
+            checked here. Only the Authorised head role renders educator directory and profile
+            records; no educator data was loaded for this route. See <a href="#/about">Data notes</a>{" "}
+            for the role and security limitations.
           </>
         ) : (
           <>
-            The denied page appears for the default visitor, General viewer and Educator (staff)
-            on both <code>#/educator-view</code> and{" "}
-            <code>#/educator-view/&lt;educatorId&gt;</code>. The Educator view link is hidden from
-            those roles in the top navigation, but direct URLs are still checked here. Only the
-            Authorised head role renders the Educator view; no monitoring data was loaded for this
-            route. See <a href="#/about">Data notes</a> for the role and security limitations.
+            The denied page appears for signed-in Educator (staff) on both{" "}
+            <code>#/educator-view</code> and <code>#/educator-view/&lt;educatorId&gt;</code>. The
+            Educator view link is hidden from that role in the top navigation, but direct URLs are
+            still checked here. Only the Authorised head role renders the Educator view; no
+            monitoring data was loaded for this route. See <a href="#/about">Data notes</a> for the
+            role and security limitations.
           </>
         )}
       </div>

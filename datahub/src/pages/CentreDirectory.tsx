@@ -1,5 +1,6 @@
 import { allCentreSnapshots } from "../lib/centres";
-import { EDUCATORS, STUDENTS, totalSessionsForEducator } from "../data/students";
+import { STUDENTS, totalSessionsForEducator } from "../data/students";
+import { useAllEducators } from "../lib/educatorStore";
 import type { CentreSnapshot } from "../lib/centres";
 import { plural } from "../lib/format";
 import { useRoleSession } from "../lib/role";
@@ -9,8 +10,9 @@ import { PageHeader, SimulatedBanner } from "../components/ui";
 export function CentreDirectoryPage() {
   const roleSession = useRoleSession();
   const canOpenEducatorDirectory = roleSession.roleDef.canOpenEducatorDirectory;
-  const centres = allCentreSnapshots();
-  const totalSessions = EDUCATORS.reduce(
+  const educators = useAllEducators();
+  const centres = allCentreSnapshots(educators);
+  const totalSessions = educators.reduce(
     (total, educator) => total + totalSessionsForEducator(educator),
     0,
   );
@@ -56,9 +58,9 @@ export function CentreDirectoryPage() {
           <span className="summary-sub">linked across the six centres</span>
         </div>
         <div className="summary-tile">
-          <span className="summary-label">Simulated educators</span>
-          <span className="summary-value num">{EDUCATORS.length}</span>
-          <span className="summary-sub">including one newly joined educator</span>
+          <span className="summary-label">Educators</span>
+          <span className="summary-value num">{educators.length}</span>
+          <span className="summary-sub">simulated and locally added profiles</span>
         </div>
         <div className="summary-tile">
           <span className="summary-label">Sessions completed</span>

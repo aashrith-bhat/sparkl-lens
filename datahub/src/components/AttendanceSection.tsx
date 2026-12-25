@@ -13,10 +13,19 @@ import {
 } from "../lib/attendance";
 import { formatAcademicYear } from "../lib/format";
 import { Icon } from "./Icon";
+import { ProfileSection } from "./ProfileSection";
 
 type AttendanceView = "year" | "month";
 
-export function AttendanceSection({ student }: { student: Student }) {
+export function AttendanceSection({
+  student,
+  open,
+  onToggle,
+}: {
+  student: Student;
+  open: boolean;
+  onToggle: () => void;
+}) {
   const defaultYear = ACADEMIC_YEARS[0] ?? "2025-26";
   const [year, setYear] = useState(defaultYear);
   const [view, setView] = useState<AttendanceView>("year");
@@ -59,23 +68,19 @@ export function AttendanceSection({ student }: { student: Student }) {
   };
 
   return (
-    <section
+    <ProfileSection
       id="attendance"
-      className="panel task3-panel"
-      aria-labelledby="attendance-title"
+      kicker="Earlier records · Attendance"
+      title="Monthly and yearly attendance"
+      sub="Simulated session entries. Choose an academic year, then switch between the year summary and a single month."
+      pill={<span className="sample-pill">Simulated sample</span>}
+      meta={`${student.attendanceSessions.length} simulated session ${
+        student.attendanceSessions.length === 1 ? "entry" : "entries"
+      } · year and month views`}
+      open={open}
+      onToggle={onToggle}
+      className="attendance-panel"
     >
-      <div className="section-head">
-        <div>
-          <p className="section-kicker">Attendance</p>
-          <h2 id="attendance-title">Monthly and yearly attendance</h2>
-          <p className="section-sub">
-            Simulated session entries for this student. Choose an academic year, then switch
-            between the year summary and a single month.
-          </p>
-        </div>
-        <span className="sample-pill">Simulated sample</span>
-      </div>
-
       <div className="task3-controls">
         <label className="compact-field">
           <span>Academic year</span>
@@ -296,7 +301,7 @@ export function AttendanceSection({ student }: { student: Student }) {
       )}
 
       <p className="task3-footnote">{TASK3_ASSUMPTIONS.attendance}</p>
-    </section>
+    </ProfileSection>
   );
 }
 

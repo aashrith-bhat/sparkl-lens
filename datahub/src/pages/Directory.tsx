@@ -2,13 +2,13 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import {
   ACADEMIC_YEARS,
   CENTRES,
-  EDUCATORS,
   STUDENTS,
   getCentre,
 } from "../data/students";
 import type { Student } from "../types";
 import { formatAcademicYear } from "../lib/format";
 import { navigate, useHashRoute, withFrom } from "../lib/router";
+import { useAllEducators } from "../lib/educatorStore";
 import { useRoleSession } from "../lib/role";
 import { Icon } from "../components/Icon";
 import { Avatar, PageHeader, SimulatedBanner } from "../components/ui";
@@ -18,6 +18,7 @@ const SAMPLE_UIDS = ["SPK-RB-001", "SPK-SN-002", "SPK-FB-002"];
 export function DirectoryPage() {
   const route = useHashRoute();
   const roleSession = useRoleSession();
+  const educators = useAllEducators();
   const canOpenEducatorDirectory = roleSession.roleDef.canOpenEducatorDirectory;
   const [uidQuery, setUidQuery] = useState(() => route.query.get("uid") ?? "");
   const [uidError, setUidError] = useState("");
@@ -312,10 +313,10 @@ export function DirectoryPage() {
           <span className="summary-sub">clearly labelled fictional records</span>
         </div>
         <div className="summary-tile">
-          <span className="summary-label">Simulated educators</span>
-          <span className="summary-value num">{EDUCATORS.length}</span>
+          <span className="summary-label">Educators</span>
+          <span className="summary-value num">{educators.length}</span>
           <span className="summary-sub">
-            profiles, caseloads &amp; session history
+            simulated &amp; locally added profiles
           </span>
         </div>
         <div className="summary-tile">

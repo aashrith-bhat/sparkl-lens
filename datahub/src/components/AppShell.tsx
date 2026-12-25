@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { navigate, useHashRoute } from "../lib/router";
 import { useRoleSession } from "../lib/role";
 import { DONOR_PORTAL_PLACEHOLDER } from "../data/students";
@@ -18,6 +18,21 @@ export function AppShell({ children }: { children: ReactNode }) {
   const route = useHashRoute();
   const root = route.segments[0];
   const roleSession = useRoleSession();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [route.hash]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
+
   const section: ShellSection =
     root === "about"
       ? "about"
@@ -44,6 +59,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const canOpenEducatorView = roleSession.roleDef.canOpenEducatorView;
 
   const handleSignOut = () => {
+    setMobileOpen(false);
     roleSession.signOut();
     navigate("/sign-in", { replace: true });
   };
@@ -143,7 +159,67 @@ export function AppShell({ children }: { children: ReactNode }) {
               </span>
             </a>
           </div>
+
+          <button
+            type="button"
+            className={`mobile-menu-button${mobileOpen ? " is-open" : ""}`}
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-menu-panel"
+            onClick={() => setMobileOpen((current) => !current)}
+          >
+            <Icon name={mobileOpen ? "close" : "menu"} size={20} />
+          </button>
         </div>
+
+        {mobileOpen ? (
+          <div id="mobile-menu-panel" className="mobile-menu-panel">
+            <div className="mobile-menu-account">
+              <a className="mobile-account-link" href={sessionHref} onClick={() => setMobileOpen(false)}>
+                <Icon name="lock" size={14} />
+                <span>
+                  Signed in as <strong>{roleLabel}</strong>
+                </span>
+                <span className="mobile-account-session">Session</span>
+              </a>
+              <button
+                type="button"
+                className="btn btn-sm mobile-signout"
+                onClick={handleSignOut}
+              >
+                <Icon name="logout" size={13} /> Sign out
+              </button>
+            </div>
+
+            <nav className="mobile-nav" aria-label="Mobile navigation">
+              {navItems.map((item) => (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  className={section === item.id ? "is-active" : ""}
+                  aria-current={section === item.id ? "page" : undefined}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  <span>{item.label}</span>
+                  {item.tag}
+                  <Icon name="chevron-right" size={15} />
+                </a>
+              ))}
+            </nav>
+
+            <a
+              className={`donor-chip donor-chip--mobile${section === "donor-portal" ? " is-active" : ""}`}
+              href={DONOR_PORTAL_PLACEHOLDER.route}
+              onClick={() => setMobileOpen(false)}
+            >
+              <span>{DONOR_PORTAL_PLACEHOLDER.navLabel}</span>
+              <span className="nav-tag nav-tag--placeholder">
+                {DONOR_PORTAL_PLACEHOLDER.navBadge}
+              </span>
+            </a>
+            <p className="mobile-menu-note">Simulated data · Prototype login only</p>
+          </div>
+        ) : null}
       </header>
 
       <main id="main-content" className="site-main">

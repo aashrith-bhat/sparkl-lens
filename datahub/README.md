@@ -70,17 +70,18 @@ An offline-ready React 19 + TypeScript + Vite web prototype for **Project SparkL
 - **Role-aware header:** `Signed in: <role> · Session` chip (opens `#/sign-in` as the Session & staff role page while signed in), a **Sign out** button, a compact Simulated label, and the top-right **Donor portal PLACEHOLDER** chip. The main menu lists only sections the role can open.
 - **Route-level guards:** direct `#/educators`, `#/educators/<id>`, `#/educator-view` and `#/educator-view/<id>` URLs as Educator show a denied page with **Switch to Authorised head** (signs out, then login with the password returns to the attempted route for a head). No protected records mount.
 - **Prototype caveat:** the password and role/session are checked in the browser. This is a shared-password demonstration gate, **not real authentication**.
+- **Mobile UI:** on phones the header collapses to a compact brand + menu button (tap for role/session, navigation, donor placeholder and Sign out); the login page hides the removed marketing feature cards and shows only a focused sign-in card. Profile section bars are sticky, horizontally scrollable and auto-scroll the active pill. Directory cards use a compact header (UID + badge on one line, name below), a balanced 2×2 metadata grid and a full-width Open profile button.
 
 ### Photos & videos placeholder — every student profile
 
-- **Section on every profile:** `Photos & videos` (`#photos-videos`) sits directly below the student overview, with a jump link in the profile section navigation. Every signed-in staff member can open any child's gallery directly by UID.
+- **Section on every profile:** `Photos & videos` (`#photos-videos`) sits near the bottom of the collapsible profile, directly above `Observations`, with a jump link in the sticky profile section bar. Every signed-in staff member can open any child's gallery directly by UID. On phones the cards become a horizontal swipe strip.
 - **Simulated gallery samples:** 32 illustrated sample items (**23 photos, 9 videos**) across 10 of 12 simulated students, stored separately in `src/data/simulatedMedia.ts` as SVG-style illustrations — **no real photos/videos or binary media files**.
   - Aarav Rao (`SPK-SN-001`): 5 items (3 photos + 2 videos).
   - Kiran Gowda (`SPK-SK-001`): 4 photos, no videos (shows photo-only filtered empty state).
   - Sagar Kumar (`SPK-CH-002`): 1 photo only.
   - Naveen Patil (`SPK-LU-002`) and Deepa Nair (`SPK-FB-002`): empty gallery state.
   - Other students have varied mixes of photos and videos.
-- **Gallery UI:** responsive cards (3 columns desktop, 2 tablet, 1 mobile) with photo/video badges, video duration badges, date, simulated-sample label, counts and **All / Photos / Videos** filter tabs.
+- **Gallery UI:** responsive cards (3 columns desktop, 2 tablet; horizontal snap-scroll strip on phones) with photo/video badges, duration badges, date, simulated-sample label, counts and **All / Photos / Videos** filter tabs.
 - **Photo lightbox:** click a photo to open a modal with details (date, child, uploader, source), previous/next arrows and keyboard navigation (`←` / `→`), close with Escape, backdrop or ×.
 - **Video preview:** seeded videos open in a clearly labelled **Simulated video · no video file** player with play/pause and simulated progress. It is a placeholder preview, not a real video stream.
 - **Demo upload (`Add photo/video`):**
@@ -93,15 +94,15 @@ An offline-ready React 19 + TypeScript + Vite web prototype for **Project SparkL
 ### Student directory & profile — `#/students`, `#/students/<UID>`
 
 - **UID-first lookup:** case-insensitive full UID opens the profile immediately; partial UID shows matches; sample UIDs and clear empty/unknown errors. Browse by name and centre as secondary lookup; state is kept in the URL.
-- **Student profile order:** Overview → **Photos & videos** → Marks & remarks → Progress date range → Exams → Tracker → Academic years → Attendance → Learning levels → Observations.
+- **Student profile order:** a compact Overview summary, then collapsible sections in the requested order: **Marks & remarks** → **Progress date range** → **Subject performance** → **All exams** → **Date-wise tracker remarks** → Academic years → Attendance → Learning levels → **Photos & videos** → **Observations** (add/record an observation last). Marks & remarks, Photos & videos and Observations open initially; the sticky jump bar opens any other section.
 - **Overview:** started-school year (placeholder), joined SparkL date/year, current academic year and standard, centre, current stage and “what they are doing now”.
-- **Marks, exams & tracker:** current marks/remarks with missing values shown as “Not recorded”; custom view-only beginning/end date range filtering exams and tracker remarks; exam subject performance cards; tracker rows with weekday/focus/source.
+- **Marks, exams & tracker:** current marks/remarks with missing values shown as “Not recorded”; custom view-only beginning/end date range; subject performance cards; compact expandable exam rows (first exam open, others open on tap); date-wise tracker remarks capped to three with Show all. Repeated basic-information blocks from the old overview were removed.
 - **Retained sections:** six-level academic-year cards, attendance year/month views, starting/ending learning levels and periodic assessments, and structured observation entry saved in this browser's `localStorage` (`sparkl-lens-task3-observations-v1`). Simulated records are otherwise read-only.
 
 ### Educator directory & profiles — `#/educators`, `#/educators/<Educator ID>` (Authorised head only)
 
-- Educator ID lookup and secondary browse with summary tiles (7 simulated educators, 6 centres, 232 sample sessions, 12 linked students).
-- Educator profiles cover overview and simulated non-dialable phone numbers, background/experience, teaching approach, students taught with return paths, and recent session history.
+- Educator ID lookup and secondary browse with summary tiles (7 simulated educators plus any added locally, 6 centres, 232 sample sessions, 12 linked students). **Add educator** (Authorised head) opens a local demo form, assigns the next `SPK-EDU-…` ID and stores the profile in this browser’s localStorage (`sparkl-lens-added-educators-v1`); it appears in the directory, centre profiles and Educator view with an “Added locally” label and can be removed from its profile.
+- Educator profiles are compact and collapsible: Overview (snapshot, focus, centre & simulated phone), Background & approach (merged), Students taught, and Sessions (recent session in detail + earlier log entries folded as expandable rows; repeated session stat tiles removed).
 - Arjun Menon (`SPK-EDU-007`) is the newly joined sparse example (zero caseload/sessions, no recent session).
 - Educator (staff) cannot open these routes; direct URLs show the denied page.
 

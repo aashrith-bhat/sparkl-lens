@@ -4,6 +4,7 @@ import {
   totalSessionsForEducator,
 } from "../data/students";
 import { centreSnapshot } from "../lib/centres";
+import { useAllEducators } from "../lib/educatorStore";
 import {
   formatAcademicYear,
   formatDate,
@@ -30,6 +31,7 @@ const CENTRE_JUMPS: Array<{ id: string; label: string }> = [
 export function CentreProfilePage({ centreId }: { centreId: string }) {
   const route = useHashRoute();
   const roleSession = useRoleSession();
+  const allEducators = useAllEducators();
   const canOpenEducatorDirectory = roleSession.roleDef.canOpenEducatorDirectory;
   const centre = getCentre(centreId);
 
@@ -66,7 +68,7 @@ export function CentreProfilePage({ centreId }: { centreId: string }) {
     );
   }
 
-  const snapshot = centreSnapshot(centre);
+  const snapshot = centreSnapshot(centre, allEducators);
   const { students, educators, totalSessions } = snapshot;
   const from = safeFromPath(route.query.get("from"));
   const backHref = from ? `#${from}` : "#/centres";
@@ -319,6 +321,7 @@ export function CentreProfilePage({ centreId }: { centreId: string }) {
                         <span className="mono caseload-uid">{educator.educatorId}</span>
                         <span className="caseload-meta">
                           {educator.role} · Joined {formatDate(educator.joinedOn)}
+                          {educator.recordType === "local-demo" ? " · Added locally" : ""}
                         </span>
                       </div>
                     </div>

@@ -8,8 +8,17 @@ import {
 import type { DatedLevel, Student, SubjectId } from "../types";
 import { formatAcademicYear, formatDate, formatDateRange } from "../lib/format";
 import { Icon } from "./Icon";
+import { ProfileSection } from "./ProfileSection";
 
-export function LearningSection({ student }: { student: Student }) {
+export function LearningSection({
+  student,
+  open,
+  onToggle,
+}: {
+  student: Student;
+  open: boolean;
+  onToggle: () => void;
+}) {
   const defaultYear = ACADEMIC_YEARS[0] ?? "2025-26";
   const [year, setYear] = useState(defaultYear);
   const progress = student.learningProgress.find((item) => item.academicYear === year);
@@ -22,24 +31,19 @@ export function LearningSection({ student }: { student: Student }) {
   const yearLabel = formatAcademicYear(year);
 
   return (
-    <section
+    <ProfileSection
       id="learning-progress"
-      className="panel task3-panel"
-      aria-labelledby="learning-progress-title"
+      kicker="Earlier records · Learning levels"
+      title="Starting/ending levels and periodic assessments"
+      sub="Kannada, English and Maths are shown separately. Sample levels and periodic results; no skill grade is calculated here."
+      pill={<span className="sample-pill">Simulated sample</span>}
+      meta={`${yearsWithProgress.length} ${
+        yearsWithProgress.length === 1 ? "year" : "years"
+      } with learning-progress records · starting/ending levels + periodic assessments`}
+      open={open}
+      onToggle={onToggle}
+      className="learning-panel"
     >
-      <div className="section-head">
-        <div>
-          <p className="section-kicker">Learning levels</p>
-          <h2 id="learning-progress-title">Starting/ending levels and periodic assessments</h2>
-          <p className="section-sub">
-            Kannada, English and Maths are shown separately. Starting and ending levels are stored
-            sample fields, and periodic results are listed by period — no skill grade is calculated
-            in this view.
-          </p>
-        </div>
-        <span className="sample-pill">Simulated sample</span>
-      </div>
-
       <div className="task3-controls">
         <label className="compact-field">
           <span>Academic year</span>
@@ -188,7 +192,7 @@ export function LearningSection({ student }: { student: Student }) {
       <p className="task3-footnote">
         Assumption: {TASK3_ASSUMPTIONS.learningLevels} {TASK3_ASSUMPTIONS.periodicAssessments}
       </p>
-    </section>
+    </ProfileSection>
   );
 }
 

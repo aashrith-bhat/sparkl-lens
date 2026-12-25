@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import {
   CENTRES,
-  EDUCATORS,
   getCentre,
   totalSessionsForEducator,
 } from "../data/students";
 import type { Educator } from "../types";
 import { formatDate, plural } from "../lib/format";
+import { useAllEducators } from "../lib/educatorStore";
 import { navigate, useHashRoute, withFrom } from "../lib/router";
+import { AddEducatorDialog } from "../components/AddEducatorDialog";
 import { Icon } from "../components/Icon";
 import { Avatar, PageHeader, SimulatedBanner } from "../components/ui";
 
@@ -15,6 +16,9 @@ const SAMPLE_EDUCATOR_IDS = ["SPK-EDU-001", "SPK-EDU-002", "SPK-EDU-007"];
 
 export function EducatorDirectoryPage() {
   const route = useHashRoute();
+  const educators = useAllEducators();
+  const [addOpen, setAddOpen] = useState(false);
+  const [addedNotice, setAddedNotice] = useState<{ id: string; name: string } | null>(null);
   const [idQuery, setIdQuery] = useState(() => route.query.get("eid") ?? "");
   const [idError, setIdError] = useState("");
   const [search, setSearch] = useState(() => route.query.get("q") ?? "");
@@ -58,14 +62,14 @@ export function EducatorDirectoryPage() {
   const trimmedId = idQuery.trim();
   const normalizedId = trimmedId.toLowerCase();
   const exactMatch = normalizedId
-    ? EDUCATORS.find((educator) => educator.educatorId.toLowerCase() === normalizedId)
+    ? educators.find((educator) => educator.educatorId.toLowerCase() === normalizedId)
     : undefined;
   const idMatches = useMemo(() => {
     if (!normalizedId) return [];
-    return EDUCATORS.filter((educator) =>
+    return educators.filter((educator) =>
       educator.educatorId.toLowerCase().includes(normalizedId),
     ).sort((a, b) => a.educatorId.localeCompare(b.educatorId));
-  }, [normalizedId]);
+  }, [normalizedId, educators]);
 
   const handleIdSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -94,21 +98,21 @@ export function EducatorDirectoryPage() {
   const hasFilters = Boolean(trimmedSearch || centre !== "all");
   const filtered = useMemo(() => {
     const needle = search.trim().toLowerCase();
-    return EDUCATORS.filter((educator) => {
+    return educators.filter((educator) => {
       const matchesName = !needle || educator.displayName.toLowerCase().includes(needle);
       const matchesCentre = centre === "all" || educator.centreId === centre;
       return matchesName && matchesCentre;
     }).sort((a, b) => a.educatorId.localeCompare(b.educatorId));
-  }, [search, centre]);
+  }, [search, centre, educators]);
 
-  const totalSessions = EDUCATORS.reduce(
+  const totalSessions = educators.reduce(
     (total, educator) => total + totalSessionsForEducator(educator),
     0,
   );
   const distinctStudents = new Set(
-    EDUCATORS.flatMap((educator) => educator.caseload.map((item) => item.studentUid)),
+    educators.flatMap((educator) => educator.caseload.map((item) => item.studentUid)),
   ).size;
-  const centresWithEducators = new Set(EDUCATORS.map((educator) => educator.centreId)).size;
+  const centresWithEducators = new Set(educators.map((educator) => educator.centreId)).size;
 
   const clearSearch = () => setSearch("");
   const clearFilters = () => {
@@ -130,6 +134,9 @@ export function EducatorDirectoryPage() {
         subline="Find an educator by Educator ID to open their profile: start date, background, simulated phone numbers, teaching approach, students taught, sessions completed and the most recent session."
         actions={
           <>
+            <button type="button" className="btn btn-primary" onClick={() => setAddOpen(true)}>
+              <Icon name="plus" size={14} /> Add educator
+            </button>
             <a className="btn" href="#/students">
               <Icon name="children" size={14} /> Student directory
             </a>
@@ -140,10 +147,31 @@ export function EducatorDirectoryPage() {
         }
       />
 
+      {addedNotice ? (
+        <div className="action-success" role="status">
+          <span>
+            <Icon name="check" size={15} /> <strong>{addedNotice.name}</strong> ({addedNotice.id})
+            was added locally in this browser.
+          </span>
+          <span className="action-success-actions">
+            <a className="btn btn-sm" href={educatorHref(addedNotice.id)}>
+              Open profile <Icon name="arrow-right" size={13} />
+            </a>
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              onClick={() => setAddedNotice(null)}
+            >
+              Dismiss
+            </button>
+          </span>
+        </div>
+      ) : null}
+
       <SimulatedBanner>
         Simulated educator records — fictional names, backgrounds, caseloads, session logs and
-        deliberately non-dialable placeholder phone numbers. No real staff or child information is
-        stored.
+        non-dialable phone numbers. Educators you add here are demo profiles saved only in this
+        browser; no real staff or child information is uploaded.
       </SimulatedBanner>
 
       <section className="uid-lookup uid-lookup--educators" aria-labelledby="educator-lookup-title">
@@ -214,7 +242,7 @@ export function EducatorDirectoryPage() {
               <span className="uid-samples-label">Sample Educator IDs to try</span>
               <div className="uid-sample-list">
                 {SAMPLE_EDUCATOR_IDS.map((sampleId) => {
-                  const sample = EDUCATORS.find((educator) => educator.educatorId === sampleId);
+                  const sample = educators.find((educator) => educator.educatorId === sampleId);
                   return (
                     <button
                       key={sampleId}
@@ -289,7 +317,7 @@ export function EducatorDirectoryPage() {
                 <span className="uid-samples-label">Or try a sample Educator ID</span>
                 <div className="uid-sample-list">
                   {SAMPLE_EDUCATOR_IDS.map((sampleId) => {
-                    const sample = EDUCATORS.find(
+                    const sample = educators.find(
                       (educator) => educator.educatorId === sampleId,
                     );
                     return (
@@ -314,11 +342,15 @@ export function EducatorDirectoryPage() {
         </div>
       </section>
 
-      <section className="summary-grid" aria-label="Simulated educator dataset summary">
+      <section className="summary-grid" aria-label="Educator dataset summary">
         <div className="summary-tile">
-          <span className="summary-label">Simulated educators</span>
-          <span className="summary-value num">{EDUCATORS.length}</span>
-          <span className="summary-sub">fictional profiles &amp; session histories</span>
+          <span className="summary-label">Educators</span>
+          <span className="summary-value num">{educators.length}</span>
+          <span className="summary-sub">
+            {educators.some((educator) => educator.recordType === "local-demo")
+              ? `${educators.filter((educator) => educator.recordType === "local-demo").length} added locally in this browser`
+              : "fictional profiles & session histories"}
+          </span>
         </div>
         <div className="summary-tile">
           <span className="summary-label">Centres with educators</span>
@@ -396,8 +428,7 @@ export function EducatorDirectoryPage() {
 
       <div className="results-meta" aria-live="polite">
         <span>
-          <strong>{filtered.length}</strong> of {EDUCATORS.length} simulated educators · sorted by
-          Educator ID
+          <strong>{filtered.length}</strong> of {educators.length} educators · sorted by Educator ID
         </span>
         <span className="results-filter-note">
           {hasFilters ? filterNote : "No list filters applied · use Educator ID lookup for the direct route"}
@@ -462,7 +493,7 @@ export function EducatorDirectoryPage() {
                 <>No simulated educators are recorded at {centreName}.</>
               )}{" "}
               Try a shorter name or check the Educator ID in the lookup above, or clear your browse
-              filters to see all {EDUCATORS.length} simulated educators.
+              filters to see all {educators.length} educators.
             </p>
             <div className="empty-actions">
               {trimmedSearch ? (
@@ -471,12 +502,26 @@ export function EducatorDirectoryPage() {
                 </button>
               ) : null}
               <button type="button" className="btn btn-primary" onClick={clearFilters}>
-                Show all {EDUCATORS.length} educators
+                Show all {educators.length} educators
               </button>
             </div>
           </div>
         </div>
       )}
+
+      {addOpen ? (
+        <AddEducatorDialog
+          onClose={() => setAddOpen(false)}
+          onAdded={(educator) => {
+            setAddOpen(false);
+            setAddedNotice({ id: educator.educatorId, name: educator.displayName });
+            setSearch("");
+            setCentre("all");
+            setIdQuery("");
+            setIdError("");
+          }}
+        />
+      ) : null}
     </>
   );
 }
@@ -495,7 +540,11 @@ function EducatorRow({ educator, href }: { educator: Educator; href: string }) {
           <span className="student-link-copy">
             <span className="student-uid-line">
               <span className="mono uid-primary">{educator.educatorId}</span>
-              <span className="sim-chip">Simulated</span>
+              {educator.recordType === "local-demo" ? (
+                <span className="local-pill">Added locally</span>
+              ) : (
+                <span className="sim-chip">Simulated</span>
+              )}
             </span>
             <span className="student-name">{educator.displayName}</span>
           </span>
@@ -543,7 +592,11 @@ function EducatorCard({ educator, href }: { educator: Educator; href: string }) 
           <span className="student-card-uid mono">{educator.educatorId}</span>
           <strong>{educator.displayName}</strong>
           <span className="student-id-row">
-            <span className="sim-chip">Simulated</span>
+            {educator.recordType === "local-demo" ? (
+              <span className="local-pill">Added locally</span>
+            ) : (
+              <span className="sim-chip">Simulated</span>
+            )}
           </span>
         </div>
       </div>

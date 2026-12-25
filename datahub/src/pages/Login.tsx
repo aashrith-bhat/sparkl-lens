@@ -1,10 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
 import type { RoleId } from "../types";
-import {
-  SESSION_TTL_MINUTES,
-  useStaffSession,
-  verifyStaffPassword,
-} from "../lib/auth";
+import { useStaffSession, verifyStaffPassword } from "../lib/auth";
 import { getRoleDefinition, roleCanAccessPath, safeNextPath } from "../lib/role";
 import { navigate } from "../lib/router";
 import { Icon } from "../components/Icon";
@@ -14,7 +10,7 @@ const LOGIN_ROLE_ORDER: RoleId[] = ["educator", "head"];
 const LOGIN_ROLE_COPY: Record<RoleId, { tag: string; detail: string }> = {
   educator: {
     tag: "Frontline staff",
-    detail: "Students, centres, data notes and photos & videos for every child.",
+    detail: "Students, centres, data notes and student profiles.",
   },
   head: {
     tag: "NGO head / admin",
@@ -68,48 +64,13 @@ export function LoginPage({ nextPath }: { nextPath: string | null }) {
         </span>
       </header>
 
-      <main className="login-main">
+      <main className="login-main login-main--slim">
         <section className="login-intro" aria-labelledby="login-intro-title">
           <p className="eyebrow">Project SparkL · Staff workspace</p>
-          <h1 id="login-intro-title">
-            Every child’s story,
-            <br />
-            in one trusted place.
-          </h1>
+          <h1 id="login-intro-title">SparkL Lens</h1>
           <p className="login-intro-lead">
-            Sign in to open student, educator and centre records — and the new Photos &amp; videos
-            placeholder on every child’s profile.
+            Student, educator and centre records for Project SparkL staff.
           </p>
-
-          <div className="login-feature-grid" aria-label="What is in this prototype">
-            <article className="login-feature">
-              <span className="login-feature-icon login-feature-icon--rose">
-                <Icon name="image" size={18} />
-              </span>
-              <div>
-                <strong>Photos &amp; videos</strong>
-                <span>Simulated gallery on every student profile, with a local demo upload.</span>
-              </div>
-            </article>
-            <article className="login-feature">
-              <span className="login-feature-icon login-feature-icon--gold">
-                <Icon name="lock" size={18} />
-              </span>
-              <div>
-                <strong>Private by default</strong>
-                <span>No public viewer. Every page is locked until a staff member signs in.</span>
-              </div>
-            </article>
-            <article className="login-feature">
-              <span className="login-feature-icon login-feature-icon--sage">
-                <Icon name="clock" size={18} />
-              </span>
-              <div>
-                <strong>{SESSION_TTL_MINUTES}-minute session</strong>
-                <span>Stays signed in across reloads and renews while staff keep working.</span>
-              </div>
-            </article>
-          </div>
         </section>
 
         <section className="login-card" aria-labelledby="login-title">
@@ -123,8 +84,7 @@ export function LoginPage({ nextPath }: { nextPath: string | null }) {
             </div>
           </div>
           <p className="login-lead">
-            This workspace is for Project SparkL educators and NGO heads. Enter the shared
-            prototype password to continue.
+            Enter the shared staff password and choose your role to continue.
           </p>
 
           {target && target !== "/students" ? (
@@ -218,8 +178,8 @@ export function LoginPage({ nextPath }: { nextPath: string | null }) {
             <Icon name="alert" size={14} />
             <span>
               <strong>Prototype login only — not production security.</strong> The shared password
-              is checked in this browser, not on a server. Sessions last {SESSION_TTL_MINUTES}{" "}
-              minutes after your last action. Real staff sign-in will use Google Workspace.
+              is checked in this browser, not on a server. Real staff sign-in will use Google
+              Workspace.
             </span>
           </div>
         </section>

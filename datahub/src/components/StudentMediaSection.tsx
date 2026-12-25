@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { STUDENTS } from "../data/students";
-import { MEDIA_PLACEHOLDER_NOTES, getSimulatedMedia } from "../data/simulatedMedia";
+import { getSimulatedMedia } from "../data/simulatedMedia";
 import type {
   LocalDemoMediaItem,
   MediaItem,
@@ -16,6 +16,7 @@ import { navigate, useHashRoute } from "../lib/router";
 import { Icon } from "./Icon";
 import { MediaUploadDialog } from "./MediaUploadDialog";
 import { Modal } from "./Modal";
+import { ProfileSection } from "./ProfileSection";
 import { SimulatedMediaArt } from "./SimulatedMediaArt";
 
 type MediaFilter = "all" | MediaKind;
@@ -350,7 +351,15 @@ function MediaViewer({
   );
 }
 
-export function StudentMediaSection({ student }: { student: Student }) {
+export function StudentMediaSection({
+  student,
+  open,
+  onToggle,
+}: {
+  student: Student;
+  open: boolean;
+  onToggle: () => void;
+}) {
   const route = useHashRoute();
   const roleSession = useRoleSession();
   const localItems = useLocalMedia(student.uid);
@@ -415,42 +424,42 @@ export function StudentMediaSection({ student }: { student: Student }) {
 
   const uploadedBy = roleSession.roleDef.label;
 
-  return (
-    <section
-      id="photos-videos"
-      className="panel task3-panel media-panel"
-      aria-labelledby="photos-videos-title"
-    >
-      <div className="section-head media-section-head">
-        <div>
-          <p className="section-kicker">Photos &amp; videos</p>
-          <h2 id="photos-videos-title">Gallery placeholder</h2>
-          <p className="section-sub">
-            A preview of how each child’s photos and videos will look in SparkL Lens. Every
-            signed-in staff member can open any child’s gallery and try the demo upload.
-          </p>
-        </div>
-        <div className="media-head-actions">
-          <span className="sample-pill">Simulated media</span>
-          <button
-            type="button"
-            className="btn btn-primary"
-            onClick={() => setUploadOpen(true)}
-          >
-            <Icon name="plus" size={14} /> Add photo/video
-          </button>
-        </div>
-      </div>
+  const mediaMeta = allItems.length
+    ? `${allItems.length} ${allItems.length === 1 ? "item" : "items"} · ${photoCount} ${
+        photoCount === 1 ? "photo" : "photos"
+      } · ${videoCount} ${videoCount === 1 ? "video" : "videos"} · demo upload available`
+    : "No media yet · add a first demo photo or video";
 
-      <div className="media-notice" role="note">
-        <span className="media-notice-icon" aria-hidden="true">
-          <Icon name="cloud" size={16} />
-        </span>
-        <span>
-          <strong>Placeholder build.</strong> Sample photos and videos are illustrated placeholders,
-          not real children. Demo uploads stay on this device for this browser session only and are
-          not uploaded to any server.
-        </span>
+  return (
+    <ProfileSection
+      id="photos-videos"
+      kicker="Photos & videos"
+      title="Gallery placeholder"
+      sub="How each child’s photos and videos will look. Every signed-in staff member can open any child’s gallery and try the demo upload."
+      pill={<span className="sample-pill">Simulated media</span>}
+      meta={mediaMeta}
+      open={open}
+      onToggle={onToggle}
+      className="media-panel"
+    >
+      <div className="media-actions-row">
+        <div className="media-notice" role="note">
+          <span className="media-notice-icon" aria-hidden="true">
+            <Icon name="cloud" size={16} />
+          </span>
+          <span>
+            <strong>Placeholder build.</strong> Sample photos and videos are illustrated
+            placeholders, not real children. Demo uploads stay on this device for this browser
+            session only and are not uploaded to any server.
+          </span>
+        </div>
+        <button
+          type="button"
+          className="btn btn-primary media-add-btn"
+          onClick={() => setUploadOpen(true)}
+        >
+          <Icon name="plus" size={14} /> Add photo/video
+        </button>
       </div>
 
       {successMessage ? (
@@ -531,14 +540,19 @@ export function StudentMediaSection({ student }: { student: Student }) {
           </div>
         </div>
       ) : (
-        <div className="media-grid">
-          {filtered.map((item) => (
-            <MediaCard key={item.id} item={item} onOpen={() => setActiveId(item.id)} />
-          ))}
-        </div>
+        <>
+          <div className="media-grid">
+            {filtered.map((item) => (
+              <MediaCard key={item.id} item={item} onOpen={() => setActiveId(item.id)} />
+            ))}
+          </div>
+          {filtered.length > 1 ? (
+            <p className="media-swipe-hint" aria-hidden="true">
+              Swipe to browse more <Icon name="arrow-right" size={13} />
+            </p>
+          ) : null}
+        </>
       )}
-
-      <p className="task3-footnote">{MEDIA_PLACEHOLDER_NOTES.summary}</p>
 
       {activeItem ? (
         <MediaViewer
@@ -558,6 +572,6 @@ export function StudentMediaSection({ student }: { student: Student }) {
           onAdded={handleAdded}
         />
       ) : null}
-    </section>
+    </ProfileSection>
   );
 }

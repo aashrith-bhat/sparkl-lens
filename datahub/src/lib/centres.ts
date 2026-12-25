@@ -8,13 +8,16 @@ export interface CentreSnapshot {
   totalSessions: number;
 }
 
-export function centreSnapshot(centre: CentreInfo): CentreSnapshot {
+export function centreSnapshot(
+  centre: CentreInfo,
+  allEducators: Educator[] = EDUCATORS,
+): CentreSnapshot {
   const students = STUDENTS.filter((student) => student.centreId === centre.id).sort(
     (a, b) => a.uid.localeCompare(b.uid),
   );
-  const educators = EDUCATORS.filter((educator) => educator.centreId === centre.id).sort(
-    (a, b) => a.educatorId.localeCompare(b.educatorId),
-  );
+  const educators = allEducators
+    .filter((educator) => educator.centreId === centre.id)
+    .sort((a, b) => a.educatorId.localeCompare(b.educatorId));
   return {
     centre,
     students,
@@ -26,8 +29,8 @@ export function centreSnapshot(centre: CentreInfo): CentreSnapshot {
   };
 }
 
-export function allCentreSnapshots(): CentreSnapshot[] {
-  return CENTRES.map(centreSnapshot).sort((a, b) =>
+export function allCentreSnapshots(allEducators: Educator[] = EDUCATORS): CentreSnapshot[] {
+  return CENTRES.map((centre) => centreSnapshot(centre, allEducators)).sort((a, b) =>
     a.centre.name.localeCompare(b.centre.name),
   );
 }

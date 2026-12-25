@@ -19,6 +19,7 @@ import {
   type SubjectPerformanceSummary,
 } from "../lib/progress";
 import { Icon } from "./Icon";
+import { ProfileSection } from "./ProfileSection";
 
 function gradeTone(grade: string | null): "above" | "at" | "below" {
   if (grade === "A+" || grade === "A") return "above";
@@ -26,10 +27,19 @@ function gradeTone(grade: string | null): "above" | "at" | "below" {
   return "below";
 }
 
-export function StudentProgressSection({ student }: { student: Student }) {
+export function StudentProgressSection({
+  student,
+  openSections,
+  onToggle,
+}: {
+  student: Student;
+  openSections: Record<string, boolean>;
+  onToggle: (id: "subject-performance" | "exam-performance" | "tracker") => void;
+}) {
   const fullRange = useMemo(() => fullRangeForStudent(student), [student]);
   const [start, setStart] = useState(fullRange.start);
   const [end, setEnd] = useState(fullRange.end);
+  const [showAllTracker, setShowAllTracker] = useState(false);
 
   const validRange = isValidDateRange(start, end);
   const rangeText = validRange ? formatDateRange(start, end) : "the selected dates";
@@ -51,23 +61,42 @@ export function StudentProgressSection({ student }: { student: Student }) {
   };
 
   const rangeSummary = !validRange
-    ? "Check the date range: choose a beginning date and an end date, with the beginning on or before the end."
-    : `Showing progress from ${rangeText}. ${rangedExams.length} of ${plural(student.exams.length, "exam")} and ${rangedTracker.length} of ${plural(student.trackerEntries.length, "tracker remark")} fall in this range.`;
+    ? "Check the date range: the beginning date must be on or before the end date."
+    : `${rangeText} · ${rangedExams.length} of ${plural(student.exams.length, "exam")} and ${rangedTracker.length} of ${plural(student.trackerEntries.length, "tracker remark")} in range.`;
+
+  const noRangeState = (label: string) => (
+    <div className="task3-empty" role="status">
+      <span className="empty-mark">
+        <Icon name="alert" size={20} />
+      </span>
+      <div>
+        <h3>Date range needs checking</h3>
+        <p>
+          Fix the dates in the Progress date range above or reset to the full range to see {label}.
+        </p>
+        <button type="button" className="btn btn-sm" onClick={resetRange}>
+          Reset to full range
+        </button>
+      </div>
+    </div>
+  );
+
+  const subjectsWithResults = performance.filter((item) => item.latest).length;
+  const visibleTracker = showAllTracker ? rangedTracker : rangedTracker.slice(0, 3);
 
   return (
     <>
       <section
         id="progress-range"
-        className="panel profile-panel range-panel"
+        className="panel profile-panel range-panel range-panel--compact"
         aria-labelledby="progress-range-title"
       >
         <div className="range-layout">
           <div className="range-copy">
-            <p className="section-kicker">Examiner / admin control</p>
+            <p className="section-kicker">Progress</p>
             <h2 id="progress-range-title">Progress date range</h2>
             <p className="section-sub">
-              Set the beginning and end dates to filter the exam subject performance and tracker
-              remarks below. This changes the view only — it does not edit any record.
+              Filter subject performance, all exams and date-wise remarks. View only.
             </p>
           </div>
 
@@ -100,7 +129,7 @@ export function StudentProgressSection({ student }: { student: Student }) {
               onClick={resetRange}
               disabled={!hasNarrowed && validRange}
             >
-              <Icon name="refresh" size={14} /> Reset to full range
+              <Icon name="refresh" size={14} /> Reset
             </button>
           </div>
         </div>
@@ -115,50 +144,23 @@ export function StudentProgressSection({ student }: { student: Student }) {
         </p>
       </section>
 
-      <section
-        id="exam-performance"
-        className="panel profile-panel exam-panel"
-        aria-labelledby="exam-title"
+      <ProfileSection
+        id="subject-performance"
+        kicker="Progress · Subject performance"
+        title="Subject performance"
+        sub="Latest score, range average, best result and every recorded subject score. Missing results are skipped, never estimated."
+        pill={<span className="sample-pill">Simulated results</span>}
+        meta={
+          validRange
+            ? `${subjectsWithResults} of ${performance.length} subjects with results · ${rangeText}`
+            : "Fix the progress date range to view subject performance"
+        }
+        open={openSections["subject-performance"]}
+        onToggle={() => onToggle("subject-performance")}
+        className="exam-panel"
       >
-        <div className="section-head">
-          <div>
-            <p className="section-kicker">Recent exam performance</p>
-            <h2 id="exam-title">Subject performance across all exams</h2>
-            <p className="section-sub">
-              All simulated exams for this student, filtered by the progress date range. Compare
-              recent subject performance, then open each exam below for marks and remarks.
-            </p>
-          </div>
-          <span className="sample-pill">Simulated exams</span>
-        </div>
-
-        <p className="range-applied">
-          <Icon name="calendar" size={13} />
-          {validRange ? (
-            <span>
-              Progress date range: <strong>{rangeText}</strong>
-            </span>
-          ) : (
-            <span>Waiting for a valid date range above.</span>
-          )}
-        </p>
-
         {!validRange ? (
-          <div className="task3-empty" role="status">
-            <span className="empty-mark">
-              <Icon name="alert" size={20} />
-            </span>
-            <div>
-              <h3>Date range needs checking</h3>
-              <p>
-                The beginning date must be on or before the end date. Correct the dates above or
-                reset to the full range to see exam performance.
-              </p>
-              <button type="button" className="btn btn-sm" onClick={resetRange}>
-                Reset to full range
-              </button>
-            </div>
-          </div>
+          noRangeState("subject performance")
         ) : student.exams.length === 0 ? (
           <div className="task3-empty">
             <span className="empty-mark">
@@ -180,8 +182,8 @@ export function StudentProgressSection({ student }: { student: Student }) {
             <div>
               <h3>No exams in the selected range</h3>
               <p>
-                No sample exam dates fall between {rangeText}. Change the dates above or reset to
-                see all {student.exams.length} exams on file.
+                No sample exam dates fall between {rangeText}. Change the dates or reset to see all{" "}
+                {student.exams.length} exams on file.
               </p>
               <button type="button" className="btn btn-sm" onClick={resetRange}>
                 Reset to full range
@@ -190,88 +192,96 @@ export function StudentProgressSection({ student }: { student: Student }) {
           </div>
         ) : (
           <>
-            <div className="task3-subsection exam-perf-block">
-              <div className="task3-subsection-head">
-                <h3 id="subject-performance-title">Subject performance in this range</h3>
-                <p className="task3-subsection-note">
-                  Latest score, range average, best result and every recorded subject score.
-                  Missing results are skipped, never estimated.
-                </p>
-              </div>
-              <div className="subject-performance-grid" aria-labelledby="subject-performance-title">
-                {performance.map((summary) => (
-                  <PerformanceCard key={summary.subject} summary={summary} />
-                ))}
-              </div>
+            <div className="subject-performance-grid" aria-label="Subject performance in range">
+              {performance.map((summary) => (
+                <PerformanceCard key={summary.subject} summary={summary} />
+              ))}
             </div>
-
-            <div className="task3-subsection">
-              <div className="task3-subsection-head">
-                <h3>All exams in this range</h3>
-                <p className="task3-subsection-note">
-                  {rangedExams.length} of {student.exams.length}{" "}
-                  {plural(student.exams.length, "exam")} shown · newest first
-                </p>
-              </div>
-              <div className="exam-list">
-                {rangedExams.map((exam) => (
-                  <ExamCard key={exam.id} exam={exam} />
-                ))}
-              </div>
-            </div>
+            <p className="panel-footnote">
+              {PROFILE_ASSUMPTIONS.exams} Range average and change are simple summaries of the
+              recorded marks shown and are not skill grades.
+            </p>
           </>
         )}
+      </ProfileSection>
 
-        <p className="panel-footnote">
-          {PROFILE_ASSUMPTIONS.exams} {PROFILE_ASSUMPTIONS.progressDateRange} Range average and
-          change are simple summaries of the recorded marks shown and are not skill grades.
-        </p>
-      </section>
-
-      <section
-        id="tracker"
-        className="panel profile-panel tracker-panel"
-        aria-labelledby="tracker-title"
+      <ProfileSection
+        id="exam-performance"
+        kicker="Progress · All exams"
+        title="All exams"
+        sub="Open an exam to see subject marks, grades and remarks. Newest first, filtered by the progress date range."
+        pill={<span className="sample-pill">Simulated exams</span>}
+        meta={
+          validRange
+            ? `${rangedExams.length} of ${plural(student.exams.length, "exam")} in range · ${rangeText}`
+            : "Fix the progress date range to view exams"
+        }
+        open={openSections["exam-performance"]}
+        onToggle={() => onToggle("exam-performance")}
+        className="exam-panel"
       >
-        <div className="section-head">
-          <div>
-            <p className="section-kicker">Tracker</p>
-            <h2 id="tracker-title">Date-wise tracker remarks</h2>
-            <p className="section-sub">
-              Dated remarks from SparkL’s tracker will appear here. Sample entries below are
-              simulated placeholders; no live tracker connection exists in this prototype.
-            </p>
-          </div>
-          <span className="sample-pill">Simulated tracker sample</span>
-        </div>
-
-        <p className="range-applied">
-          <Icon name="calendar" size={13} />
-          {validRange ? (
-            <span>
-              Filtered to progress date range: <strong>{rangeText}</strong>
-            </span>
-          ) : (
-            <span>Waiting for a valid date range above.</span>
-          )}
-        </p>
-
         {!validRange ? (
-          <div className="task3-empty" role="status">
+          noRangeState("all exams")
+        ) : student.exams.length === 0 ? (
+          <div className="task3-empty">
             <span className="empty-mark">
-              <Icon name="alert" size={20} />
+              <Icon name="book" size={20} />
             </span>
             <div>
-              <h3>Date range needs checking</h3>
+              <h3>No exam results recorded yet</h3>
               <p>
-                The beginning date must be on or before the end date. Correct the dates in the
-                progress date range panel or reset to the full range.
+                No simulated exams are stored for {student.displayName}. Nothing has been inferred
+                from current marks or other records.
+              </p>
+            </div>
+          </div>
+        ) : rangedExams.length === 0 ? (
+          <div className="task3-empty">
+            <span className="empty-mark">
+              <Icon name="calendar" size={20} />
+            </span>
+            <div>
+              <h3>No exams in the selected range</h3>
+              <p>
+                No sample exam dates fall between {rangeText}. Change the dates or reset to see all{" "}
+                {student.exams.length} exams on file.
               </p>
               <button type="button" className="btn btn-sm" onClick={resetRange}>
                 Reset to full range
               </button>
             </div>
           </div>
+        ) : (
+          <>
+            <div className="exam-list exam-list--accordion">
+              {rangedExams.map((exam, index) => (
+                <ExamCard key={exam.id} exam={exam} defaultOpen={index === 0} />
+              ))}
+            </div>
+            <p className="panel-footnote">
+              {PROFILE_ASSUMPTIONS.progressDateRange} {PROFILE_ASSUMPTIONS.exams}
+            </p>
+          </>
+        )}
+      </ProfileSection>
+
+      <ProfileSection
+        id="tracker"
+        kicker="Progress · Date-wise remarks"
+        title="Date-wise tracker remarks"
+        sub="Dated remarks from SparkL’s tracker placeholder, filtered by the same progress date range."
+        pill={<span className="sample-pill">Simulated sample</span>}
+        meta={
+          validRange
+            ? `${rangedTracker.length} of ${plural(student.trackerEntries.length, "remark")} in range · ${rangeText}`
+            : "Fix the progress date range to view remarks"
+        }
+        open={openSections.tracker}
+        onToggle={() => onToggle("tracker")}
+        className="tracker-panel"
+      >
+        {!validRange ? (
+          noRangeState("date-wise remarks")
         ) : student.trackerEntries.length === 0 ? (
           <div className="task3-empty">
             <span className="empty-mark">
@@ -281,7 +291,7 @@ export function StudentProgressSection({ student }: { student: Student }) {
               <h3>No tracker remarks recorded yet</h3>
               <p>
                 No simulated tracker data is stored for {student.displayName}. In production this
-                section is intended to receive dated remarks from SparkL’s tracker once connected.
+                section is intended to receive dated remarks once a tracker is connected.
               </p>
             </div>
           </div>
@@ -293,8 +303,8 @@ export function StudentProgressSection({ student }: { student: Student }) {
             <div>
               <h3>No tracker remarks in the selected range</h3>
               <p>
-                No simulated tracker rows fall between {rangeText}. Change the dates above or reset
-                to see all {student.trackerEntries.length} tracker remarks on file.
+                No simulated tracker rows fall between {rangeText}. Change the dates or reset to see
+                all {student.trackerEntries.length} remarks on file.
               </p>
               <button type="button" className="btn btn-sm" onClick={resetRange}>
                 Reset to full range
@@ -303,13 +313,8 @@ export function StudentProgressSection({ student }: { student: Student }) {
           </div>
         ) : (
           <>
-            <p className="tracker-count-line" role="status">
-              Showing <strong>{rangedTracker.length}</strong> of{" "}
-              {student.trackerEntries.length} simulated tracker remarks in this range · newest date
-              first
-            </p>
             <ol className="tracker-list">
-              {rangedTracker.map((entry) => (
+              {visibleTracker.map((entry) => (
                 <li className="tracker-item" key={entry.id}>
                   <time className="tracker-date" dateTime={entry.date}>
                     <strong>{formatDate(entry.date)}</strong>
@@ -318,7 +323,6 @@ export function StudentProgressSection({ student }: { student: Student }) {
                   <div className="tracker-body">
                     <div className="tracker-head">
                       <span className="tracker-focus">{entry.focus}</span>
-                      <span className="sample-pill">Simulated tracker</span>
                     </div>
                     <p>{entry.remark}</p>
                     <span className="tracker-source">Source: {entry.source}</span>
@@ -326,11 +330,23 @@ export function StudentProgressSection({ student }: { student: Student }) {
                 </li>
               ))}
             </ol>
+            {rangedTracker.length > 3 ? (
+              <button
+                type="button"
+                className="btn btn-sm profile-show-more"
+                onClick={() => setShowAllTracker((current) => !current)}
+                aria-expanded={showAllTracker}
+              >
+                {showAllTracker
+                  ? "Show fewer remarks"
+                  : `Show all ${rangedTracker.length} remarks`}
+                <Icon name={showAllTracker ? "chevron-down" : "chevron-right"} size={14} />
+              </button>
+            ) : null}
+            <p className="panel-footnote">{PROFILE_ASSUMPTIONS.tracker}</p>
           </>
         )}
-
-        <p className="panel-footnote">{PROFILE_ASSUMPTIONS.tracker}</p>
-      </section>
+      </ProfileSection>
     </>
   );
 }
@@ -369,7 +385,12 @@ function PerformanceCard({ summary }: { summary: SubjectPerformanceSummary }) {
         <div className="performance-empty">
           <p>
             No {getLadder(subject).label} result is recorded in the selected range
-            {missingCount ? ` (${missingCount} ${missingCount === 1 ? "exam has" : "exams have"} no ${getLadder(subject).label} result)` : ""}.
+            {missingCount
+              ? ` (${missingCount} ${missingCount === 1 ? "exam has" : "exams have"} no ${
+                  getLadder(subject).label
+                } result)`
+              : ""}
+            .
           </p>
           <span>Nothing has been estimated.</span>
         </div>
@@ -439,30 +460,22 @@ function PerformanceCard({ summary }: { summary: SubjectPerformanceSummary }) {
   );
 }
 
-function ExamCard({ exam }: { exam: ExamRecord }) {
+function ExamCard({ exam, defaultOpen }: { exam: ExamRecord; defaultOpen?: boolean }) {
   const missingSubjects = SUBJECT_IDS.filter((subject) => !exam.results[subject]).map(
     (subject) => getLadder(subject).label,
   );
 
   return (
-    <article className="exam-card">
-      <div className="exam-head">
-        <div>
-          <div className="exam-title-row">
-            <h4>{exam.examName}</h4>
-            <span className="sim-chip">Simulated exam</span>
-          </div>
-          <p className="exam-meta">
-            <Icon name="calendar" size={12} /> {formatDate(exam.examDate)} · Academic year{" "}
+    <details className="exam-card exam-card--details" open={defaultOpen || undefined}>
+      <summary className="exam-summary">
+        <div className="exam-summary-main">
+          <span className="exam-summary-title">{exam.examName}</span>
+          <span className="exam-meta">
+            <Icon name="calendar" size={12} /> {formatDate(exam.examDate)} ·{" "}
             {formatAcademicYear(exam.academicYear)} · {exam.examType}
-          </p>
-        </div>
-        <div className="exam-overall">
-          <span className="exam-overall-label">
-            {exam.recordedSubjects === SUBJECT_IDS.length
-              ? "Overall"
-              : "Overall · recorded subjects"}
           </span>
+        </div>
+        <div className="exam-summary-side">
           <span className="exam-overall-value">
             {exam.overallPercent === null ? (
               "—"
@@ -471,36 +484,40 @@ function ExamCard({ exam }: { exam: ExamRecord }) {
                 <strong>{exam.overallPercent}%</strong>
                 {exam.overallGrade ? (
                   <span className={`grade-pill grade-pill--${gradeTone(exam.overallGrade)}`}>
-                    Grade {exam.overallGrade}
+                    {exam.overallGrade}
                   </span>
                 ) : null}
               </>
             )}
           </span>
           <span className="exam-overall-sub">
-            {exam.recordedSubjects} of {SUBJECT_IDS.length} subjects recorded
+            {exam.recordedSubjects} of {SUBJECT_IDS.length} subjects
+          </span>
+          <span className="exam-summary-chevron" aria-hidden="true">
+            <Icon name="chevron-down" size={16} />
           </span>
         </div>
-      </div>
+      </summary>
 
-      {missingSubjects.length ? (
-        <p className="exam-missing-line">
-          <Icon name="alert" size={12} /> No result recorded for{" "}
-          {missingSubjects.join(", ")} in this exam. Missing results are not included in the
-          overall percentage.
+      <div className="exam-details-body">
+        {missingSubjects.length ? (
+          <p className="exam-missing-line">
+            <Icon name="alert" size={12} /> No result recorded for {missingSubjects.join(", ")} in
+            this exam. Missing results are not included in the overall percentage.
+          </p>
+        ) : null}
+
+        <div className="exam-subject-grid">
+          {SUBJECT_IDS.map((subject) => (
+            <ExamSubject key={subject} subject={subject} exam={exam} />
+          ))}
+        </div>
+
+        <p className="exam-overall-remark">
+          <strong>Exam remark:</strong> {exam.remark}
         </p>
-      ) : null}
-
-      <div className="exam-subject-grid">
-        {SUBJECT_IDS.map((subject) => (
-          <ExamSubject key={subject} subject={subject} exam={exam} />
-        ))}
       </div>
-
-      <p className="exam-overall-remark">
-        <strong>Exam remark:</strong> {exam.remark}
-      </p>
-    </article>
+    </details>
   );
 }
 

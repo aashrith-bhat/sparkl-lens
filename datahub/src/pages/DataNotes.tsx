@@ -110,7 +110,9 @@ export function DataNotesPage() {
                 {DONOR_PORTAL_PLACEHOLDER.route}
               </code>
               ) adds copy only — no donor data, metrics or actions. The same JSON file drives the
-              directory, profiles and these notes.
+              directory, profiles and these notes. Authorised head can also add browser-local demo
+              educators from the Educators directory; those are stored separately in this browser
+              (never in the JSON) and receive the next <code>SPK-EDU-…</code> ID.
             </p>
           </section>
 
@@ -410,10 +412,17 @@ export function DataNotesPage() {
               </li>
               <li>
                 <strong>Scope:</strong> Educators directory/profiles and the Educator view are
-                Authorised-head only. Students, Centres, Data notes and Photos &amp; videos for every
-                child are available to every signed-in staff member. The donor portal is a separate
-                top-right placeholder chip with no donor or protected records. No monitoring data
-                entry, editing or export workflow is included.
+                Authorised-head only. Authorised head can add or remove browser-local demo educators
+                (stored in localStorage key <code>sparkl-lens-added-educators-v1</code>); they appear
+                in the directory, centre profiles and Educator view with an “Added locally” label.
+                Students, Centres, Data notes and Photos &amp; videos for every child are available
+                to every signed-in staff member. Student and educator profiles are compact,
+                collapsible sections rather than one long page; student sections run in the order
+                Marks &amp; remarks, Progress date range, Subject performance, All exams, Date-wise
+                remarks, Academic years, Attendance, Learning levels, Photos &amp; videos and
+                Observations. The donor portal is a separate top-right placeholder chip with no
+                donor or protected records. No monitoring data entry, editing or export workflow is
+                included.
               </li>
               <li>
                 <strong>Donor portal placeholder:</strong> {TASK4_ASSUMPTIONS.scopeNote}
@@ -444,9 +453,10 @@ export function DataNotesPage() {
               </li>
               <li>
                 <strong>How the gallery works:</strong> Each student profile has a Photos &amp;
-                videos section and jump link, filter tabs (All / Photos / Videos), responsive cards,
-                a photo lightbox with previous/next browsing, and a modal preview for videos
-                (seeded videos use a labelled simulated clip player rather than a real video file).
+                videos section near the bottom (above Observations) and a jump link, filter tabs
+                (All / Photos / Videos), responsive cards (horizontal swipe strip on phones), a
+                photo lightbox with previous/next browsing, and a modal preview for videos (seeded
+                videos use a labelled simulated clip player rather than a real video file).
               </li>
               <li>
                 <strong>Demo upload:</strong> {MEDIA_PLACEHOLDER_NOTES.uploadNote} Staff can search
@@ -478,7 +488,11 @@ export function DataNotesPage() {
             <ul className="note-list">
               <li>
                 Scope covers the shared-password staff login gate (every route locked when signed
-                out), the UID-first student lookup and directory, redesigned student profile, the
+                out) with a compact mobile login, compact phone header/menu, the UID-first student
+                lookup and directory, compact collapsible student and educator profiles, the
+                reordered student sections (Marks &amp; remarks → Progress → Subject performance →
+                All exams → Date-wise remarks → earlier records → Photos &amp; videos →
+                Observations), browser-local demo educator creation for Authorised head, the
                 Photos &amp; videos placeholder with simulated media and browser-only demo upload,
                 attendance, learning progress/assessments, structured observations, exam
                 performance with a view-only date range, tracker remark samples, educator
@@ -487,8 +501,9 @@ export function DataNotesPage() {
                 portal placeholder inside the signed-in app (no donor data, metrics or actions).
               </li>
               <li>
-                Simulated records are read-only. Only newly added observations are saved, using
-                this browser’s localStorage. Demo photo/video uploads stay in browser memory for the
+                Simulated source records are read-only. Only newly added observations and
+                browser-local demo educators are saved in this browser’s localStorage, alongside the
+                prototype login session. Demo photo/video uploads stay in browser memory for the
                 current session only and disappear on reload; they are never uploaded or persisted.
                 The custom progress beginning/end dates filter the current view and reset on reload;
                 they do not edit exam or tracker records.
@@ -507,10 +522,11 @@ export function DataNotesPage() {
                 is checked in the browser, there are no real staff accounts, server-side checks or
                 audit logs, and anyone who knows the shared password can choose either staff role.
                 There is no public or signed-out viewer role; every page requires staff sign-in.
-                Authorised head can open the Educators directory/profiles and Educator view;
-                Educator (staff) can open Students, Centres, Data notes and Photos &amp; videos for
-                every child, while Educators/Educator view are hidden from the menu and blocked at
-                route level. Centre-linked educator profiles are summary-only (no profile links)
+                Authorised head can open the Educators directory/profiles, add or remove local demo
+                educators, and open Educator view; Educator (staff) can open Students, Centres, Data
+                notes and Photos &amp; videos for every child, while Educators/Educator view are
+                hidden from the menu and blocked at route level. Added local educators are a demo
+                aid only, not a real staff account or HR record. Centre-linked educator profiles are summary-only (no profile links)
                 for Educator (staff). Real Workspace sign-in, server-side authorisation, consent
                 handling and audit logging are required before storing real records or child
                 media. The donor portal placeholder is visible only inside the signed-in app and

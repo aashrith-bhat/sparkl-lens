@@ -9,8 +9,17 @@ import {
   sortObservations,
 } from "../lib/observations";
 import { Icon } from "./Icon";
+import { ProfileSection } from "./ProfileSection";
 
-export function ObservationsSection({ student }: { student: Student }) {
+export function ObservationsSection({
+  student,
+  open,
+  onToggle,
+}: {
+  student: Student;
+  open: boolean;
+  onToggle: () => void;
+}) {
   const [localObservations, setLocalObservations] = useState<Observation[]>(() =>
     loadLocalObservations(student.uid),
   );
@@ -69,30 +78,25 @@ export function ObservationsSection({ student }: { student: Student }) {
     }
   };
 
-  return (
-    <section
-      id="observations"
-      className="panel task3-panel"
-      aria-labelledby="observations-title"
-    >
-      <div className="section-head">
-        <div>
-          <p className="section-kicker">Observations</p>
-          <h2 id="observations-title">Structured observations</h2>
-          <p className="section-sub">
-            Observations are tied to a date, this simulated student and one of six categories. Use
-            plain language and no identifying or sensitive details.
-          </p>
-        </div>
-        <span className="sample-pill">Simulated sample</span>
-      </div>
+  const count = allObservations.length;
 
-      <form className="observation-form" onSubmit={submit} noValidate>
-        <h3>Add an observation</h3>
-        <p>
-          Choose a category, keep the date visible and save a short note. The category is shown
-          alongside every saved observation below.
-        </p>
+  return (
+    <ProfileSection
+      id="observations"
+      kicker="Observations"
+      title="Structured observations"
+      sub="Add a dated, plain-language note under one of six categories."
+      pill={<span className="sample-pill">Simulated sample</span>}
+      meta={`${count} recorded ${count === 1 ? "observation" : "observations"} · add a new note`}
+      open={open}
+      onToggle={onToggle}
+      className="observations-panel"
+    >
+      <form className="observation-form observation-form--compact" onSubmit={submit} noValidate>
+        <div className="observation-form-title">
+          <h3>Add an observation</h3>
+          <span className="source-foot">Saved in this browser only</span>
+        </div>
         <div className="form-grid">
           <label className="field">
             <span>Category</span>
@@ -130,7 +134,7 @@ export function ObservationsSection({ student }: { student: Student }) {
             <span>Observation note</span>
             <textarea
               className="textarea"
-              rows={3}
+              rows={2}
               value={note}
               maxLength={600}
               onChange={(event) => {
@@ -154,8 +158,7 @@ export function ObservationsSection({ student }: { student: Student }) {
         ) : null}
         <div className="observation-form-foot">
           <span className="source-foot">
-            No student names, photographs, contact details or sensitive case notes. Saved
-            observations stay only in this browser’s local storage for the prototype.
+            No student names, photographs, contact details or sensitive case notes.
           </span>
           <button type="submit" className="btn btn-primary">
             <Icon name="plus" size={14} /> Save observation
@@ -166,14 +169,14 @@ export function ObservationsSection({ student }: { student: Student }) {
       <div className="observation-list-head">
         <h3>
           Recorded observations
-          <span className="count-pill" aria-label={`${allObservations.length} observations`}>
-            {allObservations.length}
+          <span className="count-pill" aria-label={`${count} observations`}>
+            {count}
           </span>
         </h3>
-        <p className="task3-subsection-note">Newest date first · category shown on every entry</p>
+        <p className="task3-subsection-note">Newest date first</p>
       </div>
 
-      {allObservations.length ? (
+      {count ? (
         <div className="observation-list">
           {allObservations.map((observation) => (
             <article
@@ -189,7 +192,7 @@ export function ObservationsSection({ student }: { student: Student }) {
                 {observation.isLocal ? (
                   <span className="local-pill">Added in this browser</span>
                 ) : (
-                  <span className="sample-pill">Sample observation</span>
+                  <span className="sample-pill">Sample</span>
                 )}
               </div>
               <p>{observation.note}</p>
@@ -207,16 +210,13 @@ export function ObservationsSection({ student }: { student: Student }) {
             <Icon name="book" size={20} />
           </span>
           <div>
-            <h3>No observations recorded for this simulated student yet</h3>
-            <p>
-              No sample observations are stored for this record. Add one with the form above; it
-              will appear here under its chosen category and date.
-            </p>
+            <h3>No observations recorded yet</h3>
+            <p>Use the form above to add the first sample observation for this student.</p>
           </div>
         </div>
       )}
 
       <p className="task3-footnote">{TASK3_ASSUMPTIONS.observations}</p>
-    </section>
+    </ProfileSection>
   );
 }

@@ -192,7 +192,7 @@ export interface TeachingSession {
 export interface Educator {
   educatorId: string;
   displayName: string;
-  recordType: "simulated";
+  recordType: "simulated" | "local-demo";
   role: string;
   centreId: string;
   centreName: string;

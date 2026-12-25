@@ -1,14 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   CENTRES,
-  EDUCATORS,
   MONITORING_FIELD_DEFINITIONS,
   getCentre,
-  getEducator,
   getMonitoringRecord,
 } from "../data/students";
 import type { MonitoringFieldDefinition } from "../types";
 import { formatDate, plural } from "../lib/format";
+import { useAllEducators } from "../lib/educatorStore";
 import { navigate, safeFromPath, useHashRoute, withFrom } from "../lib/router";
 import { Icon } from "../components/Icon";
 import { Avatar, PageHeader, SimulatedBanner } from "../components/ui";
@@ -41,6 +40,7 @@ function MonitoringStatus({ educatorId }: { educatorId: string }) {
 
 export function EducatorViewPage() {
   const route = useHashRoute();
+  const educators = useAllEducators();
   const [search, setSearch] = useState(() => route.query.get("q") ?? "");
   const [centre, setCentre] = useState(() => {
     const value = route.query.get("centre");
@@ -59,7 +59,7 @@ export function EducatorViewPage() {
     if (search) params.set("q", search);
     if (centre !== "all") params.set("centre", centre);
     return params.toString();
-  }, [search, centre]);
+  }, [search, centre, educators]);
 
   const lastQueryRef = useRef(queryString);
   useEffect(() => {
@@ -81,15 +81,15 @@ export function EducatorViewPage() {
   const hasFilters = Boolean(trimmedSearch || centre !== "all");
   const filtered = useMemo(() => {
     const needle = search.trim().toLowerCase();
-    return EDUCATORS.filter((educator) => {
+    return educators.filter((educator) => {
       const matchesName = !needle || educator.displayName.toLowerCase().includes(needle);
       const matchesCentre = centre === "all" || educator.centreId === centre;
       return matchesName && matchesCentre;
     }).sort((a, b) => a.educatorId.localeCompare(b.educatorId));
-  }, [search, centre]);
+  }, [search, centre, educators]);
 
-  const recordCount = EDUCATORS.filter((educator) => getMonitoringRecord(educator.educatorId)).length;
-  const withoutRecordCount = EDUCATORS.length - recordCount;
+  const recordCount = educators.filter((educator) => getMonitoringRecord(educator.educatorId)).length;
+  const withoutRecordCount = educators.length - recordCount;
 
   const clearSearch = () => setSearch("");
   const clearFilters = () => {
@@ -140,9 +140,9 @@ export function EducatorViewPage() {
 
       <section className="summary-grid" aria-label="Simulated monitoring dataset summary">
         <div className="summary-tile">
-          <span className="summary-label">Simulated educators</span>
-          <span className="summary-value num">{EDUCATORS.length}</span>
-          <span className="summary-sub">existing fictional staff profiles</span>
+          <span className="summary-label">Educators</span>
+          <span className="summary-value num">{educators.length}</span>
+          <span className="summary-sub">simulated and locally added profiles</span>
         </div>
         <div className="summary-tile">
           <span className="summary-label">Monitoring records</span>
@@ -218,7 +218,7 @@ export function EducatorViewPage() {
 
       <div className="results-meta" aria-live="polite">
         <span>
-          <strong>{filtered.length}</strong> of {EDUCATORS.length} simulated educators · sorted by
+          <strong>{filtered.length}</strong> of {educators.length} educators · sorted by
           Educator ID
         </span>
         <span className="results-filter-note">
@@ -366,7 +366,7 @@ export function EducatorViewPage() {
               ) : (
                 <>No simulated educators are recorded at {centreName}.</>
               )}{" "}
-              Try a shorter name or clear your filters to see all {EDUCATORS.length} simulated
+              Try a shorter name or clear your filters to see all {educators.length}
               educators.
             </p>
             <div className="empty-actions">
@@ -376,7 +376,7 @@ export function EducatorViewPage() {
                 </button>
               ) : null}
               <button type="button" className="btn btn-primary" onClick={clearFilters}>
-                Show all {EDUCATORS.length} educators
+                Show all {educators.length} educators
               </button>
             </div>
           </div>
@@ -444,7 +444,9 @@ function MonitoringFieldCard({
 
 export function EducatorMonitoringProfilePage({ educatorId }: { educatorId: string }) {
   const route = useHashRoute();
-  const educator = getEducator(educatorId);
+  const educators = useAllEducators();
+  const needle = educatorId.trim().toLowerCase();
+  const educator = educators.find((item) => item.educatorId.toLowerCase() === needle);
   const from = safeFromPath(route.query.get("from"));
   const backHref = from ? `#${from}` : "#/educator-view";
 

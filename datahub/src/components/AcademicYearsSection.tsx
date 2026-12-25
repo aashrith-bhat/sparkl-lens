@@ -7,31 +7,35 @@ import {
   type SubjectSnapshot,
 } from "../lib/skillGrades";
 import { Icon } from "./Icon";
+import { ProfileSection } from "./ProfileSection";
 
-export function AcademicYearsSection({ student }: { student: Student }) {
+export function AcademicYearsSection({
+  student,
+  open,
+  onToggle,
+}: {
+  student: Student;
+  open: boolean;
+  onToggle: () => void;
+}) {
   const yearsOnFile = student.academicRecords.length;
 
   return (
-    <section
+    <ProfileSection
       id="academic-years"
-      className="panel profile-panel academic-section"
-      role="region"
-      aria-label="Academic record by year"
-    >
-      <div className="section-head academic-head">
-        <div>
-          <p className="section-kicker">Academic years</p>
-          <h2>Academic record by year</h2>
-          <p className="section-sub">
-            Each academic year is shown separately. Skill grades use the earlier six-level subject
-            ladders; missing entries are marked, not invented.
-          </p>
-        </div>
+      kicker="Earlier records · Academic years"
+      title="Academic record by year"
+      sub="Each academic year is shown separately. Skill grades use the earlier six-level ladders; missing entries are marked, not invented."
+      pill={
         <span className="year-count">
           {yearsOnFile} of {ACADEMIC_YEARS.length} years on file
         </span>
-      </div>
-
+      }
+      meta={`${yearsOnFile} of ${ACADEMIC_YEARS.length} years on file · Kannada, English and Maths skill grades`}
+      open={open}
+      onToggle={onToggle}
+      className="academic-section"
+    >
       <div className="academic-legend" aria-label="Skill-grade legend">
         <span>
           <span className="legend-step legend-step--filled" aria-hidden="true" /> Recorded level
@@ -58,11 +62,10 @@ export function AcademicYearsSection({ student }: { student: Student }) {
       </div>
 
       <p className="panel-footnote">
-        School standard is shown only as school-grade context, not as a learning level. Level
-        labels and benchmarks come from the earlier SparkL Lens prototype and remain placeholders
-        pending confirmation.
+        School standard is school-grade context, not a learning level. Level labels and benchmarks
+        are earlier-prototype placeholders pending confirmation.
       </p>
-    </section>
+    </ProfileSection>
   );
 }
 

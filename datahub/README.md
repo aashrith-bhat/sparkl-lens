@@ -11,21 +11,49 @@ An offline-ready React 19 + TypeScript + Vite web prototype for **Project SparkL
 
 ## Screens
 
-### Staff login, session & Photos and videos placeholder
+### Latest UI revamp — phone layout, collapsible profiles & Add educator
 
 <p align="center">
-  <img src="docs/screens/datahub-login.png" alt="SparkL Lens staff login screen with shared prototype password field, role selector for Educator (staff) and Authorised head, and staff-only prototype notice" width="920" />
+  <img src="docs/screens/datahub-student-exams.png" alt="All exams section with compact expandable exam rows; first exam expanded with subject marks and remarks" width="920" />
 </p>
 
 | | |
 |:---:|:---:|
-| <img src="docs/screens/datahub-media-gallery.png" alt="Photos and videos gallery placeholder on a student profile with 32 simulated items across students, filters and five sample cards" width="440" /> | <img src="docs/screens/datahub-media-empty.png" alt="Empty photos and videos gallery state for a simulated student with an Add first demo photo/video action" width="440" /> |
+| <img src="docs/screens/datahub-student-observations.png" alt="Observations section at the bottom of the student profile with compact add-observation form and recorded list" width="440" /> | <img src="docs/screens/datahub-add-educator.png" alt="Add a new educator local demo dialog with name, role, centre, start date and optional current focus" width="440" /> |
+| <img src="docs/screens/datahub-educator-profile.png" alt="Compact collapsible educator profile with role snapshot, centre and phone card, and Show sections below" width="440" /> | <img src="docs/screens/datahub-student-subject-performance.png" alt="Expanded subject performance cards for Kannada, English and Maths with latest score, average, best and history" width="440" /> |
+
+<p align="center">
+  <em>Mobile — compact menu, student cards, student profile, gallery, observations & Add educator</em><br />
+  <img src="docs/screens/datahub-mobile-menu.png" alt="Phone menu open for Authorised head: role, session, navigation, Educator view HEAD, donor placeholder and sign out" width="230" />
+  &nbsp;&nbsp;
+  <img src="docs/screens/datahub-mobile-directory-cards.png" alt="Phone student directory cards with compact header, 2×2 metadata tiles and Open profile button" width="230" />
+  &nbsp;&nbsp;
+  <img src="docs/screens/datahub-mobile-profile.png" alt="Phone student profile top with compact header, sticky section bar and two-column snapshot tiles" width="230" />
+</p>
+
+<p align="center">
+  <img src="docs/screens/datahub-mobile-gallery.png" alt="Phone Photos and videos gallery as a horizontal swipe strip" width="230" />
+  &nbsp;&nbsp;
+  <img src="docs/screens/datahub-mobile-observations.png" alt="Phone Observations section with compact add-observation form" width="230" />
+  &nbsp;&nbsp;
+  <img src="docs/screens/datahub-mobile-add-educator.png" alt="Phone Add a new educator demo dialog" width="230" />
+</p>
+
+### Staff login, session & Photos and videos placeholder
+
+<p align="center">
+  <img src="docs/screens/datahub-login.png" alt="Compact SparkL Lens staff login screen with shared prototype password field and role choice for Educator (staff) or Authorised head" width="920" />
+</p>
+
+| | |
+|:---:|:---:|
+| <img src="docs/screens/datahub-media-gallery.png" alt="Photos and videos gallery placeholder near the bottom of the collapsible student profile with filters and five sample cards" width="440" /> | <img src="docs/screens/datahub-media-empty.png" alt="Empty photos and videos gallery state for a simulated student with an Add first demo photo/video action" width="440" /> |
 | <img src="docs/screens/datahub-media-lightbox.png" alt="Photo lightbox showing a simulated reading-circle illustration with date, child, uploader and source details" width="440" /> | <img src="docs/screens/datahub-media-video.png" alt="Simulated video preview modal with play controls and a clear Simulated video no video file label" width="440" /> |
 | <img src="docs/screens/datahub-media-upload.png" alt="Add photo or video demo dialog with child search, local file preview, caption and Demo only notice" width="440" /> | <img src="docs/screens/datahub-session.png" alt="Session and staff role page showing the signed-in role, session times, 60-minute inactivity limit and two-role access table" width="440" /> |
 
 <p align="center">
   <em>Mobile — login, gallery placeholder and demo upload dialog</em><br />
-  <img src="docs/screens/datahub-mobile-login.png" alt="Staff login screen on mobile with password field and role cards" width="230" />
+  <img src="docs/screens/datahub-mobile-login.png" alt="Compact staff login screen on mobile with password field and role cards" width="230" />
   &nbsp;&nbsp;
   <img src="docs/screens/datahub-mobile-gallery.png" alt="Photos and videos gallery placeholder on a student profile on mobile" width="230" />
   &nbsp;&nbsp;
@@ -35,14 +63,14 @@ An offline-ready React 19 + TypeScript + Vite web prototype for **Project SparkL
 ### Student, educator & centre records
 
 <p align="center">
-  <img src="docs/screens/datahub-directory.png" alt="UID-first student directory with UID lookup panel, summary tiles and secondary browse list" width="920" />
+  <img src="docs/screens/datahub-directory.png" alt="UID-first student directory with UID lookup panel, summary tiles and secondary browse list in the signed-in Authorised head header" width="920" />
 </p>
 
 | | |
 |:---:|:---:|
-| <img src="docs/screens/datahub-student-overview.png" alt="Student profile snapshot: started school, joined SparkL, current year, stage, centre and current activity" width="440" /> | <img src="docs/screens/datahub-student-marks.png" alt="Current marks and remarks by subject with overall grade and class remark" width="440" /> |
-| <img src="docs/screens/datahub-student-progress.png" alt="Custom progress date range and recent exam subject performance" width="440" /> | <img src="docs/screens/datahub-student-tracker.png" alt="Date-wise tracker remarks filtered by the progress date range" width="440" /> |
-| <img src="docs/screens/datahub-educator-directory.png" alt="Educator directory with Educator ID lookup, summary tiles and browse list" width="440" /> | <img src="docs/screens/datahub-educator-profile.png" alt="Educator profile with start date, role, simulated phone numbers, caseload and sessions" width="440" /> |
+| <img src="docs/screens/datahub-student-overview.png" alt="Compact student overview snapshot with sticky section bar and marks section below" width="440" /> | <img src="docs/screens/datahub-student-marks.png" alt="Current marks and remarks with overall percentage, subject cards, marks and class remark" width="440" /> |
+| <img src="docs/screens/datahub-student-progress.png" alt="Progress date range and expanded subject performance cards" width="440" /> | <img src="docs/screens/datahub-student-tracker.png" alt="Date-wise tracker remarks with three recent entries and Show all button" width="440" /> |
+| <img src="docs/screens/datahub-educator-directory.png" alt="Educator directory with Educator ID lookup, Add educator action, summary tiles and browse list" width="440" /> | <img src="docs/screens/datahub-educator-profile.png" alt="Compact collapsible educator profile with role snapshot, centre and phone card" width="440" /> |
 | <img src="docs/screens/datahub-centre-directory.png" alt="Centre directory listing all six Need Base India partner homes with students, educators and session totals" width="440" /> | <img src="docs/screens/datahub-centre-profile.png" alt="Rainbow Home for Girls centre profile with linked simulated students and educators" width="440" /> |
 
 ### Head-only Educator view, denied pages & donor placeholder

@@ -40,37 +40,58 @@ A written check is three short tasks and should take roughly **8–10 minutes pe
 Live prototype: [sparkl-lens.netlify.app](https://sparkl-lens.netlify.app) · [Data Hub README](datahub/README.md)
 
 <p align="center">
-  <img src="datahub/docs/screens/datahub-directory.png" alt="UID-first student directory with UID lookup panel, summary tiles and secondary browse list" width="920" />
+  <img src="datahub/docs/screens/datahub-directory.png" alt="UID-first student directory with UID lookup panel, summary tiles and secondary browse list in the signed-in Authorised head header" width="920" />
 </p>
 
 | | |
 |:---:|:---:|
-| <img src="datahub/docs/screens/datahub-student-overview.png" alt="Student profile snapshot: started school, joined SparkL, current year, stage, centre and what they are doing now" width="440" /> | <img src="datahub/docs/screens/datahub-student-marks.png" alt="Current marks and remarks by subject with overall grade and class remark" width="440" /> |
-| <img src="datahub/docs/screens/datahub-student-progress.png" alt="Custom progress date range and recent exam subject performance" width="440" /> | <img src="datahub/docs/screens/datahub-student-tracker.png" alt="Date-wise tracker remarks filtered by the progress date range" width="440" /> |
-| <img src="datahub/docs/screens/datahub-educator-directory.png" alt="Educator directory with Educator ID lookup, summary tiles and browse list" width="440" /> | <img src="datahub/docs/screens/datahub-educator-profile.png" alt="Educator profile with start date, role, simulated phone numbers, caseload and sessions" width="440" /> |
+| <img src="datahub/docs/screens/datahub-student-overview.png" alt="Compact student overview with current snapshot, status and sticky section bar" width="440" /> | <img src="datahub/docs/screens/datahub-student-marks.png" alt="Marks and remarks section with overall percentage, subject cards, marks and class remark" width="440" /> |
+| <img src="datahub/docs/screens/datahub-student-progress.png" alt="Progress date range with expanded subject performance cards" width="440" /> | <img src="datahub/docs/screens/datahub-student-exams.png" alt="All exams section with expandable exam rows; first exam open with subject marks" width="440" /> |
+| <img src="datahub/docs/screens/datahub-student-tracker.png" alt="Date-wise tracker remarks with three recent remarks and Show all button" width="440" /> | <img src="datahub/docs/screens/datahub-student-observations.png" alt="Observations section at the bottom of the student profile with add-observation form" width="440" /> |
+| <img src="datahub/docs/screens/datahub-educator-directory.png" alt="Educator directory with Educator ID lookup, Add educator action, summary tiles and browse list" width="440" /> | <img src="datahub/docs/screens/datahub-educator-profile.png" alt="Compact collapsible educator profile with role snapshot, contact card and collapsed sections" width="440" /> |
 | <img src="datahub/docs/screens/datahub-centre-directory.png" alt="Centre directory listing all six Need Base India partner homes with students, educators and session totals" width="440" /> | <img src="datahub/docs/screens/datahub-centre-profile.png" alt="Rainbow Home for Girls centre profile with linked simulated students and educators" width="440" /> |
 
+### Mobile revamp — compact menu, cards, profiles & gallery
+
 <p align="center">
-  <em>Mobile — UID-first student lookup and student profile</em><br />
-  <img src="datahub/docs/screens/datahub-mobile-directory.png" alt="UID-first student lookup on mobile" width="230" />
+  <img src="datahub/docs/screens/datahub-mobile-menu.png" alt="Phone header menu open with signed-in Authorised head role, navigation links, donor placeholder and sign out" width="230" />
   &nbsp;&nbsp;
-  <img src="datahub/docs/screens/datahub-mobile-profile.png" alt="Ananya Rao student profile on mobile" width="230" />
+  <img src="datahub/docs/screens/datahub-mobile-directory.png" alt="Phone student directory with compact brand header and menu button" width="230" />
+  &nbsp;&nbsp;
+  <img src="datahub/docs/screens/datahub-mobile-directory-cards.png" alt="Phone student directory cards with compact header and balanced two-column metadata tiles" width="230" />
+</p>
+
+<p align="center">
+  <img src="datahub/docs/screens/datahub-mobile-profile.png" alt="Phone student profile with sticky horizontally scrollable section bar and compact two-column snapshot tiles" width="230" />
+  &nbsp;&nbsp;
+  <img src="datahub/docs/screens/datahub-mobile-gallery.png" alt="Phone Photos and videos gallery as a horizontal swipe strip" width="230" />
+  &nbsp;&nbsp;
+  <img src="datahub/docs/screens/datahub-mobile-observations.png" alt="Phone Observations section with compact add-observation form" width="230" />
+</p>
+
+<p align="center">
+  <img src="datahub/docs/screens/datahub-mobile-educator-profile.png" alt="Phone educator profile with compact overview and collapsed sections" width="230" />
+  &nbsp;&nbsp;
+  <img src="datahub/docs/screens/datahub-mobile-add-educator.png" alt="Phone Add a new educator demo dialog" width="230" />
+  &nbsp;&nbsp;
+  <img src="datahub/docs/screens/datahub-mobile-student-card.png" alt="Single phone student card with UID, badge, name, 2×2 metadata grid and Open profile action" width="230" />
 </p>
 
 ### Build 5 — staff login, 60-minute session & Photos and videos placeholder
 
 <p align="center">
-  <img src="datahub/docs/screens/datahub-login.png" alt="SparkL Lens login screen with shared prototype password field and Educator / Authorised head role choice" width="920" />
+  <img src="datahub/docs/screens/datahub-login.png" alt="Compact SparkL Lens login screen with shared prototype password field and Educator / Authorised head role choice" width="920" />
 </p>
 
 | | |
 |:---:|:---:|
-| <img src="datahub/docs/screens/datahub-media-gallery.png" alt="Photos and videos gallery placeholder on a student profile with simulated samples and filter tabs" width="440" /> | <img src="datahub/docs/screens/datahub-media-upload.png" alt="Demo Add photo or video dialog with child search, local preview, caption and Demo only notice" width="440" /> |
+| <img src="datahub/docs/screens/datahub-media-gallery.png" alt="Photos and videos gallery placeholder near the bottom of the student profile with simulated samples and filter tabs" width="440" /> | <img src="datahub/docs/screens/datahub-media-upload.png" alt="Demo Add photo or video dialog with child search, local preview, caption and Demo only notice" width="440" /> |
 | <img src="datahub/docs/screens/datahub-media-lightbox.png" alt="Photo lightbox preview with simulated placeholder details" width="440" /> | <img src="datahub/docs/screens/datahub-media-empty.png" alt="Empty Photos and videos state for a simulated student" width="440" /> |
+| <img src="datahub/docs/screens/datahub-add-educator.png" alt="Add a new educator demo dialog for the Authorised head" width="440" /> | <img src="datahub/docs/screens/datahub-session.png" alt="Session and staff role page with current session and two-role access table" width="440" /> |
 
 <p align="center">
   <em>Mobile — login, gallery placeholder and demo upload</em><br />
-  <img src="datahub/docs/screens/datahub-mobile-login.png" alt="Staff login on mobile" width="230" />
+  <img src="datahub/docs/screens/datahub-mobile-login.png" alt="Compact staff login on mobile" width="230" />
   &nbsp;&nbsp;
   <img src="datahub/docs/screens/datahub-mobile-gallery.png" alt="Photos and videos gallery placeholder on mobile" width="230" />
   &nbsp;&nbsp;
@@ -86,7 +107,7 @@ Live prototype: [sparkl-lens.netlify.app](https://sparkl-lens.netlify.app) · [D
 
 | | |
 |:---:|:---:|
-| <img src="datahub/docs/screens/datahub-educator-view-profile.png" alt="Kavya Hegde monitoring profile with placeholder record and period" width="440" /> | <img src="datahub/docs/screens/datahub-session.png" alt="Session and staff role page showing 60-minute inactivity limit and two-role access table" width="440" /> |
+| <img src="datahub/docs/screens/datahub-educator-view-profile.png" alt="Kavya Hegde monitoring profile with placeholder record and period" width="440" /> | <img src="datahub/docs/screens/datahub-educator-view-fields.png" alt="Five simulated monitoring field cards: Attendance, Language proficiency, Teaching creativity, Quality of documentation, Achievement of learning targets" width="440" /> |
 | <img src="datahub/docs/screens/datahub-head-denied.png" alt="Access-denied page for Educator (staff) on the Educator view routes" width="440" /> | <img src="datahub/docs/screens/datahub-educators-denied.png" alt="Access-denied page for Educator (staff) on the Educators directory" width="440" /> |
 | <img src="datahub/docs/screens/datahub-educator-view-missing.png" alt="Farah Begum profile showing Teaching creativity as Not recorded" width="440" /> | <img src="datahub/docs/screens/datahub-educator-view-norecord.png" alt="Arjun Menon profile showing No monitoring record yet with five Not recorded field labels" width="440" /> |
 
@@ -96,10 +117,10 @@ Live prototype: [sparkl-lens.netlify.app](https://sparkl-lens.netlify.app) · [D
 </p>
 
 <p align="center">
-  <em>Mobile — Educator view list and monitoring profile</em><br />
+  <em>Mobile — Educator view and donor placeholder</em><br />
   <img src="datahub/docs/screens/datahub-mobile-educator-view.png" alt="Educator view list on mobile" width="230" />
   &nbsp;&nbsp;
-  <img src="datahub/docs/screens/datahub-mobile-educator-profile.png" alt="Educator monitoring profile on mobile" width="230" />
+  <img src="datahub/docs/screens/datahub-mobile-donor-portal.png" alt="Donor portal placeholder on mobile" width="230" />
 </p>
 
 ### Assessment app (v1)

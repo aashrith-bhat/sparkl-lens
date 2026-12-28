@@ -5,9 +5,14 @@ import {
   type DragEvent,
   type FormEvent,
 } from "react";
-import { STUDENTS } from "../data/students";
-import type { LocalDemoMediaItem, MediaKind } from "../types";
-import { todayInput } from "../lib/format";
+import {
+  CURRENT_ACADEMIC_YEAR,
+  SUBJECT_IDS,
+  getLadder,
+} from "../data/students";
+import type { LocalDemoMediaItem, MediaKind, Student, SubjectId } from "../types";
+import { formatAcademicYear, todayInput } from "../lib/format";
+import { useAcademicYears, useAllCentres, useAllStudents } from "../lib/dataStore";
 import { formatDuration, formatFileSize } from "../lib/mediaFormat";
 import { addLocalMedia, createLocalMediaId } from "../lib/mediaStore";
 import { Icon } from "./Icon";
@@ -33,18 +38,41 @@ function detectKind(file: File): MediaKind | null {
   return null;
 }
 
+function eligibleStudents(
+  students: Student[],
+  centreId: string,
+  academicYear: string,
+): Student[] {
+  return students
+    .filter(
+      (student) =>
+        student.centreId === centreId &&
+        student.academicRecords.some((record) => record.academicYear === academicYear),
+    )
+    .sort((a, b) => a.uid.localeCompare(b.uid));
+}
+
 export function MediaUploadDialog({
-  currentStudentUid,
+  currentStudent,
   uploadedBy,
   onClose,
   onAdded,
 }: {
-  currentStudentUid: string;
+  currentStudent: Student;
   uploadedBy: string;
   onClose: () => void;
   onAdded: (uid: string, item: LocalDemoMediaItem) => void;
 }) {
-  const [selectedUid, setSelectedUid] = useState(currentStudentUid);
+  const allCentres = useAllCentres();
+  const allStudents = useAllStudents();
+  const academicYears = useAcademicYears();
+  const defaultYear = academicYears.includes(CURRENT_ACADEMIC_YEAR)
+    ? CURRENT_ACADEMIC_YEAR
+    : (academicYears[0] ?? CURRENT_ACADEMIC_YEAR);
+  const [academicYear, setAcademicYear] = useState(defaultYear);
+  const [centreId, setCentreId] = useState(currentStudent.centreId);
+  const [selectedUid, setSelectedUid] = useState(currentStudent.uid);
+  const [subject, setSubject] = useState<SubjectId | "">("");
   const [query, setQuery] = useState("");
   const [preview, setPreview] = useState<PreviewFile | null>(null);
   const [caption, setCaption] = useState("");
@@ -66,19 +94,38 @@ export function MediaUploadDialog({
     };
   }, []);
 
-  const selectedStudent = STUDENTS.find((student) => student.uid === selectedUid);
+  const centre = allCentres.find((item) => item.id === centreId);
+  const eligible = eligibleStudents(allStudents, centreId, academicYear);
+  const selectedStudent = eligible.find((student) => student.uid === selectedUid);
   const trimmedQuery = query.trim().toLowerCase();
-  const filteredStudents = STUDENTS.filter((student) => {
+  const filteredStudents = eligible.filter((student) => {
     if (!trimmedQuery) return true;
     return (
       student.displayName.toLowerCase().includes(trimmedQuery) ||
       student.uid.toLowerCase().includes(trimmedQuery)
     );
-  }).sort((a, b) => {
-    if (a.uid === selectedUid && b.uid !== selectedUid) return -1;
-    if (b.uid === selectedUid && a.uid !== selectedUid) return 1;
-    return a.uid.localeCompare(b.uid);
   });
+
+  const resetChildFor = (nextCentreId: string, nextYear: string) => {
+    const nextEligible = eligibleStudents(allStudents, nextCentreId, nextYear);
+    if (!nextEligible.some((student) => student.uid === selectedUid)) {
+      setSelectedUid(nextEligible[0]?.uid ?? "");
+    }
+  };
+
+  const changeYear = (nextYear: string) => {
+    setAcademicYear(nextYear);
+    setQuery("");
+    setFormError("");
+    resetChildFor(centreId, nextYear);
+  };
+
+  const changeCentre = (nextCentreId: string) => {
+    setCentreId(nextCentreId);
+    setQuery("");
+    setFormError("");
+    resetChildFor(nextCentreId, academicYear);
+  };
 
   const handleFile = (file: File | undefined) => {
     setFormError("");
@@ -131,8 +178,16 @@ export function MediaUploadDialog({
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setFormError("");
+    if (!centre) {
+      setFormError("Choose a centre.");
+      return;
+    }
     if (!selectedStudent) {
       setFormError("Choose the child this photo or video belongs to.");
+      return;
+    }
+    if (!subject) {
+      setFormError("Choose the subject for this photo or video.");
       return;
     }
     if (!preview) {
@@ -148,6 +203,10 @@ export function MediaUploadDialog({
       date: todayInput(),
       uploadedBy,
       recordType: "local-demo",
+      subject,
+      academicYear,
+      centreId: centre.id,
+      centreName: centre.name,
       objectUrl: preview.objectUrl,
       fileName: preview.file.name,
       fileSize: preview.file.size,
@@ -170,10 +229,11 @@ export function MediaUploadDialog({
     <Modal labelledBy="upload-dialog-title" onClose={closeDialog} size="lg" className="upload-modal">
       <div className="upload-head">
         <div>
-          <p className="section-kicker">Photos &amp; videos · Demo upload</p>
+          <p className="section-kicker">Photos &amp; videos · Upload</p>
           <h2 id="upload-dialog-title">Add a photo or video</h2>
           <p className="section-sub">
-            Pick the child, choose a file from this device and add an optional caption.
+            Select the academic year, centre, child and subject, then choose a file from this device
+            and add an optional caption.
           </p>
         </div>
       </div>
@@ -182,11 +242,45 @@ export function MediaUploadDialog({
         <div className="upload-grid">
           <section className="upload-col" aria-labelledby="upload-child-title">
             <h3 id="upload-child-title">
-              <span className="upload-step">1</span> Choose the child
+              <span className="upload-step">1</span> Choose academic year, centre and child
             </h3>
             <p className="upload-help">
-              Every signed-in staff member can add to any child. Search by UID or name.
+              Only the Authorised head can add to any child. Choose the year and centre first, then
+              select the child.
             </p>
+
+            <div className="upload-context-grid">
+              <label className="field">
+                <span>Academic year</span>
+                <select
+                  className="select"
+                  value={academicYear}
+                  onChange={(event) => changeYear(event.target.value)}
+                  aria-label="Upload academic year"
+                >
+                  {academicYears.map((item) => (
+                    <option key={item} value={item}>
+                      Academic year {formatAcademicYear(item)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="field">
+                <span>Centre</span>
+                <select
+                  className="select"
+                  value={centreId}
+                  onChange={(event) => changeCentre(event.target.value)}
+                  aria-label="Upload centre"
+                >
+                  {allCentres.map((item) => (
+                    <option key={item.id} value={item.id}>
+                      {item.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
 
             {selectedStudent ? (
               <div className="upload-selected-child" aria-live="polite">
@@ -195,7 +289,8 @@ export function MediaUploadDialog({
                   <span className="upload-selected-label">Adding to</span>
                   <strong>{selectedStudent.displayName}</strong>
                   <span className="mono">
-                    {selectedStudent.uid} · {selectedStudent.centreName}
+                    {selectedStudent.uid} · {centre?.name ?? selectedStudent.centreName} ·{" "}
+                    {formatAcademicYear(academicYear)}
                   </span>
                 </div>
               </div>
@@ -238,14 +333,15 @@ export function MediaUploadDialog({
                         <strong>{student.displayName}</strong>
                         <span className="mono">{student.uid}</span>
                       </span>
-                      <span className="upload-child-centre">{student.centreName}</span>
+                      <span className="upload-child-centre">Std {student.currentStandard}</span>
                     </label>
                   );
                 })
               ) : (
                 <p className="upload-child-empty">
-                  No simulated student matches “{query.trim()}”. Try a UID like SPK-RB-001 or a
-                  name.
+                  {eligible.length === 0
+                    ? `No students are recorded at ${centre?.name ?? "this centre"} in Academic year ${formatAcademicYear(academicYear)}.`
+                    : `No student matches “${query.trim()}”. Try a UID like SPK-RB-001 or a name.`}
                 </p>
               )}
             </div>
@@ -253,11 +349,32 @@ export function MediaUploadDialog({
 
           <section className="upload-col" aria-labelledby="upload-file-title">
             <h3 id="upload-file-title">
-              <span className="upload-step">2</span> Photo or video
+              <span className="upload-step">2</span> Subject, photo or video
             </h3>
             <p className="upload-help">
-              From a phone camera, photo library or this computer. You can also drop a file here.
+              Choose the subject, then use a phone camera, photo library or this computer. You can
+              also drop a file here.
             </p>
+
+            <label className="field upload-subject-field">
+              <span>Subject</span>
+              <select
+                className="select"
+                value={subject}
+                onChange={(event) => {
+                  setSubject(event.target.value as SubjectId | "");
+                  if (formError) setFormError("");
+                }}
+                aria-label="Upload subject"
+              >
+                <option value="">Select subject</option>
+                {SUBJECT_IDS.map((item) => (
+                  <option key={item} value={item}>
+                    {getLadder(item).label}
+                  </option>
+                ))}
+              </select>
+            </label>
 
             <div
               className={`upload-dropzone${preview ? " has-preview" : ""}`}
@@ -355,7 +472,7 @@ export function MediaUploadDialog({
             <div className="upload-demo-notice" role="note">
               <span className="placeholder-pill">Demo only</span>
               <span>
-                The file stays on this device for this browser session and is{" "}
+                The file stays on this device for this browser tab and is{" "}
                 <strong>not uploaded</strong>. It disappears on reload. Please do not upload real
                 child photos or videos yet.
               </span>

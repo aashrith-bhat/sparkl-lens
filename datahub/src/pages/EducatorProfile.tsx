@@ -1,12 +1,18 @@
 import { useEffect, useState } from "react";
-import { PROFILE_ASSUMPTIONS, getCentre, getStudent, totalSessionsForEducator } from "../data/students";
-import type { Educator, TeachingSession } from "../types";
-import { formatDate, formatWeekday, plural } from "../lib/format";
+import {
+  PROFILE_ASSUMPTIONS,
+  SUBJECT_IDS,
+  getLadder,
+} from "../data/students";
+import type { Educator } from "../types";
+import { formatAcademicYear, formatDate, plural } from "../lib/format";
 import { removeLocalEducator, useAllEducators } from "../lib/educatorStore";
+import { useAllCentres, useAllStudents } from "../lib/dataStore";
 import { navigate, safeFromPath, useHashRoute, withFrom } from "../lib/router";
+import { useRoleSession } from "../lib/role";
 import { Icon } from "../components/Icon";
 import { ProfileSection } from "../components/ProfileSection";
-import { Avatar, PageHeader, SimulatedBanner } from "../components/ui";
+import { Avatar, PageHeader } from "../components/ui";
 
 function scrollToSection(id: string): void {
   const target = document.getElementById(id);
@@ -19,21 +25,23 @@ const EDUCATOR_JUMPS: Array<{ id: string; label: string }> = [
   { id: "educator-overview", label: "Overview" },
   { id: "educator-background", label: "Background & approach" },
   { id: "students-taught", label: "Students taught" },
-  { id: "sessions", label: "Sessions" },
 ];
 
-type EducatorSectionId = "educator-overview" | "educator-background" | "students-taught" | "sessions";
+type EducatorSectionId = "educator-overview" | "educator-background" | "students-taught";
 
 const INITIAL_OPEN: Record<EducatorSectionId, boolean> = {
   "educator-overview": true,
   "educator-background": false,
   "students-taught": false,
-  sessions: false,
 };
 
 export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
   const route = useHashRoute();
+  const roleSession = useRoleSession();
+  const canOpenEducatorView = roleSession.roleDef.canOpenEducatorView;
   const allEducators = useAllEducators();
+  const allStudents = useAllStudents();
+  const allCentres = useAllCentres();
   const needle = educatorId.trim().toLowerCase();
   const educator = allEducators.find((item) => item.educatorId.toLowerCase() === needle);
   const [openSections, setOpenSections] = useState<Record<EducatorSectionId, boolean>>(INITIAL_OPEN);
@@ -74,27 +82,26 @@ export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
     return (
       <>
         <div className="crumb">
-          <a href="#/educators">Educator directory</a>
+          <a href="#/educators">Skill Educator directory</a>
           <span aria-hidden="true">/</span>
           <span>{educatorId}</span>
         </div>
         <PageHeader
-          title="Educator not found"
-          subline={`No simulated educator record matches the Educator ID “${educatorId}”.`}
+          title="Skill Educator not found"
+          subline={`No skill educator record matches the Skill Educator ID “${educatorId}”.`}
         />
         <div className="panel">
           <div className="empty-state">
             <span className="empty-mark">
               <Icon name="educators" size={24} />
             </span>
-            <h2>Educator ID not in the simulated directory</h2>
+            <h2>Skill Educator ID not in the directory</h2>
             <p>
-              Check the Educator ID and try the lookup again. Educator IDs in this prototype look
-              like SPK-EDU-001.
+              Check the Skill Educator ID and try the lookup again. Skill Educator IDs look like SPK-EDU-001.
             </p>
             <div className="empty-actions">
               <a className="btn btn-primary" href="#/educators">
-                <Icon name="arrow-left" size={14} /> Back to Educator ID lookup
+                <Icon name="arrow-left" size={14} /> Back to Skill Educator ID lookup
               </a>
             </div>
           </div>
@@ -107,21 +114,18 @@ export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
   const backHref = from ? `#${from}` : "#/educators";
   const backLabel = from?.startsWith("/centres/")
     ? "Back to centre profile"
-    : from && (from.includes("q=") || from.includes("centre="))
+    : from && (from.includes("q=") || from.includes("centre=") || from.includes("year=") || from.includes("subject="))
       ? "Back to results"
-      : "Back to Educator directory";
-  const totalSessions = totalSessionsForEducator(educator);
-  const recentSession = educator.sessions.length
-    ? [...educator.sessions].sort((a, b) => b.date.localeCompare(a.date))[0]
-    : undefined;
-  const earlierSessions = recentSession
-    ? [...educator.sessions]
-        .filter((session) => session.id !== recentSession.id)
-        .sort((a, b) => b.date.localeCompare(a.date))
-    : [];
+      : "Back to Skill Educator directory";
   const educatorPath = `/educators/${educator.educatorId}`;
-  const centre = getCentre(educator.centreId);
+  const centre = allCentres.find(
+    (item) => item.id.toLowerCase() === educator.centreId.toLowerCase(),
+  );
   const isLocal = educator.recordType === "local-demo";
+  const isImported = educator.recordType === "imported";
+  const subjectLabels = SUBJECT_IDS.filter((subject) =>
+    educator.subjectIds.includes(subject),
+  ).map((subject) => getLadder(subject).label);
 
   const removeLocal = () => {
     if (!isLocal) return;
@@ -134,24 +138,33 @@ export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
   return (
     <>
       <div className="crumb">
-        <a href="#/educators">Educator directory</a>
+        <a href="#/educators">Skill Educator directory</a>
         <span aria-hidden="true">/</span>
         <span>{educator.educatorId}</span>
       </div>
 
       <PageHeader
-        eyebrow={`Educator profile · ${
-          isLocal ? "Added locally" : "Simulated record"
-        } · ${educator.centreName}`}
+        eyebrow={`Skill Educator profile · ${
+          isLocal ? "Added locally" : isImported ? "Imported" : educator.centreName
+        }`}
         title={educator.displayName}
         subline={
           <>
-            Educator ID <span className="mono">{educator.educatorId}</span> · {educator.role} ·{" "}
-            {educator.centreName} · Started {formatDate(educator.joinedOn)}
+            Skill Educator ID <span className="mono">{educator.educatorId}</span> ·{" "}
+            {educator.centreName} · Joined Project SparkL {formatDate(educator.joinedOn)} ·{" "}
+            {subjectLabels.length ? subjectLabels.join(", ") : "Subjects not recorded"}
           </>
         }
         actions={
           <>
+            {canOpenEducatorView ? (
+              <a
+                className="btn btn-primary"
+                href={`#/educator-view/${encodeURIComponent(educator.educatorId)}`}
+              >
+                <Icon name="eye" size={14} /> Open monitoring record
+              </a>
+            ) : null}
             {isLocal ? (
               <button type="button" className="btn btn-ghost" onClick={removeLocal}>
                 Remove local educator
@@ -164,13 +177,7 @@ export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
         }
       />
 
-      <SimulatedBanner>
-        {isLocal
-          ? "Added locally in this browser as a demo profile — background, phone number, caseload and sessions are placeholders. No real staff or child data is stored."
-          : "Simulated educator record — name, background, qualifications, caseload, sessions and phone numbers are fictional placeholders. Phone numbers are non-dialable sample strings; no real staff or child information is stored."}
-      </SimulatedBanner>
-
-      <nav className="record-jump" aria-label="Educator profile sections">
+      <nav className="record-jump" aria-label="Skill Educator profile sections">
         {EDUCATOR_JUMPS.map((item) => (
           <button
             key={item.id}
@@ -190,27 +197,28 @@ export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
       <div className="profile-stack">
         <ProfileSection
           id="educator-overview"
-          kicker="Educator summary"
-          title="Role snapshot and contact"
-          sub="Start date, current role, sessions, students taught and the most recent session."
+          kicker="Skill Educator summary"
+          title="Skill Educator snapshot and contact"
+          sub="Start date, academic years, centre, subjects, students taught and contact."
           pill={
-            <span className={isLocal ? "local-pill" : "sample-pill"}>
-              {isLocal ? "Added locally" : "Simulated profile"}
-            </span>
+            isLocal ? (
+              <span className="local-pill">Added locally</span>
+            ) : isImported ? (
+              <span className="local-pill">Imported</span>
+            ) : undefined
           }
-          meta={`${plural(totalSessions, "session")} · ${plural(
-            educator.caseload.length,
-            "student",
-          )} taught · ${educator.role}`}
+          meta={`${plural(educator.caseload.length, "student")} taught · ${
+            subjectLabels.length ? subjectLabels.join(", ") : "Subjects not recorded"
+          }`}
           open={openSections["educator-overview"]}
           onToggle={() => toggleSection("educator-overview")}
           className="educator-overview-panel"
         >
           <div className="educator-overview-grid">
             <div className="educator-snapshot-col">
-              <div className="snapshot-grid snapshot-grid--educator" aria-label="Educator snapshot">
+              <div className="snapshot-grid snapshot-grid--educator" aria-label="Skill Educator snapshot">
                 <article className="snapshot-tile">
-                  <span className="snapshot-label">Started with SparkL</span>
+                  <span className="snapshot-label">Started with Project SparkL</span>
                   <strong className="snapshot-value snapshot-value--date">
                     {formatDate(educator.joinedOn)}
                   </strong>
@@ -218,28 +226,32 @@ export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
                 </article>
 
                 <article className="snapshot-tile snapshot-tile--joined">
-                  <span className="snapshot-label">Sessions completed</span>
-                  <strong className="snapshot-value">{totalSessions}</strong>
+                  <span className="snapshot-label">Academic years</span>
+                  <strong className="snapshot-value">{educator.academicYears.length}</strong>
                   <span className="snapshot-sub">
-                    {totalSessions ? "Sample caseload total" : "No sessions completed yet"}
+                    {educator.academicYears.length
+                      ? educator.academicYears.map(formatAcademicYear).join(" · ")
+                      : "Not recorded"}
                   </span>
                 </article>
 
                 <article className="snapshot-tile">
-                  <span className="snapshot-label">Students taught</span>
-                  <strong className="snapshot-value">{educator.caseload.length}</strong>
-                  <span className="snapshot-sub">
-                    {educator.caseload.length ? "Linked in caseload" : "No students linked yet"}
-                  </span>
-                </article>
-
-                <article className="snapshot-tile">
-                  <span className="snapshot-label">Most recent session</span>
-                  <strong className="snapshot-value snapshot-value--date">
-                    {recentSession ? formatDate(recentSession.date) : "None yet"}
+                  <span className="snapshot-label">Centre</span>
+                  <strong className="snapshot-value snapshot-value--text">
+                    {educator.centreName}
                   </strong>
                   <span className="snapshot-sub">
-                    {recentSession ? recentSession.focus : "No session log recorded"}
+                    {centre ? centre.area : "Area not recorded"}
+                  </span>
+                </article>
+
+                <article className="snapshot-tile">
+                  <span className="snapshot-label">Subjects</span>
+                  <strong className="snapshot-value snapshot-value--text">
+                    {subjectLabels.length ? subjectLabels.join(" · ") : "Not recorded"}
+                  </strong>
+                  <span className="snapshot-sub">
+                    {plural(educator.caseload.length, "student")} taught
                   </span>
                 </article>
               </div>
@@ -250,12 +262,10 @@ export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
               </div>
             </div>
 
-            <aside className="basic-card basic-card--contact" aria-label="Centre and simulated phone numbers">
+            <aside className="basic-card basic-card--contact" aria-label="Centre and phone numbers">
               <div className="basic-card-head">
                 <h3>Centre &amp; phone</h3>
-                <span className={isLocal ? "local-pill" : "sim-chip"}>
-                  {isLocal ? "Local demo" : "Simulated"}
-                </span>
+                {isLocal ? <span className="local-pill">Local</span> : null}
               </div>
               <dl className="basic-info-grid basic-info-grid--single">
                 <div>
@@ -271,7 +281,23 @@ export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
                   </dd>
                 </div>
                 <div>
-                  <dt>Phone (simulated)</dt>
+                  <dt>Subjects</dt>
+                  <dd>
+                    {subjectLabels.length ? (
+                      <ul className="inline-tags" aria-label="Subjects taught">
+                        {subjectLabels.map((subject) => (
+                          <li className="method-tag" key={subject}>
+                            {subject}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <span className="muted">Not recorded</span>
+                    )}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Phone</dt>
                   <dd>
                     <PhoneNumbers educator={educator} />
                   </dd>
@@ -281,8 +307,7 @@ export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
           </div>
 
           <p className="panel-footnote">
-            Dates, focus, session counts and phone strings are simulated placeholders; phone numbers
-            are not dialable links.
+            Dates, focus and phone strings are placeholders; phone numbers are not dialable links.
           </p>
         </ProfileSection>
 
@@ -290,8 +315,7 @@ export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
           id="educator-background"
           kicker="Background & approach"
           title="Background, approach & methods"
-          sub="Qualifications, experience, languages, subject focus and how this educator teaches."
-          pill={<span className="sample-pill">Simulated background</span>}
+          sub="Qualifications, experience, languages, subject focus and how this skill educator teaches."
           meta={`${educator.qualifications} · ${educator.languages.length ? educator.languages.join(", ") : "Languages not recorded"}`}
           open={openSections["educator-background"]}
           onToggle={() => toggleSection("educator-background")}
@@ -321,9 +345,9 @@ export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
             </article>
             <article className="fact-card">
               <span className="fact-label">Subjects &amp; focus</span>
-              {educator.subjectLabels.length ? (
+              {subjectLabels.length ? (
                 <ul className="inline-tags" aria-label="Subjects and teaching focus">
-                  {educator.subjectLabels.map((subject) => (
+                  {subjectLabels.map((subject) => (
                     <li className="method-tag" key={subject}>
                       {subject}
                     </li>
@@ -336,13 +360,13 @@ export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
           </div>
 
           <div className="bio-copy">
-            <h3>About this educator</h3>
+            <h3>About this skill educator</h3>
             <p>{educator.background}</p>
           </div>
 
           <div className="approach-layout">
             <div className="approach-summary">
-              <h3>How sessions are taught</h3>
+              <h3>How classes are taught</h3>
               <p>{educator.teachingApproach}</p>
             </div>
             <div className="method-card">
@@ -368,11 +392,11 @@ export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
           id="students-taught"
           kicker="Caseload"
           title="Students taught"
-          sub="Simulated student records linked from this educator’s caseload."
+          sub="Student records linked from this skill educator’s caseload."
           pill={<span className="year-count">{plural(educator.caseload.length, "student")}</span>}
           meta={
             educator.caseload.length
-              ? `${plural(educator.caseload.length, "student")} · sample session counts and focus`
+              ? `${plural(educator.caseload.length, "student")} · teaching focus`
               : "No students taught yet"
           }
           open={openSections["students-taught"]}
@@ -387,18 +411,21 @@ export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
               <div>
                 <h3>No students taught yet</h3>
                 <p>
-                  This {isLocal ? "added" : "simulated"} educator has no caseload recorded yet.
-                  Nothing has been inferred from other educators at the centre.
+                  This {isLocal ? "added" : isImported ? "imported" : "newly joined"} Skill
+                  Educator has no caseload recorded yet. Nothing has been inferred from other
+                  skill educators at the centre.
                 </p>
                 <a className="btn btn-sm" href="#/educators">
-                  Back to Educator directory
+                  Back to Skill Educator directory
                 </a>
               </div>
             </div>
           ) : (
             <div className="caseload-grid">
               {educator.caseload.map((item) => {
-                const student = getStudent(item.studentUid);
+                const student = allStudents.find(
+                  (entry) => entry.uid.toLowerCase() === item.studentUid.toLowerCase(),
+                );
                 const studentHref = withFrom(
                   `#/students/${encodeURIComponent(item.studentUid)}`,
                   educatorPath,
@@ -423,16 +450,18 @@ export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
                       </div>
                     </div>
 
-                    <dl className="caseload-stats">
-                      <div>
-                        <dt>Sessions taught</dt>
-                        <dd>{item.sessionsCount}</dd>
-                      </div>
-                      <div>
-                        <dt>Last session</dt>
-                        <dd>{formatDate(item.lastSessionOn)}</dd>
-                      </div>
-                    </dl>
+                    {student ? (
+                      <dl className="caseload-stats">
+                        <div>
+                          <dt>Quarter</dt>
+                          <dd>Quarter {student.currentMarks.quarter}</dd>
+                        </div>
+                        <div>
+                          <dt>Joined Project SparkL</dt>
+                          <dd>{formatAcademicYear(student.joinedAcademicYear)}</dd>
+                        </div>
+                      </dl>
+                    ) : null}
 
                     <p className="caseload-focus">
                       <span>Focus:</span> {item.focus}
@@ -448,100 +477,8 @@ export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
           )}
 
           <p className="panel-footnote">
-            Caseload links point to simulated student profiles; session counts are sample totals.
-          </p>
-        </ProfileSection>
-
-        <ProfileSection
-          id="sessions"
-          kicker="Sessions"
-          title="Recent session & previous log"
-          sub="The latest session in detail, with earlier sample log entries folded below."
-          pill={<span className="sample-pill">Simulated sessions</span>}
-          meta={
-            recentSession
-              ? `Most recent ${formatDate(recentSession.date)} · ${earlierSessions.length} earlier log ${
-                  earlierSessions.length === 1 ? "entry" : "entries"
-                }`
-              : "No sessions recorded yet"
-          }
-          open={openSections.sessions}
-          onToggle={() => toggleSection("sessions")}
-          className="sessions-panel"
-        >
-          {!recentSession ? (
-            <div className="task3-empty">
-              <span className="empty-mark">
-                <Icon name="clock" size={20} />
-              </span>
-              <div>
-                <h3>No sessions recorded yet</h3>
-                <p>
-                  This {isLocal ? "added" : "simulated"} educator has not led a recorded session
-                  yet. No recent session exists and nothing has been invented.
-                </p>
-              </div>
-            </div>
-          ) : (
-            <>
-              <div className="recent-session">
-                <div className="recent-session-head">
-                  <div>
-                    <p className="section-kicker">Most recent session</p>
-                    <h3>{recentSession.focus}</h3>
-                  </div>
-                  <time className="recent-session-date" dateTime={recentSession.date}>
-                    <Icon name="calendar" size={13} /> {formatWeekday(recentSession.date)},{" "}
-                    {formatDate(recentSession.date)}
-                  </time>
-                </div>
-                <div className="session-meta">
-                  <span className="category-pill">{recentSession.subjectLabel}</span>
-                  <span className="category-pill">{recentSession.groupLabel}</span>
-                  <span className="category-pill">
-                    <Icon name="clock" size={11} /> {recentSession.durationMinutes} min
-                  </span>
-                </div>
-                <StudentLinks
-                  studentUids={recentSession.studentUids}
-                  fromPath={educatorPath}
-                  label="Students in this session"
-                />
-                <div className="session-detail-grid">
-                  <div>
-                    <span className="fact-label">How it was taught</span>
-                    <p>{recentSession.approach}</p>
-                  </div>
-                  <div>
-                    <span className="fact-label">Session note</span>
-                    <p>{recentSession.note}</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="task3-subsection">
-                <div className="task3-subsection-head">
-                  <h3>Earlier sample sessions</h3>
-                  <p className="task3-subsection-note">
-                    {earlierSessions.length
-                      ? `${earlierSessions.length} of ${totalSessions} completed sessions shown as a sample log · newest first`
-                      : "No earlier sample entries in the log"}
-                  </p>
-                </div>
-                {earlierSessions.length ? (
-                  <ol className="session-log session-log--accordion">
-                    {earlierSessions.map((session) => (
-                      <SessionLogItem key={session.id} session={session} fromPath={educatorPath} />
-                    ))}
-                  </ol>
-                ) : null}
-              </div>
-            </>
-          )}
-
-          <p className="panel-footnote">
-            Caseload counts sum to the sessions completed total; the log is a recent sample, not a
-            full history.
+            Caseload links point to student profiles. Each student card shows their current quarter
+            and joining year.
           </p>
         </ProfileSection>
       </div>
@@ -558,7 +495,7 @@ function PhoneNumbers({ educator }: { educator: Educator }) {
     <div className="phone-list">
       {educator.phoneNumbers.map((phone) => (
         <div className="phone-row" key={`${phone.label}-${phone.number}`}>
-          <span className="phone-label">{phone.label} · Simulated</span>
+          <span className="phone-label">{phone.label}</span>
           <span className="phone-number mono">{phone.number}</span>
         </div>
       ))}
@@ -572,73 +509,5 @@ function PhoneNumbers({ educator }: { educator: Educator }) {
         <Icon name="alert" size={12} /> Placeholder string only — not dialable.
       </p>
     </div>
-  );
-}
-
-function StudentLinks({
-  studentUids,
-  fromPath,
-  label,
-}: {
-  studentUids: string[];
-  fromPath: string;
-  label: string;
-}) {
-  return (
-    <div className="session-students">
-      <span className="fact-label">{label}</span>
-      <div className="session-student-links">
-        {studentUids.map((uid) => {
-          const student = getStudent(uid);
-          const href = withFrom(`#/students/${encodeURIComponent(uid)}`, fromPath);
-          return (
-            <a className="student-chip" href={href} key={uid}>
-              <Avatar name={student?.displayName ?? uid} size={22} />
-              <span>{student?.displayName ?? uid}</span>
-              <span className="mono">{uid}</span>
-            </a>
-          );
-        })}
-      </div>
-    </div>
-  );
-}
-
-function SessionLogItem({
-  session,
-  fromPath,
-}: {
-  session: TeachingSession;
-  fromPath: string;
-}) {
-  return (
-    <li className="session-log-item session-log-details">
-      <details>
-        <summary className="session-log-summary">
-          <time className="session-log-date" dateTime={session.date}>
-            <strong>{formatDate(session.date)}</strong>
-            <span>{formatWeekday(session.date)}</span>
-          </time>
-          <span className="session-log-summary-main">
-            <span className="session-log-summary-title">{session.focus}</span>
-            <span className="session-meta">
-              <span className="category-pill">{session.subjectLabel}</span>
-              <span className="category-pill">{session.groupLabel}</span>
-              <span className="category-pill">{session.durationMinutes} min</span>
-            </span>
-          </span>
-          <span className="session-log-chevron" aria-hidden="true">
-            <Icon name="chevron-down" size={16} />
-          </span>
-        </summary>
-        <div className="session-log-body">
-          <p className="session-log-approach">
-            <strong>Approach:</strong> {session.approach}
-          </p>
-          <p className="session-log-note">{session.note}</p>
-          <StudentLinks studentUids={session.studentUids} fromPath={fromPath} label="Students" />
-        </div>
-      </details>
-    </li>
   );
 }

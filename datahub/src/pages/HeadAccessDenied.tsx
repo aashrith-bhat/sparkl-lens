@@ -5,7 +5,16 @@ import type { RoleId } from "../types";
 import { Icon } from "../components/Icon";
 import { PageHeader } from "../components/ui";
 
-type ProtectedSection = "educator-view" | "educators";
+type ProtectedSection = "educator-view" | "educators" | "import";
+
+const IMPORT_DENIED_COPY = {
+  eyebrow: "AUTHORISED HEAD ONLY · IMPORT DATA",
+  title: "Import data needs an authorised head",
+  lead: "Importing student, Skill Educator and centre records is limited to the Authorised head role in this prototype.",
+  why: "The top navigation shows Import data only to the Authorised head. This route checks the signed-in staff role itself, so opening the link directly or signing in as a Skill Educator does not bypass the check.",
+  actions: [],
+  caveat: "Prototype role rule only — the shared-password login is not production security.",
+};
 
 export function HeadAccessDeniedPage({
   role,
@@ -19,9 +28,18 @@ export function HeadAccessDeniedPage({
   const { signOut } = useRoleSession();
   const roleDef = getRoleDefinition(role);
   const roleLabel = roleDef.label;
-  const copy = section === "educators" ? ROLE_MODEL.educatorsDeniedPage : ROLE_MODEL.deniedPage;
+  const copy =
+    section === "educators"
+      ? ROLE_MODEL.educatorsDeniedPage
+      : section === "import"
+        ? IMPORT_DENIED_COPY
+        : ROLE_MODEL.deniedPage;
   const blockedLabel =
-    section === "educators" ? "Educators directory: blocked" : "Educator view: blocked";
+    section === "educators"
+      ? "Skill Educators directory: blocked"
+      : section === "import"
+        ? "Import data: blocked"
+        : "Skill Educator view: blocked";
 
   const switchRole = () => {
     signOut();
@@ -70,23 +88,29 @@ export function HeadAccessDeniedPage({
 
       <div className="mon-footnote">
         <strong>{copy.caveat}</strong>{" "}
-        {section === "educators" ? (
+        {section === "import" ? (
           <>
-            The denied page appears for signed-in Educator (staff) on both{" "}
-            <code>#/educators</code> and <code>#/educators/&lt;educatorId&gt;</code>. The Educators
-            directory link is hidden from that role in the top navigation, but direct URLs are still
-            checked here. Only the Authorised head role renders educator directory and profile
-            records; no educator data was loaded for this route. See <a href="#/about">Data notes</a>{" "}
-            for the role and security limitations.
+            The denied page appears for signed-in Skill Educator (staff) when opening Import data
+            directly. Only the Authorised head role can import records; no import tools were loaded
+            for this route. See <a href="#/about">Data notes</a> for the role and security
+            limitations.
+          </>
+        ) : section === "educators" ? (
+          <>
+            The denied page appears for signed-in Skill Educator (staff) when opening the Skill
+            Educators directory or a Skill Educator profile directly. The directory link is hidden
+            from that role in the top navigation, but direct URLs are still checked here. Only the
+            Authorised head role renders Skill Educator directory and profile records; no skill
+            educator data was loaded for this route. See <a href="#/about">Data notes</a> for the
+            role and security limitations.
           </>
         ) : (
           <>
-            The denied page appears for signed-in Educator (staff) on both{" "}
-            <code>#/educator-view</code> and <code>#/educator-view/&lt;educatorId&gt;</code>. The
-            Educator view link is hidden from that role in the top navigation, but direct URLs are
-            still checked here. Only the Authorised head role renders the Educator view; no
-            monitoring data was loaded for this route. See <a href="#/about">Data notes</a> for the
-            role and security limitations.
+            The denied page appears for signed-in Skill Educator (staff) when opening the Skill
+            Educator view or a monitoring profile directly. The Skill Educator view link is hidden
+            from that role in the top navigation, but direct URLs are still checked here. Only the
+            Authorised head role renders the Skill Educator view; no monitoring data was loaded for
+            this route. See <a href="#/about">Data notes</a> for the role and security limitations.
           </>
         )}
       </div>

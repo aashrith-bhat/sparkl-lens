@@ -1,5 +1,5 @@
 import { DEFAULT_PROGRESS_RANGE, SUBJECT_IDS, getLadder } from "../data/students";
-import type { ExamRecord, Student, SubjectId, TrackerEntry } from "../types";
+import type { Student, SubjectId, TestRecord, TrackerEntry } from "../types";
 
 export interface DateRange {
   start: string;
@@ -10,19 +10,40 @@ export function isValidDateRange(start: string, end: string): boolean {
   return Boolean(start && end && start <= end);
 }
 
-/** The full range covers all dated exam and tracker rows stored for a student. */
+export function academicYearForDate(isoDate: string): string {
+  const [year, month] = isoDate.split("-").map(Number);
+  const startYear = month >= 6 ? year : year - 1;
+  return `${startYear}-${String((startYear + 1) % 100).padStart(2, "0")}`;
+}
+
+/** Quarter 1: Jun–Sep · Quarter 2: Oct–Dec · Quarter 3: Jan–Mar · Quarter 4: Apr–May. */
+export function quarterForDate(isoDate: string): 1 | 2 | 3 | 4 {
+  const month = Number(isoDate.slice(5, 7));
+  if (month >= 6 && month <= 9) return 1;
+  if (month >= 10 && month <= 12) return 2;
+  if (month >= 1 && month <= 3) return 3;
+  return 4;
+}
+
+/** The full range covers all dated test and tracker rows stored for a student. */
 export function fullRangeForStudent(student: Student): DateRange {
   const dates = [
-    ...student.exams.map((exam) => exam.examDate),
+    ...student.tests.map((test) => test.testDate),
     ...student.trackerEntries.map((entry) => entry.date),
   ].sort();
   if (!dates.length) return { ...DEFAULT_PROGRESS_RANGE };
   return { start: dates[0], end: dates[dates.length - 1] };
 }
 
-export function examsInRange(exams: ExamRecord[], start: string, end: string): ExamRecord[] {
+export function testsInRange(tests: TestRecord[], start: string, end: string): TestRecord[] {
   if (!isValidDateRange(start, end)) return [];
-  return exams.filter((exam) => exam.examDate >= start && exam.examDate <= end);
+  return tests.filter((test) => test.testDate >= start && test.testDate <= end);
+}
+
+export function testInPeriod(test: TestRecord, academicYear: string, quarter: string): boolean {
+  if (academicYear !== "all" && test.academicYear !== academicYear) return false;
+  if (quarter !== "all" && test.quarter !== Number(quarter)) return false;
+  return true;
 }
 
 export function trackerInRange(
@@ -34,9 +55,19 @@ export function trackerInRange(
   return entries.filter((entry) => entry.date >= start && entry.date <= end);
 }
 
-export function sortExamsNewestFirst(exams: ExamRecord[]): ExamRecord[] {
-  return [...exams].sort((a, b) => {
-    if (a.examDate !== b.examDate) return b.examDate.localeCompare(a.examDate);
+export function trackerInPeriod(
+  entry: TrackerEntry,
+  academicYear: string,
+  quarter: string,
+): boolean {
+  if (academicYear !== "all" && academicYearForDate(entry.date) !== academicYear) return false;
+  if (quarter !== "all" && quarterForDate(entry.date) !== Number(quarter)) return false;
+  return true;
+}
+
+export function sortTestsNewestFirst(tests: TestRecord[]): TestRecord[] {
+  return [...tests].sort((a, b) => {
+    if (a.testDate !== b.testDate) return b.testDate.localeCompare(a.testDate);
     return b.id.localeCompare(a.id);
   });
 }
@@ -49,15 +80,14 @@ export function sortTrackerNewestFirst(entries: TrackerEntry[]): TrackerEntry[] 
 }
 
 export interface PerformanceEntry {
-  examId: string;
-  examName: string;
-  examType: string;
+  testId: string;
+  testName: string;
+  quarter: number;
   academicYear: string;
-  examDate: string;
+  testDate: string;
   marksObtained: number;
   maxMarks: number;
   percent: number;
-  grade: string | null;
 }
 
 export interface SubjectPerformanceSummary {
@@ -74,33 +104,32 @@ export interface SubjectPerformanceSummary {
 }
 
 export function subjectPerformance(
-  exams: ExamRecord[],
+  tests: TestRecord[],
   subject: SubjectId,
 ): SubjectPerformanceSummary {
-  const ordered = [...exams].sort((a, b) => {
-    if (a.examDate !== b.examDate) return a.examDate.localeCompare(b.examDate);
+  const ordered = [...tests].sort((a, b) => {
+    if (a.testDate !== b.testDate) return a.testDate.localeCompare(b.testDate);
     return a.id.localeCompare(b.id);
   });
   const entries: PerformanceEntry[] = [];
   let missingCount = 0;
 
-  for (const exam of ordered) {
-    const result = exam.results[subject];
+  for (const test of ordered) {
+    const result = test.results[subject];
     if (!result || result.marksObtained === null) {
       missingCount += 1;
       continue;
     }
     const maxMarks = result.maxMarks || 100;
     entries.push({
-      examId: exam.id,
-      examName: exam.examName,
-      examType: exam.examType,
-      academicYear: exam.academicYear,
-      examDate: exam.examDate,
+      testId: test.id,
+      testName: test.testName,
+      quarter: test.quarter,
+      academicYear: test.academicYear,
+      testDate: test.testDate,
       marksObtained: result.marksObtained,
       maxMarks,
       percent: Math.round((result.marksObtained / maxMarks) * 100),
-      grade: result.grade,
     });
   }
 
@@ -123,6 +152,6 @@ export function subjectPerformance(
   };
 }
 
-export function allSubjectPerformance(exams: ExamRecord[]): SubjectPerformanceSummary[] {
-  return SUBJECT_IDS.map((subject) => subjectPerformance(exams, subject));
+export function allSubjectPerformance(tests: TestRecord[]): SubjectPerformanceSummary[] {
+  return SUBJECT_IDS.map((subject) => subjectPerformance(tests, subject));
 }

@@ -3,3 +3,4 @@ dist
 .taste-skill
 *.local
 .DS_Store
+.netlify

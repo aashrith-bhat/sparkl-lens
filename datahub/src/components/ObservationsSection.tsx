@@ -86,7 +86,6 @@ export function ObservationsSection({
       kicker="Observations"
       title="Structured observations"
       sub="Add a dated, plain-language note under one of six categories."
-      pill={<span className="sample-pill">Simulated sample</span>}
       meta={`${count} recorded ${count === 1 ? "observation" : "observations"} · add a new note`}
       open={open}
       onToggle={onToggle}
@@ -191,15 +190,13 @@ export function ObservationsSection({
                 <time dateTime={observation.date}>{formatDate(observation.date)}</time>
                 {observation.isLocal ? (
                   <span className="local-pill">Added in this browser</span>
-                ) : (
-                  <span className="sample-pill">Sample</span>
-                )}
+                ) : null}
               </div>
               <p>{observation.note}</p>
               <span className="source-foot">
                 {observation.isLocal
-                  ? "Saved locally on this device · simulated record"
-                  : observation.recordedBy ?? "Simulated educator"}
+                  ? "Saved locally on this device"
+                  : observation.recordedBy ?? "Skill Educator"}
               </span>
             </article>
           ))}
@@ -211,7 +208,7 @@ export function ObservationsSection({
           </span>
           <div>
             <h3>No observations recorded yet</h3>
-            <p>Use the form above to add the first sample observation for this student.</p>
+            <p>Use the form above to add the first observation for this student.</p>
           </div>
         </div>
       )}

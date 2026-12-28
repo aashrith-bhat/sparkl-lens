@@ -44,24 +44,6 @@ export function Avatar({ name, size = 34 }: { name: string; size?: number }) {
   );
 }
 
-export function SimulatedBanner({ children }: { children?: ReactNode }) {
-  return (
-    <div className="sim-banner" role="note">
-      <span className="sim-banner-badge">Simulated data</span>
-      <span>
-        {children ?? (
-          <>
-            All student and educator records, marks, exams and tracker remarks in this prototype
-            are fictional and clearly labelled as simulated. No real child or staff names,
-            photographs, videos, phone numbers, contact details or identifying information are
-            used.
-          </>
-        )}
-      </span>
-    </div>
-  );
-}
-
 export function MissingValue({ children = "Not recorded" }: { children?: ReactNode }) {
   return (
     <span className="missing-value">

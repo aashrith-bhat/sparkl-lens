@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import { STUDENTS } from "../data/students";
+import { SUBJECT_IDS, getLadder } from "../data/students";
+import { useAllStudents } from "../lib/dataStore";
 import { getSimulatedMedia } from "../data/simulatedMedia";
 import type {
   LocalDemoMediaItem,
@@ -7,8 +8,9 @@ import type {
   MediaKind,
   SimulatedMediaItem,
   Student,
+  SubjectId,
 } from "../types";
-import { formatDate } from "../lib/format";
+import { formatAcademicYear, formatDate } from "../lib/format";
 import { formatDuration, formatFileSize } from "../lib/mediaFormat";
 import { useLocalMedia } from "../lib/mediaStore";
 import { useRoleSession } from "../lib/role";
@@ -20,12 +22,17 @@ import { ProfileSection } from "./ProfileSection";
 import { SimulatedMediaArt } from "./SimulatedMediaArt";
 
 type MediaFilter = "all" | MediaKind;
+type SubjectFilter = "all" | SubjectId;
 
 const FILTERS: Array<{ id: MediaFilter; label: string }> = [
   { id: "all", label: "All" },
   { id: "photo", label: "Photos" },
   { id: "video", label: "Videos" },
 ];
+
+function subjectLabel(subject: SubjectId): string {
+  return getLadder(subject).label;
+}
 
 function sortMedia(items: MediaItem[]): MediaItem[] {
   return [...items].sort((a, b) => {
@@ -63,6 +70,7 @@ function MediaVisual({ item, className }: { item: MediaItem; className?: string 
 
 function MediaCard({ item, onOpen }: { item: MediaItem; onOpen: () => void }) {
   const kindLabel = item.kind === "photo" ? "Photo" : "Video";
+  const subject = subjectLabel(item.subject);
   return (
     <article
       className={`media-card${item.recordType === "local-demo" ? " media-card--local" : ""}`}
@@ -80,6 +88,9 @@ function MediaCard({ item, onOpen }: { item: MediaItem; onOpen: () => void }) {
           <span className={`media-kind-pill media-kind-pill--${item.kind} media-thumb-kind`}>
             <Icon name={item.kind === "photo" ? "image" : "video"} size={11} />
             {kindLabel}
+          </span>
+          <span className={`media-subject-pill media-subject-pill--${item.subject} media-thumb-subject`}>
+            {subject}
           </span>
           {item.recordType === "local-demo" ? (
             <span className="media-thumb-demo">Demo upload</span>
@@ -104,9 +115,11 @@ function MediaCard({ item, onOpen }: { item: MediaItem; onOpen: () => void }) {
             <span className="media-card-dot" aria-hidden="true">
               ·
             </span>
-            <span>
-              {item.recordType === "simulated" ? "Simulated sample" : "This session only"}
+            <span>{subject}</span>
+            <span className="media-card-dot" aria-hidden="true">
+              ·
             </span>
+            <span>{formatAcademicYear(item.academicYear)}</span>
           </span>
         </span>
       </button>
@@ -114,7 +127,7 @@ function MediaCard({ item, onOpen }: { item: MediaItem; onOpen: () => void }) {
   );
 }
 
-function SimulatedVideoPlayer({ item }: { item: SimulatedMediaItem }) {
+export function SimulatedVideoPlayer({ item }: { item: SimulatedMediaItem }) {
   const total = item.durationSeconds && item.durationSeconds > 0 ? item.durationSeconds : 60;
   const [playing, setPlaying] = useState(false);
   const [elapsed, setElapsed] = useState(0);
@@ -147,24 +160,22 @@ function SimulatedVideoPlayer({ item }: { item: SimulatedMediaItem }) {
             type="button"
             className="sim-player-center"
             onClick={toggle}
-            aria-label={
-              elapsed >= total ? "Replay simulated video preview" : "Play simulated video preview"
-            }
+            aria-label={elapsed >= total ? "Replay video preview" : "Play video preview"}
           >
             <span>
               <Icon name="play" size={26} />
             </span>
-            <small>{elapsed >= total ? "Replay simulated clip" : "Play simulated clip"}</small>
+            <small>{elapsed >= total ? "Replay clip" : "Play clip"}</small>
           </button>
         ) : null}
-        <span className="sim-player-watermark">Simulated video · no video file</span>
+        <span className="sim-player-watermark">Illustrated preview · no video file</span>
       </div>
       <div className="sim-player-controls">
         <button
           type="button"
           className="sim-player-toggle"
           onClick={toggle}
-          aria-label={playing ? "Pause simulated video preview" : "Play simulated video preview"}
+          aria-label={playing ? "Pause video preview" : "Play video preview"}
         >
           <Icon name={playing ? "pause" : "play"} size={16} />
         </button>
@@ -174,7 +185,7 @@ function SimulatedVideoPlayer({ item }: { item: SimulatedMediaItem }) {
         <div
           className="sim-player-track"
           role="progressbar"
-          aria-label="Simulated playback progress"
+          aria-label="Playback progress"
           aria-valuemin={0}
           aria-valuemax={total}
           aria-valuenow={Math.round(elapsed)}
@@ -218,9 +229,10 @@ function MediaViewer({
   }, [hasMultiple, previous, next, onNavigate]);
 
   const kindLabel = item.kind === "photo" ? "Photo" : "Video";
+  const subject = subjectLabel(item.subject);
   const sourceLabel =
     item.recordType === "simulated"
-      ? "Simulated sample placeholder"
+      ? "Illustrated gallery sample"
       : `Device preview · ${item.fileName} (${formatFileSize(item.fileSize)})`;
 
   return (
@@ -287,11 +299,12 @@ function MediaViewer({
               <Icon name={item.kind === "photo" ? "image" : "video"} size={12} />
               {kindLabel}
             </span>
-            {item.recordType === "simulated" ? (
-              <span className="sample-pill">Simulated media</span>
-            ) : (
+            <span className={`media-subject-pill media-subject-pill--${item.subject}`}>
+              {subject}
+            </span>
+            {item.recordType === "local-demo" ? (
               <span className="local-pill">Demo upload</span>
-            )}
+            ) : null}
           </div>
           <h2 id="media-viewer-title">{item.caption}</h2>
 
@@ -305,6 +318,18 @@ function MediaViewer({
               <dd>
                 {student.displayName} <span className="mono">· {student.uid}</span>
               </dd>
+            </div>
+            <div>
+              <dt>Academic year</dt>
+              <dd>{formatAcademicYear(item.academicYear)}</dd>
+            </div>
+            <div>
+              <dt>Centre</dt>
+              <dd>{item.centreName}</dd>
+            </div>
+            <div>
+              <dt>Subject</dt>
+              <dd>{subject}</dd>
             </div>
             <div>
               <dt>Added by</dt>
@@ -327,12 +352,12 @@ function MediaViewer({
 
           {item.recordType === "simulated" ? (
             <p className="media-viewer-note">
-              This is an illustrated placeholder for the gallery layout. No real child photo or
-              video is shown, and no media file is stored in this prototype.
+              This is an illustrated gallery placeholder. No real child photo or video is shown,
+              and no media file is stored in this workspace.
             </p>
           ) : (
             <p className="media-viewer-note media-viewer-note--local">
-              <Icon name="alert" size={13} /> Demo upload — this file stays in this browser session
+              <Icon name="alert" size={13} /> Demo upload — this file stays in this browser tab
               only, is not uploaded to any server, and disappears on reload.
             </p>
           )}
@@ -362,14 +387,17 @@ export function StudentMediaSection({
 }) {
   const route = useHashRoute();
   const roleSession = useRoleSession();
+  const allStudents = useAllStudents();
+  const canUpload = roleSession.role === "head";
   const localItems = useLocalMedia(student.uid);
   const simulatedItems = useMemo(() => getSimulatedMedia(student.uid), [student.uid]);
   const [filter, setFilter] = useState<MediaFilter>("all");
+  const [subjectFilter, setSubjectFilter] = useState<SubjectFilter>("all");
   const [activeId, setActiveId] = useState<string | null>(null);
   const [uploadOpen, setUploadOpen] = useState(false);
   const [successMessage, setSuccessMessage] = useState(() =>
-    route.query.get("section") === "photos-videos" && route.query.get("added") === "1"
-      ? `Demo upload added to ${student.displayName}’s gallery for this browser session. Nothing was uploaded.`
+    canUpload && route.query.get("section") === "photos-videos" && route.query.get("added") === "1"
+      ? `Demo upload added to ${student.displayName}’s gallery for this browser tab. Nothing was uploaded.`
       : "",
   );
 
@@ -379,7 +407,25 @@ export function StudentMediaSection({
   );
   const photoCount = allItems.filter((item) => item.kind === "photo").length;
   const videoCount = allItems.filter((item) => item.kind === "video").length;
-  const filtered = allItems.filter((item) => filter === "all" || item.kind === filter);
+  const subjectCounts: Record<SubjectFilter, number> = {
+    all: allItems.length,
+    kannada: allItems.filter((item) => item.subject === "kannada").length,
+    maths: allItems.filter((item) => item.subject === "maths").length,
+    english: allItems.filter((item) => item.subject === "english").length,
+  };
+  const subjectScoped = allItems.filter(
+    (item) => subjectFilter === "all" || item.subject === subjectFilter,
+  );
+  const counts: Record<MediaFilter, number> = {
+    all: subjectScoped.length,
+    photo: subjectScoped.filter((item) => item.kind === "photo").length,
+    video: subjectScoped.filter((item) => item.kind === "video").length,
+  };
+  const filtered = allItems.filter(
+    (item) =>
+      (filter === "all" || item.kind === filter) &&
+      (subjectFilter === "all" || item.subject === subjectFilter),
+  );
   const activeItem = activeId ? allItems.find((item) => item.id === activeId) ?? null : null;
   const viewerItems = filtered.length ? filtered : allItems;
 
@@ -398,18 +444,15 @@ export function StudentMediaSection({
     }
   }, [routeMatchesStudent, route.query, student.uid]);
 
-  const counts: Record<MediaFilter, number> = {
-    all: allItems.length,
-    photo: photoCount,
-    video: videoCount,
-  };
-
-  const filterLabel = filter === "photo" ? "photos" : "videos";
+  const kindLabel =
+    filter === "photo" ? "photos" : filter === "video" ? "videos" : "media";
+  const subjectLabelText = subjectFilter === "all" ? "" : subjectLabel(subjectFilter);
 
   const handleAdded = (targetUid: string, item: LocalDemoMediaItem) => {
     setUploadOpen(false);
     setFilter("all");
-    const target = STUDENTS.find((entry) => entry.uid === targetUid);
+    setSubjectFilter("all");
+    const target = allStudents.find((entry) => entry.uid === targetUid);
     if (targetUid !== student.uid) {
       navigate(
         `/students/${encodeURIComponent(targetUid)}?section=photos-videos&added=1`,
@@ -418,7 +461,7 @@ export function StudentMediaSection({
       return;
     }
     setSuccessMessage(
-      `${item.kind === "photo" ? "Photo" : "Video"} added to ${target?.displayName ?? student.displayName}’s gallery for this browser session. Nothing was uploaded.`,
+      `${item.kind === "photo" ? "Photo" : "Video"} added to ${target?.displayName ?? student.displayName}’s gallery for this browser tab. Nothing was uploaded.`,
     );
   };
 
@@ -427,16 +470,21 @@ export function StudentMediaSection({
   const mediaMeta = allItems.length
     ? `${allItems.length} ${allItems.length === 1 ? "item" : "items"} · ${photoCount} ${
         photoCount === 1 ? "photo" : "photos"
-      } · ${videoCount} ${videoCount === 1 ? "video" : "videos"} · demo upload available`
-    : "No media yet · add a first demo photo or video";
+      } · ${videoCount} ${videoCount === 1 ? "video" : "videos"} · subject filter`
+    : canUpload
+      ? "No media yet · add a first demo photo or video"
+      : "No media yet · view only";
 
   return (
     <ProfileSection
       id="photos-videos"
       kicker="Photos & videos"
-      title="Gallery placeholder"
-      sub="How each child’s photos and videos will look. Every signed-in staff member can open any child’s gallery and try the demo upload."
-      pill={<span className="sample-pill">Simulated media</span>}
+      title="Gallery"
+      sub={
+        canUpload
+          ? "Photos and videos for each child, with subject filters and an Add photo/video demo upload."
+          : "Photos and videos for each child, with subject filters. Only Authorised head can add photos or videos."
+      }
       meta={mediaMeta}
       open={open}
       onToggle={onToggle}
@@ -448,18 +496,29 @@ export function StudentMediaSection({
             <Icon name="cloud" size={16} />
           </span>
           <span>
-            <strong>Placeholder build.</strong> Sample photos and videos are illustrated
-            placeholders, not real children. Demo uploads stay on this device for this browser
-            session only and are not uploaded to any server.
+            {canUpload ? (
+              <>
+                <strong>Demo uploads.</strong> Sample photos and videos are illustrated gallery
+                placeholders. Only Authorised head can add demo photos or videos; files stay on
+                this device for this browser tab only and are not uploaded to any server.
+              </>
+            ) : (
+              <>
+                <strong>View only.</strong> Only Authorised head can add photos or videos. Sample
+                photos and videos are illustrated gallery placeholders.
+              </>
+            )}
           </span>
         </div>
-        <button
-          type="button"
-          className="btn btn-primary media-add-btn"
-          onClick={() => setUploadOpen(true)}
-        >
-          <Icon name="plus" size={14} /> Add photo/video
-        </button>
+        {canUpload ? (
+          <button
+            type="button"
+            className="btn btn-primary media-add-btn"
+            onClick={() => setUploadOpen(true)}
+          >
+            <Icon name="plus" size={14} /> Add photo/video
+          </button>
+        ) : null}
       </div>
 
       {successMessage ? (
@@ -493,11 +552,25 @@ export function StudentMediaSection({
             </button>
           ))}
         </div>
+        <label className="media-subject-filter">
+          <span className="field-label">Subject</span>
+          <select
+            className="select"
+            value={subjectFilter}
+            onChange={(event) => setSubjectFilter(event.target.value as SubjectFilter)}
+            aria-label="Filter gallery by subject"
+          >
+            <option value="all">All subjects ({subjectCounts.all})</option>
+            {SUBJECT_IDS.map((subject) => (
+              <option key={subject} value={subject}>
+                {subjectLabel(subject)} ({subjectCounts[subject]})
+              </option>
+            ))}
+          </select>
+        </label>
         <p className="media-toolbar-summary">
           {allItems.length
-            ? `${allItems.length} ${allItems.length === 1 ? "item" : "items"} · ${photoCount} ${
-                photoCount === 1 ? "photo" : "photos"
-              } · ${videoCount} ${videoCount === 1 ? "video" : "videos"}`
+            ? `${filtered.length} of ${allItems.length} ${allItems.length === 1 ? "item" : "items"} shown`
             : "No media yet"}
         </p>
       </div>
@@ -508,35 +581,61 @@ export function StudentMediaSection({
             <Icon name="image" size={26} />
           </span>
           <h3>No photos or videos for {student.displayName} yet</h3>
-          <p>
-            This child’s gallery is empty in the placeholder. Use <strong>Add photo/video</strong>{" "}
-            to try a demo upload. When real media storage is connected later, uploads from the NGO
-            office or an educator’s phone will appear here with their date, uploader and caption.
-          </p>
-          <button type="button" className="btn btn-primary" onClick={() => setUploadOpen(true)}>
-            <Icon name="plus" size={14} /> Add first demo photo/video
-          </button>
+          {canUpload ? (
+            <>
+              <p>
+                This child’s gallery is empty. Use <strong>Add photo/video</strong> to try a demo
+                upload. When real media storage is connected later, uploads from the Authorised
+                head will appear here with their date, uploader, academic year, centre and
+                subject.
+              </p>
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => setUploadOpen(true)}
+              >
+                <Icon name="plus" size={14} /> Add first demo photo/video
+              </button>
+            </>
+          ) : (
+            <p>
+              This child’s gallery is empty. Photos and videos added by the Authorised head will
+              appear here with their date, uploader, academic year, centre and subject.
+            </p>
+          )}
         </div>
       ) : filtered.length === 0 ? (
         <div className="media-empty media-empty--filter">
           <span className="media-empty-icon" aria-hidden="true">
-            <Icon name={filter === "photo" ? "image" : "video"} size={24} />
+            <Icon name={filter === "photo" ? "image" : filter === "video" ? "video" : "search"} size={24} />
           </span>
           <h3>
-            No {filterLabel} for {student.displayName} yet
+            No {subjectLabelText ? `${subjectLabelText} ` : ""}
+            {kindLabel} for {student.displayName} yet
           </h3>
           <p>
-            {filter === "video"
-              ? "This gallery currently has photos only. Add a demo video or switch back to all media."
-              : "This gallery currently has videos only. Add a demo photo or switch back to all media."}
+            {subjectFilter !== "all"
+              ? `There are no ${subjectLabelText} ${kindLabel} in this gallery for the current filter.`
+              : filter === "video"
+                ? `This gallery currently has photos only.${canUpload ? " Add a demo video or switch back to all media." : " Switch back to all media."}`
+                : `This gallery currently has videos only.${canUpload ? " Add a demo photo or switch back to all media." : " Switch back to all media."}`}
           </p>
           <div className="media-empty-actions">
-            <button type="button" className="btn" onClick={() => setFilter("all")}>
+            <button
+              type="button"
+              className="btn"
+              onClick={() => {
+                setFilter("all");
+                setSubjectFilter("all");
+              }}
+            >
               Show all media
             </button>
-            <button type="button" className="btn btn-primary" onClick={() => setUploadOpen(true)}>
-              <Icon name="plus" size={14} /> Add photo/video
-            </button>
+            {canUpload ? (
+              <button type="button" className="btn btn-primary" onClick={() => setUploadOpen(true)}>
+                <Icon name="plus" size={14} /> Add photo/video
+              </button>
+            ) : null}
           </div>
         </div>
       ) : (
@@ -564,9 +663,9 @@ export function StudentMediaSection({
         />
       ) : null}
 
-      {uploadOpen ? (
+      {canUpload && uploadOpen ? (
         <MediaUploadDialog
-          currentStudentUid={student.uid}
+          currentStudent={student}
           uploadedBy={uploadedBy}
           onClose={() => setUploadOpen(false)}
           onAdded={handleAdded}

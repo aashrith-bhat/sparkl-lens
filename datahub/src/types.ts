@@ -1,22 +1,22 @@
-export type SubjectId = "kannada" | "english" | "maths";
+export type SubjectId = "kannada" | "maths" | "english";
 
-export interface SubjectGrade {
-  level: number;
-  levelName: string;
-  assessedOn: string;
+export interface SkillLevelEntry {
+  skillLevel: number;
+  recordedOn: string;
+}
+
+export type TestSkillKey = "test1" | "test2" | "test3" | "test4";
+
+export interface AcademicYearSubjectSkills {
+  startSkill: SkillLevelEntry | null;
+  testSkills: Record<TestSkillKey, SkillLevelEntry | null>;
+  endSkill: SkillLevelEntry | null;
 }
 
 export interface AcademicYearRecord {
   academicYear: string;
   standard: number;
-  subjects: Record<SubjectId, SubjectGrade | null>;
-}
-
-export type AttendanceStatus = "attended" | "missed";
-
-export interface AttendanceSession {
-  date: string;
-  status: AttendanceStatus;
+  subjects: Record<SubjectId, AcademicYearSubjectSkills | null>;
 }
 
 export type ObservationCategoryId =
@@ -42,32 +42,6 @@ export interface Observation {
   isLocal?: boolean;
 }
 
-export interface StoredLevel {
-  level: number;
-  levelName: string;
-}
-
-export interface DatedLevel extends StoredLevel {
-  recordedOn: string;
-}
-
-export interface PeriodicAssessment {
-  periodId: string;
-  periodLabel: string;
-  placeholder: boolean;
-  windowStart: string;
-  windowEnd: string;
-  assessedOn: string;
-  results: Record<SubjectId, StoredLevel | null>;
-}
-
-export interface LearningProgressRecord {
-  academicYear: string;
-  startingLevels: Record<SubjectId, DatedLevel | null>;
-  endingLevels: Record<SubjectId, DatedLevel | null>;
-  periodicAssessments: PeriodicAssessment[];
-}
-
 export interface Task3Assumptions {
   status: string;
   attendance: string;
@@ -77,56 +51,43 @@ export interface Task3Assumptions {
   schoolStandard: string;
 }
 
-/* ── Student snapshot, marks, exams and tracker ────────────────────── */
+/* ── Student snapshot, marks, tests and tracker ────────────────────── */
 
 export interface SubjectMark {
   marksObtained: number | null;
   maxMarks: number;
-  grade: string | null;
   remark: string | null;
 }
 
 export interface CurrentMarks {
   academicYear: string;
-  termLabel: string;
-  placeholder: boolean;
+  quarter: number;
+  quarterLabel: string;
   updatedOn: string;
   subjects: Record<SubjectId, SubjectMark | null>;
   recordedSubjectCount: number;
   totalMarksObtained: number | null;
   totalMaxMarks: number | null;
   overallPercent: number | null;
-  overallGrade: string | null;
-  overallRemark: string;
 }
 
-export interface CurrentStage {
-  id: string;
-  label: string;
-  description: string;
-  placeholder: boolean;
-}
-
-export interface ExamSubjectResult {
+export interface TestSubjectResult {
   marksObtained: number | null;
   maxMarks: number;
-  grade: string | null;
   remark: string | null;
 }
 
-export interface ExamRecord {
+export interface TestRecord {
   id: string;
-  examName: string;
-  examType: string;
+  testName: string;
+  quarter: number;
   academicYear: string;
-  examDate: string;
-  placeholder: boolean;
-  results: Record<SubjectId, ExamSubjectResult | null>;
+  testDate: string;
+  results: Record<SubjectId, TestSubjectResult | null>;
   recordedSubjects: number;
   totalMarksObtained: number | null;
   totalMaxMarks: number | null;
   overallPercent: number | null;
-  overallGrade: string | null;
   remark: string;
 }
 
@@ -141,24 +102,20 @@ export interface TrackerEntry {
 export interface Student {
   uid: string;
   displayName: string;
-  recordType: "simulated";
+  recordType: "simulated" | "imported";
   centreId: string;
   centreName: string;
-  homeLanguage: string | null;
   currentStandard: number;
-  /** Sample academic year when the student began Std 1 (derived placeholder). */
+  /** Academic year when the student began Std 1. */
   startedSchoolYear: string;
-  /** Sample date the student joined SparkL at their current centre. */
+  /** Date the student joined Project SparkL at their current centre. */
   joinedOn: string;
   joinedAcademicYear: string;
   currentStatus: string;
-  currentStage: CurrentStage;
   currentMarks: CurrentMarks;
-  exams: ExamRecord[];
+  tests: TestRecord[];
   trackerEntries: TrackerEntry[];
   academicRecords: AcademicYearRecord[];
-  attendanceSessions: AttendanceSession[];
-  learningProgress: LearningProgressRecord[];
   observations: Observation[];
 }
 
@@ -167,50 +124,34 @@ export interface Student {
 export interface EducatorPhone {
   label: string;
   number: string;
-  simulated: true;
 }
 
 export interface CaseloadStudent {
   studentUid: string;
-  sessionsCount: number;
-  lastSessionOn: string;
   focus: string;
-}
-
-export interface TeachingSession {
-  id: string;
-  date: string;
-  focus: string;
-  subjectLabel: string;
-  groupLabel: string;
-  studentUids: string[];
-  durationMinutes: number;
-  approach: string;
-  note: string;
 }
 
 export interface Educator {
   educatorId: string;
   displayName: string;
-  recordType: "simulated" | "local-demo";
-  role: string;
+  recordType: "simulated" | "local-demo" | "imported";
   centreId: string;
   centreName: string;
   joinedOn: string;
+  academicYears: string[];
+  subjectIds: SubjectId[];
   phoneNumbers: EducatorPhone[];
   qualifications: string;
   priorExperience: string;
   languages: string[];
-  subjectLabels: string[];
   background: string;
   teachingApproach: string;
   teachingMethods: string[];
   currentFocus: string;
   caseload: CaseloadStudent[];
-  sessions: TeachingSession[];
 }
 
-/* ── Task 4: educator monitoring & staff role model ───────────────── */
+/* ── Staff access & role model ─────────────────────────────────────── */
 
 export type RoleId = "head" | "educator";
 
@@ -243,6 +184,8 @@ export interface RoleModel {
   securityCaveat: string;
   roles: RoleDefinition[];
 }
+
+/* ── Skill Educator monitoring ───────────────────────────────────────────── */
 
 export type MonitoringFieldKey =
   | "attendance"
@@ -291,29 +234,7 @@ export interface Task4Assumptions {
   scopeNote: string;
 }
 
-/* ── Task 4: donor portal placeholder (no donor data) ───────────── */
-
-export interface DonorPortalPlaceholder {
-  status: "placeholder-not-defined";
-  route: string;
-  placement: string;
-  navLabel: string;
-  navBadge: string;
-  eyebrow: string;
-  title: string;
-  lead: string;
-  notice: string;
-  panelHeadline: string;
-  panelBody: string;
-  needsInput: string[];
-  notIncluded: string[];
-  closingNote: string;
-  boundaryNote: string;
-  records: [];
-  actions: [];
-}
-
-/* ── Photos & videos placeholder (simulated media + browser-local demo) ── */
+/* ── Photos & videos (samples + browser-local demo uploads) ────────── */
 
 export type MediaKind = "photo" | "video";
 
@@ -338,6 +259,10 @@ export interface SimulatedMediaItem {
   recordType: "simulated";
   scene: SimulatedScene;
   palette: SimulatedPalette;
+  subject: SubjectId;
+  academicYear: string;
+  centreId: string;
+  centreName: string;
   /** Present for videos, in seconds. */
   durationSeconds?: number;
 }
@@ -349,7 +274,11 @@ export interface LocalDemoMediaItem {
   date: string;
   uploadedBy: string;
   recordType: "local-demo";
-  /** Browser object URL for this session only — never uploaded or persisted. */
+  subject: SubjectId;
+  academicYear: string;
+  centreId: string;
+  centreName: string;
+  /** Browser object URL for this tab only — never uploaded or persisted. */
   objectUrl: string;
   fileName: string;
   fileSize: number;
@@ -369,13 +298,10 @@ export interface CentreInfo {
 
 export interface LevelDefinition {
   level: number;
-  name: string;
-  benchmarkStandard: number;
 }
 
 export interface SubjectLadder {
   label: string;
-  description: string;
   levels: LevelDefinition[];
 }
 
@@ -428,7 +354,6 @@ export interface StudentDataset {
   educatorMonitoring: EducatorMonitoringRecord[];
   roleModel: RoleModel;
   task4Assumptions: Task4Assumptions;
-  donorPortalPlaceholder: DonorPortalPlaceholder;
   students: Student[];
   educators: Educator[];
 }

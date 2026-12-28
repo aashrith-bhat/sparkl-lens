@@ -11,8 +11,10 @@ import type { LocalDemoMediaItem } from "../types";
 const EMPTY: LocalDemoMediaItem[] = [];
 const localByUid: Record<string, LocalDemoMediaItem[]> = {};
 const listeners = new Set<() => void>();
+let version = 0;
 
 function emit(): void {
+  version += 1;
   listeners.forEach((listener) => listener());
 }
 
@@ -43,6 +45,15 @@ export function useLocalMedia(uid: string): LocalDemoMediaItem[] {
     () => getLocalMedia(uid),
     () => EMPTY,
   );
+}
+
+export function getLocalMediaVersion(): number {
+  return version;
+}
+
+/** Re-renders when any child receives a browser-local upload. */
+export function useLocalMediaVersion(): number {
+  return useSyncExternalStore(subscribe, getLocalMediaVersion, () => 0);
 }
 
 export function createLocalMediaId(): string {

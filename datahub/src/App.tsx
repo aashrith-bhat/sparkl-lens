@@ -10,12 +10,12 @@ import { EducatorProfilePage } from "./pages/EducatorProfile";
 import { CentreDirectoryPage } from "./pages/CentreDirectory";
 import { CentreProfilePage } from "./pages/CentreProfile";
 import { DataNotesPage } from "./pages/DataNotes";
+import { ImportPage } from "./pages/Import";
 import { NotFoundPage } from "./pages/NotFound";
 import { SignInPage } from "./pages/SignIn";
 import { LoginPage } from "./pages/Login";
 import { EducatorViewPage, EducatorMonitoringProfilePage } from "./pages/EducatorView";
 import { HeadAccessDeniedPage } from "./pages/HeadAccessDenied";
-import { DonorPortalPage } from "./pages/DonorPortal";
 
 export default function App() {
   const route = useHashRoute();
@@ -64,7 +64,7 @@ export default function App() {
       <DirectoryPage />
     );
   } else if (root === "educators") {
-    // Staff educator records (directory + profiles) are limited to Authorised
+    // Staff skill educator records (directory + profiles) are limited to Authorised
     // head; checked before any educator page mounts.
     if (!roleSession.roleDef.canOpenEducatorDirectory) {
       page = (
@@ -87,17 +87,25 @@ export default function App() {
     ) : (
       <CentreDirectoryPage />
     );
+  } else if (root === "import") {
+    if (!roleSession.roleDef.canOpenEducatorDirectory) {
+      page = (
+        <HeadAccessDeniedPage
+          section="import"
+          role={roleSession.role}
+          attemptedPath={route.path}
+        />
+      );
+    } else {
+      page = second ? <NotFoundPage /> : <ImportPage />;
+    }
   } else if (root === "about") {
     page = <DataNotesPage />;
-  } else if (root === "donor-portal") {
-    // Donor portal placeholder only: no donor data, metrics or actions, and
-    // deliberately separate from the student, educator and centre records.
-    page = second ? <NotFoundPage /> : <DonorPortalPage />;
   } else if (root === "sign-in") {
     page = second ? <NotFoundPage /> : <SignInPage />;
   } else if (root === "educator-view") {
     // Head-only access rule: checked here when the route renders, before any
-    // Educator view component or monitoring data is mounted.
+    // Skill Educator view component or monitoring data is mounted.
     if (!roleSession.roleDef.canOpenEducatorView) {
       page = (
         <HeadAccessDeniedPage

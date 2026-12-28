@@ -10,11 +10,11 @@ const LOGIN_ROLE_ORDER: RoleId[] = ["educator", "head"];
 const LOGIN_ROLE_COPY: Record<RoleId, { tag: string; detail: string }> = {
   educator: {
     tag: "Frontline staff",
-    detail: "Students, centres, data notes and student profiles.",
+    detail: "Students, centres, student profiles and view-only galleries. Photo/video uploads are Authorised head only.",
   },
   head: {
     tag: "NGO head / admin",
-    detail: "Everything Educator staff can open, plus Educators directory and Educator view.",
+    detail: "Everything Skill Educator staff can open, plus Skill Educators directory, Skill Educator view, Import data and photo/video uploads.",
   },
 };
 
@@ -55,8 +55,8 @@ export function LoginPage({ nextPath }: { nextPath: string | null }) {
             <Icon name="spark" size={22} />
           </span>
           <span className="brand-copy">
-            <span className="brand-name">SparkL Lens</span>
-            <span className="brand-sub">Student, educator &amp; centre records</span>
+            <span className="brand-name">Project SparkL</span>
+            <span className="brand-sub">Student, skill educator &amp; centre records</span>
           </span>
         </div>
         <span className="login-top-pill">
@@ -67,9 +67,9 @@ export function LoginPage({ nextPath }: { nextPath: string | null }) {
       <main className="login-main login-main--slim">
         <section className="login-intro" aria-labelledby="login-intro-title">
           <p className="eyebrow">Project SparkL · Staff workspace</p>
-          <h1 id="login-intro-title">SparkL Lens</h1>
+          <h1 id="login-intro-title">Project SparkL</h1>
           <p className="login-intro-lead">
-            Student, educator and centre records for Project SparkL staff.
+            Student, skill educator and centre records for Project SparkL staff.
           </p>
         </section>
 
@@ -170,7 +170,7 @@ export function LoginPage({ nextPath }: { nextPath: string | null }) {
             </fieldset>
 
             <button type="submit" className="btn btn-primary login-submit">
-              Sign in to SparkL Lens <Icon name="arrow-right" size={15} />
+              Sign in to Project SparkL <Icon name="arrow-right" size={15} />
             </button>
           </form>
 
@@ -186,9 +186,7 @@ export function LoginPage({ nextPath }: { nextPath: string | null }) {
       </main>
 
       <footer className="login-foot">
-        <span>
-          All student, educator, centre and gallery records in this prototype are simulated.
-        </span>
+        <span>Student, skill educator, centre and gallery records stay inside this signed-in workspace.</span>
         <span>No real child photos or videos are stored here.</span>
       </footer>
     </div>

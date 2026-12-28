@@ -1,22 +1,27 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import {
-  CENTRES,
-  getCentre,
-  totalSessionsForEducator,
-} from "../data/students";
-import type { Educator } from "../types";
-import { formatDate, plural } from "../lib/format";
+import { SUBJECT_IDS, getLadder } from "../data/students";
+import type { Educator, SubjectId } from "../types";
+import { formatAcademicYear, plural } from "../lib/format";
 import { useAllEducators } from "../lib/educatorStore";
+import { useAcademicYears, useAllCentres } from "../lib/dataStore";
 import { navigate, useHashRoute, withFrom } from "../lib/router";
 import { AddEducatorDialog } from "../components/AddEducatorDialog";
 import { Icon } from "../components/Icon";
-import { Avatar, PageHeader, SimulatedBanner } from "../components/ui";
+import { Avatar, PageHeader } from "../components/ui";
 
 const SAMPLE_EDUCATOR_IDS = ["SPK-EDU-001", "SPK-EDU-002", "SPK-EDU-007"];
+
+function subjectLabelsFor(educator: Educator): string[] {
+  return SUBJECT_IDS.filter((subject) => educator.subjectIds.includes(subject)).map(
+    (subject) => getLadder(subject).label,
+  );
+}
 
 export function EducatorDirectoryPage() {
   const route = useHashRoute();
   const educators = useAllEducators();
+  const allCentres = useAllCentres();
+  const academicYears = useAcademicYears();
   const [addOpen, setAddOpen] = useState(false);
   const [addedNotice, setAddedNotice] = useState<{ id: string; name: string } | null>(null);
   const [idQuery, setIdQuery] = useState(() => route.query.get("eid") ?? "");
@@ -24,7 +29,15 @@ export function EducatorDirectoryPage() {
   const [search, setSearch] = useState(() => route.query.get("q") ?? "");
   const [centre, setCentre] = useState(() => {
     const value = route.query.get("centre");
-    return value && CENTRES.some((item) => item.id === value) ? value : "all";
+    return value && allCentres.some((item) => item.id === value) ? value : "all";
+  });
+  const [year, setYear] = useState(() => {
+    const value = route.query.get("year");
+    return value && academicYears.includes(value) ? value : "all";
+  });
+  const [subject, setSubject] = useState(() => {
+    const value = route.query.get("subject");
+    return value && (SUBJECT_IDS as readonly string[]).includes(value) ? value : "all";
   });
 
   useEffect(() => {
@@ -33,7 +46,11 @@ export function EducatorDirectoryPage() {
     setIdError("");
     setSearch(query.get("q") ?? "");
     const nextCentre = query.get("centre");
-    setCentre(nextCentre && CENTRES.some((item) => item.id === nextCentre) ? nextCentre : "all");
+    setCentre(nextCentre && allCentres.some((item) => item.id === nextCentre) ? nextCentre : "all");
+    const nextYear = query.get("year");
+    setYear(nextYear && academicYears.includes(nextYear) ? nextYear : "all");
+    const nextSubject = query.get("subject");
+    setSubject(nextSubject && (SUBJECT_IDS as readonly string[]).includes(nextSubject) ? nextSubject : "all");
   }, [route.hash]);
 
   const queryString = useMemo(() => {
@@ -41,8 +58,10 @@ export function EducatorDirectoryPage() {
     if (idQuery) params.set("eid", idQuery);
     if (search) params.set("q", search);
     if (centre !== "all") params.set("centre", centre);
+    if (year !== "all") params.set("year", year);
+    if (subject !== "all") params.set("subject", subject);
     return params.toString();
-  }, [idQuery, search, centre]);
+  }, [idQuery, search, centre, year, subject]);
 
   const lastQueryRef = useRef(queryString);
   useEffect(() => {
@@ -66,15 +85,15 @@ export function EducatorDirectoryPage() {
     : undefined;
   const idMatches = useMemo(() => {
     if (!normalizedId) return [];
-    return educators.filter((educator) =>
-      educator.educatorId.toLowerCase().includes(normalizedId),
-    ).sort((a, b) => a.educatorId.localeCompare(b.educatorId));
+    return educators
+      .filter((educator) => educator.educatorId.toLowerCase().includes(normalizedId))
+      .sort((a, b) => a.educatorId.localeCompare(b.educatorId));
   }, [normalizedId, educators]);
 
   const handleIdSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!trimmedId) {
-      setIdError("Enter an Educator ID to open a profile. Sample ID: SPK-EDU-001.");
+      setIdError("Enter an Skill Educator ID to open a profile. Sample ID: SPK-EDU-001.");
       return;
     }
     if (exactMatch) {
@@ -84,44 +103,51 @@ export function EducatorDirectoryPage() {
     }
     if (idMatches.length > 0) {
       setIdError(
-        `“${trimmedId}” is not a complete Educator ID. Choose a matching educator below or enter the full ID.`,
+        `“${trimmedId}” is not a complete Skill Educator ID. Choose a matching skill educator below or enter the full ID.`,
       );
       return;
     }
     setIdError(
-      `No simulated educator matches “${trimmedId}”. Check the Educator ID or try a sample ID.`,
+      `No skill educator matches “${trimmedId}”. Check the Skill Educator ID or try a sample ID.`,
     );
   };
 
   const trimmedSearch = search.trim();
-  const centreName = centre === "all" ? "" : (getCentre(centre)?.name ?? centre);
-  const hasFilters = Boolean(trimmedSearch || centre !== "all");
+  const centreName =
+    centre === "all" ? "" : (allCentres.find((item) => item.id === centre)?.name ?? centre);
+  const yearLabel = year === "all" ? "" : formatAcademicYear(year);
+  const subjectLabel =
+    subject === "all" ? "" : getLadder(subject as SubjectId).label;
+  const hasFilters = Boolean(trimmedSearch || centre !== "all" || year !== "all" || subject !== "all");
   const filtered = useMemo(() => {
     const needle = search.trim().toLowerCase();
-    return educators.filter((educator) => {
-      const matchesName = !needle || educator.displayName.toLowerCase().includes(needle);
-      const matchesCentre = centre === "all" || educator.centreId === centre;
-      return matchesName && matchesCentre;
-    }).sort((a, b) => a.educatorId.localeCompare(b.educatorId));
-  }, [search, centre, educators]);
+    return educators
+      .filter((educator) => {
+        const matchesName = !needle || educator.displayName.toLowerCase().includes(needle);
+        const matchesCentre = centre === "all" || educator.centreId === centre;
+        const matchesYear = year === "all" || educator.academicYears.includes(year);
+        const matchesSubject =
+          subject === "all" || educator.subjectIds.includes(subject as SubjectId);
+        return matchesName && matchesCentre && matchesYear && matchesSubject;
+      })
+      .sort((a, b) => a.educatorId.localeCompare(b.educatorId));
+  }, [search, centre, year, subject, educators]);
 
-  const totalSessions = educators.reduce(
-    (total, educator) => total + totalSessionsForEducator(educator),
-    0,
-  );
-  const distinctStudents = new Set(
-    educators.flatMap((educator) => educator.caseload.map((item) => item.studentUid)),
-  ).size;
   const centresWithEducators = new Set(educators.map((educator) => educator.centreId)).size;
+  const localCount = educators.filter((educator) => educator.recordType === "local-demo").length;
+  const importedCount = educators.filter((educator) => educator.recordType === "imported").length;
 
-  const clearSearch = () => setSearch("");
   const clearFilters = () => {
     setSearch("");
     setCentre("all");
+    setYear("all");
+    setSubject("all");
   };
   const filterNote = [
     trimmedSearch ? `Name contains “${trimmedSearch}”` : null,
     centre !== "all" ? `Centre: ${centreName}` : null,
+    year !== "all" ? `Academic year: ${yearLabel}` : null,
+    subject !== "all" ? `Subject: ${subjectLabel}` : null,
   ]
     .filter(Boolean)
     .join(" · ");
@@ -129,19 +155,16 @@ export function EducatorDirectoryPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Authorised staff prototype"
-        title="Educator directory"
-        subline="Find an educator by Educator ID to open their profile: start date, background, simulated phone numbers, teaching approach, students taught, sessions completed and the most recent session."
+        eyebrow="Authorised staff workspace"
+        title="Skill Educator directory"
+        subline="Find a skill educator by Skill Educator ID to open their profile: start date, background, academic years, centre, subjects and teaching approach."
         actions={
           <>
             <button type="button" className="btn btn-primary" onClick={() => setAddOpen(true)}>
-              <Icon name="plus" size={14} /> Add educator
+              <Icon name="plus" size={14} /> Add skill educator
             </button>
             <a className="btn" href="#/students">
               <Icon name="children" size={14} /> Student directory
-            </a>
-            <a className="btn" href="#/about">
-              <Icon name="book" size={14} /> Data notes
             </a>
           </>
         }
@@ -168,22 +191,16 @@ export function EducatorDirectoryPage() {
         </div>
       ) : null}
 
-      <SimulatedBanner>
-        Simulated educator records — fictional names, backgrounds, caseloads, session logs and
-        non-dialable phone numbers. Educators you add here are demo profiles saved only in this
-        browser; no real staff or child information is uploaded.
-      </SimulatedBanner>
-
       <section className="uid-lookup uid-lookup--educators" aria-labelledby="educator-lookup-title">
         <div className="uid-lookup-head">
           <div>
             <p className="uid-kicker">
-              <Icon name="educators" size={13} /> Educator ID lookup
+              <Icon name="educators" size={13} /> Skill Educator ID lookup
             </p>
-            <h2 id="educator-lookup-title">Find an educator by Educator ID</h2>
+            <h2 id="educator-lookup-title">Find a skill educator by Skill Educator ID</h2>
             <p className="uid-intro">
-              Educator profiles use a separate ID from students. Enter the full Educator ID to open
-              the record directly, or start typing to see simulated matches.
+              Skill Educator profiles use a separate ID from students. Enter the full Skill Educator ID to open
+              the record directly, or start typing to narrow the matches.
             </p>
           </div>
           <span className="uid-panel-badge">Primary lookup</span>
@@ -192,12 +209,12 @@ export function EducatorDirectoryPage() {
         <form
           className="uid-lookup-form"
           role="search"
-          aria-label="Find an educator by Educator ID"
+          aria-label="Find a skill educator by Skill Educator ID"
           onSubmit={handleIdSubmit}
           noValidate
         >
           <label className="uid-field" htmlFor="educator-id">
-            <span className="uid-field-label">Educator ID</span>
+            <span className="uid-field-label">Skill Educator ID</span>
             <span className="uid-input-row">
               <span className="uid-input-icon" aria-hidden="true">
                 <Icon name="search" size={19} />
@@ -211,8 +228,8 @@ export function EducatorDirectoryPage() {
                   setIdQuery(event.target.value);
                   setIdError("");
                 }}
-                placeholder="Enter Educator ID, e.g. SPK-EDU-001"
-                aria-label="Educator ID"
+                placeholder="Enter Skill Educator ID, e.g. SPK-EDU-001"
+                aria-label="Skill Educator ID"
                 aria-describedby="educator-id-help"
                 aria-invalid={idError ? true : undefined}
                 autoComplete="off"
@@ -225,8 +242,8 @@ export function EducatorDirectoryPage() {
             </span>
           </label>
           <p className="uid-help" id="educator-id-help">
-            Educator IDs look like SPK-EDU-001. Profiles and phone numbers are simulated
-            placeholders.
+            Skill Educator IDs look like SPK-EDU-001. Profiles show academic years, centre, subjects and
+            teaching background.
           </p>
         </form>
 
@@ -239,7 +256,7 @@ export function EducatorDirectoryPage() {
         <div className="uid-results" aria-live="polite">
           {!trimmedId ? (
             <div className="uid-samples">
-              <span className="uid-samples-label">Sample Educator IDs to try</span>
+              <span className="uid-samples-label">Sample Skill Educator IDs to try</span>
               <div className="uid-sample-list">
                 {SAMPLE_EDUCATOR_IDS.map((sampleId) => {
                   const sample = educators.find((educator) => educator.educatorId === sampleId);
@@ -266,14 +283,14 @@ export function EducatorDirectoryPage() {
                 <Avatar name={exactMatch.displayName} size={42} />
                 <div className="uid-match-copy">
                   <span className="uid-match-eyebrow">
-                    <Icon name="check" size={12} /> Educator ID matched
+                    <Icon name="check" size={12} /> Skill Educator ID matched
                   </span>
                   <span className="uid-match-id mono">{exactMatch.educatorId}</span>
                   <strong>{exactMatch.displayName}</strong>
                   <span className="uid-match-meta">
-                    {exactMatch.role} · {exactMatch.centreName} · Joined{" "}
-                    {formatDate(exactMatch.joinedOn)} ·{" "}
-                    {plural(totalSessionsForEducator(exactMatch), "session")}
+                    {exactMatch.centreName} ·{" "}
+                    {exactMatch.academicYears.map(formatAcademicYear).join(" / ")} ·{" "}
+                    {subjectLabelsFor(exactMatch).join(", ") || "Subjects not recorded"}
                   </span>
                 </div>
               </div>
@@ -284,8 +301,8 @@ export function EducatorDirectoryPage() {
           ) : idMatches.length > 0 ? (
             <div className="uid-matches">
               <p className="uid-matches-label">
-                No exact Educator ID match yet — {idMatches.length} matching{" "}
-                {idMatches.length === 1 ? "educator" : "educators"}:
+                No exact Skill Educator ID match yet — {idMatches.length} matching{" "}
+                {idMatches.length === 1 ? "skill educator" : "skill educators"}:
               </p>
               <div className="uid-match-list">
                 {idMatches.map((educator) => (
@@ -296,7 +313,8 @@ export function EducatorDirectoryPage() {
                   >
                     <span className="uid-match-id mono">{educator.educatorId}</span>
                     <span className="uid-match-meta">
-                      {educator.displayName} · {educator.role} · {educator.centreName}
+                      {educator.displayName} · {educator.centreName} ·{" "}
+                      {subjectLabelsFor(educator).join(", ") || "Subjects not recorded"}
                     </span>
                     <span className="uid-match-open">
                       Open <Icon name="arrow-right" size={13} />
@@ -309,12 +327,12 @@ export function EducatorDirectoryPage() {
             <div className="uid-no-match">
               {!idError ? (
                 <p className="uid-live-note" role="status">
-                  No Educator ID matches “{trimmedId}” yet. Check the code or press Open profile
-                  for the full error message.
+                  No Skill Educator ID matches “{trimmedId}” yet. Check the code or press Open profile for
+                  the full error message.
                 </p>
               ) : null}
               <div className="uid-samples">
-                <span className="uid-samples-label">Or try a sample Educator ID</span>
+                <span className="uid-samples-label">Or try a sample Skill Educator ID</span>
                 <div className="uid-sample-list">
                   {SAMPLE_EDUCATOR_IDS.map((sampleId) => {
                     const sample = educators.find(
@@ -342,48 +360,50 @@ export function EducatorDirectoryPage() {
         </div>
       </section>
 
-      <section className="summary-grid" aria-label="Educator dataset summary">
+      <section className="summary-grid summary-grid--three" aria-label="Skill Educator directory summary">
         <div className="summary-tile">
-          <span className="summary-label">Educators</span>
+          <span className="summary-label">Skill Educators</span>
           <span className="summary-value num">{educators.length}</span>
           <span className="summary-sub">
-            {educators.some((educator) => educator.recordType === "local-demo")
-              ? `${educators.filter((educator) => educator.recordType === "local-demo").length} added locally in this browser`
-              : "fictional profiles & session histories"}
+            {localCount || importedCount
+              ? [
+                  localCount ? `${localCount} added locally` : null,
+                  importedCount ? `${importedCount} imported` : null,
+                ]
+                  .filter(Boolean)
+                  .join(" · ")
+              : "across partner centres"}
           </span>
         </div>
         <div className="summary-tile">
-          <span className="summary-label">Centres with educators</span>
+          <span className="summary-label">Centres with skill educators</span>
           <span className="summary-value num">{centresWithEducators}</span>
           <span className="summary-sub">Need Base India homes</span>
         </div>
         <div className="summary-tile">
-          <span className="summary-label">Sessions completed</span>
-          <span className="summary-value num">{totalSessions}</span>
-          <span className="summary-sub">sum of sample caseload counts</span>
-        </div>
-        <div className="summary-tile">
-          <span className="summary-label">Students taught</span>
-          <span className="summary-value num">{distinctStudents}</span>
-          <span className="summary-sub">linked simulated student records</span>
+          <span className="summary-label">Academic years</span>
+          <span className="summary-value num">{academicYears.length}</span>
+          <span className="summary-sub">
+            {academicYears.map(formatAcademicYear).join(" · ")}
+          </span>
         </div>
       </section>
 
       <div className="browse-head">
         <div>
           <p className="section-kicker">Secondary browse</p>
-          <h2>Browse the educator directory</h2>
+          <h2>Browse the skill educator directory</h2>
           <p className="section-sub">
-            Filter the list by name or centre, or open an educator row. Educator ID lookup above is
-            the primary route.
+            Filter the list by name, academic year, centre and subject, or open an skill educator row.
+            Skill Educator ID lookup above is the primary route.
           </p>
         </div>
       </div>
 
       <form
-        className="filter-panel"
+        className="filter-panel filter-panel--educators"
         role="search"
-        aria-label="Filter educator directory list"
+        aria-label="Filter skill educator directory list"
         onSubmit={(event) => event.preventDefault()}
       >
         <label className="search-box">
@@ -395,11 +415,28 @@ export function EducatorDirectoryPage() {
               value={search}
               onChange={(event) => setSearch(event.target.value)}
               placeholder="e.g. Kavya"
-              aria-label="Filter educators by name"
+              aria-label="Filter skill educators by name"
               autoComplete="off"
               spellCheck={false}
             />
           </span>
+        </label>
+
+        <label className="centre-field">
+          <span className="field-label">Academic year</span>
+          <select
+            className="select"
+            value={year}
+            onChange={(event) => setYear(event.target.value)}
+            aria-label="Filter skill educators by academic year"
+          >
+            <option value="all">All academic years</option>
+            {academicYears.map((item) => (
+              <option key={item} value={item}>
+                Academic year {formatAcademicYear(item)}
+              </option>
+            ))}
+          </select>
         </label>
 
         <label className="centre-field">
@@ -408,12 +445,29 @@ export function EducatorDirectoryPage() {
             className="select"
             value={centre}
             onChange={(event) => setCentre(event.target.value)}
-            aria-label="Filter educators by centre"
+            aria-label="Filter skill educators by centre"
           >
             <option value="all">All centres</option>
-            {CENTRES.map((item) => (
+            {allCentres.map((item) => (
               <option key={item.id} value={item.id}>
                 {item.name}
+              </option>
+            ))}
+          </select>
+        </label>
+
+        <label className="centre-field">
+          <span className="field-label">Subject</span>
+          <select
+            className="select"
+            value={subject}
+            onChange={(event) => setSubject(event.target.value)}
+            aria-label="Filter skill educators by subject"
+          >
+            <option value="all">All subjects</option>
+            {SUBJECT_IDS.map((item) => (
+              <option key={item} value={item}>
+                {getLadder(item).label}
               </option>
             ))}
           </select>
@@ -428,10 +482,10 @@ export function EducatorDirectoryPage() {
 
       <div className="results-meta" aria-live="polite">
         <span>
-          <strong>{filtered.length}</strong> of {educators.length} educators · sorted by Educator ID
+          <strong>{filtered.length}</strong> of {educators.length} skill educators · sorted by Skill Educator ID
         </span>
         <span className="results-filter-note">
-          {hasFilters ? filterNote : "No list filters applied · use Educator ID lookup for the direct route"}
+          {hasFilters ? filterNote : "No list filters applied · use Skill Educator ID lookup for the direct route"}
         </span>
       </div>
 
@@ -442,12 +496,10 @@ export function EducatorDirectoryPage() {
               <table className="student-table educator-table">
                 <thead>
                   <tr>
-                    <th scope="col">Educator ID &amp; name</th>
+                    <th scope="col">Skill Educator ID &amp; name</th>
                     <th scope="col">Centre</th>
-                    <th scope="col">Role</th>
-                    <th scope="col">Started with SparkL</th>
-                    <th scope="col">Sessions</th>
-                    <th scope="col">Students taught</th>
+                    <th scope="col">Academic year</th>
+                    <th scope="col">Subjects</th>
                     <th scope="col">
                       <span className="sr-only">Open profile</span>
                     </th>
@@ -482,27 +534,27 @@ export function EducatorDirectoryPage() {
             <span className="empty-mark">
               <Icon name="educators" size={24} />
             </span>
-            <h2>No simulated educators match</h2>
+            <h2>No skill educators match</h2>
             <p>
               {trimmedSearch ? (
                 <>
-                  No educator name contains “{trimmedSearch}”
+                  No skill educator name contains “{trimmedSearch}”
                   {centre !== "all" ? ` at ${centreName}` : ""}.
                 </>
               ) : (
-                <>No simulated educators are recorded at {centreName}.</>
+                <>No skill educators match the selected year, centre and subject.</>
               )}{" "}
-              Try a shorter name or check the Educator ID in the lookup above, or clear your browse
-              filters to see all {educators.length} educators.
+              Try a shorter name or check the Skill Educator ID in the lookup above, or clear your browse
+              filters to see all {educators.length} skill educators.
             </p>
             <div className="empty-actions">
               {trimmedSearch ? (
-                <button type="button" className="btn" onClick={clearSearch}>
+                <button type="button" className="btn" onClick={() => setSearch("")}>
                   Clear name filter
                 </button>
               ) : null}
               <button type="button" className="btn btn-primary" onClick={clearFilters}>
-                Show all {educators.length} educators
+                Show all {educators.length} skill educators
               </button>
             </div>
           </div>
@@ -515,8 +567,7 @@ export function EducatorDirectoryPage() {
           onAdded={(educator) => {
             setAddOpen(false);
             setAddedNotice({ id: educator.educatorId, name: educator.displayName });
-            setSearch("");
-            setCentre("all");
+            clearFilters();
             setIdQuery("");
             setIdError("");
           }}
@@ -527,6 +578,8 @@ export function EducatorDirectoryPage() {
 }
 
 function EducatorRow({ educator, href }: { educator: Educator; href: string }) {
+  const subjects = subjectLabelsFor(educator);
+  const latestYear = educator.academicYears[0];
   return (
     <tr
       onClick={(event) => {
@@ -542,9 +595,9 @@ function EducatorRow({ educator, href }: { educator: Educator; href: string }) {
               <span className="mono uid-primary">{educator.educatorId}</span>
               {educator.recordType === "local-demo" ? (
                 <span className="local-pill">Added locally</span>
-              ) : (
-                <span className="sim-chip">Simulated</span>
-              )}
+              ) : educator.recordType === "imported" ? (
+                <span className="local-pill">Imported</span>
+              ) : null}
             </span>
             <span className="student-name">{educator.displayName}</span>
           </span>
@@ -553,28 +606,20 @@ function EducatorRow({ educator, href }: { educator: Educator; href: string }) {
       <td>
         <span className="cell-main">{educator.centreName}</span>
       </td>
-      <td>
-        <span className="cell-main">{educator.role}</span>
-      </td>
       <td className="nowrap">
-        <span className="cell-main">{formatDate(educator.joinedOn)}</span>
-        <span className="cell-sub">Sample start date</span>
-      </td>
-      <td className="nowrap">
-        <span className="cell-main">{totalSessionsForEducator(educator)}</span>
-        <span className="cell-sub">sample total</span>
-      </td>
-      <td className="nowrap">
-        <span className="cell-main">{educator.caseload.length}</span>
+        <span className="cell-main">{latestYear ? formatAcademicYear(latestYear) : "—"}</span>
         <span className="cell-sub">
-          {educator.caseload.length ? "linked records" : "No caseload yet"}
+          {plural(educator.academicYears.length, "academic year")}
         </span>
+      </td>
+      <td>
+        <span className="cell-main">{subjects.length ? subjects.join(", ") : "Not recorded"}</span>
       </td>
       <td className="row-actions">
         <a
           className="row-open"
           href={href}
-          aria-label={`Open educator profile for ${educator.displayName} (${educator.educatorId})`}
+          aria-label={`Open skill educator profile for ${educator.displayName} (${educator.educatorId})`}
         >
           <Icon name="chevron-right" size={16} />
         </a>
@@ -584,6 +629,7 @@ function EducatorRow({ educator, href }: { educator: Educator; href: string }) {
 }
 
 function EducatorCard({ educator, href }: { educator: Educator; href: string }) {
+  const subjects = subjectLabelsFor(educator);
   return (
     <a className="student-card" href={href}>
       <div className="student-card-head">
@@ -591,13 +637,13 @@ function EducatorCard({ educator, href }: { educator: Educator; href: string }) 
         <div className="student-card-title">
           <span className="student-card-uid mono">{educator.educatorId}</span>
           <strong>{educator.displayName}</strong>
-          <span className="student-id-row">
-            {educator.recordType === "local-demo" ? (
-              <span className="local-pill">Added locally</span>
-            ) : (
-              <span className="sim-chip">Simulated</span>
-            )}
-          </span>
+          {educator.recordType === "local-demo" || educator.recordType === "imported" ? (
+            <span className="student-id-row">
+              <span className="local-pill">
+                {educator.recordType === "imported" ? "Imported" : "Added locally"}
+              </span>
+            </span>
+          ) : null}
         </div>
       </div>
       <dl className="student-card-meta">
@@ -606,19 +652,16 @@ function EducatorCard({ educator, href }: { educator: Educator; href: string }) 
           <dd>{educator.centreName}</dd>
         </div>
         <div>
-          <dt>Role</dt>
-          <dd>{educator.role}</dd>
-        </div>
-        <div>
-          <dt>Started with SparkL</dt>
-          <dd>{formatDate(educator.joinedOn)}</dd>
-        </div>
-        <div>
-          <dt>Sessions &amp; students</dt>
+          <dt>Academic years</dt>
           <dd>
-            {plural(totalSessionsForEducator(educator), "session")} ·{" "}
-            {plural(educator.caseload.length, "student")}
+            {educator.academicYears.length
+              ? educator.academicYears.map(formatAcademicYear).join(" · ")
+              : "Not recorded"}
           </dd>
+        </div>
+        <div>
+          <dt>Subjects</dt>
+          <dd>{subjects.length ? subjects.join(", ") : "Not recorded"}</dd>
         </div>
       </dl>
       <span className="student-card-foot">

@@ -1,25 +1,20 @@
 import { useEffect, useState } from "react";
-import { getStudent } from "../data/students";
 import { formatAcademicYear } from "../lib/format";
+import { useAllStudents } from "../lib/dataStore";
 import { safeFromPath, useHashRoute } from "../lib/router";
 import { Icon } from "../components/Icon";
-import { PageHeader, SimulatedBanner } from "../components/ui";
+import { PageHeader } from "../components/ui";
 import { StudentOverviewSection, StudentMarksSection } from "../components/StudentOverview";
 import { StudentMediaSection } from "../components/StudentMediaSection";
 import { StudentProgressSection } from "../components/StudentProgressSection";
 import { AcademicYearsSection } from "../components/AcademicYearsSection";
-import { AttendanceSection } from "../components/AttendanceSection";
-import { LearningSection } from "../components/LearningSection";
 import { ObservationsSection } from "../components/ObservationsSection";
 
 const COLLAPSIBLE_IDS = [
   "marks-remarks",
-  "subject-performance",
-  "exam-performance",
+  "tests",
   "tracker",
   "academic-years",
-  "attendance",
-  "learning-progress",
   "photos-videos",
   "observations",
 ] as const;
@@ -28,12 +23,9 @@ type CollapsibleId = (typeof COLLAPSIBLE_IDS)[number];
 
 const INITIAL_OPEN: Record<CollapsibleId, boolean> = {
   "marks-remarks": true,
-  "subject-performance": false,
-  "exam-performance": false,
+  tests: false,
   tracker: false,
   "academic-years": false,
-  attendance: false,
-  "learning-progress": false,
   "photos-videos": true,
   observations: true,
 };
@@ -42,12 +34,9 @@ const SECTION_JUMPS: Array<{ id: string; label: string }> = [
   { id: "overview", label: "Overview" },
   { id: "marks-remarks", label: "Marks & remarks" },
   { id: "progress-range", label: "Progress" },
-  { id: "subject-performance", label: "Subject performance" },
-  { id: "exam-performance", label: "All exams" },
+  { id: "tests", label: "Tests" },
   { id: "tracker", label: "Date-wise remarks" },
   { id: "academic-years", label: "Academic years" },
-  { id: "attendance", label: "Attendance" },
-  { id: "learning-progress", label: "Learning levels" },
   { id: "photos-videos", label: "Photos & videos" },
   { id: "observations", label: "Observations" },
 ];
@@ -65,7 +54,10 @@ function scrollToSection(id: string): void {
 
 export function StudentProfilePage({ uid }: { uid: string }) {
   const route = useHashRoute();
-  const student = getStudent(uid);
+  const students = useAllStudents();
+  const student = students.find(
+    (item) => item.uid.toLowerCase() === uid.trim().toLowerCase(),
+  );
   const [openSections, setOpenSections] = useState<Record<CollapsibleId, boolean>>(INITIAL_OPEN);
   const [activeJump, setActiveJump] = useState("overview");
 
@@ -128,17 +120,17 @@ export function StudentProfilePage({ uid }: { uid: string }) {
         </div>
         <PageHeader
           title="Student not found"
-          subline={`No simulated student record matches the UID “${uid}”.`}
+          subline={`No student record matches the UID “${uid}”.`}
         />
         <div className="panel">
           <div className="empty-state">
             <span className="empty-mark">
               <Icon name="search" size={24} />
             </span>
-            <h2>UID not in the simulated directory</h2>
+            <h2>UID not in the directory</h2>
             <p>
-              Check the UID and try the UID lookup again. UIDs in this prototype look like
-              SPK-RB-001, and a valid UID opens the simulated student profile directly.
+              Check the UID and try the UID lookup again. UIDs in this workspace look like
+              SPK-RB-001, and a valid UID opens the student profile directly.
             </p>
             <div className="empty-actions">
               <a className="btn btn-primary" href="#/students">
@@ -156,7 +148,7 @@ export function StudentProfilePage({ uid }: { uid: string }) {
   const backLabel = from?.startsWith("/centres/")
     ? "Back to centre profile"
     : from?.startsWith("/educators/")
-      ? "Back to educator profile"
+      ? "Back to skill educator profile"
       : from && (from.includes("q=") || from.includes("centre="))
         ? "Back to results"
         : "Back to directory";
@@ -170,12 +162,12 @@ export function StudentProfilePage({ uid }: { uid: string }) {
       </div>
 
       <PageHeader
-        eyebrow={`Student profile · Simulated record · ${student.centreName}`}
+        eyebrow={`Student profile · ${student.centreName}`}
         title={student.displayName}
         subline={
           <>
             UID <span className="mono">{student.uid}</span> · Std {student.currentStandard} ·{" "}
-            {student.centreName} · Joined SparkL{" "}
+            {student.centreName} · Joined Project SparkL{" "}
             {formatAcademicYear(student.joinedAcademicYear)}
           </>
         }
@@ -185,11 +177,6 @@ export function StudentProfilePage({ uid }: { uid: string }) {
           </a>
         }
       />
-
-      <SimulatedBanner>
-        Simulated student record — snapshot, marks, exams, tracker and media samples are fictional.
-        No real child names, photos, videos, phone numbers or contact details are stored.
-      </SimulatedBanner>
 
       <nav className="record-jump" aria-label="Student record sections">
         {SECTION_JUMPS.map((item) => (
@@ -232,16 +219,6 @@ export function StudentProfilePage({ uid }: { uid: string }) {
           student={student}
           open={openSections["academic-years"]}
           onToggle={() => toggleSection("academic-years")}
-        />
-        <AttendanceSection
-          student={student}
-          open={openSections.attendance}
-          onToggle={() => toggleSection("attendance")}
-        />
-        <LearningSection
-          student={student}
-          open={openSections["learning-progress"]}
-          onToggle={() => toggleSection("learning-progress")}
         />
         <StudentMediaSection
           student={student}

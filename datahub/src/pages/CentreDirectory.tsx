@@ -1,28 +1,30 @@
-import { allCentreSnapshots } from "../lib/centres";
-import { STUDENTS, totalSessionsForEducator } from "../data/students";
+import { useState } from "react";
+import { CURRENT_ACADEMIC_YEAR } from "../data/students";
+import { allCentreSnapshots, centreYearSummary } from "../lib/centres";
 import { useAllEducators } from "../lib/educatorStore";
+import { useAcademicYears, useAllCentres, useAllStudents } from "../lib/dataStore";
 import type { CentreSnapshot } from "../lib/centres";
-import { plural } from "../lib/format";
+import type { Student } from "../types";
+import { formatAcademicYear, plural } from "../lib/format";
 import { useRoleSession } from "../lib/role";
 import { Icon } from "../components/Icon";
-import { PageHeader, SimulatedBanner } from "../components/ui";
+import { PageHeader } from "../components/ui";
 
 export function CentreDirectoryPage() {
   const roleSession = useRoleSession();
   const canOpenEducatorDirectory = roleSession.roleDef.canOpenEducatorDirectory;
   const educators = useAllEducators();
-  const centres = allCentreSnapshots(educators);
-  const totalSessions = educators.reduce(
-    (total, educator) => total + totalSessionsForEducator(educator),
-    0,
-  );
+  const allStudents = useAllStudents();
+  const centreList = useAllCentres();
+  const academicYears = useAcademicYears();
+  const snapshots = allCentreSnapshots(educators, allStudents, centreList);
 
   return (
     <>
       <PageHeader
-        eyebrow="Authorised staff prototype"
+        eyebrow="Authorised staff workspace"
         title="Centre directory"
-        subline="The six Need Base India partner homes represented in the simulated SparkL Lens records. Open a centre to see its students, educators and sample session totals."
+        subline={`${centreList.length} partner homes represented in the Project SparkL records. Open a centre to see its students, skill educators and year-wise overview.`}
         actions={
           <>
             <a className="btn" href="#/students">
@@ -30,42 +32,35 @@ export function CentreDirectoryPage() {
             </a>
             {canOpenEducatorDirectory ? (
               <a className="btn" href="#/educators">
-                <Icon name="educators" size={14} /> Educator directory
+                <Icon name="educators" size={14} /> Skill Educator directory
               </a>
             ) : null}
-            <a className="btn" href="#/about">
-              <Icon name="book" size={14} /> Data notes
-            </a>
           </>
         }
       />
 
-      <SimulatedBanner>
-        Simulated centre records — centre names and areas follow the earlier public Need Base
-        India centre research; every linked student, educator, session count and centre profile is
-        simulated. No real child, staff or centre contact details are stored.
-      </SimulatedBanner>
-
-      <section className="summary-grid" aria-label="Simulated centre dataset summary">
+      <section className="summary-grid" aria-label="Centre directory summary">
         <div className="summary-tile">
           <span className="summary-label">Centres represented</span>
-          <span className="summary-value num">{centres.length}</span>
-          <span className="summary-sub">Need Base India partner homes</span>
+          <span className="summary-value num">{centreList.length}</span>
+          <span className="summary-sub">Partner homes</span>
         </div>
         <div className="summary-tile">
-          <span className="summary-label">Simulated students</span>
-          <span className="summary-value num">{STUDENTS.length}</span>
-          <span className="summary-sub">linked across the six centres</span>
+          <span className="summary-label">Students</span>
+          <span className="summary-value num">{allStudents.length}</span>
+          <span className="summary-sub">across all centres</span>
         </div>
         <div className="summary-tile">
-          <span className="summary-label">Educators</span>
+          <span className="summary-label">Skill Educators</span>
           <span className="summary-value num">{educators.length}</span>
-          <span className="summary-sub">simulated and locally added profiles</span>
+          <span className="summary-sub">at partner centres</span>
         </div>
         <div className="summary-tile">
-          <span className="summary-label">Sessions completed</span>
-          <span className="summary-value num">{totalSessions}</span>
-          <span className="summary-sub">sum of sample caseload counts</span>
+          <span className="summary-label">Academic years</span>
+          <span className="summary-value num">{academicYears.length}</span>
+          <span className="summary-sub">
+            {academicYears.map(formatAcademicYear).join(" · ")}
+          </span>
         </div>
       </section>
 
@@ -74,92 +69,127 @@ export function CentreDirectoryPage() {
           <p className="section-kicker">All centres</p>
           <h2>Browse the centre directory</h2>
           <p className="section-sub">
-            Each card groups the simulated students, educators and sample session totals recorded
-            at that centre. Open a centre for its full snapshot and linked profiles.
+            Choose an academic year on each centre card to see how many students were there and
+            which standards they were in. Open a centre for its full profile.
           </p>
         </div>
       </div>
 
       <div className="centre-grid">
-        {centres.map((snapshot) => (
-          <CentreCard key={snapshot.centre.id} snapshot={snapshot} />
+        {snapshots.map((snapshot) => (
+          <CentreCard
+            key={snapshot.centre.id}
+            snapshot={snapshot}
+            academicYears={academicYears}
+            allStudents={allStudents}
+          />
         ))}
       </div>
 
       <p className="panel-footnote centre-directory-footnote">
-        Centre names and areas come from the earlier public centre research; all counts, linked
-        profiles and session totals are simulated. No centre phone numbers, addresses or real
-        student and staff details are stored.
+        Built-in centre names and areas follow the earlier public centre research; imported centres
+        are saved locally in this browser. Student counts by year use the academic record stored
+        for each student.
       </p>
     </>
   );
 }
 
-function CentreCard({ snapshot }: { snapshot: CentreSnapshot }) {
-  const { centre, students, educators, totalSessions } = snapshot;
+function CentreCard({
+  snapshot,
+  academicYears,
+  allStudents,
+}: {
+  snapshot: CentreSnapshot;
+  academicYears: string[];
+  allStudents: Student[];
+}) {
+  const { centre, educators } = snapshot;
   const href = `#/centres/${encodeURIComponent(centre.id)}`;
+  const defaultYear = academicYears.includes(CURRENT_ACADEMIC_YEAR)
+    ? CURRENT_ACADEMIC_YEAR
+    : (academicYears[0] ?? CURRENT_ACADEMIC_YEAR);
+  const [year, setYear] = useState(defaultYear);
+  const activeYear = academicYears.includes(year) ? year : defaultYear;
+  const summary = centreYearSummary(centre, activeYear, allStudents);
 
   return (
-    <a className="centre-card" href={href} aria-label={`Open centre profile for ${centre.name}`}>
+    <article className="centre-card">
       <div className="centre-card-head">
         <span className="centre-mark" aria-hidden="true">
           <Icon name="centres" size={20} />
         </span>
         <div className="centre-title">
-          <h2>{centre.name}</h2>
+          <h2>
+            <a className="centre-title-link" href={href}>
+              {centre.name}
+            </a>
+          </h2>
           <p className="centre-area">
             <Icon name="pin" size={12} /> {centre.area}
           </p>
         </div>
-        <span className="sim-chip">Simulated</span>
       </div>
+
+      <label className="centre-year-field">
+        <span className="field-label">Academic year</span>
+        <select
+          className="select"
+          value={activeYear}
+          onChange={(event) => setYear(event.target.value)}
+          aria-label={`Academic year for ${centre.name}`}
+        >
+          {academicYears.map((item) => (
+            <option key={item} value={item}>
+              Academic year {formatAcademicYear(item)}
+            </option>
+          ))}
+        </select>
+      </label>
 
       <dl className="centre-stats">
         <div>
           <dt>Students</dt>
           <dd>
-            <strong>{students.length}</strong>
-            <span>simulated</span>
+            <strong>{summary.count}</strong>
+            <span>{formatAcademicYear(activeYear)}</span>
           </dd>
         </div>
         <div>
-          <dt>Educators</dt>
+          <dt>Skill Educators</dt>
           <dd>
             <strong>{educators.length}</strong>
             <span>{plural(educators.length, "profile")}</span>
           </dd>
         </div>
         <div>
-          <dt>Sessions completed</dt>
+          <dt>Standards</dt>
           <dd>
-            <strong>{totalSessions}</strong>
-            <span>sample total</span>
+            <strong>{summary.standards.length}</strong>
+            <span>{plural(summary.standards.length, "type")} of student</span>
           </dd>
         </div>
       </dl>
 
-      <div className="centre-people">
-        <div>
-          <span className="fact-label">Students at this centre</span>
-          <p>
-            {students.length
-              ? students.map((student) => student.displayName).join(", ")
-              : "No simulated students linked"}
-          </p>
-        </div>
-        <div>
-          <span className="fact-label">Educators at this centre</span>
-          <p>
-            {educators.length
-              ? educators.map((educator) => educator.displayName).join(", ")
-              : "No simulated educators linked"}
-          </p>
-        </div>
+      <div className="centre-year-breakdown" aria-live="polite">
+        <span className="fact-label">Students in {formatAcademicYear(activeYear)}</span>
+        {summary.standards.length ? (
+          <ul className="centre-standard-list">
+            {summary.standards.map((item) => (
+              <li key={item.standard}>
+                <span>Std {item.standard}</span>
+                <strong>{plural(item.count, "student")}</strong>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>No students recorded for this academic year.</p>
+        )}
       </div>
 
-      <span className="centre-card-foot">
+      <a className="centre-card-foot" href={href}>
         Open centre profile <Icon name="arrow-right" size={13} />
-      </span>
-    </a>
+      </a>
+    </article>
   );
 }

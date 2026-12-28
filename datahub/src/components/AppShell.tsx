@@ -1,15 +1,14 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { navigate, useHashRoute } from "../lib/router";
 import { useRoleSession } from "../lib/role";
-import { DONOR_PORTAL_PLACEHOLDER } from "../data/students";
 import { Icon } from "./Icon";
 
 type ShellSection =
   | "students"
   | "educators"
+  | "import"
   | "centres"
   | "educator-view"
-  | "donor-portal"
   | "about"
   | "sign-in"
   | null;
@@ -38,12 +37,12 @@ export function AppShell({ children }: { children: ReactNode }) {
       ? "about"
       : root === "educators"
         ? "educators"
-        : root === "centres"
-          ? "centres"
-          : root === "educator-view"
-            ? "educator-view"
-            : root === "donor-portal"
-              ? "donor-portal"
+        : root === "import"
+          ? "import"
+          : root === "centres"
+            ? "centres"
+            : root === "educator-view"
+              ? "educator-view"
               : root === "sign-in"
                 ? "sign-in"
                 : root === "students" || !root
@@ -65,16 +64,19 @@ export function AppShell({ children }: { children: ReactNode }) {
   };
 
   const navItems: Array<{
-    id: Exclude<ShellSection, "sign-in" | "donor-portal" | null>;
+    id: Exclude<ShellSection, "sign-in" | null>;
     label: string;
     href: string;
     tag?: ReactNode;
   }> = [
     { id: "students", label: "Students", href: "#/students" },
-    // Staff educator records are limited to Authorised head. Educator (staff)
-    // cannot browse the staff directory.
+    // Skill Educator records are limited to Authorised head. Skill Educator
+    // (staff) cannot browse the staff directory.
     ...(canOpenEducatorDirectory
-      ? [{ id: "educators" as const, label: "Educators", href: "#/educators" }]
+      ? [
+          { id: "educators" as const, label: "Skill Educators", href: "#/educators" },
+          { id: "import" as const, label: "Import data", href: "#/import" },
+        ]
       : []),
     { id: "centres", label: "Centres", href: "#/centres" },
     // Menu visibility follows the signed-in staff role. The route-level guard
@@ -83,26 +85,25 @@ export function AppShell({ children }: { children: ReactNode }) {
       ? [
           {
             id: "educator-view" as const,
-            label: "Educator view",
+            label: "Skill Educator view",
             href: "#/educator-view",
             tag: <span className="nav-tag">Head</span>,
           },
         ]
       : []),
-    { id: "about", label: "Data notes", href: "#/about" },
   ];
 
   return (
     <div className="app-frame">
       <header className="site-header">
         <div className="site-header-inner">
-          <a className="brand" href="#/students" aria-label="SparkL Lens home">
+          <a className="brand" href="#/students" aria-label="Project SparkL home">
             <span className="brand-mark">
               <Icon name="spark" size={22} />
             </span>
             <span className="brand-copy">
-              <span className="brand-name">SparkL Lens</span>
-              <span className="brand-sub">Student, educator &amp; centre records</span>
+              <span className="brand-name">Project SparkL</span>
+              <span className="brand-sub">Student, skill educator &amp; centre records</span>
             </span>
           </a>
 
@@ -124,40 +125,25 @@ export function AppShell({ children }: { children: ReactNode }) {
             <a
               className="role-chip"
               href={sessionHref}
-              title="Session and staff role — prototype login, not production security."
-              aria-label={`Signed in as ${roleLabel}. Open session and staff role settings.`}
+              title="Staff access and role — prototype login, not production security."
+              aria-label={`Signed in as ${roleLabel}. Open staff access and role settings.`}
             >
               <Icon name="lock" size={11} />
               <span>
                 <span className="role-chip-prefix">Signed in: </span>
                 <span className="role-name">{roleLabel}</span>
               </span>
-              <span className="role-switch">Session</span>
+              <span className="role-switch">Access</span>
             </a>
             <button
               type="button"
               className="header-signout"
               onClick={handleSignOut}
-              aria-label="Sign out of SparkL Lens"
+              aria-label="Sign out of Project SparkL"
             >
               <Icon name="logout" size={12} />
               <span>Sign out</span>
             </button>
-            <span className="sim-badge" title="All records and sample media are simulated">
-              Simulated
-            </span>
-            <a
-              className={`donor-chip${section === "donor-portal" ? " is-active" : ""}`}
-              href={DONOR_PORTAL_PLACEHOLDER.route}
-              aria-current={section === "donor-portal" ? "page" : undefined}
-              title="Donor portal placeholder — requirements not yet defined; no donor data, metrics or actions."
-              aria-label={`${DONOR_PORTAL_PLACEHOLDER.navLabel} — ${DONOR_PORTAL_PLACEHOLDER.navBadge.toLowerCase()} only, not a working feature`}
-            >
-              <span>{DONOR_PORTAL_PLACEHOLDER.navLabel}</span>
-              <span className="nav-tag nav-tag--placeholder">
-                {DONOR_PORTAL_PLACEHOLDER.navBadge}
-              </span>
-            </a>
           </div>
 
           <button
@@ -180,7 +166,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 <span>
                   Signed in as <strong>{roleLabel}</strong>
                 </span>
-                <span className="mobile-account-session">Session</span>
+                <span className="mobile-account-session">Access</span>
               </a>
               <button
                 type="button"
@@ -207,17 +193,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               ))}
             </nav>
 
-            <a
-              className={`donor-chip donor-chip--mobile${section === "donor-portal" ? " is-active" : ""}`}
-              href={DONOR_PORTAL_PLACEHOLDER.route}
-              onClick={() => setMobileOpen(false)}
-            >
-              <span>{DONOR_PORTAL_PLACEHOLDER.navLabel}</span>
-              <span className="nav-tag nav-tag--placeholder">
-                {DONOR_PORTAL_PLACEHOLDER.navBadge}
-              </span>
-            </a>
-            <p className="mobile-menu-note">Simulated data · Prototype login only</p>
+            <p className="mobile-menu-note">Prototype login only</p>
           </div>
         ) : null}
       </header>
@@ -229,10 +205,10 @@ export function AppShell({ children }: { children: ReactNode }) {
       <footer className="site-footer">
         <div className="site-footer-inner">
           <span>
-            Project SparkL · Student, educator &amp; centre records prototype
+            Project SparkL · Student, skill educator &amp; centre records
           </span>
           <span>
-            All records are simulated · <a href="#/about">Data notes &amp; assumptions</a>
+            <a href="#/about">Data notes &amp; assumptions</a>
           </span>
         </div>
       </footer>

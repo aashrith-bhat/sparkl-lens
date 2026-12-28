@@ -44,3 +44,10 @@ export function formatDateRange(start: string, end: string): string {
   const last = formatDate(end);
   return first === last ? first : `${first} – ${last}`;
 }
+
+/** Score bars are green at or above 35 and red below 35. */
+export const SCORE_THRESHOLD = 35;
+
+export function scoreTone(percent: number): "good" | "low" {
+  return percent < SCORE_THRESHOLD ? "low" : "good";
+}

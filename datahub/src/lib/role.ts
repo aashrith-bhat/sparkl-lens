@@ -14,7 +14,7 @@ export function getRoleDefinition(role: RoleId): RoleDefinition {
   return (
     ROLE_MODEL.roles.find((item) => item.id === "educator") ?? {
       id: "educator",
-      label: "Educator (staff)",
+      label: "Skill Educator (staff)",
       summary: "Signed-in staff role.",
       canOpenEducatorDirectory: false,
       canOpenEducatorView: false,
@@ -66,6 +66,9 @@ export function roleCanAccessPath(role: RoleId, path: string): boolean {
   }
   if (pathname === "/educator-view" || pathname.startsWith("/educator-view/")) {
     return roleDef.canOpenEducatorView;
+  }
+  if (pathname === "/import") {
+    return roleDef.canOpenEducatorDirectory;
   }
   return true;
 }

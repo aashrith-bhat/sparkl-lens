@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Icon } from "./Icon";
 
 /**
- * Collapsible profile section used on student and educator profiles.
+ * Collapsible profile section used on student and skill educator profiles.
  * Headers stay visible as a compact index; content mounts only when open so
  * long profiles do not read like one continuous document.
  */

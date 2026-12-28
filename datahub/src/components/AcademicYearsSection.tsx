@@ -1,10 +1,11 @@
-import { ACADEMIC_YEARS } from "../data/students";
-import type { AcademicYearRecord, Student } from "../types";
-import { formatAcademicYear, formatDate, plural } from "../lib/format";
+import { useState } from "react";
+import type { AcademicYearRecord, AcademicYearSubjectSkills, Student } from "../types";
+import { formatAcademicYear, formatDate } from "../lib/format";
+import { useAcademicYears } from "../lib/dataStore";
 import {
   recordedSubjectCount,
   snapshotsForRecord,
-  type SubjectSnapshot,
+  type SubjectSkillSnapshot,
 } from "../lib/skillGrades";
 import { Icon } from "./Icon";
 import { ProfileSection } from "./ProfileSection";
@@ -18,37 +19,54 @@ export function AcademicYearsSection({
   open: boolean;
   onToggle: () => void;
 }) {
+  const academicYears = useAcademicYears();
   const yearsOnFile = student.academicRecords.length;
+  const [yearFilter, setYearFilter] = useState("all");
+  const visibleYears =
+    yearFilter === "all"
+      ? academicYears
+      : academicYears.filter((year) => year === yearFilter);
 
   return (
     <ProfileSection
       id="academic-years"
-      kicker="Earlier records · Academic years"
+      kicker="Academic years"
       title="Academic record by year"
-      sub="Each academic year is shown separately. Skill grades use the earlier six-level ladders; missing entries are marked, not invented."
+      sub="Each subject shows the start skill grade, skill grades at Test 1 to Test 4 and the end skill grade. Missing entries are marked, not invented."
       pill={
         <span className="year-count">
-          {yearsOnFile} of {ACADEMIC_YEARS.length} years on file
+          {yearsOnFile} of {academicYears.length} years on file
         </span>
       }
-      meta={`${yearsOnFile} of ${ACADEMIC_YEARS.length} years on file · Kannada, English and Maths skill grades`}
+      meta={`${yearsOnFile} of ${academicYears.length} years on file · Kannada, Maths and English skill grades`}
       open={open}
       onToggle={onToggle}
       className="academic-section"
     >
-      <div className="academic-legend" aria-label="Skill-grade legend">
-        <span>
-          <span className="legend-step legend-step--filled" aria-hidden="true" /> Recorded level
+      <div className="academic-year-controls">
+        <label className="compact-field">
+          <span>Academic year</span>
+          <select
+            className="select"
+            value={yearFilter}
+            onChange={(event) => setYearFilter(event.target.value)}
+            aria-label="Filter academic record by year"
+          >
+            <option value="all">All academic years</option>
+            {academicYears.map((year) => (
+              <option key={year} value={year}>
+                Academic year {formatAcademicYear(year)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <span className="year-context-line">
+          Showing {visibleYears.length} {visibleYears.length === 1 ? "year" : "years"}
         </span>
-        <span>
-          <span className="legend-step legend-step--benchmark" aria-hidden="true" /> Benchmark for
-          the year’s standard
-        </span>
-        <span>No record means no skill-grade entry is stored for that subject.</span>
       </div>
 
       <div className="year-list">
-        {ACADEMIC_YEARS.map((year) => {
+        {visibleYears.map((year) => {
           const record = student.academicRecords.find((item) => item.academicYear === year);
           return (
             <AcademicYearCard
@@ -62,8 +80,8 @@ export function AcademicYearsSection({
       </div>
 
       <p className="panel-footnote">
-        School standard is school-grade context, not a learning level. Level labels and benchmarks
-        are earlier-prototype placeholders pending confirmation.
+        School standard is school context, not a skill grade. Missing skill-grade entries are shown
+        as Not recorded and are never estimated.
       </p>
     </ProfileSection>
   );
@@ -118,12 +136,11 @@ function AcademicYearCard({
         </span>
       </div>
 
-      <div className="subject-grid">
+      <div className="subject-grid subject-grid--skills">
         {snapshots.map((snapshot) => (
-          <SubjectCard
+          <SubjectSkillCard
             key={snapshot.subject}
             snapshot={snapshot}
-            standard={record.standard}
             academicYear={academicYear}
           />
         ))}
@@ -132,18 +149,16 @@ function AcademicYearCard({
   );
 }
 
-function SubjectCard({
+function SubjectSkillCard({
   snapshot,
-  standard,
   academicYear,
 }: {
-  snapshot: SubjectSnapshot;
-  standard: number;
+  snapshot: SubjectSkillSnapshot;
   academicYear: string;
 }) {
-  const { label, ladder, grade, expectedLevel, expectedLevelName, gap } = snapshot;
+  const { label, skills } = snapshot;
 
-  if (!grade) {
+  if (!skills) {
     return (
       <article className="subject-card subject-card--missing">
         <div className="subject-card-head">
@@ -159,47 +174,49 @@ function SubjectCard({
     );
   }
 
-  const safeGap = gap ?? 0;
-  const statusClass = safeGap > 0 ? "below" : safeGap === 0 ? "at" : "above";
-  const statusLabel =
-    safeGap > 0
-      ? `${plural(safeGap, "level")} below Std ${standard} benchmark`
-      : safeGap === 0
-        ? `At Std ${standard} benchmark`
-        : `${plural(Math.abs(safeGap), "level")} above Std ${standard} benchmark`;
-
   return (
-    <article className={`subject-card subject-card--${statusClass}`}>
+    <article className="subject-card subject-card--skills">
       <div className="subject-card-head">
         <h4>{label}</h4>
-        <span className="subject-level-badge">
-          Level {grade.level} of {ladder.levels.length}
-        </span>
+        <span className="subject-level-badge">Skill grade</span>
       </div>
-
-      <p className="subject-level">{grade.levelName}</p>
-
-      <div className="level-track" aria-hidden="true">
-        {ladder.levels.map((levelItem) => (
-          <span
-            key={levelItem.level}
-            className={`level-step ${levelItem.level <= grade.level ? "is-filled" : ""} ${
-              levelItem.level === expectedLevel ? "is-benchmark" : ""
-            }`}
-          />
-        ))}
-      </div>
-
-      <p className="benchmark-line">
-        Std {standard} benchmark: <strong>{expectedLevelName}</strong> (Level {expectedLevel})
-      </p>
-
-      <div className="subject-card-foot">
-        <span className={`grade-pill grade-pill--${statusClass}`}>{statusLabel}</span>
-        <span className="assessed-line">
-          <Icon name="calendar" size={12} /> Recorded {formatDate(grade.assessedOn)}
-        </span>
-      </div>
+      <SkillTimeline skills={skills} />
     </article>
+  );
+}
+
+function SkillTimeline({ skills }: { skills: AcademicYearSubjectSkills }) {
+  const steps: Array<{ key: string; label: string; entry: AcademicYearSubjectSkills["startSkill"] }> =
+    [
+      { key: "start", label: "Start skill grade", entry: skills.startSkill },
+      { key: "test1", label: "Test 1", entry: skills.testSkills.test1 },
+      { key: "test2", label: "Test 2", entry: skills.testSkills.test2 },
+      { key: "test3", label: "Test 3", entry: skills.testSkills.test3 },
+      { key: "test4", label: "Test 4", entry: skills.testSkills.test4 },
+      { key: "end", label: "End skill grade", entry: skills.endSkill },
+    ];
+
+  return (
+    <ol className="skill-timeline" aria-label="Skill grade from start of year through tests to end of year">
+      {steps.map((step, index) => (
+        <li
+          className={`skill-step${step.entry ? "" : " skill-step--missing"}${
+            index === 0 || index === steps.length - 1 ? " skill-step--anchor" : ""
+          }`}
+          key={step.key}
+        >
+          <span className="skill-step-dot" aria-hidden="true" />
+          <span className="skill-step-label">{step.label}</span>
+          {step.entry ? (
+            <>
+              <strong>Skill grade {step.entry.skillLevel}</strong>
+              <span className="skill-step-date">{formatDate(step.entry.recordedOn)}</span>
+            </>
+          ) : (
+            <strong className="missing-level">Not recorded</strong>
+          )}
+        </li>
+      ))}
+    </ol>
   );
 }

@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host",
+    "backend": "python server/server.py",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host"
   },
@@ -21,4 +22,3 @@
     "vite-plugin-pwa": "^2.0.0"
   }
 }
-

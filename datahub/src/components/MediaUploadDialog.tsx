@@ -6,13 +6,13 @@ import {
   type FormEvent,
 } from "react";
 import {
-  CURRENT_ACADEMIC_YEAR,
   SUBJECT_IDS,
   getLadder,
 } from "../data/students";
 import type { LocalDemoMediaItem, MediaKind, Student, SubjectId } from "../types";
 import { formatAcademicYear, todayInput } from "../lib/format";
 import { useAcademicYears, useAllCentres, useAllStudents } from "../lib/dataStore";
+import { actualGradeOf } from "../lib/reports";
 import { formatDuration, formatFileSize } from "../lib/mediaFormat";
 import { addLocalMedia, createLocalMediaId } from "../lib/mediaStore";
 import { Icon } from "./Icon";
@@ -66,9 +66,7 @@ export function MediaUploadDialog({
   const allCentres = useAllCentres();
   const allStudents = useAllStudents();
   const academicYears = useAcademicYears();
-  const defaultYear = academicYears.includes(CURRENT_ACADEMIC_YEAR)
-    ? CURRENT_ACADEMIC_YEAR
-    : (academicYears[0] ?? CURRENT_ACADEMIC_YEAR);
+  const defaultYear = academicYears[0] ?? "2026-27";
   const [academicYear, setAcademicYear] = useState(defaultYear);
   const [centreId, setCentreId] = useState(currentStudent.centreId);
   const [selectedUid, setSelectedUid] = useState(currentStudent.uid);
@@ -333,7 +331,7 @@ export function MediaUploadDialog({
                         <strong>{student.displayName}</strong>
                         <span className="mono">{student.uid}</span>
                       </span>
-                      <span className="upload-child-centre">Std {student.currentStandard}</span>
+                      <span className="upload-child-centre">Grade {actualGradeOf(student)}</span>
                     </label>
                   );
                 })

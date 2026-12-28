@@ -4,10 +4,21 @@ import {
   SUBJECT_IDS,
   getLadder,
 } from "../data/students";
-import type { Educator } from "../types";
+import type { Educator, Student } from "../types";
 import { formatAcademicYear, formatDate, plural } from "../lib/format";
 import { removeLocalEducator, useAllEducators } from "../lib/educatorStore";
-import { useAllCentres, useAllStudents } from "../lib/dataStore";
+import {
+  useAllCentres,
+  useAllReports,
+  useAllSections,
+  useAllStudents,
+} from "../lib/dataStore";
+import {
+  actualGradeOf,
+  dateEnrolledOf,
+  latestReportQuarter,
+  quarterLabel,
+} from "../lib/reports";
 import { navigate, safeFromPath, useHashRoute, withFrom } from "../lib/router";
 import { useRoleSession } from "../lib/role";
 import { Icon } from "../components/Icon";
@@ -23,14 +34,20 @@ function scrollToSection(id: string): void {
 
 const EDUCATOR_JUMPS: Array<{ id: string; label: string }> = [
   { id: "educator-overview", label: "Overview" },
+  { id: "assigned-sections", label: "Assigned sections" },
   { id: "educator-background", label: "Background & approach" },
   { id: "students-taught", label: "Students taught" },
 ];
 
-type EducatorSectionId = "educator-overview" | "educator-background" | "students-taught";
+type EducatorSectionId =
+  | "educator-overview"
+  | "assigned-sections"
+  | "educator-background"
+  | "students-taught";
 
 const INITIAL_OPEN: Record<EducatorSectionId, boolean> = {
   "educator-overview": true,
+  "assigned-sections": true,
   "educator-background": false,
   "students-taught": false,
 };
@@ -42,8 +59,16 @@ export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
   const allEducators = useAllEducators();
   const allStudents = useAllStudents();
   const allCentres = useAllCentres();
+  const allSections = useAllSections();
+  const allReports = useAllReports();
   const needle = educatorId.trim().toLowerCase();
   const educator = allEducators.find((item) => item.educatorId.toLowerCase() === needle);
+  const educatorSections = allSections.filter(
+    (section) => section.educatorId.toLowerCase() === needle,
+  );
+  const jumps = educatorSections.length
+    ? EDUCATOR_JUMPS
+    : EDUCATOR_JUMPS.filter((item) => item.id !== "assigned-sections");
   const [openSections, setOpenSections] = useState<Record<EducatorSectionId, boolean>>(INITIAL_OPEN);
   const [activeJump, setActiveJump] = useState("educator-overview");
 
@@ -52,7 +77,7 @@ export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
   };
 
   const jumpTo = (id: string) => {
-    if (!EDUCATOR_JUMPS.some((item) => item.id === id)) return;
+    if (!jumps.some((item) => item.id === id)) return;
     const key = id as EducatorSectionId;
     setActiveJump(key);
     setOpenSections((current) => (current[key] ? current : { ...current, [key]: true }));
@@ -62,8 +87,8 @@ export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
   useEffect(() => {
     const updateActive = () => {
       const offset = (window.innerWidth <= 760 ? 56 : 64) + 74;
-      let current = EDUCATOR_JUMPS[0].id;
-      for (const item of EDUCATOR_JUMPS) {
+      let current = jumps[0].id;
+      for (const item of jumps) {
         const target = document.getElementById(item.id);
         if (target && target.getBoundingClientRect().top <= offset) current = item.id;
       }
@@ -76,7 +101,7 @@ export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
       window.removeEventListener("scroll", updateActive);
       window.removeEventListener("resize", updateActive);
     };
-  }, [openSections]);
+  }, [openSections, jumps]);
 
   if (!educator) {
     return (
@@ -150,8 +175,9 @@ export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
         title={educator.displayName}
         subline={
           <>
-            Skill Educator ID <span className="mono">{educator.educatorId}</span> ·{" "}
-            {educator.centreName} · Joined Project SparkL {formatDate(educator.joinedOn)} ·{" "}
+            Skill Educator ID <span className="mono">{educator.educatorId}</span> |{" "}
+            {educator.centreName} |{" "}
+            {educator.joinedOn ? `Joined Project SparkL ${formatDate(educator.joinedOn)}` : "Profile from Sections sheet"} |{" "}
             {subjectLabels.length ? subjectLabels.join(", ") : "Subjects not recorded"}
           </>
         }
@@ -178,7 +204,7 @@ export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
       />
 
       <nav className="record-jump" aria-label="Skill Educator profile sections">
-        {EDUCATOR_JUMPS.map((item) => (
+        {jumps.map((item) => (
           <button
             key={item.id}
             type="button"
@@ -220,7 +246,7 @@ export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
                 <article className="snapshot-tile">
                   <span className="snapshot-label">Started with Project SparkL</span>
                   <strong className="snapshot-value snapshot-value--date">
-                    {formatDate(educator.joinedOn)}
+                    {educator.joinedOn ? formatDate(educator.joinedOn) : "Not recorded"}
                   </strong>
                   <span className="snapshot-sub">At {educator.centreName}</span>
                 </article>
@@ -307,9 +333,66 @@ export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
           </div>
 
           <p className="panel-footnote">
-            Dates, focus and phone strings are placeholders; phone numbers are not dialable links.
+            {isImported
+              ? "Imported from the Sections sheet. Only the Skill Educator name and section assignments were supplied; phone, background and date fields are not recorded."
+              : "Dates, focus and phone strings are placeholders; phone numbers are not dialable links."}
           </p>
         </ProfileSection>
+
+        {educatorSections.length ? (
+          <ProfileSection
+            id="assigned-sections"
+            kicker="Assigned teaching sections"
+            title="Subject sections assigned to this Skill Educator"
+            sub="Sections are formed by Skill Grade & Stage; each section has one Skill Educator."
+            pill={<span className="year-count">{plural(educatorSections.length, "section")}</span>}
+            meta={`${plural(educatorSections.length, "section")} from the imported Sections sheet`}
+            open={openSections["assigned-sections"]}
+            onToggle={() => toggleSection("assigned-sections")}
+            className="educator-sections-panel"
+          >
+            <div className="section-card-grid">
+              {educatorSections.map((section) => (
+                <article className="section-card" key={section.id}>
+                  <div className="section-card-head">
+                    <div>
+                      <span className="fact-label">{section.subjectLabel}</span>
+                      <h4>{section.label || section.baselineSkill}</h4>
+                    </div>
+                    <span className="skill-code skill-code--badge">{section.baselineSkill}</span>
+                  </div>
+                  <dl className="caseload-stats">
+                    <div>
+                      <dt>Academic year</dt>
+                      <dd>{formatAcademicYear(section.academicYear)}</dd>
+                    </div>
+                    <div>
+                      <dt>Students</dt>
+                      <dd>{section.studentUids.length}</dd>
+                    </div>
+                  </dl>
+                  <div className="section-members">
+                    {section.studentUids.map((uid) => {
+                      const student = allStudents.find(
+                        (entry) => entry.uid.toLowerCase() === uid.toLowerCase(),
+                      );
+                      return (
+                        <a className="section-member" href={`#/students/${encodeURIComponent(uid)}`} key={uid}>
+                          <span>{student?.displayName ?? uid}</span>
+                          <small>Grade {student ? actualGradeOf(student) : "-"}</small>
+                        </a>
+                      );
+                    })}
+                  </div>
+                </article>
+              ))}
+            </div>
+            <p className="panel-footnote">
+              Section membership, baseline skill level and Skill Educator assignment come directly
+              from the Sections sheet.
+            </p>
+          </ProfileSection>
+        ) : null}
 
         <ProfileSection
           id="educator-background"
@@ -453,12 +536,16 @@ export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
                     {student ? (
                       <dl className="caseload-stats">
                         <div>
-                          <dt>Quarter</dt>
-                          <dd>Quarter {student.currentMarks.quarter}</dd>
+                          <dt>Latest report</dt>
+                          <dd>
+                            {latestReportQuarter(allReports, student.uid) !== null
+                              ? quarterLabel(latestReportQuarter(allReports, student.uid)!)
+                              : "Not reported"}
+                          </dd>
                         </div>
                         <div>
-                          <dt>Joined Project SparkL</dt>
-                          <dd>{formatAcademicYear(student.joinedAcademicYear)}</dd>
+                          <dt>Enrolled</dt>
+                          <dd>{formatDate(dateEnrolledOf(student))}</dd>
                         </div>
                       </dl>
                     ) : null}
@@ -477,8 +564,9 @@ export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
           )}
 
           <p className="panel-footnote">
-            Caseload links point to student profiles. Each student card shows their current quarter
-            and joining year.
+            Caseload links point to student profiles. Each student card shows their Actual Grade
+            and latest quarterly report. Unique student counts are shown; section subjects are
+            listed in Focus.
           </p>
         </ProfileSection>
       </div>
@@ -487,6 +575,16 @@ export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
 }
 
 function PhoneNumbers({ educator }: { educator: Educator }) {
+  if (educator.phoneNumbers.length === 0) {
+    return (
+      <div className="phone-list">
+        <div className="phone-row phone-row--missing">
+          <span className="phone-label">Phone not recorded</span>
+          <span className="phone-missing">Not supplied in the imported sheet</span>
+        </div>
+      </div>
+    );
+  }
   const hasAlternate = educator.phoneNumbers.some((phone) =>
     phone.label.toLowerCase().includes("alternate"),
   );
@@ -506,7 +604,7 @@ function PhoneNumbers({ educator }: { educator: Educator }) {
         </div>
       ) : null}
       <p className="phone-note">
-        <Icon name="alert" size={12} /> Placeholder string only — not dialable.
+        <Icon name="alert" size={12} /> {educator.recordType === "imported" ? "As supplied in import." : "Placeholder string only — not dialable."}
       </p>
     </div>
   );

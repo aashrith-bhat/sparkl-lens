@@ -1,8 +1,9 @@
 import { useMemo, useSyncExternalStore } from "react";
-import { ACADEMIC_YEARS, EDUCATORS } from "../data/students";
+import { ACADEMIC_YEARS } from "../data/students";
 import type { Educator, SubjectId } from "../types";
 import { todayInput } from "./format";
-import { getImportedEducators, useImportVersion } from "./importStore";
+import { getBackendState, useBackendState } from "./backendStore";
+import { getEffectiveEducators } from "./dataStore";
 
 /**
  * Browser-local demo educators added from the Educators directory.
@@ -194,16 +195,8 @@ function subscribe(listener: () => void): () => void {
   };
 }
 
-function combineEducators(local: Educator[], imported: Educator[]): Educator[] {
-  const map = new Map<string, Educator>();
-  for (const educator of EDUCATORS) map.set(educator.educatorId.toLowerCase(), educator);
-  for (const educator of local) map.set(educator.educatorId.toLowerCase(), educator);
-  for (const educator of imported) map.set(educator.educatorId.toLowerCase(), educator);
-  return [...map.values()];
-}
-
 export function getAllEducators(): Educator[] {
-  return combineEducators(getLocalEducators(), getImportedEducators());
+  return getEffectiveEducators(getBackendState().dataset, getLocalEducators());
 }
 
 export function findEducator(educatorId: string): Educator | undefined {
@@ -262,10 +255,9 @@ export function useLocalEducators(): Educator[] {
 
 export function useAllEducators(): Educator[] {
   const local = useLocalEducators();
-  const importVersion = useImportVersion();
+  const { dataset, loadedAt } = useBackendState();
   return useMemo(
-    () => combineEducators(local, getImportedEducators()),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [local, importVersion],
+    () => getEffectiveEducators(dataset, local),
+    [local, dataset, loadedAt],
   );
 }

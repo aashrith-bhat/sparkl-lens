@@ -9,6 +9,7 @@ import type {
   SubjectId,
 } from "../types";
 import { formatAcademicYear, formatDate } from "../lib/format";
+import { actualGradeOf } from "../lib/reports";
 import { formatDuration, formatFileSize } from "../lib/mediaFormat";
 import { getLocalMedia, useLocalMediaVersion } from "../lib/mediaStore";
 import { withFrom } from "../lib/router";
@@ -523,7 +524,7 @@ export function CentreGallerySection({
                           <div>
                             <h3 id={`centre-gallery-${student.uid}`}>{student.displayName}</h3>
                             <span className="mono">
-                              {student.uid} · Std {student.currentStandard}
+                              {student.uid} | Grade {actualGradeOf(student)}
                             </span>
                           </div>
                         </div>

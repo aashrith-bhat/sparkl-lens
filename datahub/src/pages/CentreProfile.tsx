@@ -1,24 +1,32 @@
 import { useState } from "react";
 import {
-  CURRENT_ACADEMIC_YEAR,
   PROFILE_ASSUMPTIONS,
   SUBJECT_IDS,
   getLadder,
 } from "../data/students";
 import {
   centreSnapshot,
+  latestYearForCentre,
   standardForYear,
   standardBreakdown,
   snapshotStudentsForYear,
 } from "../lib/centres";
 import { useAllEducators } from "../lib/educatorStore";
-import { useAcademicYears, useAllCentres, useAllStudents } from "../lib/dataStore";
+import {
+  useAcademicYears,
+  useAllCentres,
+  useAllReports,
+  useAllStudents,
+  useDefaultAcademicYear,
+} from "../lib/dataStore";
+import { actualGradeOf, latestReportQuarter } from "../lib/reports";
 import { formatAcademicYear, formatDate, plural } from "../lib/format";
 import { safeFromPath, useHashRoute, withFrom } from "../lib/router";
 import { useRoleSession } from "../lib/role";
 import { Icon } from "../components/Icon";
 import { Avatar, PageHeader } from "../components/ui";
 import { CentreGallerySection } from "../components/CentreGallerySection";
+import { CentreReportsSection, CentreSectionsSection } from "../components/CentreReportSections";
 
 function scrollToSection(id: string): void {
   const target = document.getElementById(id);
@@ -29,6 +37,8 @@ function scrollToSection(id: string): void {
 
 const CENTRE_JUMPS: Array<{ id: string; label: string }> = [
   { id: "centre-overview", label: "Overview" },
+  { id: "centre-sections", label: "Sections" },
+  { id: "centre-reports", label: "Quarterly reports" },
   { id: "centre-students", label: "Students" },
   { id: "centre-educators", label: "Skill Educators" },
   { id: "centre-gallery", label: "Gallery" },
@@ -71,15 +81,17 @@ export function CentreProfilePage({ centreId }: { centreId: string }) {
   const allStudents = useAllStudents();
   const allCentres = useAllCentres();
   const academicYears = useAcademicYears();
-  const defaultYear = academicYears.includes(CURRENT_ACADEMIC_YEAR)
-    ? CURRENT_ACADEMIC_YEAR
-    : (academicYears[0] ?? CURRENT_ACADEMIC_YEAR);
+  const allReports = useAllReports();
+  const defaultYear = useDefaultAcademicYear();
   const canOpenEducatorDirectory = roleSession.roleDef.canOpenEducatorDirectory;
   const centre = allCentres.find(
     (item) => item.id.toLowerCase() === centreId.trim().toLowerCase(),
   );
-  const [selectedYear, setSelectedYear] = useState(defaultYear);
-  const activeYear = academicYears.includes(selectedYear) ? selectedYear : defaultYear;
+  const centreDefaultYear = centre
+    ? latestYearForCentre(centre.id, allStudents, defaultYear)
+    : defaultYear;
+  const [selectedYear, setSelectedYear] = useState(centreDefaultYear);
+  const activeYear = academicYears.includes(selectedYear) ? selectedYear : centreDefaultYear;
 
   if (!centre) {
     return (
@@ -193,7 +205,7 @@ export function CentreProfilePage({ centreId }: { centreId: string }) {
               <strong className="snapshot-value">{yearStudents.length}</strong>
               <span className="snapshot-sub">
                 {yearStandards.length
-                  ? `${plural(yearStandards.length, "standard")} represented`
+                  ? `${plural(yearStandards.length, "actual grade")} represented`
                   : "No students recorded for this year"}
               </span>
             </article>
@@ -230,6 +242,10 @@ export function CentreProfilePage({ centreId }: { centreId: string }) {
           <p className="panel-footnote">{PROFILE_ASSUMPTIONS.centres}</p>
         </section>
 
+        <CentreSectionsSection centre={centre} academicYear={activeYear} />
+
+        <CentreReportsSection centre={centre} academicYear={activeYear} />
+
         <section
           id="centre-students"
           className="panel profile-panel"
@@ -256,12 +272,12 @@ export function CentreProfilePage({ centreId }: { centreId: string }) {
           </div>
 
           {yearStandards.length ? (
-            <div className="centre-standard-summary" aria-label={`Students by standard in ${yearLabel}`}>
-              <span className="fact-label">Students by standard</span>
+            <div className="centre-standard-summary" aria-label={`Students by Actual Grade in ${yearLabel}`}>
+              <span className="fact-label">Students by Actual Grade</span>
               <ul className="centre-standard-list">
                 {yearStandards.map((item) => (
                   <li key={item.standard}>
-                    <span>Std {item.standard}</span>
+                    <span>Grade {item.standard}</span>
                     <strong>{plural(item.count, "student")}</strong>
                   </li>
                 ))}
@@ -301,15 +317,15 @@ export function CentreProfilePage({ centreId }: { centreId: string }) {
                         </a>
                         <span className="mono caseload-uid">{student.uid}</span>
                         <span className="caseload-meta">
-                          {centre.name} · Std {yearStandard ?? "—"}
+                          {centre.name} | Actual Grade {yearStandard ?? actualGradeOf(student)}
                         </span>
                       </div>
                     </div>
 
                     <dl className="caseload-stats">
                       <div>
-                        <dt>Quarter</dt>
-                        <dd>Quarter {student.currentMarks.quarter}</dd>
+                        <dt>Latest report</dt>
+                        <dd>Quarter {latestReportQuarter(allReports, student.uid) ?? "Not reported"}</dd>
                       </div>
                       <div>
                         <dt>Joined Project SparkL</dt>
@@ -318,7 +334,7 @@ export function CentreProfilePage({ centreId }: { centreId: string }) {
                     </dl>
 
                     <p className="caseload-focus">
-                      <span>Standard in {yearLabel}:</span> Std {yearStandard ?? "—"}
+                      <span>Actual Grade in {yearLabel}:</span> Grade {yearStandard ?? actualGradeOf(student)}
                     </p>
 
                     <a className="caseload-open" href={studentHref}>
@@ -394,7 +410,7 @@ export function CentreProfilePage({ centreId }: { centreId: string }) {
                         )}
                         <span className="mono caseload-uid">{educator.educatorId}</span>
                         <span className="caseload-meta">
-                          Joined Project SparkL {formatDate(educator.joinedOn)}
+                          {educator.joinedOn ? `Joined Project SparkL ${formatDate(educator.joinedOn)}` : "Profile from Sections sheet"}
                           {educator.recordType === "local-demo"
                             ? " · Added locally"
                             : educator.recordType === "imported"

@@ -1,6 +1,7 @@
 import { useEffect, type ReactNode } from "react";
 import { useHashRoute } from "./lib/router";
 import { touchStaffSession } from "./lib/auth";
+import { clearBackendData, loadBackendData, useBackendState } from "./lib/backendStore";
 import { safeNextPath, useRoleSession } from "./lib/role";
 import { AppShell } from "./components/AppShell";
 import { DirectoryPage } from "./pages/Directory";
@@ -16,16 +17,27 @@ import { SignInPage } from "./pages/SignIn";
 import { LoginPage } from "./pages/Login";
 import { EducatorViewPage, EducatorMonitoringProfilePage } from "./pages/EducatorView";
 import { HeadAccessDeniedPage } from "./pages/HeadAccessDenied";
+import { Icon } from "./components/Icon";
 
 export default function App() {
   const route = useHashRoute();
   const [root, second] = route.segments;
   const roleSession = useRoleSession();
   const isAuthenticated = roleSession.isAuthenticated;
+  const backend = useBackendState();
+  const token = roleSession.session?.token ?? "";
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: "auto" });
   }, [route.path]);
+
+  useEffect(() => {
+    if (!isAuthenticated) {
+      clearBackendData();
+      return;
+    }
+    void loadBackendData();
+  }, [isAuthenticated, token]);
 
   // Sliding 60-minute session: navigation and normal activity renew the expiry.
   useEffect(() => {
@@ -54,6 +66,59 @@ export default function App() {
   if (!isAuthenticated) {
     const rawNext = root === "sign-in" ? route.query.get("next") : currentLocalPath;
     return <LoginPage nextPath={safeNextPath(rawNext)} />;
+  }
+
+  if (backend.status === "idle" || (backend.status === "loading" && backend.loadedAt === 0)) {
+    return (
+      <div className="login-screen">
+        <main className="login-main login-main--slim">
+          <section className="login-card backend-gate-card" aria-live="polite">
+            <div className="login-card-head">
+              <span className="login-lock" aria-hidden="true">
+                <Icon name="lock" size={19} />
+              </span>
+              <div>
+                <p className="eyebrow">Private records</p>
+                <h2>Loading Project SparkL data</h2>
+              </div>
+            </div>
+            <p className="login-lead">
+              Reading the imported NGO workbooks from the local private backend. Child records are
+              not stored in this page or browser storage.
+            </p>
+          </section>
+        </main>
+      </div>
+    );
+  }
+
+  if (backend.status === "error") {
+    return (
+      <div className="login-screen">
+        <main className="login-main login-main--slim">
+          <section className="login-card backend-gate-card" role="alert">
+            <div className="login-card-head">
+              <span className="login-lock" aria-hidden="true">
+                <Icon name="alert" size={19} />
+              </span>
+              <div>
+                <p className="eyebrow">Private records unavailable</p>
+                <h2>Could not load the child records</h2>
+              </div>
+            </div>
+            <p className="login-lead">{backend.error}</p>
+            <div className="session-actions">
+              <button type="button" className="btn btn-primary" onClick={() => void loadBackendData()}>
+                Try again
+              </button>
+              <button type="button" className="btn" onClick={roleSession.signOut}>
+                Sign out
+              </button>
+            </div>
+          </section>
+        </main>
+      </div>
+    );
   }
 
   let page: ReactNode;

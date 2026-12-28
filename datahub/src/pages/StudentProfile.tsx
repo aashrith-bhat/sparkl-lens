@@ -1,36 +1,49 @@
 import { useEffect, useState } from "react";
-import { formatAcademicYear } from "../lib/format";
+import { formatAcademicYear, formatDate } from "../lib/format";
+import { actualGradeOf, dateEnrolledOf } from "../lib/reports";
 import { useAllStudents } from "../lib/dataStore";
 import { safeFromPath, useHashRoute } from "../lib/router";
 import { Icon } from "../components/Icon";
 import { PageHeader } from "../components/ui";
 import { StudentOverviewSection, StudentMarksSection } from "../components/StudentOverview";
+import {
+  StudentQuarterlyReportsSection,
+  StudentRemarksSection,
+} from "../components/StudentQuarterlyReports";
 import { StudentMediaSection } from "../components/StudentMediaSection";
 import { StudentProgressSection } from "../components/StudentProgressSection";
 import { AcademicYearsSection } from "../components/AcademicYearsSection";
-import { ObservationsSection } from "../components/ObservationsSection";
 
 const COLLAPSIBLE_IDS = [
+  "quarterly-reports",
+  "remarks",
   "marks-remarks",
   "tests",
   "tracker",
   "academic-years",
   "photos-videos",
-  "observations",
 ] as const;
 
 type CollapsibleId = (typeof COLLAPSIBLE_IDS)[number];
 
 const INITIAL_OPEN: Record<CollapsibleId, boolean> = {
+  "quarterly-reports": true,
+  remarks: true,
   "marks-remarks": true,
   tests: false,
   tracker: false,
   "academic-years": false,
   "photos-videos": true,
-  observations: true,
 };
 
-const SECTION_JUMPS: Array<{ id: string; label: string }> = [
+const IMPORTED_SECTION_JUMPS: Array<{ id: string; label: string }> = [
+  { id: "overview", label: "Overview" },
+  { id: "quarterly-reports", label: "Quarterly reports" },
+  { id: "remarks", label: "Remarks" },
+  { id: "photos-videos", label: "Photos & videos" },
+];
+
+const LEGACY_SECTION_JUMPS: Array<{ id: string; label: string }> = [
   { id: "overview", label: "Overview" },
   { id: "marks-remarks", label: "Marks & remarks" },
   { id: "progress-range", label: "Progress" },
@@ -38,7 +51,6 @@ const SECTION_JUMPS: Array<{ id: string; label: string }> = [
   { id: "tracker", label: "Date-wise remarks" },
   { id: "academic-years", label: "Academic years" },
   { id: "photos-videos", label: "Photos & videos" },
-  { id: "observations", label: "Observations" },
 ];
 
 function isCollapsibleId(value: string): value is CollapsibleId {
@@ -60,6 +72,8 @@ export function StudentProfilePage({ uid }: { uid: string }) {
   );
   const [openSections, setOpenSections] = useState<Record<CollapsibleId, boolean>>(INITIAL_OPEN);
   const [activeJump, setActiveJump] = useState("overview");
+  const isImported = student?.recordType === "imported";
+  const jumps = isImported ? IMPORTED_SECTION_JUMPS : LEGACY_SECTION_JUMPS;
 
   const toggleSection = (id: CollapsibleId) => {
     setOpenSections((current) => ({ ...current, [id]: !current[id] }));
@@ -82,20 +96,20 @@ export function StudentProfilePage({ uid }: { uid: string }) {
         : "";
     if (routeUid.toUpperCase() !== uid.toUpperCase()) return;
     const requested = route.query.get("section");
-    if (!requested || !SECTION_JUMPS.some((item) => item.id === requested)) return;
+    if (!requested || !jumps.some((item) => item.id === requested)) return;
     if (isCollapsibleId(requested)) {
       setOpenSections((current) => (current[requested] ? current : { ...current, [requested]: true }));
     }
     setActiveJump(requested);
     const timer = window.setTimeout(() => scrollToSection(requested), 120);
     return () => window.clearTimeout(timer);
-  }, [route.hash, route.query, route.segments, uid]);
+  }, [route.hash, route.query, route.segments, uid, jumps]);
 
   useEffect(() => {
     const updateActive = () => {
       const offset = (window.innerWidth <= 760 ? 56 : 64) + 74;
-      let current = SECTION_JUMPS[0].id;
-      for (const item of SECTION_JUMPS) {
+      let current = jumps[0].id;
+      for (const item of jumps) {
         const target = document.getElementById(item.id);
         if (target && target.getBoundingClientRect().top <= offset) current = item.id;
       }
@@ -108,7 +122,7 @@ export function StudentProfilePage({ uid }: { uid: string }) {
       window.removeEventListener("scroll", updateActive);
       window.removeEventListener("resize", updateActive);
     };
-  }, [openSections]);
+  }, [openSections, jumps]);
 
   if (!student) {
     return (
@@ -129,8 +143,8 @@ export function StudentProfilePage({ uid }: { uid: string }) {
             </span>
             <h2>UID not in the directory</h2>
             <p>
-              Check the UID and try the UID lookup again. UIDs in this workspace look like
-              SPK-RB-001, and a valid UID opens the student profile directly.
+              Check the UID and try the UID lookup again. NGO UIDs in this workspace look like
+              SH26000, and a valid UID opens the student profile directly.
             </p>
             <div className="empty-actions">
               <a className="btn btn-primary" href="#/students">
@@ -166,9 +180,8 @@ export function StudentProfilePage({ uid }: { uid: string }) {
         title={student.displayName}
         subline={
           <>
-            UID <span className="mono">{student.uid}</span> · Std {student.currentStandard} ·{" "}
-            {student.centreName} · Joined Project SparkL{" "}
-            {formatAcademicYear(student.joinedAcademicYear)}
+            UID <span className="mono">{student.uid}</span> | Actual Grade {actualGradeOf(student)} |{" "}
+            {student.centreName} | Enrolled {formatDate(dateEnrolledOf(student))}
           </>
         }
         actions={
@@ -179,7 +192,7 @@ export function StudentProfilePage({ uid }: { uid: string }) {
       />
 
       <nav className="record-jump" aria-label="Student record sections">
-        {SECTION_JUMPS.map((item) => (
+        {jumps.map((item) => (
           <button
             key={item.id}
             type="button"
@@ -203,32 +216,44 @@ export function StudentProfilePage({ uid }: { uid: string }) {
           <span className="profile-section-bar-hint">Tap Show / Hide to open a section</span>
         </div>
 
-        <StudentMarksSection
-          student={student}
-          open={openSections["marks-remarks"]}
-          onToggle={() => toggleSection("marks-remarks")}
-        />
+        {isImported ? (
+          <>
+            <StudentQuarterlyReportsSection
+              student={student}
+              open={openSections["quarterly-reports"]}
+              onToggle={() => toggleSection("quarterly-reports")}
+            />
+            <StudentRemarksSection
+              student={student}
+              open={openSections.remarks}
+              onToggle={() => toggleSection("remarks")}
+            />
+          </>
+        ) : (
+          <>
+            <StudentMarksSection
+              student={student}
+              open={openSections["marks-remarks"]}
+              onToggle={() => toggleSection("marks-remarks")}
+            />
 
-        <StudentProgressSection
-          student={student}
-          openSections={openSections}
-          onToggle={toggleSection}
-        />
+            <StudentProgressSection
+              student={student}
+              openSections={openSections}
+              onToggle={toggleSection}
+            />
 
-        <AcademicYearsSection
-          student={student}
-          open={openSections["academic-years"]}
-          onToggle={() => toggleSection("academic-years")}
-        />
+            <AcademicYearsSection
+              student={student}
+              open={openSections["academic-years"]}
+              onToggle={() => toggleSection("academic-years")}
+            />
+          </>
+        )}
         <StudentMediaSection
           student={student}
           open={openSections["photos-videos"]}
           onToggle={() => toggleSection("photos-videos")}
-        />
-        <ObservationsSection
-          student={student}
-          open={openSections.observations}
-          onToggle={() => toggleSection("observations")}
         />
       </div>
     </>

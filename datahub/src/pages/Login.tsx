@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
 import type { RoleId } from "../types";
-import { useStaffSession, verifyStaffPassword } from "../lib/auth";
+import { useStaffSession } from "../lib/auth";
 import { getRoleDefinition, roleCanAccessPath, safeNextPath } from "../lib/role";
 import { navigate } from "../lib/router";
 import { Icon } from "../components/Icon";
@@ -24,24 +24,33 @@ export function LoginPage({ nextPath }: { nextPath: string | null }) {
   const [showPassword, setShowPassword] = useState(false);
   const [role, setRole] = useState<RoleId>("educator");
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const passwordRef = useRef<HTMLInputElement>(null);
   const target = safeNextPath(nextPath);
 
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!verifyStaffPassword(password)) {
-      setError(
-        password
-          ? "That password is not correct. Check it and try again."
-          : "Enter the staff password to continue.",
-      );
+    if (!password) {
+      setError("Enter the staff password to continue.");
       passwordRef.current?.focus();
       return;
     }
+    setSubmitting(true);
     setError("");
-    signIn(role);
-    const destination = target && roleCanAccessPath(role, target) ? target : "/students";
-    navigate(destination, { replace: true });
+    try {
+      await signIn(role, password);
+      const destination = target && roleCanAccessPath(role, target) ? target : "/students";
+      navigate(destination, { replace: true });
+    } catch (caught) {
+      setError(
+        caught instanceof Error && caught.message
+          ? caught.message
+          : "Could not sign in. Check the password and that the local data service is running.",
+      );
+      passwordRef.current?.focus();
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -93,7 +102,7 @@ export function LoginPage({ nextPath }: { nextPath: string | null }) {
             </p>
           ) : null}
 
-          <form className="login-form" onSubmit={submit} noValidate>
+          <form className="login-form" onSubmit={(event) => void submit(event)} noValidate>
             <div className="field login-password-field">
               <label htmlFor="staff-password">Staff password</label>
               <div className="password-wrap">
@@ -169,25 +178,26 @@ export function LoginPage({ nextPath }: { nextPath: string | null }) {
               </div>
             </fieldset>
 
-            <button type="submit" className="btn btn-primary login-submit">
-              Sign in to Project SparkL <Icon name="arrow-right" size={15} />
+            <button type="submit" className="btn btn-primary login-submit" disabled={submitting}>
+              {submitting ? "Checking with private backend..." : "Sign in to Project SparkL"}{" "}
+              <Icon name="arrow-right" size={15} />
             </button>
           </form>
 
           <div className="login-caveat" role="note">
             <Icon name="alert" size={14} />
             <span>
-              <strong>Prototype login only — not production security.</strong> The shared password
-              is checked in this browser, not on a server. Real staff sign-in will use Google
-              Workspace.
+              <strong>Prototype login only - not production security.</strong> The password is
+              checked by the local private backend and exchanged for an expiring staff session.
+              Real staff sign-in will use Google Workspace.
             </span>
           </div>
         </section>
       </main>
 
       <footer className="login-foot">
-        <span>Student, skill educator, centre and gallery records stay inside this signed-in workspace.</span>
-        <span>No real child photos or videos are stored here.</span>
+        <span>Imported child records stay on the private local backend, never in this page bundle.</span>
+        <span>No child photographs or videos are stored here.</span>
       </footer>
     </div>
   );

@@ -1,8 +1,12 @@
 import { useState } from "react";
-import { CURRENT_ACADEMIC_YEAR } from "../data/students";
-import { allCentreSnapshots, centreYearSummary } from "../lib/centres";
+import { allCentreSnapshots, centreYearSummary, latestYearForCentre } from "../lib/centres";
 import { useAllEducators } from "../lib/educatorStore";
-import { useAcademicYears, useAllCentres, useAllStudents } from "../lib/dataStore";
+import {
+  useAcademicYears,
+  useAllCentres,
+  useAllStudents,
+  useDefaultAcademicYear,
+} from "../lib/dataStore";
 import type { CentreSnapshot } from "../lib/centres";
 import type { Student } from "../types";
 import { formatAcademicYear, plural } from "../lib/format";
@@ -17,6 +21,7 @@ export function CentreDirectoryPage() {
   const allStudents = useAllStudents();
   const centreList = useAllCentres();
   const academicYears = useAcademicYears();
+  const defaultYear = useDefaultAcademicYear();
   const snapshots = allCentreSnapshots(educators, allStudents, centreList);
 
   return (
@@ -70,7 +75,7 @@ export function CentreDirectoryPage() {
           <h2>Browse the centre directory</h2>
           <p className="section-sub">
             Choose an academic year on each centre card to see how many students were there and
-            which standards they were in. Open a centre for its full profile.
+            which Actual Grades they were in. Open a centre for its sections and quarterly reports.
           </p>
         </div>
       </div>
@@ -81,15 +86,16 @@ export function CentreDirectoryPage() {
             key={snapshot.centre.id}
             snapshot={snapshot}
             academicYears={academicYears}
+            defaultYear={defaultYear}
             allStudents={allStudents}
           />
         ))}
       </div>
 
       <p className="panel-footnote centre-directory-footnote">
-        Built-in centre names and areas follow the earlier public centre research; imported centres
-        are saved locally in this browser. Student counts by year use the academic record stored
-        for each student.
+        Simulated demo records remain for the other partner homes. Shankara and any imported centre
+        are loaded from the private backend, replacing duplicate demo rows. Student counts by year
+        use the stored academic record for each child.
       </p>
     </>
   );
@@ -98,19 +104,19 @@ export function CentreDirectoryPage() {
 function CentreCard({
   snapshot,
   academicYears,
+  defaultYear,
   allStudents,
 }: {
   snapshot: CentreSnapshot;
   academicYears: string[];
+  defaultYear: string;
   allStudents: Student[];
 }) {
   const { centre, educators } = snapshot;
   const href = `#/centres/${encodeURIComponent(centre.id)}`;
-  const defaultYear = academicYears.includes(CURRENT_ACADEMIC_YEAR)
-    ? CURRENT_ACADEMIC_YEAR
-    : (academicYears[0] ?? CURRENT_ACADEMIC_YEAR);
-  const [year, setYear] = useState(defaultYear);
-  const activeYear = academicYears.includes(year) ? year : defaultYear;
+  const centreDefaultYear = latestYearForCentre(centre.id, allStudents, defaultYear);
+  const [year, setYear] = useState(centreDefaultYear);
+  const activeYear = academicYears.includes(year) ? year : centreDefaultYear;
   const summary = centreYearSummary(centre, activeYear, allStudents);
 
   return (
@@ -163,10 +169,10 @@ function CentreCard({
           </dd>
         </div>
         <div>
-          <dt>Standards</dt>
+          <dt>Actual Grades</dt>
           <dd>
             <strong>{summary.standards.length}</strong>
-            <span>{plural(summary.standards.length, "type")} of student</span>
+            <span>{plural(summary.standards.length, "grade")} present</span>
           </dd>
         </div>
       </dl>
@@ -177,7 +183,7 @@ function CentreCard({
           <ul className="centre-standard-list">
             {summary.standards.map((item) => (
               <li key={item.standard}>
-                <span>Std {item.standard}</span>
+                <span>Grade {item.standard}</span>
                 <strong>{plural(item.count, "student")}</strong>
               </li>
             ))}

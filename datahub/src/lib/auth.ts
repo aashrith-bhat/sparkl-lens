@@ -1,18 +1,23 @@
 import { useCallback, useEffect, useState } from "react";
 import { ROLE_MODEL } from "../data/students";
 import type { RoleDefinition, RoleId } from "../types";
+import { apiRequest } from "./api";
 
 /**
- * Prototype password gate and staff session.
+ * Prototype staff session.
  *
- * This is deliberately NOT production authentication: the shared password and
- * the session are checked in the browser, anyone who knows the password can
- * choose either staff role, and the password is present in the client bundle.
- * It is only suitable for this simulated-data prototype. Real Workspace
- * sign-in and server-side authorisation are required before storing real
- * records or child media.
+ * The shared password is verified by the local Python backend, which returns
+ * an opaque, expiring session token. The token (not the password and not any
+ * child data) is kept in this browser so reloads and new tabs keep working.
+ * Production staff sign-in should use individual Google Workspace accounts.
  */
-const PROTOTYPE_PASSWORD = "sparkl";
+interface SignInResponse {
+  token: string;
+  role: RoleId;
+  signedInAt: number;
+  expiresAt: number;
+}
+
 const RENEW_AFTER_MS = 30_000;
 const CHECK_INTERVAL_MS = 15_000;
 
@@ -23,6 +28,7 @@ export const SESSION_TTL_MINUTES = ROLE_MODEL.sessionTtlMinutes;
 
 export interface StaffSession {
   role: RoleId;
+  token: string;
   signedInAt: number;
   expiresAt: number;
   lastActivityAt: number;
@@ -52,7 +58,7 @@ function writeRaw(value: string | null): void {
     }
   } catch {
     // Storage unavailable (private mode / blocked): fall back to this tab's
-    // in-memory session. Nothing sensitive is stored here.
+    // in-memory session.
   }
 }
 
@@ -62,11 +68,13 @@ function parseSession(raw: string | null, now = Date.now()): StaffSession | null
     const parsed = JSON.parse(raw) as Partial<StaffSession> | null;
     if (!parsed || typeof parsed !== "object") return null;
     if (!isRoleId(parsed.role)) return null;
+    if (typeof parsed.token !== "string" || !parsed.token) return null;
     if (typeof parsed.signedInAt !== "number" || !Number.isFinite(parsed.signedInAt)) return null;
     if (typeof parsed.expiresAt !== "number" || !Number.isFinite(parsed.expiresAt)) return null;
     if (parsed.expiresAt <= now) return null;
     return {
       role: parsed.role,
+      token: parsed.token,
       signedInAt: parsed.signedInAt,
       expiresAt: parsed.expiresAt,
       lastActivityAt:
@@ -91,14 +99,15 @@ export function getStaffSession(): StaffSession | null {
   return session;
 }
 
-export function verifyStaffPassword(input: string): boolean {
-  return input === PROTOTYPE_PASSWORD;
-}
-
-export function signInStaff(role: RoleId): StaffSession {
+export async function signInStaff(role: RoleId, password: string): Promise<StaffSession> {
+  const response = await apiRequest<SignInResponse>("/auth/sign-in", {
+    method: "POST",
+    body: { password, role },
+  });
   const now = Date.now();
   const session: StaffSession = {
     role,
+    token: response.token,
     signedInAt: now,
     lastActivityAt: now,
     expiresAt: now + SESSION_TTL_MS,
@@ -109,8 +118,18 @@ export function signInStaff(role: RoleId): StaffSession {
 }
 
 export function signOutStaff(): void {
+  const current = getStaffSession();
   writeRaw(null);
   emitSessionChange();
+  if (current?.token) {
+    void apiRequest("/auth/sign-out", {
+      method: "POST",
+      token: current.token,
+      body: {},
+    }).catch(() => {
+      // Signing out locally still succeeds if the backend is unavailable.
+    });
+  }
 }
 
 /**
@@ -142,7 +161,7 @@ export interface StaffSessionState {
   roleDef: RoleDefinition | null;
   isHead: boolean;
   remainingMs: number;
-  signIn: (role: RoleId) => StaffSession;
+  signIn: (role: RoleId, password: string) => Promise<StaffSession>;
   signOut: () => void;
 }
 
@@ -170,8 +189,8 @@ export function useStaffSession(): StaffSessionState {
     };
   }, []);
 
-  const signIn = useCallback((role: RoleId) => {
-    const next = signInStaff(role);
+  const signIn = useCallback(async (role: RoleId, password: string) => {
+    const next = await signInStaff(role, password);
     setSession(next);
     return next;
   }, []);

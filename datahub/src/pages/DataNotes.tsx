@@ -1,44 +1,87 @@
 import {
   ACADEMIC_YEARS,
-  CENTRES,
-  EDUCATORS,
-  MONITORING_FIELD_DEFINITIONS,
-  OBSERVATION_CATEGORIES,
   ROLE_MODEL,
   STUDENT_DATA,
-  STUDENTS,
   SUBJECT_IDS,
-  TASK3_ASSUMPTIONS,
-  getMonitoringRecord,
+  getLadder,
 } from "../data/students";
-import { MEDIA_PLACEHOLDER_NOTES, SIMULATED_MEDIA_BY_UID } from "../data/simulatedMedia";
-import { formatAcademicYear } from "../lib/format";
+import { formatAcademicYear, formatDate, plural } from "../lib/format";
+import {
+  useAcademicYears,
+  useAllCentres,
+  useAllReports,
+  useAllSections,
+  useAllStudents,
+  useImportLog,
+} from "../lib/dataStore";
+import { useAllEducators } from "../lib/educatorStore";
 import { useRoleSession } from "../lib/role";
+import { PERFORMANCE_BANDS, REPORT_SUBJECT_LABELS } from "../lib/reports";
 import { Icon } from "../components/Icon";
 import { PageHeader } from "../components/ui";
+
+interface FieldNote {
+  key: string;
+  group: string;
+  type: string;
+  description: string;
+}
+
+const IMPORTED_FIELDS: FieldNote[] = [
+  { key: "uid", group: "Student", type: "string", description: "NGO UID from Children Details (for example, centre initials + enrolment year + sequence). Primary lookup key." },
+  { key: "displayName", group: "Student", type: "string", description: "Student name exactly as supplied in All Children." },
+  { key: "dateOfBirth", group: "Student", type: "date", description: "Date of birth from Children Details. Ambiguous or unusual dates are flagged in the import preview but kept as supplied." },
+  { key: "gender", group: "Student", type: "string", description: "Gender from Children Details." },
+  { key: "dateEnrolled", group: "Student", type: "date", description: "Date enrolled in Project SparkL (PS) from Children Details." },
+  { key: "exitDate", group: "Student", type: "date | null", description: "Exit date from PS, or null when the sheet shows no exit." },
+  { key: "centreId / centreName", group: "Student", type: "string", description: "Centre from Children Details; links the child to the centre profile." },
+  { key: "actualGrade", group: "Student", type: "number", description: "The child's grade in regular school. Shown separately from Skill Grade & Stage." },
+  { key: "assignedSkills", group: "Baseline", type: "subject → Skill Grade & Stage", description: "Annual baseline for Kannada, Math and English from Children Details, e.g. G2 S4 or PL S1." },
+  { key: "academicYear / quarter", group: "Report", type: "string / 1–4", description: "Reporting year and quarter for each subject report." },
+  { key: "actualGrade (report)", group: "Report", type: "number", description: "Actual Grade on the quarterly report row; kept as supplied even if it differs from the current roster." },
+  { key: "startSkill", group: "Report", type: "Skill Grade & Stage", description: "Start Skill Grade & Stage — annual baseline at the beginning of the academic year, repeated on each quarter report." },
+  { key: "testedSkill", group: "Report", type: "Skill Grade & Stage", description: "Tested Skill Grade & Stage at the end of the quarter, e.g. G3 S1, PL S3." },
+  { key: "performancePercent", group: "Report", type: "number | null", description: "Performance % from the report sheet. Null when the row is marked Absent." },
+  { key: "isAbsent", group: "Report", type: "boolean", description: "True when the report writes 'Absent'. Kept separate from numeric 0%." },
+  { key: "remarks", group: "Report", type: "multiline text", description: "Full qualitative remark from the report, preserving line breaks; never shortened or rewritten." },
+  { key: "educatorId / sectionId", group: "Report", type: "reference", description: "Section and Skill Educator from the Sections sheet for the child's subject and baseline level." },
+  { key: "sections", group: "Sections", type: "record", description: "Subject, academic year, section label, baseline skill level, one Skill Educator and member student UIDs, copied from the Sections sheet." },
+  { key: "reports", group: "Report", type: "record", description: "One quarterly subject row per student per quarter (Kannada, Math, English)." },
+];
+
+function formatTime(value: string): string {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(date);
+}
 
 export function DataNotesPage() {
   const roleSession = useRoleSession();
   const canOpenEducatorDirectory = roleSession.roleDef.canOpenEducatorDirectory;
-  const canOpenEducatorView = roleSession.roleDef.canOpenEducatorView;
-  const testCount = STUDENTS.reduce((total, student) => total + student.tests.length, 0);
-  const trackerCount = STUDENTS.reduce(
-    (total, student) => total + student.trackerEntries.length,
-    0,
-  );
-  const mediaItems = Object.values(SIMULATED_MEDIA_BY_UID).flat();
-  const photoCount = mediaItems.filter((item) => item.kind === "photo").length;
-  const videoCount = mediaItems.length - photoCount;
-  const studentsWithMedia = Object.values(SIMULATED_MEDIA_BY_UID).filter(
-    (items) => items.length > 0,
-  ).length;
+  const students = useAllStudents();
+  const centres = useAllCentres();
+  const educators = useAllEducators();
+  const reports = useAllReports();
+  const sections = useAllSections();
+  const academicYears = useAcademicYears();
+  const importLog = useImportLog();
+  const importedStudents = students.filter((student) => student.recordType === "imported");
+  const simulatedStudents = students.length - importedStudents.length;
+  const reportYears = [...new Set(reports.map((report) => report.academicYear))].sort().reverse();
+  const latestImport = importLog[0];
 
   return (
     <>
       <PageHeader
         eyebrow="Workspace notes"
         title="Data notes &amp; field list"
-        subline="How the Project SparkL staff workspace organises student, centre and skill educator records, marks, tests, skill grades, gallery items, observations and access rules."
+        subline="How the Project SparkL workspace stores NGO workbook data, quarterly subject reports, Skill Grade & Stage, Actual Grade, sections, Skill Educators and access rules."
         actions={
           <a className="btn" href="#/students">
             <Icon name="arrow-left" size={14} /> Back to student directory
@@ -53,135 +96,177 @@ export function DataNotesPage() {
               <div>
                 <h2 id="records-source-title">Where these records come from</h2>
                 <p className="section-sub">
-                  Student and skill educator records; public centre names.
+                  Real workbook records live on the private backend; other centres remain simulated
+                  demo records.
                 </p>
               </div>
-              <span className="year-count">{STUDENTS.length} students</span>
+              <span className="year-count">{plural(students.length, "student")} in workspace</span>
             </div>
             <ul className="note-list">
-              {STUDENT_DATA.sourceNotes.map((note) => (
-                <li key={note}>{note}</li>
-              ))}
+              <li>
+                <strong>Private backend records:</strong> {plural(importedStudents.length, "student")} imported from NGO
+                workbooks, stored server-side in <code>datahub/server/data/sparkl.sqlite</code> and served only to
+                signed-in staff through the authenticated <code>/api</code>. Real child data is not embedded in the
+                public JavaScript bundle and is not saved in browser storage.
+              </li>
+              <li>
+                <strong>Simulated demo records:</strong> {plural(simulatedStudents, "student")} for the other partner
+                homes. Where a real centre has been imported (currently Shankara), its duplicate simulated students,
+                educators and baseline records are replaced by the backend data.
+              </li>
+              <li>
+                <strong>Quarterly subject reports:</strong> {plural(reports.length, "subject report row")} imported
+                {reportYears.length ? ` for ${reportYears.map(formatAcademicYear).join(", ")}` : ""}, across{" "}
+                {plural(sections.length, "subject section")}.
+              </li>
+              <li>
+                <strong>Source workbooks:</strong> <code>Shankara Children Details.xlsx</code> (All Children +
+                Sections) and the 1st and 2nd Quarter Academic Report workbooks.
+              </li>
+              {latestImport ? (
+                <li>
+                  <strong>Latest import:</strong> {latestImport.filename} on {formatTime(latestImport.imported_at)}
+                  {latestImport.academic_year ? ` · ${latestImport.academic_year}` : ""}
+                  {latestImport.quarter ? ` · Quarter ${latestImport.quarter}` : ""}.
+                </li>
+              ) : null}
             </ul>
             <p className="source-foot">
-              Scope: {STUDENT_DATA.scope} The dataset has {STUDENTS.length} students across{" "}
-              {CENTRES.length} centres and {ACADEMIC_YEARS.length} academic years (
-              {ACADEMIC_YEARS.map(formatAcademicYear).join(", ")}), plus {EDUCATORS.length}{" "}
-              skill educators, {testCount} test records and {trackerCount} tracker remarks.
-              Imported records are saved separately in this browser and appear alongside these
-              built-in records.
+              Academic years in the workspace: {academicYears.map(formatAcademicYear).join(", ")}. Built-in demo
+              academic years: {ACADEMIC_YEARS.map(formatAcademicYear).join(", ")}. Imported report dates are
+              governed by the academic year chosen by the uploader; the report filenames themselves do not state a
+              year.
             </p>
           </section>
 
           <section className="panel" aria-labelledby="structure-title">
             <div className="section-head">
               <div>
-                <h2 id="structure-title">Current record structure</h2>
+                <h2 id="structure-title">Record rules used across the site</h2>
                 <p className="section-sub">
-                  The rules used across the student, centre and skill educator pages.
+                  What the student, centre, report and import screens do with the NGO data.
                 </p>
               </div>
             </div>
             <ul className="note-list">
               <li>
-                <strong>Subjects:</strong> Kannada, Maths and English — in that order throughout
-                the workspace.
+                <strong>Subjects:</strong> Kannada, Math and English — in that order throughout the workspace.
+                The NGO sheets use <em>Math</em>.
               </li>
               <li>
-                <strong>Marks &amp; remarks:</strong> marks are shown by quarter out of 100 with no
-                letter bands. The current report is Quarter 2 sample report. Overall class remarks
-                are not displayed. Score bars are green at 35 or above and red below 35.
+                <strong>Actual Grade:</strong> the child&rsquo;s grade in regular school. It is shown on the
+                student summary, directory, report table and section member list, and is separate from Skill Grade
+                &amp; Stage.
               </li>
               <li>
-                <strong>Progress filters:</strong> beginning date, ending date, academic year and
-                quarter filter Tests and date-wise tracker remarks. Filters reset on reload and do
-                not edit records.
+                <strong>Mother Tongue:</strong> present in the source Children Details sheet but deliberately not
+                stored in the app dataset or shown in the UI.
               </li>
               <li>
-                <strong>Tests:</strong> Tests 1, 2, 3 and 4 are grouped by academic year and shown
-                in quarter order within each year. Opening a test shows its overall score and test
+                <strong>Skill Grade &amp; Stage:</strong> languages show Pre-Level (PL) through Grade 4; Math shows
+                Grade 1 through Grade 5. Each grade has stages such as <code>G2 S4</code> or <code>PL S1</code>.
+                Actual Grade and Skill Grade &amp; Stage are never treated as the same thing.
+              </li>
+              <li>
+                <strong>Quarterly report columns:</strong> Student Name, Actual Grade, Start Skill Grade &amp;
+                Stage, Tested Skill Grade &amp; Stage, Performance %, Remarks — plus the mapped Skill Educator in
+                the centre report view. The view keeps the sheet&rsquo;s row order.
+              </li>
+              <li>
+                <strong>Start vs Tested:</strong> Start Skill Grade &amp; Stage is the annual baseline from the
+                beginning of the academic year and is repeated on each quarter report. Tested is the end-of-quarter
+                value. Quarter 2 Start deliberately matches the annual baseline, not Quarter 1 Tested.
+              </li>
+              <li>
+                <strong>Performance bands:</strong> Gray for 0 / Absent, orange for 1–35, yellow for 36–69, green
+                for 70–100. <em>Absent</em> is stored as its own state, separate from 0%, and is shown in gray.
+                The legacy simulated demo profiles keep their older green/red bar styling.
+              </li>
+              <li>
+                <strong>No recalculation:</strong> Performance %, Tested Skill Grade &amp; Stage and Absent are
+                independent recorded fields. The app does not derive one from another and never edits a value or
                 remark.
               </li>
               <li>
-                <strong>Academic record by year:</strong> each subject shows a start skill grade,
-                skill grades at Tests 1–4 and an end skill grade for each academic year. A year
-                selector lets you view one academic year or all years.
+                <strong>Quarterly report strip:</strong> academic-year and quarter dropdowns select one quarterly report at a time. Each
+                subject shows its Actual Grade, a 0-100 total performance bar, a Q1-Q4 attendance bar and the
+                tested Skill Grade &amp; Stage for each quarter. Full remarks are not shown inside these report strips.
               </li>
               <li>
-                <strong>Student profiles:</strong> focus on marks and remarks, progress filters,
-                tests grouped by year, tracker remarks, academic skill grades, gallery and
-                observations.
+                <strong>Long remarks:</strong> preserved as multiline text, including line breaks, in the
+                separate Remarks section on the student profile and in the centre report table.
               </li>
               <li>
-                <strong>Student directory:</strong> shows student, centre, standard, quarter and
-                the year joined Project SparkL.
+                <strong>Sections:</strong> formed by children&rsquo;s Skill Grade, not by Actual Grade or child
+                count. Each section has one Skill Educator and may mix children from different Actual Grades.
+                Sections, baseline skill levels and educator assignments come from the Sections sheet.
               </li>
               <li>
-                <strong>Centre directory:</strong> each centre card has an academic-year dropdown
-                showing how many students were there and which standards they were in. Student and
-                skill educator name lists are not shown on directory cards.
+                <strong>Skill Educators:</strong> Skill Educators imported from the Sections sheet are linked to their
+                subject sections and caseload. Only first names are supplied in the Sections sheet, so other
+                profile fields are shown as not recorded.
               </li>
               <li>
-                <strong>Centre profile:</strong> students can be viewed by academic year with
-                counts by standard. A centre Gallery shows photos and videos for children who belong
-                to that centre, grouped and filterable by child, media type and subject.
+                <strong>Student profile:</strong> snapshot tiles for Actual Grade, enrolment, date of birth,
+                gender and centre; then Quarterly subject reports, Remarks and Photos &amp; videos. The
+                Observations section has been removed from student profiles. Simulated demo students keep the older
+                marks/results/tracker sections.
               </li>
               <li>
-                <strong>Skill Educator directory &amp; profile:</strong> filters are academic year,
-                centre and subject. Profiles show academic year, centre and subject. The directory
-                lists Skill Educator ID, name, centre, academic year and subjects.
+                <strong>Centre profile:</strong> snapshot, subject sections by Skill Grade with Skill Educators,
+                quarterly report table with quarter/subject switcher, students by Actual Grade, Skill Educators
+                and centre gallery.
               </li>
               <li>
-                <strong>Gallery:</strong> adding a photo or video requires an academic year,
-                centre, child and subject. Student galleries and the centre gallery filter by media
-                type and subject, and each card and preview shows its subject and academic year.
+                <strong>Import data:</strong> Authorised head only. Two workbook importers (Children Details and
+                Quarterly Academic Report) preview every workbook before anything is saved. Preview shows a
+                good / check / drastic / blocked assessment, summary counts, notes and discrepancies, and the
+                exact changes that will be made. Values are then stored exactly as supplied.
               </li>
               <li>
-                <strong>Import data:</strong> Authorised head can import Students, Skill Educators
-                and Centres from CSV or JSON files. Imported records are saved in this browser’s
-                localStorage, appear alongside built-in records across directories and profiles,
-                and can be cleared per category from the Import data page. Skill Educators cannot
-                open Import data.
-              </li>
-              <li>
-                <strong>Observations:</strong> {TASK3_ASSUMPTIONS.observations}
-              </li>
-              <li>
-                <strong>School standard vs skill grade:</strong> {TASK3_ASSUMPTIONS.schoolStandard}
+                <strong>Gallery:</strong> simulated gallery samples remain for demonstration; no real child photos
+                or videos are stored. The Observations section has been removed from student profiles.
               </li>
             </ul>
-            {SUBJECT_IDS.length ? (
-              <>
-                <h3 className="notes-subtitle">Observation categories</h3>
-                <div className="category-chip-list">
-                  {OBSERVATION_CATEGORIES.map((category) => (
-                    <span className="category-pill" key={category.id}>
-                      {category.label}
+          </section>
+
+          <section className="panel" aria-labelledby="bands-title">
+            <div className="section-head">
+              <div>
+                <h2 id="bands-title">Performance colour bands</h2>
+                <p className="section-sub">Taken from the Graph sheet legend and report conditional formatting.</p>
+              </div>
+            </div>
+            <div className="report-legend">
+              <ul className="report-legend-list">
+                {PERFORMANCE_BANDS.map((band) => (
+                  <li key={band.key}>
+                    <span
+                      className={`report-swatch report-band--${band.key === "absent" ? "gray" : band.key}`}
+                      aria-hidden="true"
+                    />
+                    <span>
+                      <strong>{band.label}</strong> — {band.color} ({band.range})
                     </span>
-                  ))}
-                </div>
-              </>
-            ) : null}
-            <p className="source-foot">
-              Coverage: {STUDENTS.filter((student) => student.observations.length > 0).length} of{" "}
-              {STUDENTS.length} students have observations;{" "}
-              {STUDENTS.filter((student) => student.tests.length > 0).length} have test records
-              and {STUDENTS.filter((student) => student.trackerEntries.length > 0).length} have
-              tracker remarks. Records without entries show explicit not-recorded states rather
-              than blank results or invented values.
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <p className="panel-footnote">
+              Verified on the Q1 and Q2 workbooks. The workbook conditional formatting only covers numeric
+              ranges, so the app explicitly styles the text <code>Absent</code> in the same gray as 0.
             </p>
           </section>
 
           <section className="panel" aria-labelledby="fields-title">
             <div className="section-head">
               <div>
-                <h2 id="fields-title">Chosen fields</h2>
+                <h2 id="fields-title">Imported record fields</h2>
                 <p className="section-sub">
-                  Student, marks, tests, tracker, academic skill-grade, observation, skill educator
-                  and centre fields used by the workspace views.
+                  Fields used by the NGO workbook import and the quarterly report views.
                 </p>
               </div>
-              <span className="year-count">{STUDENT_DATA.fieldList.length} fields</span>
+              <span className="year-count">{IMPORTED_FIELDS.length} fields</span>
             </div>
             <div className="table-scroll">
               <table className="field-table">
@@ -190,11 +275,11 @@ export function DataNotesPage() {
                     <th scope="col">Field</th>
                     <th scope="col">Group</th>
                     <th scope="col">Type</th>
-                    <th scope="col">Why it is included</th>
+                    <th scope="col">Meaning</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {STUDENT_DATA.fieldList.map((field) => (
+                  {IMPORTED_FIELDS.map((field) => (
                     <tr key={field.key}>
                       <td>
                         <code>{field.key}</code>
@@ -208,197 +293,101 @@ export function DataNotesPage() {
               </table>
             </div>
             <p className="source-foot">
-              Not included in the student records: real photographs or videos, real phone numbers,
-              guardian names, addresses, date of birth or sensitive case notes. Photos &amp; videos
-              in this build are illustrated gallery samples kept separately in the gallery data
-              module, plus browser-only demo uploads; no real media files are stored. Missing
-              values such as a missing subject mark are stored as <code>null</code> and shown as
-              “Not recorded” rather than filled with guesses.
+              Subject labels in the imported model:{" "}
+              {SUBJECT_IDS.map((subject) => REPORT_SUBJECT_LABELS[subject]).join(", ")}. The demo ladder labels
+              are {SUBJECT_IDS.map((subject) => getLadder(subject).label).join(", ")}.
             </p>
           </section>
 
-          <section className="panel" aria-labelledby="media-notes-title">
+          <section className="panel" aria-labelledby="privacy-title">
             <div className="section-head">
               <div>
-                <h2 id="media-notes-title">Photos &amp; videos</h2>
-                <p className="section-sub">
-                  Per-child gallery and centre gallery with illustrated samples and a browser-only
-                  demo upload.
-                </p>
+                <h2 id="privacy-title">Privacy, access &amp; import checks</h2>
+                <p className="section-sub">Local private backend now; production controls still to complete.</p>
               </div>
-              <span className="placeholder-pill">{studentsWithMedia} students with samples</span>
             </div>
-            <p className="side-copy">
-              <strong>{MEDIA_PLACEHOLDER_NOTES.status}.</strong> {MEDIA_PLACEHOLDER_NOTES.summary}
+            <ul className="note-list">
+              <li>
+                <strong>Where real data lives:</strong> server-side SQLite at{" "}
+                <code>datahub/server/data/sparkl.sqlite</code>, excluded from git by <code>.gitignore</code>.
+                The frontend fetches it after sign-in and keeps it in memory only.
+              </li>
+              <li>
+                <strong>Staff access:</strong> the local backend verifies the staff password and issues an opaque
+                expiring session token. Import endpoints require the Authorised head role server-side, not just a
+                hidden menu link. {ROLE_MODEL.securityCaveat}
+              </li>
+              <li>
+                <strong>Discrepancy flags shown to the uploader:</strong> DOB formats and age/grade mismatch (for
+                example a DOB that makes a Grade 3 child about 1 year old), missing or mismatched roster rows,
+                Start baseline or Actual Grade mismatch, Tested lower than Start, unusually large stage jumps, an
+                Absent row whose Tested stage advanced, a large performance change, and roster replacement
+                removing many existing children all produce a clear note. Drastic changes require confirmation.
+              </li>
+              <li>
+                <strong>Nothing auto-corrected:</strong> unusual supplied values (for example a date of birth
+                that implies a Grade 3 child is about one year old, Absent Q2 rows whose Tested stage still
+                advanced, and a very large Kannada stage jump) are stored as supplied and remain visible in
+                the data; the preview flags them for NGO review.
+              </li>
+              <li>
+                <strong>Not production security yet:</strong> the shared password and local SQLite file are for
+                this local prototype. Before storing real child data in production, move to the NGO-approved
+                Google Workspace sign-in, hosted private database/storage, audit logging, encryption, access
+                review, retention policy, consent handling and India data-residency requirements.
+              </li>
+            </ul>
+            <p className="source-foot">
+              {canOpenEducatorDirectory
+                ? "You are signed in with the Authorised head role and can open Import data."
+                : "Skill Educator staff cannot open Import data or the Skill Educators directory; those routes are guarded."}
             </p>
-            <ul className="note-list">
-              <li>
-                <strong>Gallery samples:</strong> {mediaItems.length} illustrated items (
-                {photoCount} photos and {videoCount} videos) across {studentsWithMedia} of{" "}
-                {STUDENTS.length} students. {MEDIA_PLACEHOLDER_NOTES.coverage}
-              </li>
-              <li>
-                <strong>Student gallery:</strong> each student profile has a Photos &amp; videos
-                section (above Observations) and a jump link, media-type filters (All / Photos /
-                Videos), a subject filter (Kannada / Maths / English), responsive cards, a photo
-                lightbox with previous/next browsing and a preview for videos.
-              </li>
-              <li>
-                <strong>Centre gallery:</strong> each centre profile has a Gallery section for
-                children who belong to that centre. Items are grouped by child and can be filtered
-                by child, media type and subject.
-              </li>
-              <li>
-                <strong>Adding media:</strong> {MEDIA_PLACEHOLDER_NOTES.uploadNote} No real child
-                media should be uploaded.
-              </li>
-              <li>
-                <strong>Not included yet:</strong>
-                <ul className="note-sublist">
-                  {MEDIA_PLACEHOLDER_NOTES.notIncluded.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </li>
-              <li>
-                <strong>Next step:</strong> {MEDIA_PLACEHOLDER_NOTES.nextStep}
-              </li>
-            </ul>
-          </section>
-
-          <section className="panel" aria-labelledby="task4-notes-title">
-            <div className="section-head">
-              <div>
-                <h2 id="task4-notes-title">Skill Educator monitoring &amp; staff access</h2>
-                <p className="section-sub">
-                  The head-only Skill Educator view, the five monitoring fields and staff sign-in
-                  access.
-                </p>
-              </div>
-            </div>
-            {canOpenEducatorView ? (
-              <>
-                <h3 className="notes-subtitle">Five stated monitoring fields</h3>
-                <div className="table-scroll">
-                  <table className="field-table">
-                    <thead>
-                      <tr>
-                        <th scope="col">Field</th>
-                        <th scope="col">Key</th>
-                        <th scope="col">What it captures</th>
-                        <th scope="col">Placeholder note</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {MONITORING_FIELD_DEFINITIONS.map((field) => (
-                        <tr key={field.key}>
-                          <td>
-                            <strong>{field.label}</strong>
-                          </td>
-                          <td>
-                            <code>{field.key}</code>
-                          </td>
-                          <td>{field.summary}</td>
-                          <td>{field.placeholderNote}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-                <p className="source-foot">
-                  Coverage: {EDUCATORS.length} skill educators;{" "}
-                  {EDUCATORS.filter((educator) => getMonitoringRecord(educator.educatorId)).length}{" "}
-                  monitoring records and{" "}
-                  {EDUCATORS.filter((educator) => !getMonitoringRecord(educator.educatorId)).length}{" "}
-                  skill educator with no record yet (SPK-EDU-007, Arjun Menon — explicit “No monitoring
-                  record yet” state, never zeroes). SPK-EDU-006 (Farah Begum) has one field, Teaching
-                  creativity, stored as not recorded and shown as “Not recorded”. No scores, ratings,
-                  rankings or recommendations are calculated.
-                </p>
-              </>
-            ) : (
-              <div className="callout" role="note">
-                <strong>Authorised head only.</strong> Monitoring field definitions, coverage and
-                named monitoring states are available only in the head-only Skill Educator view.
-                Skill Educator (staff) cannot open that view or read its records. The access rules
-                below apply to every signed-in role.
-              </div>
-            )}
-
-            <h3 className="notes-subtitle">Staff access &amp; roles</h3>
-            <ul className="note-list">
-              {ROLE_MODEL.roles.map((role) => (
-                <li key={role.id}>
-                  <strong>{role.label}:</strong> {role.summary}
-                </li>
-              ))}
-              <li>
-                <strong>Every route is locked:</strong> opening any URL while signed out shows only
-                the sign-in screen. Staff enter the shared password and choose a staff role before
-                any app page or record loads.
-              </li>
-              <li>
-                <strong>Route-level checks:</strong> Skill Educator routes and Skill Educator view
-                routes are checked when the route renders. A signed-in Skill Educator (staff)
-                opening those links directly sees an access-denied page; menu hiding is not the
-                security check.
-              </li>
-              <li>
-                <strong>Not production security:</strong> {ROLE_MODEL.securityCaveat}
-              </li>
-              <li>
-                <strong>Local additions:</strong> Authorised head can add or remove browser-local
-                demo skill educators and add browser-local demo gallery photos/videos. Skill
-                Educators cannot upload photos or videos. Demo observations and demo gallery
-                uploads stay in this browser only; uploads disappear on reload and are never sent
-                to a server.
-              </li>
-            </ul>
           </section>
 
           <section className="panel" aria-labelledby="limitations-title">
             <div className="section-head">
               <div>
                 <h2 id="limitations-title">Scope &amp; remaining limitations</h2>
-                <p className="section-sub">What this workspace does and does not do yet.</p>
+                <p className="section-sub">What this local build does and does not do yet.</p>
               </div>
             </div>
             <ul className="note-list">
               <li>
-                The shared-password sign-in gate is a browser-only access gate, not production
-                authentication: there are no real staff accounts, server-side checks or audit logs,
-                and anyone who knows the shared password can choose either staff role. Real
-                Workspace sign-in, server-side authorisation, consent handling and audit logging
-                are required before storing real records or child media.
+                Imported data currently covers Shankara from the supplied three workbooks. Other centres remain
+                simulated demo records until their workbooks are imported.
               </li>
               <li>
-                There is no live Project SparkL tracker, assessment or media-storage connection.
-                Tracker remarks and gallery samples are placeholders. Real child photos and videos
-                would need consent, moderation, secure private storage, signed playback,
-                transcoding and access controls before going live.
+                The full rubric definitions for every Skill Grade &amp; Stage were supplied only as partial
+                embedded images in the workbooks. A structured rubric library can be added once the NGO supplies
+                the full matrix; no rubric content is invented.
               </li>
               <li>
-                Started-school years, quarters, marks, remarks, test names, tracker remarks, skill
-                educator backgrounds, caseloads and skill-grade sequences are placeholders pending
-                confirmation from Project SparkL staff.
+                Academic year for the supplied reports is chosen at import time (currently 2026-27). Quarter 3
+                and Quarter 4 reports, historical years, and end-of-year promotion/rollover rules are not yet
+                supplied.
               </li>
+              {STUDENT_DATA.sourceNotes.length ? (
+                <li>
+                  Legacy simulated demo profiles still carry older marks/tests/tracker sample content for the
+                  other centres; those fields are not used for imported NGO records.
+                </li>
+              ) : null}
               <li>
-                Missing information is shown explicitly as “Not recorded” or “No record” rather
-                than estimated; real data would need an agreed validation and review process.
+                Gallery media is not part of the workbook import and no real child photos or videos are stored.
               </li>
             </ul>
             <div className="notes-actions">
               <a className="btn btn-primary" href="#/students">
                 Open the student directory <Icon name="arrow-right" size={14} />
               </a>
-              {canOpenEducatorDirectory ? (
-                <a className="btn" href="#/educators">
-                  Open the skill educator directory <Icon name="arrow-right" size={14} />
-                </a>
-              ) : null}
               <a className="btn" href="#/centres">
                 Open the centre directory <Icon name="arrow-right" size={14} />
               </a>
+              {canOpenEducatorDirectory ? (
+                <a className="btn" href="#/import">
+                  Open workbook import <Icon name="arrow-right" size={14} />
+                </a>
+              ) : null}
             </div>
           </section>
         </div>

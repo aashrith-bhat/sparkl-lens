@@ -188,7 +188,7 @@ export function EducatorViewPage() {
               type="search"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="e.g. Kavya"
+              placeholder="e.g. Meera"
               aria-label="Filter skill educators by name"
               autoComplete="off"
               spellCheck={false}

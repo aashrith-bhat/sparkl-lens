@@ -89,3 +89,18 @@ export function allCentreSnapshots(
     .map((centre) => centreSnapshot(centre, allEducators, allStudents))
     .sort((a, b) => a.centre.name.localeCompare(b.centre.name));
 }
+
+/** Prefer the workspace default year when the centre has data in it; otherwise its latest year with data. */
+export function latestYearForCentre(
+  centreId: string,
+  allStudents: Student[],
+  workspaceDefaultYear: string,
+): string {
+  const years = new Set<string>();
+  for (const student of allStudents) {
+    if (student.centreId.toLowerCase() !== centreId.toLowerCase()) continue;
+    for (const record of student.academicRecords ?? []) years.add(record.academicYear);
+  }
+  if (years.has(workspaceDefaultYear)) return workspaceDefaultYear;
+  return [...years].sort().reverse()[0] ?? workspaceDefaultYear;
+}

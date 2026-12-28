@@ -9,8 +9,6 @@ import { AddEducatorDialog } from "../components/AddEducatorDialog";
 import { Icon } from "../components/Icon";
 import { Avatar, PageHeader } from "../components/ui";
 
-const SAMPLE_EDUCATOR_IDS = ["SPK-EDU-001", "SPK-EDU-002", "SPK-EDU-007"];
-
 function subjectLabelsFor(educator: Educator): string[] {
   return SUBJECT_IDS.filter((subject) => educator.subjectIds.includes(subject)).map(
     (subject) => getLadder(subject).label,
@@ -22,6 +20,14 @@ export function EducatorDirectoryPage() {
   const educators = useAllEducators();
   const allCentres = useAllCentres();
   const academicYears = useAcademicYears();
+  const sampleIds = useMemo(
+    () =>
+      [...educators]
+        .sort((a, b) => a.educatorId.localeCompare(b.educatorId))
+        .slice(0, 3)
+        .map((educator) => educator.educatorId),
+    [educators],
+  );
   const [addOpen, setAddOpen] = useState(false);
   const [addedNotice, setAddedNotice] = useState<{ id: string; name: string } | null>(null);
   const [idQuery, setIdQuery] = useState(() => route.query.get("eid") ?? "");
@@ -93,7 +99,7 @@ export function EducatorDirectoryPage() {
   const handleIdSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!trimmedId) {
-      setIdError("Enter an Skill Educator ID to open a profile. Sample ID: SPK-EDU-001.");
+      setIdError("Enter an Skill Educator ID to open a profile. Choose one of the sample IDs below.");
       return;
     }
     if (exactMatch) {
@@ -228,7 +234,7 @@ export function EducatorDirectoryPage() {
                   setIdQuery(event.target.value);
                   setIdError("");
                 }}
-                placeholder="Enter Skill Educator ID, e.g. SPK-EDU-001"
+                placeholder="Enter Skill Educator ID, e.g. SH-EDU-001"
                 aria-label="Skill Educator ID"
                 aria-describedby="educator-id-help"
                 aria-invalid={idError ? true : undefined}
@@ -242,7 +248,7 @@ export function EducatorDirectoryPage() {
             </span>
           </label>
           <p className="uid-help" id="educator-id-help">
-            Skill Educator IDs look like SPK-EDU-001. Profiles show academic years, centre, subjects and
+            Skill Educator IDs look like SH-EDU-001 for imported Shankara staff or SPK-EDU-001 for simulated records. Profiles show academic years, centre, subjects and
             teaching background.
           </p>
         </form>
@@ -258,7 +264,7 @@ export function EducatorDirectoryPage() {
             <div className="uid-samples">
               <span className="uid-samples-label">Sample Skill Educator IDs to try</span>
               <div className="uid-sample-list">
-                {SAMPLE_EDUCATOR_IDS.map((sampleId) => {
+                {sampleIds.map((sampleId) => {
                   const sample = educators.find((educator) => educator.educatorId === sampleId);
                   return (
                     <button
@@ -334,7 +340,7 @@ export function EducatorDirectoryPage() {
               <div className="uid-samples">
                 <span className="uid-samples-label">Or try a sample Skill Educator ID</span>
                 <div className="uid-sample-list">
-                  {SAMPLE_EDUCATOR_IDS.map((sampleId) => {
+                  {sampleIds.map((sampleId) => {
                     const sample = educators.find(
                       (educator) => educator.educatorId === sampleId,
                     );
@@ -414,7 +420,7 @@ export function EducatorDirectoryPage() {
               type="search"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="e.g. Kavya"
+              placeholder="e.g. Meera"
               aria-label="Filter skill educators by name"
               autoComplete="off"
               spellCheck={false}

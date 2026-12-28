@@ -1,14 +1,21 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
-import type { Student } from "../types";
-import { formatAcademicYear } from "../lib/format";
-import { useAcademicYears, useAllCentres, useAllStudents } from "../lib/dataStore";
+import type { QuarterlyReport, Student } from "../types";
+import { formatAcademicYear, formatDate } from "../lib/format";
+import { useAcademicYears, useAllCentres, useAllReports, useAllStudents } from "../lib/dataStore";
+import { actualGradeOf, dateEnrolledOf, latestReportQuarter } from "../lib/reports";
 import { navigate, useHashRoute, withFrom } from "../lib/router";
 import { useAllEducators } from "../lib/educatorStore";
 import { useRoleSession } from "../lib/role";
 import { Icon } from "../components/Icon";
 import { Avatar, PageHeader } from "../components/ui";
 
-const SAMPLE_UIDS = ["SPK-RB-001", "SPK-SN-002", "SPK-FB-002"];
+
+function latestQuarterLabel(student: Student, reports: QuarterlyReport[]): string {
+  const quarter = latestReportQuarter(reports, student.uid);
+  if (quarter !== null) return `Quarter ${quarter}`;
+  if (student.recordType === "simulated") return `Quarter ${student.currentMarks.quarter}`;
+  return "Report not imported";
+}
 
 export function DirectoryPage() {
   const route = useHashRoute();
@@ -17,7 +24,16 @@ export function DirectoryPage() {
   const students = useAllStudents();
   const centres = useAllCentres();
   const academicYears = useAcademicYears();
+  const reports = useAllReports();
   const canOpenEducatorDirectory = roleSession.roleDef.canOpenEducatorDirectory;
+  const sampleUids = useMemo(
+    () =>
+      [...students]
+        .sort((a, b) => a.uid.localeCompare(b.uid))
+        .slice(0, 3)
+        .map((student) => student.uid),
+    [students],
+  );
   const [uidQuery, setUidQuery] = useState(() => route.query.get("uid") ?? "");
   const [uidError, setUidError] = useState("");
   const [search, setSearch] = useState(() => route.query.get("q") ?? "");
@@ -29,6 +45,11 @@ export function DirectoryPage() {
     const value = route.query.get("year");
     return value && academicYears.includes(value) ? value : "all";
   });
+  const [actualGrade, setActualGrade] = useState(() => route.query.get("grade") ?? "all");
+  const actualGrades = useMemo(
+    () => [...new Set(students.map((student) => actualGradeOf(student)))].sort((a, b) => a - b),
+    [students],
+  );
 
   useEffect(() => {
     const query = route.query;
@@ -39,6 +60,8 @@ export function DirectoryPage() {
     setCentre(nextCentre && centres.some((item) => item.id === nextCentre) ? nextCentre : "all");
     const nextYear = query.get("year");
     setAcademicYear(nextYear && academicYears.includes(nextYear) ? nextYear : "all");
+    const nextGrade = query.get("grade");
+    setActualGrade(nextGrade && /^\d+$/.test(nextGrade) ? nextGrade : "all");
   }, [route.hash]);
 
   const queryString = useMemo(() => {
@@ -47,8 +70,9 @@ export function DirectoryPage() {
     if (search) params.set("q", search);
     if (centre !== "all") params.set("centre", centre);
     if (academicYear !== "all") params.set("year", academicYear);
+    if (actualGrade !== "all") params.set("grade", actualGrade);
     return params.toString();
-  }, [uidQuery, search, centre, academicYear]);
+  }, [uidQuery, search, centre, academicYear, actualGrade]);
 
   const lastQueryRef = useRef(queryString);
   useEffect(() => {
@@ -81,7 +105,7 @@ export function DirectoryPage() {
     event.preventDefault();
     if (!trimmedUid) {
       setUidError(
-        "Enter a student UID to open a profile. Sample UID: SPK-RB-001. Looking for a student by name? Use “Filter list by name” in the secondary browse section below.",
+        "Enter a student UID to open a profile. Sample UID: SH26000. Looking for a student by name? Use “Filter list by name” in the secondary browse section below.",
       );
       return;
     }
@@ -110,7 +134,9 @@ export function DirectoryPage() {
   const centreName =
     centre === "all" ? "" : (centres.find((item) => item.id === centre)?.name ?? centre);
   const yearLabel = academicYear === "all" ? "" : formatAcademicYear(academicYear);
-  const hasFilters = Boolean(trimmedSearch || centre !== "all" || academicYear !== "all");
+  const hasFilters = Boolean(
+    trimmedSearch || centre !== "all" || academicYear !== "all" || actualGrade !== "all",
+  );
   const filtered = useMemo(() => {
     const needle = search.trim().toLowerCase();
     return students
@@ -120,22 +146,26 @@ export function DirectoryPage() {
         const matchesYear =
           academicYear === "all" ||
           student.academicRecords.some((record) => record.academicYear === academicYear);
-        return matchesName && matchesCentre && matchesYear;
+        const matchesGrade =
+          actualGrade === "all" || String(actualGradeOf(student)) === actualGrade;
+        return matchesName && matchesCentre && matchesYear && matchesGrade;
       })
       .sort((a, b) => a.uid.localeCompare(b.uid));
-  }, [search, centre, academicYear, students]);
+  }, [search, centre, academicYear, actualGrade, students]);
 
   const clearSearch = () => setSearch("");
   const clearFilters = () => {
     setSearch("");
     setCentre("all");
     setAcademicYear("all");
+    setActualGrade("all");
   };
 
   const filterNote = [
     trimmedSearch ? `Name contains “${trimmedSearch}”` : null,
     centre !== "all" ? `Centre: ${centreName}` : null,
     academicYear !== "all" ? `Academic year: ${yearLabel}` : null,
+    actualGrade !== "all" ? `Actual Grade: Grade ${actualGrade}` : null,
   ]
     .filter(Boolean)
     .join(" · ");
@@ -194,7 +224,7 @@ export function DirectoryPage() {
                   setUidQuery(event.target.value);
                   setUidError("");
                 }}
-                placeholder="Enter UID, e.g. SPK-RB-001"
+                placeholder="Enter UID, e.g. SH26000"
                 aria-label="Student UID"
                 aria-describedby="uid-help"
                 aria-invalid={uidError ? true : undefined}
@@ -208,7 +238,7 @@ export function DirectoryPage() {
             </span>
           </label>
           <p className="uid-help" id="uid-help">
-            UIDs are short codes such as SPK-RB-001. UID lookup ignores the browse filters below.
+            UIDs are short codes such as SH26000. UID lookup ignores the browse filters below.
             Looking for a student by name? Use “Filter list by name” in the secondary browse section below.
           </p>
         </form>
@@ -224,7 +254,7 @@ export function DirectoryPage() {
             <div className="uid-samples">
               <span className="uid-samples-label">Sample UIDs to try</span>
               <div className="uid-sample-list">
-                {SAMPLE_UIDS.map((sampleUid) => {
+                {sampleUids.map((sampleUid) => {
                   const sample = students.find((student) => student.uid === sampleUid);
                   return (
                     <button
@@ -251,9 +281,9 @@ export function DirectoryPage() {
                   <span className="uid-match-id mono">{exactMatch.uid}</span>
                   <strong>{exactMatch.displayName}</strong>
                   <span className="uid-match-meta">
-                    {exactMatch.centreName} · Std {exactMatch.currentStandard} · Quarter{" "}
-                    {exactMatch.currentMarks.quarter} · Joined Project SparkL{" "}
-                    {formatAcademicYear(exactMatch.joinedAcademicYear)}
+                    {exactMatch.centreName} | Actual Grade {actualGradeOf(exactMatch)} |{" "}
+                    {latestQuarterLabel(exactMatch, reports)} | Enrolled{" "}
+                    {formatDate(dateEnrolledOf(exactMatch))}
                   </span>
                 </div>
               </div>
@@ -276,8 +306,8 @@ export function DirectoryPage() {
                   >
                     <span className="uid-match-id mono">{student.uid}</span>
                     <span className="uid-match-meta">
-                      {student.displayName} · {student.centreName} · Std{" "}
-                      {student.currentStandard}
+                      {student.displayName} | {student.centreName} | Actual Grade{" "}
+                      {actualGradeOf(student)}
                     </span>
                     <span className="uid-match-open">
                       Open <Icon name="arrow-right" size={13} />
@@ -298,7 +328,7 @@ export function DirectoryPage() {
               <div className="uid-samples">
                 <span className="uid-samples-label">Or try a sample UID</span>
                 <div className="uid-sample-list">
-                  {SAMPLE_UIDS.map((sampleUid) => {
+                  {sampleUids.map((sampleUid) => {
                     const sample = students.find((student) => student.uid === sampleUid);
                     return (
                       <button
@@ -414,6 +444,23 @@ export function DirectoryPage() {
           </select>
         </label>
 
+        <label className="centre-field">
+          <span className="field-label">Actual Grade</span>
+          <select
+            className="select"
+            value={actualGrade}
+            onChange={(event) => setActualGrade(event.target.value)}
+            aria-label="Filter by Actual Grade"
+          >
+            <option value="all">All Actual Grades</option>
+            {actualGrades.map((grade) => (
+              <option key={grade} value={String(grade)}>
+                Grade {grade}
+              </option>
+            ))}
+          </select>
+        </label>
+
         {hasFilters ? (
           <button type="button" className="btn btn-ghost clear-filters" onClick={clearFilters}>
             Clear filters
@@ -439,9 +486,9 @@ export function DirectoryPage() {
                   <tr>
                     <th scope="col">Student UID &amp; name</th>
                     <th scope="col">Centre</th>
-                    <th scope="col">Standard</th>
-                    <th scope="col">Quarter</th>
-                    <th scope="col">Joined Project SparkL</th>
+                    <th scope="col">Actual Grade</th>
+                    <th scope="col">Latest report</th>
+                    <th scope="col">Enrolled</th>
                     <th scope="col">
                       <span className="sr-only">Open profile</span>
                     </th>
@@ -512,6 +559,7 @@ export function DirectoryPage() {
 }
 
 function StudentRow({ student, href }: { student: Student; href: string }) {
+  const reports = useAllReports();
   return (
     <tr
       onClick={(event) => {
@@ -532,16 +580,19 @@ function StudentRow({ student, href }: { student: Student; href: string }) {
       </td>
       <td>
         <span className="cell-main">{student.centreName}</span>
+        <span className="cell-sub">
+          {student.recordType === "imported" ? "Private record" : "Simulated demo"}
+        </span>
       </td>
       <td className="nowrap">
-        <span className="cell-main">Std {student.currentStandard}</span>
-      </td>
-      <td>
-        <span className="cell-main">Quarter {student.currentMarks.quarter}</span>
+        <span className="cell-main">Grade {actualGradeOf(student)}</span>
       </td>
       <td className="nowrap">
-        <span className="cell-main">{formatAcademicYear(student.joinedAcademicYear)}</span>
-        <span className="cell-sub">Joined year</span>
+        <span className="cell-main">{latestQuarterLabel(student, reports)}</span>
+      </td>
+      <td className="nowrap">
+        <span className="cell-main">{formatDate(dateEnrolledOf(student))}</span>
+        <span className="cell-sub">Enrolled</span>
       </td>
       <td className="row-actions">
         <a className="row-open" href={href} aria-label={`Open profile for ${student.displayName} (${student.uid})`}>
@@ -553,6 +604,7 @@ function StudentRow({ student, href }: { student: Student; href: string }) {
 }
 
 function StudentCard({ student, href }: { student: Student; href: string }) {
+  const reports = useAllReports();
   return (
     <a className="student-card" href={href}>
       <div className="student-card-head">
@@ -568,16 +620,16 @@ function StudentCard({ student, href }: { student: Student; href: string }) {
           <dd>{student.centreName}</dd>
         </div>
         <div>
-          <dt>Standard</dt>
-          <dd>Std {student.currentStandard}</dd>
+          <dt>Actual Grade</dt>
+          <dd>Grade {actualGradeOf(student)}</dd>
         </div>
         <div>
-          <dt>Quarter</dt>
-          <dd>Quarter {student.currentMarks.quarter}</dd>
+          <dt>Latest report</dt>
+          <dd>{latestQuarterLabel(student, reports)}</dd>
         </div>
         <div>
-          <dt>Joined Project SparkL</dt>
-          <dd>{formatAcademicYear(student.joinedAcademicYear)}</dd>
+          <dt>Enrolled</dt>
+          <dd>{formatDate(dateEnrolledOf(student))}</dd>
         </div>
       </dl>
       <span className="student-card-foot">

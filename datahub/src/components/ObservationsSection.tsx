@@ -1,13 +1,6 @@
-import { useState, type FormEvent } from "react";
-import { OBSERVATION_CATEGORIES, TASK3_ASSUMPTIONS } from "../data/students";
-import type { Observation, ObservationCategoryId, Student } from "../types";
-import { formatDate, todayInput } from "../lib/format";
-import {
-  loadLocalObservations,
-  observationCategoryLabel,
-  saveLocalObservation,
-  sortObservations,
-} from "../lib/observations";
+import type { Student } from "../types";
+import { formatDate } from "../lib/format";
+import { observationCategoryLabel, sortObservations } from "../lib/observations";
 import { Icon } from "./Icon";
 import { ProfileSection } from "./ProfileSection";
 
@@ -20,166 +13,26 @@ export function ObservationsSection({
   open: boolean;
   onToggle: () => void;
 }) {
-  const [localObservations, setLocalObservations] = useState<Observation[]>(() =>
-    loadLocalObservations(student.uid),
-  );
-  const [category, setCategory] = useState<ObservationCategoryId>(
-    OBSERVATION_CATEGORIES[0]?.id ?? "general-development",
-  );
-  const [date, setDate] = useState(todayInput());
-  const [note, setNote] = useState("");
-  const [error, setError] = useState("");
-  const [savedMessage, setSavedMessage] = useState("");
-
-  const allObservations = sortObservations([
-    ...student.observations.map((observation) => ({ ...observation, isLocal: false })),
-    ...localObservations,
-  ]);
-
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
-    const trimmed = note.trim();
-    const validCategory = OBSERVATION_CATEGORIES.some((item) => item.id === category);
-    if (!validCategory) {
-      setError("Choose an observation category.");
-      setSavedMessage("");
-      return;
-    }
-    if (!date) {
-      setError("Choose a date for the observation.");
-      setSavedMessage("");
-      return;
-    }
-    if (date > todayInput()) {
-      setError("Choose a date that is today or earlier.");
-      setSavedMessage("");
-      return;
-    }
-    if (!trimmed) {
-      setError("Write a short observation note before saving.");
-      setSavedMessage("");
-      return;
-    }
-    try {
-      const saved = saveLocalObservation(student.uid, {
-        date,
-        category,
-        note: trimmed,
-      });
-      setLocalObservations((current) => sortObservations([...current, saved]));
-      setNote("");
-      setError("");
-      setSavedMessage(
-        `Observation saved for ${formatDate(date)} · ${observationCategoryLabel(category)}.`,
-      );
-    } catch {
-      setError("Could not save the observation in this browser. Please try again.");
-      setSavedMessage("");
-    }
-  };
-
+  const allObservations = sortObservations(student.observations ?? []);
   const count = allObservations.length;
 
   return (
     <ProfileSection
       id="observations"
       kicker="Observations"
-      title="Structured observations"
-      sub="Add a dated, plain-language note under one of six categories."
-      meta={`${count} recorded ${count === 1 ? "observation" : "observations"} · add a new note`}
+      title="Recorded observations"
+      sub="Read-only observations recorded for this child. New observations cannot be added from the student profile."
+      pill={<span className="year-count">{count}</span>}
+      meta={`${count} recorded ${count === 1 ? "observation" : "observations"} · view only`}
       open={open}
       onToggle={onToggle}
       className="observations-panel"
     >
-      <form className="observation-form observation-form--compact" onSubmit={submit} noValidate>
-        <div className="observation-form-title">
-          <h3>Add an observation</h3>
-          <span className="source-foot">Saved in this browser only</span>
-        </div>
-        <div className="form-grid">
-          <label className="field">
-            <span>Category</span>
-            <select
-              className="select"
-              value={category}
-              onChange={(event) => {
-                setCategory(event.target.value as ObservationCategoryId);
-                setSavedMessage("");
-              }}
-              aria-label="Observation category"
-            >
-              {OBSERVATION_CATEGORIES.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.label}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="field">
-            <span>Date</span>
-            <input
-              className="input"
-              type="date"
-              value={date}
-              max={todayInput()}
-              onChange={(event) => {
-                setDate(event.target.value);
-                setSavedMessage("");
-              }}
-              aria-label="Observation date"
-            />
-          </label>
-          <label className="field field--full">
-            <span>Observation note</span>
-            <textarea
-              className="textarea"
-              rows={2}
-              value={note}
-              maxLength={600}
-              onChange={(event) => {
-                setNote(event.target.value);
-                setSavedMessage("");
-              }}
-              placeholder="Plain-language note, for example: Uses picture cards to recall letter sounds with one prompt."
-              aria-label="Observation note"
-            />
-          </label>
-        </div>
-        {error ? (
-          <p className="form-error" role="alert">
-            {error}
-          </p>
-        ) : null}
-        {savedMessage ? (
-          <p className="form-success" role="status">
-            {savedMessage}
-          </p>
-        ) : null}
-        <div className="observation-form-foot">
-          <span className="source-foot">
-            No student names, photographs, contact details or sensitive case notes.
-          </span>
-          <button type="submit" className="btn btn-primary">
-            <Icon name="plus" size={14} /> Save observation
-          </button>
-        </div>
-      </form>
-
-      <div className="observation-list-head">
-        <h3>
-          Recorded observations
-          <span className="count-pill" aria-label={`${count} observations`}>
-            {count}
-          </span>
-        </h3>
-        <p className="task3-subsection-note">Newest date first</p>
-      </div>
-
       {count ? (
         <div className="observation-list">
           {allObservations.map((observation) => (
             <article
-              className={`observation-item ${observation.isLocal ? "is-local" : ""}`}
+              className="observation-item"
               key={observation.id}
               data-category={observation.category}
             >
@@ -188,15 +41,10 @@ export function ObservationsSection({
                   {observationCategoryLabel(observation.category)}
                 </span>
                 <time dateTime={observation.date}>{formatDate(observation.date)}</time>
-                {observation.isLocal ? (
-                  <span className="local-pill">Added in this browser</span>
-                ) : null}
               </div>
               <p>{observation.note}</p>
               <span className="source-foot">
-                {observation.isLocal
-                  ? "Saved locally on this device"
-                  : observation.recordedBy ?? "Skill Educator"}
+                {observation.recordedBy ?? "Skill Educator"}
               </span>
             </article>
           ))}
@@ -207,13 +55,19 @@ export function ObservationsSection({
             <Icon name="book" size={20} />
           </span>
           <div>
-            <h3>No observations recorded yet</h3>
-            <p>Use the form above to add the first observation for this student.</p>
+            <h3>No observations recorded</h3>
+            <p>
+              No observations are stored for {student.displayName}. Observations are view-only here;
+              there is no option to add a new observation from the student profile.
+            </p>
           </div>
         </div>
       )}
 
-      <p className="task3-footnote">{TASK3_ASSUMPTIONS.observations}</p>
+      <p className="task3-footnote">
+        Observations are view-only in this workspace. New observations are not added from the
+        student profile.
+      </p>
     </ProfileSection>
   );
 }

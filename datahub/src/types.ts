@@ -106,6 +106,17 @@ export interface Student {
   centreId: string;
   centreName: string;
   currentStandard: number;
+  /** Actual Grade / school grade from the NGO Children Details workbook. */
+  actualGrade?: number;
+  /** ISO date (YYYY-MM-DD) when supplied by the NGO workbook. */
+  dateOfBirth?: string | null;
+  gender?: string | null;
+  /** Date enrolled in Project SparkL (ISO YYYY-MM-DD). */
+  dateEnrolled?: string;
+  exitDate?: string | null;
+  baselineAcademicYear?: string;
+  /** Annual baseline Skill Grade & Stage per subject, e.g. { kannada: "G2 S4" }. */
+  assignedSkills?: Partial<Record<SubjectId, string>>;
   /** Academic year when the student began Std 1. */
   startedSchoolYear: string;
   /** Date the student joined Project SparkL at their current centre. */
@@ -117,6 +128,104 @@ export interface Student {
   trackerEntries: TrackerEntry[];
   academicRecords: AcademicYearRecord[];
   observations: Observation[];
+}
+
+/* ── NGO quarterly academic reports, sections and skill stages ───── */
+
+export interface QuarterlyReport {
+  id: string;
+  studentUid: string;
+  studentName: string;
+  centreId: string;
+  centreName: string;
+  academicYear: string;
+  quarter: number;
+  subject: SubjectId;
+  actualGrade: number;
+  /** Annual baseline recorded at the start of the academic year. */
+  startSkill: string;
+  /** Skill Grade & Stage recorded at the end of this quarter. */
+  testedSkill: string;
+  performancePercent: number | null;
+  isAbsent: boolean;
+  remarks: string;
+  rowOrder?: number;
+  sectionId?: string | null;
+  educatorId?: string | null;
+  educatorName?: string | null;
+  sourceFile?: string;
+}
+
+export interface Section {
+  id: string;
+  centreId: string;
+  centreName: string;
+  academicYear: string;
+  subject: SubjectId;
+  subjectLabel: string;
+  label: string;
+  baselineSkill: string;
+  educatorId: string;
+  educatorName: string;
+  studentUids: string[];
+}
+
+export interface ImportChange {
+  level: "info" | "warning" | "drastic";
+  entity: string;
+  message: string;
+  before?: unknown;
+  after?: unknown;
+}
+
+export interface ImportWarning {
+  level?: "info" | "warning" | "drastic" | "error" | string;
+  entity?: string;
+  message: string;
+}
+
+export interface ImportAssessment {
+  level: "good" | "attention" | "drastic" | "error";
+  summary: string;
+}
+
+export interface ImportPreview {
+  kind: "children-details" | "quarter-report" | string;
+  ok: boolean;
+  applied?: boolean;
+  filename?: string;
+  centre?: CentreInfo | null;
+  academicYear?: string;
+  quarter?: number | null;
+  summary?: Record<string, unknown>;
+  changes?: ImportChange[];
+  warnings?: ImportWarning[];
+  errors?: string[];
+  assessment?: ImportAssessment;
+}
+
+export interface ImportLogEntry {
+  id: number;
+  imported_at: string;
+  kind: string;
+  filename: string;
+  academic_year?: string | null;
+  quarter?: number | null;
+  centre_id?: string | null;
+  summary?: Record<string, unknown>;
+}
+
+export interface BackendDataset {
+  students: Student[];
+  centres: CentreInfo[];
+  educators: Educator[];
+  sections: Section[];
+  reports: QuarterlyReport[];
+  rubrics: unknown[];
+  meta: Record<string, unknown>;
+  updatedAt?: string;
+  importLog?: ImportLogEntry[];
+  role?: RoleId;
 }
 
 /* ── Educators ─────────────────────────────────────────────────────── */

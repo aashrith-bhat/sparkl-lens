@@ -1,15 +1,30 @@
-import { CURRENT_ACADEMIC_YEAR, SUBJECT_IDS, getLadder } from "../data/students";
+import { SUBJECT_IDS, getLadder } from "../data/students";
 import type { Student } from "../types";
 import { formatAcademicYear, formatDate, scoreTone } from "../lib/format";
-import { useAllCentres } from "../lib/dataStore";
+import { useAllCentres, useAllReports } from "../lib/dataStore";
+import {
+  REPORT_SUBJECTS,
+  REPORT_SUBJECT_LABELS,
+  actualGradeOf,
+  dateEnrolledOf,
+  latestReportQuarter,
+  reportsForStudent,
+} from "../lib/reports";
 import { Icon } from "./Icon";
 import { ProfileSection } from "./ProfileSection";
 
 export function StudentOverviewSection({ student }: { student: Student }) {
   const centres = useAllCentres();
+  const reports = useAllReports();
   const centre = centres.find(
     (item) => item.id.toLowerCase() === student.centreId.toLowerCase(),
   );
+  const actualGrade = actualGradeOf(student);
+  const enrolledOn = dateEnrolledOf(student);
+  const latestQuarter = latestReportQuarter(reports, student.uid);
+  const studentReports = reportsForStudent(reports, student.uid);
+  const latestYear = studentReports[0]?.academicYear ?? student.baselineAcademicYear ?? student.joinedAcademicYear;
+  const isImported = student.recordType === "imported";
 
   return (
     <section
@@ -20,45 +35,66 @@ export function StudentOverviewSection({ student }: { student: Student }) {
       <div className="section-head">
         <div>
           <p className="section-kicker">Student summary</p>
-          <h2 id="overview-title">Current snapshot</h2>
+          <h2 id="overview-title">Student snapshot</h2>
           <p className="section-sub">
-            Started school, joined Project SparkL, current academic year and what they are doing
-            now.
+            Identity, enrolment, Actual Grade and reporting context from the NGO records.
           </p>
         </div>
       </div>
 
-      <div className="snapshot-grid snapshot-grid--student" aria-label="Student journey snapshot">
+      <div className="snapshot-grid snapshot-grid--student" aria-label="Student snapshot">
         <article className="snapshot-tile">
-          <span className="snapshot-label">Started school</span>
-          <strong className="snapshot-value">
-            {formatAcademicYear(student.startedSchoolYear)}
-          </strong>
-          <span className="snapshot-sub">Began Std 1</span>
+          <span className="snapshot-label">Actual Grade</span>
+          <strong className="snapshot-value">Grade {actualGrade}</strong>
+          <span className="snapshot-sub">Regular school grade · separate from Skill Grade</span>
         </article>
 
         <article className="snapshot-tile snapshot-tile--joined">
-          <span className="snapshot-label">Joined Project SparkL</span>
-          <strong className="snapshot-value">
-            {formatAcademicYear(student.joinedAcademicYear)}
+          <span className="snapshot-label">Enrolled in Project SparkL</span>
+          <strong className="snapshot-value snapshot-value--date">
+            {enrolledOn ? formatDate(enrolledOn) : "Not recorded"}
           </strong>
-          <span className="snapshot-sub">Joined {formatDate(student.joinedOn)}</span>
+          <span className="snapshot-sub">
+            {student.joinedAcademicYear
+              ? `Joined cohort ${formatAcademicYear(student.joinedAcademicYear)}`
+              : "Enrolment year not recorded"}
+          </span>
         </article>
 
         <article className="snapshot-tile">
-          <span className="snapshot-label">Currently in</span>
-          <strong className="snapshot-value snapshot-value--text">
-            Academic year {formatAcademicYear(CURRENT_ACADEMIC_YEAR)}
+          <span className="snapshot-label">Date of birth</span>
+          <strong className="snapshot-value snapshot-value--date">
+            {student.dateOfBirth ? formatDate(student.dateOfBirth) : "Not recorded"}
           </strong>
           <span className="snapshot-sub">
-            Std {student.currentStandard} · {student.centreName}
+            {isImported ? "As supplied in Children Details" : "Simulated demo record"}
+          </span>
+        </article>
+
+        <article className="snapshot-tile">
+          <span className="snapshot-label">Gender</span>
+          <strong className="snapshot-value snapshot-value--text">
+            {student.gender || "Not recorded"}
+          </strong>
+          <span className="snapshot-sub">
+            {student.exitDate ? `Exited ${formatDate(student.exitDate)}` : "Active record"}
           </span>
         </article>
       </div>
 
       <div className="now-callout" role="note">
-        <span className="now-callout-label">What they are doing now</span>
-        <p>{student.currentStatus}</p>
+        <span className="now-callout-label">Current context</span>
+        <p>
+          {isImported
+            ? `Active at ${student.centreName}. UID ${student.uid}. Enrolled ${formatDate(enrolledOn)}. ${
+                latestQuarter
+                  ? `Latest quarterly report on file: Quarter ${latestQuarter}${
+                      latestYear ? ` · Academic year ${formatAcademicYear(latestYear)}` : ""
+                    }.`
+                  : "No quarterly report has been imported yet."
+              }`
+            : student.currentStatus}
+        </p>
       </div>
 
       <div className="overview-meta-strip" aria-label="Profile context">
@@ -72,6 +108,19 @@ export function StudentOverviewSection({ student }: { student: Student }) {
           </a>
           {centre ? <em>{centre.area}</em> : null}
         </span>
+        {isImported ? (
+          <span>
+            <Icon name="book" size={13} />
+            <em>
+              {student.assignedSkills
+                ? `Annual baseline · ${REPORT_SUBJECTS.map(
+                    (subject) =>
+                      `${REPORT_SUBJECT_LABELS[subject]} ${student.assignedSkills?.[subject] ?? "not recorded"}`,
+                  ).join(" · ")}`
+                : "Annual baseline not recorded"}
+            </em>
+          </span>
+        ) : null}
       </div>
     </section>
   );

@@ -41,10 +41,10 @@ export function SignInPage() {
       />
 
       <div className="role-callout" role="note">
-        <span className="badge">Prototype login</span>
-        This is a shared-password gate for demonstrating the app. It is not production
-        authentication, and real staff access will use individual Google Workspace accounts before
-        any real child media is stored.
+        <span className="badge">Local private backend</span>
+        The password is checked by the local backend, which issues an expiring staff session
+        token. Imported child records stay server-side and are never written into the browser
+        bundle. Production staff access will use individual Google Workspace accounts.
       </div>
 
       <div className="session-grid">
@@ -160,8 +160,8 @@ export function SignInPage() {
       </div>
 
       <div className="mon-footnote">
-        <strong>Prototype login only — not production security.</strong> The signed-in role and
-        expiry are stored in this browser until Sign out or {SESSION_TTL_MINUTES} minutes of
+        <strong>Prototype login only - not production security.</strong> The session token and
+        expiry are kept in this browser until Sign out or {SESSION_TTL_MINUTES} minutes of
         inactivity; anyone who knows the shared password can sign in and choose either role.
       </div>
     </>

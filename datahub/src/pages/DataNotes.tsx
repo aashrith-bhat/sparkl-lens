@@ -188,7 +188,7 @@ export function DataNotesPage() {
                 remark.
               </li>
               <li>
-                <strong>Quarterly report strip:</strong> academic-year and quarter dropdowns select one quarterly report at a time. Each
+                <strong>Quarterly report strip:</strong> academic-year, quarter and subject dropdowns select one quarterly report view at a time. Each
                 subject shows its Actual Grade, a 0-100 total performance bar, a Q1-Q4 attendance bar and the
                 tested Skill Grade &amp; Stage for each quarter. Full remarks are not shown inside these report strips.
               </li>

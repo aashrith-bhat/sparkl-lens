@@ -3,6 +3,7 @@ import type { QuarterlyReport, Student, SubjectId } from "../types";
 import { useAllReports } from "../lib/dataStore";
 import { formatAcademicYear, plural } from "../lib/format";
 import {
+  REPORT_SUBJECTS,
   REPORT_SUBJECT_LABELS,
   formatPerformance,
   quarterLabel,
@@ -229,6 +230,12 @@ export function StudentQuarterlyReportsSection({
   const groups = groupReportsByQuarter(reports);
   const { years, yearGroups, activeYear, activeGroup, chooseYear, chooseQuarter } =
     useReportSelection(groups);
+  const [subjectFilter, setSubjectFilter] = useState<"all" | SubjectId>("all");
+  const visibleReports = activeGroup
+    ? subjectFilter === "all"
+      ? activeGroup.items
+      : activeGroup.items.filter((report) => report.subject === subjectFilter)
+    : [];
 
   return (
     <ProfileSection
@@ -294,6 +301,24 @@ export function StudentQuarterlyReportsSection({
                   ))}
                 </select>
               </label>
+              <label className="compact-field">
+                <span>Subject</span>
+                <select
+                  className="select"
+                  value={subjectFilter}
+                  onChange={(event) =>
+                    setSubjectFilter(event.target.value as "all" | SubjectId)
+                  }
+                  aria-label="Select subject for quarterly report"
+                >
+                  <option value="all">All subjects</option>
+                  {REPORT_SUBJECTS.map((subject) => (
+                    <option key={subject} value={subject}>
+                      {REPORT_SUBJECT_LABELS[subject]}
+                    </option>
+                  ))}
+                </select>
+              </label>
             </div>
             <span className="year-count">
               {plural(groups.length, "quarter")} on file · showing{" "}
@@ -329,19 +354,40 @@ export function StudentQuarterlyReportsSection({
             </div>
           </div>
 
-          <div className="report-subject-grid report-strip-grid" key={activeGroup.key}>
-            {activeGroup.items.map((report) => (
-              <QuarterlyReportStrip
-                key={report.id}
-                report={report}
-                subjectYearReports={reports.filter(
-                  (item) =>
-                    item.subject === report.subject &&
-                    item.academicYear === report.academicYear,
-                )}
-              />
-            ))}
-          </div>
+          {visibleReports.length === 0 ? (
+            <div className="task3-empty">
+              <span className="empty-mark">
+                <Icon name="book" size={20} />
+              </span>
+              <div>
+                <h3>No report row for this subject</h3>
+                <p>
+                  No {subjectFilter === "all" ? "" : REPORT_SUBJECT_LABELS[subjectFilter] + " "}
+                  report is recorded for {reportOptionLabel(activeGroup)}. Choose another subject
+                  or quarter.
+                </p>
+              </div>
+            </div>
+          ) : (
+            <div
+              className={`report-subject-grid report-strip-grid${
+                visibleReports.length === 1 ? " report-strip-grid--single" : ""
+              }`}
+              key={`${activeGroup.key}-${subjectFilter}`}
+            >
+              {visibleReports.map((report) => (
+                <QuarterlyReportStrip
+                  key={report.id}
+                  report={report}
+                  subjectYearReports={reports.filter(
+                    (item) =>
+                      item.subject === report.subject &&
+                      item.academicYear === report.academicYear,
+                  )}
+                />
+              ))}
+            </div>
+          )}
 
           <p className="panel-footnote">
             Values come directly from the uploaded NGO workbook. The total bar shows the reported
@@ -371,6 +417,12 @@ export function StudentRemarksSection({
   const groups = groupReportsByQuarter(reports);
   const { years, yearGroups, activeYear, activeGroup, chooseYear, chooseQuarter } =
     useReportSelection(groups);
+  const [subjectFilter, setSubjectFilter] = useState<"all" | SubjectId>("all");
+  const visibleRemarks = activeGroup
+    ? subjectFilter === "all"
+      ? activeGroup.items
+      : activeGroup.items.filter((report) => report.subject === subjectFilter)
+    : [];
 
   return (
     <ProfileSection
@@ -434,29 +486,63 @@ export function StudentRemarksSection({
                   ))}
                 </select>
               </label>
+              <label className="compact-field">
+                <span>Subject</span>
+                <select
+                  className="select"
+                  value={subjectFilter}
+                  onChange={(event) =>
+                    setSubjectFilter(event.target.value as "all" | SubjectId)
+                  }
+                  aria-label="Select subject for remarks"
+                >
+                  <option value="all">All subjects</option>
+                  {REPORT_SUBJECTS.map((subject) => (
+                    <option key={subject} value={subject}>
+                      {REPORT_SUBJECT_LABELS[subject]}
+                    </option>
+                  ))}
+                </select>
+              </label>
             </div>
             <span className="year-count">
-              {plural(activeGroup.items.length, "subject remark")}
+              {plural(visibleRemarks.length, "subject remark")}
             </span>
           </div>
 
-          <div className="student-remarks-list">
-            {activeGroup.items.map((report) => (
-              <article
-                className={`student-remark-card student-remark-card--${report.subject}`}
-                key={report.id}
-              >
-                <header className="student-remark-head">
-                  <h4>{REPORT_SUBJECT_LABELS[report.subject]}</h4>
-                  <span>
-                    {quarterLabel(report.quarter)} · {formatAcademicYear(report.academicYear)} ·{" "}
-                    {formatPerformance(report)}
-                  </span>
-                </header>
-                <p className="report-remarks">{report.remarks || "Not recorded"}</p>
-              </article>
-            ))}
-          </div>
+          {visibleRemarks.length === 0 ? (
+            <div className="task3-empty">
+              <span className="empty-mark">
+                <Icon name="book" size={20} />
+              </span>
+              <div>
+                <h3>No remark for this subject</h3>
+                <p>
+                  No {subjectFilter === "all" ? "" : REPORT_SUBJECT_LABELS[subjectFilter] + " "}
+                  remark is recorded for {reportOptionLabel(activeGroup)}. Choose another subject
+                  or quarter.
+                </p>
+              </div>
+            </div>
+          ) : (
+            <div className="student-remarks-list">
+              {visibleRemarks.map((report) => (
+                <article
+                  className={`student-remark-card student-remark-card--${report.subject}`}
+                  key={report.id}
+                >
+                  <header className="student-remark-head">
+                    <h4>{REPORT_SUBJECT_LABELS[report.subject]}</h4>
+                    <span>
+                      {quarterLabel(report.quarter)} · {formatAcademicYear(report.academicYear)} ·{" "}
+                      {formatPerformance(report)}
+                    </span>
+                  </header>
+                  <p className="report-remarks">{report.remarks || "Not recorded"}</p>
+                </article>
+              ))}
+            </div>
+          )}
 
           <p className="panel-footnote">
             Remarks are shown exactly as supplied in the report, including line breaks. Nothing is

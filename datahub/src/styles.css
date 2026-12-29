@@ -12022,3 +12022,15 @@ a.donor-chip {
     width: 100%;
   }
 }
+
+
+/* Single-subject report filter layout */
+.report-subject-grid.report-strip-grid--single {
+  grid-template-columns: minmax(0, 440px);
+}
+
+@media (max-width: 760px) {
+  .report-subject-grid.report-strip-grid--single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

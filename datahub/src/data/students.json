@@ -12,7 +12,7 @@
     "Academic records show the start skill grade, skill grades at Tests 1–4 and the end skill grade for each subject in each academic year.",
     "Reports are organised by academic year, quarter and skill grade; missing records are shown explicitly."
   ],
-  "scope": "Student UID lookup and directory, student profile with marks and remarks, Tests 1–4, dated tracker remarks, academic skill-grade records, photos and videos with subject filters, observations, Skill Educator directory and profiles, centre directory with year-wise student overviews and centre profiles with a gallery, staff access gate and Authorised-head Skill Educator view. No real child photos or videos are stored.",
+  "scope": "Student UID lookup and directory, student profile with marks and remarks, Tests 1–4, dated tracker remarks, academic skill-grade records, photos and videos with subject filters, observations, Skill Educator directory and profiles, centre directory with year-wise student overviews and centre profiles with a gallery, staff access gate. No real child photos or videos are stored.",
   "currentAcademicYear": "2025-26",
   "defaultProgressRange": {
     "start": "2023-06-01",
@@ -714,15 +714,12 @@
     "signInRoute": "#/sign-in",
     "storageKey": "project-sparkl-staff-access-v1",
     "sessionTtlMinutes": 60,
-    "protectedRoutes": [
-      "#/educator-view",
-      "#/educator-view/<educatorId>"
-    ],
+    "protectedRoutes": [],
     "deniedPage": {
       "eyebrow": "HEAD ACCESS ONLY · STAFF ROLE CHECK",
       "title": "This view needs an authorised head",
-      "lead": "The Skill Educator view shows skill educator monitoring fields and is limited to the Authorised head role in this prototype.",
-      "why": "The top navigation shows the Skill Educator view only to the Authorised head. This route still checks the signed-in staff role itself, so opening the link directly (or signing in as a Skill Educator) does not bypass the check.",
+      "lead": "This route is not available in the current workspace.",
+      "why": "This route is not available in the current workspace.",
       "actions": [
         "Switch role (prototype login) → #/sign-in?next=<current path>",
         "Back to Students → #/students"
@@ -745,15 +742,15 @@
       {
         "id": "head",
         "label": "Authorised head",
-        "summary": "NGO head / admin. Can open the Skill Educators directory and profiles (including adding local demo skill educators), Skill Educator view and Import data (Students, Skill Educators and Centres), as well as Students, Centres, Photos & videos for every child, add browser-local demo photos/videos, and read Data notes from the footer.",
+        "summary": "NGO head / admin. Can open the Skill Educators directory and profiles (including adding local demo skill educators) and Import data (Students, Skill Educators and Centres), as well as Students, Centres, Photos & videos for every child, add browser-local demo photos/videos, and read Data notes from the footer.",
         "canOpenEducatorDirectory": true,
-        "canOpenEducatorView": true,
+        "canOpenEducatorView": false,
         "accessChip": "Full staff access"
       },
       {
         "id": "educator",
         "label": "Skill Educator (staff)",
-        "summary": "Can view Students, Centres, Photos & videos for every child, and read Data notes from the footer. Cannot add photos or videos or open Import data. The Skill Educators directory/profiles and Skill Educator view are hidden from the menu and blocked on direct links.",
+        "summary": "Can view Students, Centres, Photos & videos for every child, and read Data notes from the footer. Cannot add photos or videos or open Import data. The Skill Educators directory and profiles are hidden from the menu and blocked on direct links.",
         "canOpenEducatorDirectory": false,
         "canOpenEducatorView": false,
         "accessChip": "Student records access"
@@ -769,8 +766,8 @@
     "fieldDefinitions": "The five monitoring field labels (Attendance, Language proficiency, Teaching creativity, Quality of documentation, Achievement of learning targets) follow the brief exactly. Their wording, evidence and any scale are placeholders pending Project SparkL confirmation; no rubric, score or ranking is invented.",
     "sampleValues": "All monitoring records are sample values for layout and state testing only. They are not Project SparkL monitoring results, appraisals or judgements about any real skill educator.",
     "monitoringPeriod": "“Monitoring period · Quarter 2, 2025–26” and the recorded date 24 Mar 2026 are placeholders. Project SparkL's real monitoring cycle, period names and recording format are unconfirmed.",
-    "roleModel": "Authorised head (NGO head / admin) and Skill Educator (staff) are the two signed-in prototype staff roles. There is no public or signed-out viewer role: nobody can browse the app without signing in with the shared prototype password. Both signed-in roles can open Students, Centres, Data notes and Photos & videos for every child; Authorised head can also open the Skill Educators directory/profiles, add or remove browser-local demo skill educators, and open the Skill Educator view. The roles are prototype access rules and do not correspond to real staff accounts or Project SparkL's permissions model.",
-    "accessRule": "Every app route requires the prototype login. After signing in, Authorised head can open the Skill Educators directory/profiles and Skill Educator view, and can add browser-local demo photos/videos. Skill Educator (staff) sees Students, Centres, Photos & videos and footer Data notes, can view galleries but cannot upload photos or videos, and Skill Educators/Skill Educator view are hidden from the menu and blocked on direct URLs. Direct URLs and reloads are still checked at route render time with a denied page for non-head roles.",
+    "roleModel": "Authorised head (NGO head / admin) and Skill Educator (staff) are the two signed-in prototype staff roles. There is no public or signed-out viewer role: nobody can browse the app without signing in with the shared prototype password. Both signed-in roles can open Students, Centres, Data notes and Photos & videos for every child; Authorised head can also open the Skill Educators directory/profiles, and add or remove browser-local demo skill educators. The roles are prototype access rules and do not correspond to real staff accounts or Project SparkL's permissions model.",
+    "accessRule": "Every app route requires the prototype login. After signing in, Authorised head can open the Skill Educators directory and profiles, and can add browser-local demo photos/videos. Skill Educator (staff) sees Students, Centres, Photos & videos and footer Data notes, can view galleries but cannot upload photos or videos, and Skill Educators are hidden from the menu and blocked on direct URLs. Direct URLs and reloads are still checked at route render time with a denied page for non-head roles.",
     "security": "The shared-password login and 60-minute sliding access are a prototype gate only, not production authentication. The signed-in role and expiry are stored in localStorage (key project-sparkl-staff-access-v1) so reloads and new tabs stay signed in until 60 minutes of inactivity or Sign out. There are no real staff accounts, server-side checks or audit logs. Anyone who knows the shared password can sign in and choose either role. Real Workspace authentication, server-side authorisation, audit logging, consent handling and secure media storage are required before storing real records or child media.",
     "existingRecords": "Students, skill educators, centres, marks, tests, tracker, skill grades and observations are stored in the same dataset; Task 4 additions are additive only.",
     "scopeNote": "No additional placeholder modules are included in this workspace."

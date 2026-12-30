@@ -8,7 +8,6 @@ type ShellSection =
   | "educators"
   | "import"
   | "centres"
-  | "educator-view"
   | "about"
   | "sign-in"
   | null;
@@ -41,13 +40,11 @@ export function AppShell({ children }: { children: ReactNode }) {
           ? "import"
           : root === "centres"
             ? "centres"
-            : root === "educator-view"
-              ? "educator-view"
-              : root === "sign-in"
-                ? "sign-in"
-                : root === "students" || !root
-                  ? "students"
-                  : null;
+            : root === "sign-in"
+              ? "sign-in"
+              : root === "students" || !root
+                ? "students"
+                : null;
 
   const queryString = route.query.toString();
   const currentLocalPath = `${route.path}${queryString ? `?${queryString}` : ""}`;
@@ -55,7 +52,6 @@ export function AppShell({ children }: { children: ReactNode }) {
     section === "sign-in" ? "#/sign-in" : `#/sign-in?next=${encodeURIComponent(currentLocalPath)}`;
   const roleLabel = roleSession.roleDef.label;
   const canOpenEducatorDirectory = roleSession.roleDef.canOpenEducatorDirectory;
-  const canOpenEducatorView = roleSession.roleDef.canOpenEducatorView;
 
   const handleSignOut = () => {
     setMobileOpen(false);
@@ -79,18 +75,6 @@ export function AppShell({ children }: { children: ReactNode }) {
         ]
       : []),
     { id: "centres", label: "Centres", href: "#/centres" },
-    // Menu visibility follows the signed-in staff role. The route-level guard
-    // in App.tsx remains the access check for direct URLs and reloads.
-    ...(canOpenEducatorView
-      ? [
-          {
-            id: "educator-view" as const,
-            label: "Skill Educator view",
-            href: "#/educator-view",
-            tag: <span className="nav-tag">Head</span>,
-          },
-        ]
-      : []),
   ];
 
   return (

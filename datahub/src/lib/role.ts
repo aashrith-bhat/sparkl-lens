@@ -43,7 +43,7 @@ export function useRoleSession(): RoleSession {
     ...auth,
     role,
     roleDef,
-    isHead: auth.roleDef ? auth.roleDef.canOpenEducatorView : false,
+    isHead: auth.role === "head",
   };
 }
 
@@ -65,7 +65,7 @@ export function roleCanAccessPath(role: RoleId, path: string): boolean {
     return roleDef.canOpenEducatorDirectory;
   }
   if (pathname === "/educator-view" || pathname.startsWith("/educator-view/")) {
-    return roleDef.canOpenEducatorView;
+    return false;
   }
   if (pathname === "/import") {
     return roleDef.canOpenEducatorDirectory;

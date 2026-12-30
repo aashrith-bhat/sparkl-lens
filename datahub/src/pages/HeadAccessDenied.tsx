@@ -5,7 +5,7 @@ import type { RoleId } from "../types";
 import { Icon } from "../components/Icon";
 import { PageHeader } from "../components/ui";
 
-type ProtectedSection = "educator-view" | "educators" | "import";
+type ProtectedSection = "educators" | "import";
 
 const IMPORT_DENIED_COPY = {
   eyebrow: "AUTHORISED HEAD ONLY · IMPORT DATA",
@@ -19,7 +19,7 @@ const IMPORT_DENIED_COPY = {
 export function HeadAccessDeniedPage({
   role,
   attemptedPath,
-  section = "educator-view",
+  section = "educators",
 }: {
   role: RoleId;
   attemptedPath: string;
@@ -29,17 +29,9 @@ export function HeadAccessDeniedPage({
   const roleDef = getRoleDefinition(role);
   const roleLabel = roleDef.label;
   const copy =
-    section === "educators"
-      ? ROLE_MODEL.educatorsDeniedPage
-      : section === "import"
-        ? IMPORT_DENIED_COPY
-        : ROLE_MODEL.deniedPage;
+    section === "educators" ? ROLE_MODEL.educatorsDeniedPage : IMPORT_DENIED_COPY;
   const blockedLabel =
-    section === "educators"
-      ? "Skill Educators directory: blocked"
-      : section === "import"
-        ? "Import data: blocked"
-        : "Skill Educator view: blocked";
+    section === "educators" ? "Skill Educators directory: blocked" : "Import data: blocked";
 
   const switchRole = () => {
     signOut();
@@ -95,7 +87,7 @@ export function HeadAccessDeniedPage({
             for this route. See <a href="#/about">Data notes</a> for the role and security
             limitations.
           </>
-        ) : section === "educators" ? (
+        ) : (
           <>
             The denied page appears for signed-in Skill Educator (staff) when opening the Skill
             Educators directory or a Skill Educator profile directly. The directory link is hidden
@@ -103,14 +95,6 @@ export function HeadAccessDeniedPage({
             Authorised head role renders Skill Educator directory and profile records; no skill
             educator data was loaded for this route. See <a href="#/about">Data notes</a> for the
             role and security limitations.
-          </>
-        ) : (
-          <>
-            The denied page appears for signed-in Skill Educator (staff) when opening the Skill
-            Educator view or a monitoring profile directly. The Skill Educator view link is hidden
-            from that role in the top navigation, but direct URLs are still checked here. Only the
-            Authorised head role renders the Skill Educator view; no monitoring data was loaded for
-            this route. See <a href="#/about">Data notes</a> for the role and security limitations.
           </>
         )}
       </div>

@@ -209,7 +209,7 @@ export function useStaffSession(): StaffSessionState {
     isAuthenticated: Boolean(session && roleDef),
     role,
     roleDef,
-    isHead: roleDef?.canOpenEducatorView ?? false,
+    isHead: roleDef?.id === "head",
     remainingMs,
     signIn,
     signOut,

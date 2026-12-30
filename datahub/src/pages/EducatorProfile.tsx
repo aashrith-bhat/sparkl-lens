@@ -20,7 +20,6 @@ import {
   quarterLabel,
 } from "../lib/reports";
 import { navigate, safeFromPath, useHashRoute, withFrom } from "../lib/router";
-import { useRoleSession } from "../lib/role";
 import { Icon } from "../components/Icon";
 import { ProfileSection } from "../components/ProfileSection";
 import { Avatar, PageHeader } from "../components/ui";
@@ -54,8 +53,6 @@ const INITIAL_OPEN: Record<EducatorSectionId, boolean> = {
 
 export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
   const route = useHashRoute();
-  const roleSession = useRoleSession();
-  const canOpenEducatorView = roleSession.roleDef.canOpenEducatorView;
   const allEducators = useAllEducators();
   const allStudents = useAllStudents();
   const allCentres = useAllCentres();
@@ -183,14 +180,6 @@ export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
         }
         actions={
           <>
-            {canOpenEducatorView ? (
-              <a
-                className="btn btn-primary"
-                href={`#/educator-view/${encodeURIComponent(educator.educatorId)}`}
-              >
-                <Icon name="eye" size={14} /> Open monitoring record
-              </a>
-            ) : null}
             {isLocal ? (
               <button type="button" className="btn btn-ghost" onClick={removeLocal}>
                 Remove local educator

@@ -15,7 +15,6 @@ import { ImportPage } from "./pages/Import";
 import { NotFoundPage } from "./pages/NotFound";
 import { SignInPage } from "./pages/SignIn";
 import { LoginPage } from "./pages/Login";
-import { EducatorViewPage, EducatorMonitoringProfilePage } from "./pages/EducatorView";
 import { HeadAccessDeniedPage } from "./pages/HeadAccessDenied";
 import { Icon } from "./components/Icon";
 
@@ -168,24 +167,6 @@ export default function App() {
     page = <DataNotesPage />;
   } else if (root === "sign-in") {
     page = second ? <NotFoundPage /> : <SignInPage />;
-  } else if (root === "educator-view") {
-    // Head-only access rule: checked here when the route renders, before any
-    // Skill Educator view component or monitoring data is mounted.
-    if (!roleSession.roleDef.canOpenEducatorView) {
-      page = (
-        <HeadAccessDeniedPage
-          section="educator-view"
-          role={roleSession.role}
-          attemptedPath={route.path}
-        />
-      );
-    } else {
-      page = second ? (
-        <EducatorMonitoringProfilePage key={second} educatorId={decodeURIComponent(second)} />
-      ) : (
-        <EducatorViewPage />
-      );
-    }
   } else {
     page = <NotFoundPage />;
   }

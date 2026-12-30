@@ -100,8 +100,8 @@ export function SignInPage() {
               <p className="section-kicker">What each role can open</p>
               <h2 id="session-rules-title">Two staff roles, no public view</h2>
               <p className="section-sub">
-                Every page requires sign-in. Skill Educator view and the Skill Educators directory stay limited
-                to the Authorised head.
+                Every page requires sign-in. The Skill Educators directory stays limited to the
+                Authorised head.
               </p>
             </div>
           </div>
@@ -111,7 +111,7 @@ export function SignInPage() {
                 <tr>
                   <th scope="col">Signed-in role</th>
                   <th scope="col">Students · Centres · Data notes · Photos &amp; videos</th>
-                  <th scope="col">Skill Educators directory &amp; Skill Educator view</th>
+                  <th scope="col">Skill Educators directory</th>
                 </tr>
               </thead>
               <tbody>

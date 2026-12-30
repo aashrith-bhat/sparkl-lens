@@ -14,7 +14,7 @@ const LOGIN_ROLE_COPY: Record<RoleId, { tag: string; detail: string }> = {
   },
   head: {
     tag: "NGO head / admin",
-    detail: "Everything Skill Educator staff can open, plus Skill Educators directory, Skill Educator view, Import data and photo/video uploads.",
+    detail: "Everything Skill Educator staff can open, plus Skill Educators directory, Import data and photo/video uploads.",
   },
 };
 

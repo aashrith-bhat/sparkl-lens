@@ -90,3 +90,10 @@ Static build only; in local development/preview `/api` is proxied to the local P
 - Full structured rubric definitions for every grade/stage are not supplied; the workbooks only contain partial embedded rubric images. No rubric content is invented.
 - The shared-password local backend is not production authentication. Google Workspace sign-in, server-side staff identities/audit logs, encryption, consent, retention and India data-residency review remain before production use.
 - Gallery media remains demo/browser-local; no real child photos or videos are stored. The Observations section has been removed from student profiles.
+
+
+## Netlify deployment (safe public demo)
+
+`netlify.toml` at the repository root deploys `datahub/dist` and the serverless function `netlify/functions/api.mjs` to the `sparkl-lens` Netlify site. The function provides sign-in and a read-only empty backend dataset so the public site can run the simulated demo records. It contains no real child data. Workbook import endpoints return a clear "available only in the local private backend" message.
+
+Real Shankara records remain in the local private Python/SQLite backend and are not uploaded to Netlify. A public demo-mode banner is shown automatically when the Netlify function returns `meta.demoMode = true`. To host real child data online, a proper private backend/database and the NGO's security, consent, retention and India data-residency requirements must be agreed first.

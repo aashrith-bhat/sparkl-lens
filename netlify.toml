@@ -1,8 +1,7 @@
 [build]
-  base = "datahub"
-  command = "npm run build"
-  publish = "dist"
-  functions = "netlify/functions"
+  command = "npm --prefix datahub run build"
+  publish = "datahub/dist"
+  functions = "datahub/netlify/functions"
 
 [build.environment]
   NODE_VERSION = "22"

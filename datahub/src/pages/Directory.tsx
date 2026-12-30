@@ -195,8 +195,7 @@ export function DirectoryPage() {
             </p>
             <h2 id="uid-lookup-title">Find a student by UID</h2>
             <p className="uid-intro">
-              Every student profile opens from its UID. Type the full UID to go straight to that
-              student record, or start typing to narrow the matches.
+              Type a full UID to open the student record, or start typing to narrow matches.
             </p>
           </div>
           <span className="uid-panel-badge">Primary lookup</span>
@@ -238,8 +237,8 @@ export function DirectoryPage() {
             </span>
           </label>
           <p className="uid-help" id="uid-help">
-            UIDs are short codes such as SH26000. UID lookup ignores the browse filters below.
-            Looking for a student by name? Use “Filter list by name” in the secondary browse section below.
+            UIDs look like SH26000. UID lookup ignores the browse filters below; use the
+            name filter to browse.
           </p>
         </form>
 
@@ -273,7 +272,7 @@ export function DirectoryPage() {
           ) : exactMatch ? (
             <div className="uid-match uid-match--exact">
               <div className="uid-match-main">
-                <Avatar name={exactMatch.displayName} size={42} />
+                <Avatar name={exactMatch.displayName} size={36} />
                 <div className="uid-match-copy">
                   <span className="uid-match-eyebrow">
                     <Icon name="check" size={12} /> UID matched

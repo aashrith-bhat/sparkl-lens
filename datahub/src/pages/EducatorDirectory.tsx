@@ -203,10 +203,10 @@ export function EducatorDirectoryPage() {
             <p className="uid-kicker">
               <Icon name="educators" size={13} /> Skill Educator ID lookup
             </p>
-            <h2 id="educator-lookup-title">Find a skill educator by Skill Educator ID</h2>
+            <h2 id="educator-lookup-title">Find a skill educator by ID</h2>
             <p className="uid-intro">
-              Skill Educator profiles use a separate ID from students. Enter the full Skill Educator ID to open
-              the record directly, or start typing to narrow the matches.
+              Type a full Skill Educator ID to open the record, or start typing to narrow
+              matches.
             </p>
           </div>
           <span className="uid-panel-badge">Primary lookup</span>
@@ -234,7 +234,7 @@ export function EducatorDirectoryPage() {
                   setIdQuery(event.target.value);
                   setIdError("");
                 }}
-                placeholder="Enter Skill Educator ID, e.g. SH-EDU-001"
+                placeholder="Enter ID, e.g. SH-EDU-001"
                 aria-label="Skill Educator ID"
                 aria-describedby="educator-id-help"
                 aria-invalid={idError ? true : undefined}
@@ -248,8 +248,8 @@ export function EducatorDirectoryPage() {
             </span>
           </label>
           <p className="uid-help" id="educator-id-help">
-            Skill Educator IDs look like SH-EDU-001 for imported Shankara staff or SPK-EDU-001 for simulated records. Profiles show academic years, centre, subjects and
-            teaching background.
+            IDs look like SH-EDU-001 for imported staff or SPK-EDU-001 for simulated
+            records.
           </p>
         </form>
 
@@ -286,7 +286,7 @@ export function EducatorDirectoryPage() {
           ) : exactMatch ? (
             <div className="uid-match uid-match--exact">
               <div className="uid-match-main">
-                <Avatar name={exactMatch.displayName} size={42} />
+                <Avatar name={exactMatch.displayName} size={36} />
                 <div className="uid-match-copy">
                   <span className="uid-match-eyebrow">
                     <Icon name="check" size={12} /> Skill Educator ID matched

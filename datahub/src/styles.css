@@ -12083,3 +12083,268 @@ button.quarter-skill-cell:focus-visible {
   outline: 2px solid var(--amber);
   outline-offset: 2px;
 }
+
+
+/* Compact UID / Skill Educator ID lookup bars */
+.uid-lookup {
+  margin-bottom: 12px;
+  padding: 14px 18px 12px;
+  border-radius: 12px;
+  box-shadow: 0 10px 24px rgba(45, 43, 43, 0.13);
+}
+
+.uid-lookup-head {
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 9px;
+}
+
+.uid-kicker {
+  gap: 5px;
+  margin-bottom: 2px;
+  font-size: 8.5px;
+  letter-spacing: 0.085em;
+}
+
+.uid-lookup h2 {
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  line-height: 1.12;
+}
+
+.uid-intro {
+  max-width: 76ch;
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.uid-panel-badge {
+  height: 21px;
+  padding: 0 8px;
+  font-size: 8px;
+}
+
+.uid-field-label {
+  margin-bottom: 4px;
+  font-size: 9px;
+}
+
+.uid-input-row {
+  gap: 6px;
+  padding: 4px;
+  border-radius: 11px;
+}
+
+.uid-input-icon {
+  width: 32px;
+}
+
+.uid-input-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.uid-input {
+  height: 38px;
+  font-size: 15px;
+}
+
+.uid-input::placeholder {
+  font-size: 12.5px;
+}
+
+.uid-submit {
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.uid-help {
+  margin-top: 4px;
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.uid-results {
+  min-height: 0;
+  margin-top: 9px;
+  padding-top: 8px;
+}
+
+.uid-samples-label {
+  margin-bottom: 5px;
+  font-size: 8.5px;
+}
+
+.uid-matches-label {
+  margin-bottom: 5px;
+  font-size: 10px;
+}
+
+.uid-sample-list {
+  gap: 5px;
+}
+
+.uid-sample {
+  gap: 5px;
+  min-height: 26px;
+  padding: 3px 8px;
+  border-radius: 7px;
+  font-size: 9.5px;
+}
+
+.uid-sample .mono {
+  font-size: 9.5px;
+}
+
+.uid-error {
+  gap: 6px;
+  margin-top: 8px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  font-size: 10.5px;
+}
+
+.uid-match--exact {
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 9px;
+}
+
+.uid-match-main {
+  gap: 9px;
+}
+
+.uid-match--exact .btn-on-dark {
+  height: 32px;
+  padding: 0 13px;
+  font-size: 11.5px;
+}
+
+.uid-match-copy strong {
+  font-size: 13.5px;
+}
+
+.uid-match-id {
+  font-size: 10.5px;
+}
+
+.uid-match-meta {
+  font-size: 10px;
+  line-height: 1.35;
+}
+
+.uid-match-eyebrow {
+  font-size: 8px;
+}
+
+.uid-match-list {
+  gap: 4px;
+}
+
+.uid-match--link {
+  gap: 3px 8px;
+  padding: 6px 9px;
+  border-radius: 8px;
+}
+
+.uid-match--link .uid-match-id {
+  min-width: 94px;
+}
+
+.uid-match-open {
+  font-size: 10px;
+}
+
+.uid-no-match {
+  gap: 7px;
+}
+
+.uid-live-note {
+  font-size: 10.5px;
+  line-height: 1.4;
+}
+
+@media (max-width: 760px) {
+  .uid-lookup {
+    margin-bottom: 12px;
+    padding: 12px 12px 10px;
+  }
+
+  .uid-lookup-head {
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .uid-lookup h2 {
+    font-size: 1.28rem;
+  }
+
+  .uid-intro {
+    font-size: 10.5px;
+  }
+
+  .uid-panel-badge {
+    height: 20px;
+    padding: 0 7px;
+    font-size: 7.5px;
+  }
+}
+
+@media (max-width: 520px) {
+  .uid-lookup {
+    padding: 11px 10px 9px;
+  }
+
+  .uid-input-row {
+    flex-wrap: nowrap;
+    gap: 5px;
+    padding: 4px;
+  }
+
+  .uid-input-icon {
+    width: 26px;
+  }
+
+  .uid-input-icon svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .uid-input {
+    height: 34px;
+    font-size: 14px;
+  }
+
+  .uid-input::placeholder {
+    font-size: 11px;
+  }
+
+  .uid-submit {
+    width: auto;
+    height: 34px;
+    padding: 0 10px;
+    font-size: 11px;
+  }
+
+  .uid-results {
+    margin-top: 7px;
+    padding-top: 7px;
+  }
+
+  .uid-sample {
+    min-height: 25px;
+  }
+
+  .uid-match--exact {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 8px;
+  }
+
+  .uid-match--exact .btn-on-dark {
+    width: 100%;
+    height: 32px;
+  }
+}

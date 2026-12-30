@@ -12348,3 +12348,31 @@ button.quarter-skill-cell:focus-visible {
     height: 32px;
   }
 }
+
+
+/* Public Netlify demo notice (only shown when the demo API reports demoMode) */
+.demo-mode-banner {
+  padding: 7px 16px;
+  border-bottom: 1px solid #ead6a2;
+  background: #fbf2d2;
+  color: #5a4204;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.demo-mode-banner-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 3px 7px;
+  max-width: 1120px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.demo-mode-banner strong {
+  font-size: 9px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}

@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { navigate, useHashRoute } from "../lib/router";
 import { useRoleSession } from "../lib/role";
+import { useBackendState } from "../lib/backendStore";
 import { Icon } from "./Icon";
 
 type ShellSection =
@@ -16,6 +17,12 @@ export function AppShell({ children }: { children: ReactNode }) {
   const route = useHashRoute();
   const root = route.segments[0];
   const roleSession = useRoleSession();
+  const backend = useBackendState();
+  const demoMode = Boolean(backend.dataset.meta?.demoMode);
+  const demoNote =
+    typeof backend.dataset.meta?.demoNote === "string"
+      ? backend.dataset.meta.demoNote
+      : "Public demo: showing simulated records only. Real child workbook data stays on the private local backend.";
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
@@ -181,6 +188,15 @@ export function AppShell({ children }: { children: ReactNode }) {
           </div>
         ) : null}
       </header>
+
+      {demoMode ? (
+        <div className="demo-mode-banner" role="note">
+          <div className="demo-mode-banner-inner">
+            <strong>Public demo</strong>
+            <span>{demoNote}</span>
+          </div>
+        </div>
+      ) : null}
 
       <main id="main-content" className="site-main">
         {children}

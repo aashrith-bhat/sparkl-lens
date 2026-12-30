@@ -194,20 +194,33 @@ function QuarterlyReportStrip({
             const record = subjectYearReports.find((item) => item.quarter === quarter);
             const isCurrent = quarter === report.quarter;
             return (
-              <div
+              <button
+                type="button"
                 className={`quarter-skill-cell${isCurrent ? " is-current" : ""}${
                   record ? "" : " quarter-skill-cell--missing"
                 }`}
                 key={quarter}
+                onClick={() => {
+                  if (record) onSelectQuarter(quarter);
+                }}
+                disabled={!record}
+                aria-pressed={isCurrent}
+                aria-label={
+                  record
+                    ? `Show Q${quarter} for all subjects (tested stage ${record.testedSkill})`
+                    : `Q${quarter}: not reported`
+                }
                 title={
                   record
-                    ? `Q${quarter} tested stage: ${record.testedSkill}`
+                    ? `Show Q${quarter} for all subjects ? tested stage ${record.testedSkill}${
+                        isCurrent ? " (selected)" : ""
+                      }`
                     : `Q${quarter}: not reported`
                 }
               >
                 <span>Q{quarter}</span>
-                <strong>{record ? record.testedSkill : "—"}</strong>
-              </div>
+                <strong>{record ? record.testedSkill : "?"}</strong>
+              </button>
             );
           })}
         </div>
@@ -254,7 +267,7 @@ export function StudentQuarterlyReportsSection({
       id="quarterly-reports"
       kicker="NGO quarterly academic reports"
       title="Quarterly subject reports"
-      sub="Choose an academic year and subject. Use the Q1–Q4 attendance blocks on any subject card to switch the quarter across all subjects."
+      sub="Choose an academic year and subject. Click any Q1–Q4 block in Attendance or Skill progress on any subject card to switch the quarter across all subjects."
       pill={<span className="year-count">{plural(reports.length, "subject report")}</span>}
       meta={
         activeGroup
@@ -338,7 +351,7 @@ export function StudentQuarterlyReportsSection({
             </div>
             <div className="report-attendance-key">
               <span className="report-attendance-key-title">
-                Quarter attendance (Q1–Q4, click to switch all subjects):
+                Quarter blocks (Q1–Q4 in attendance or skill progress, click to switch all subjects):
               </span>
               <span>
                 <i className="attendance-key attendance-seg--present" aria-hidden="true" /> Present
@@ -392,9 +405,10 @@ export function StudentQuarterlyReportsSection({
             Values come directly from the uploaded NGO workbook. The total bar shows the reported
             Performance % on an unlabelled 0–100 scale: gray for Absent / 0%, orange when below
             35%, green from 35% upward. The attendance bar marks a quarter gray when the report
-            records <strong>Absent</strong> and green when a subject result is recorded; click Q1–Q4
-            on any subject to switch all subjects to that quarter. The skill progress row highlights
-            the selected quarter and shows the tested stage for each quarter. Nothing is recalculated.
+            records <strong>Absent</strong> and green when a subject result is recorded. Click Q1–Q4
+            in either the attendance bar or the skill progress row on any subject to switch all
+            subjects to that quarter; the skill progress row highlights the selected quarter and
+            shows the tested stage for each quarter. Nothing is recalculated.
           </p>
         </>
       )}
@@ -414,19 +428,26 @@ export function StudentRemarksSection({
   const allReports = useAllReports();
   const reports = reportsForStudent(allReports, student.uid);
   const groups = groupReportsByQuarter(reports);
-  const { years, activeYear, setYear } = useAcademicYearSelection(groups);
+  const { years, activeYear, yearGroups, setYear } = useAcademicYearSelection(groups);
+  const [selectedQuarter, setSelectedQuarter] = useState<number | null>(
+    yearGroups[0]?.quarter ?? null,
+  );
   const [subjectFilter, setSubjectFilter] = useState<"all" | SubjectId>("all");
-  const yearReports = reports.filter((report) => report.academicYear === activeYear);
-  const visibleRemarks = (subjectFilter === "all"
-    ? yearReports
-    : yearReports.filter((report) => report.subject === subjectFilter)
-  ).sort((a, b) => {
-    const subjectCompare =
-      (SUBJECT_ORDER[a.subject] ?? 9) - (SUBJECT_ORDER[b.subject] ?? 9);
-    if (subjectCompare !== 0) return subjectCompare;
-    return b.quarter - a.quarter;
-  });
+  const activeGroup =
+    yearGroups.find((group) => group.quarter === selectedQuarter) ?? yearGroups[0];
+  const visibleRemarks = activeGroup
+    ? subjectFilter === "all"
+      ? activeGroup.items
+      : activeGroup.items.filter((report) => report.subject === subjectFilter)
+    : [];
 
+  const chooseYear = (year: string) => {
+    setYear(year);
+    const firstForYear = groups
+      .filter((group) => group.academicYear === year)
+      .sort((a, b) => b.quarter - a.quarter)[0];
+    setSelectedQuarter(firstForYear?.quarter ?? null);
+  };
   return (
     <ProfileSection
       id="remarks"
@@ -435,15 +456,15 @@ export function StudentRemarksSection({
       sub="Full subject remarks from the quarterly academic report, kept separate from the quarterly report strip."
       pill={<span className="year-count">{plural(reports.length, "remark")}</span>}
       meta={
-        reports.length
-          ? `Academic year ${formatAcademicYear(activeYear)} · ${plural(visibleRemarks.length, "remark")}`
+        activeGroup
+          ? `${reportOptionLabel(activeGroup)} · ${plural(visibleRemarks.length, "remark")}`
           : "No remarks imported yet"
       }
       open={open}
       onToggle={onToggle}
       className="student-remarks-section"
     >
-      {reports.length === 0 ? (
+      {reports.length === 0 || !activeGroup ? (
         <div className="task3-empty">
           <span className="empty-mark">
             <Icon name="book" size={20} />
@@ -464,12 +485,27 @@ export function StudentRemarksSection({
                 <select
                   className="select"
                   value={activeYear}
-                  onChange={(event) => setYear(event.target.value)}
+                  onChange={(event) => chooseYear(event.target.value)}
                   aria-label="Select academic year for remarks"
                 >
                   {years.map((year) => (
                     <option key={year} value={year}>
                       {formatAcademicYear(year)}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="compact-field">
+                <span>Quarter for remarks</span>
+                <select
+                  className="select"
+                  value={activeGroup.quarter}
+                  onChange={(event) => setSelectedQuarter(Number(event.target.value))}
+                  aria-label="Select quarter for remarks"
+                >
+                  {yearGroups.map((group) => (
+                    <option key={group.key} value={group.quarter}>
+                      {quarterLabel(group.quarter)}
                     </option>
                   ))}
                 </select>
@@ -507,8 +543,8 @@ export function StudentRemarksSection({
                 <h3>No remark for this subject</h3>
                 <p>
                   No {subjectFilter === "all" ? "" : REPORT_SUBJECT_LABELS[subjectFilter] + " "}
-                  remark is recorded for Academic year {formatAcademicYear(activeYear)}. Choose
-                  another subject or academic year.
+                  remark is recorded for {reportOptionLabel(activeGroup)}. Choose another subject
+                  or quarter.
                 </p>
               </div>
             </div>
@@ -533,9 +569,9 @@ export function StudentRemarksSection({
           )}
 
           <p className="panel-footnote">
-            Remarks are shown exactly as supplied in the report, including line breaks. All reported
-            quarters for the selected academic year and subject are listed, newest quarter first
-            within each subject. Nothing is shortened or rewritten.
+            Remarks are shown exactly as supplied in the report, including line breaks. Choose the
+            academic year, quarter and subject to view the matching remarks. Nothing is shortened
+            or rewritten.
           </p>
         </>
       )}

@@ -188,7 +188,7 @@ export function DataNotesPage() {
                 remark.
               </li>
               <li>
-                <strong>Quarterly report strip:</strong> academic-year and subject dropdowns filter the quarterly reports; clicking a Q1-Q4 attendance block switches that quarter across all subjects. Each
+                <strong>Quarterly report strip:</strong> academic-year and subject dropdowns filter the quarterly reports; clicking a Q1-Q4 block in attendance or skill progress switches that quarter across all subjects. Remarks has independent academic-year, quarter and subject filters. Each
                 subject shows its Actual Grade, a 0-100 total performance bar, a Q1-Q4 attendance bar and the
                 tested Skill Grade &amp; Stage for each quarter. Full remarks are not shown inside these report strips.
               </li>

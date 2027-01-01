@@ -219,7 +219,7 @@ function QuarterlyReportStrip({
                 }
               >
                 <span>Q{quarter}</span>
-                <strong>{record ? record.testedSkill : "?"}</strong>
+                <strong>{record ? record.testedSkill : "—"}</strong>
               </button>
             );
           })}

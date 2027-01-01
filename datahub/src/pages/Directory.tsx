@@ -105,7 +105,7 @@ export function DirectoryPage() {
     event.preventDefault();
     if (!trimmedUid) {
       setUidError(
-        "Enter a student UID to open a profile. Sample UID: SH26000. Looking for a student by name? Use “Filter list by name” in the secondary browse section below.",
+        "Enter a student UID to open a profile. Sample UID: SPK-SH-001. Looking for a student by name? Use “Filter list by name” in the secondary browse section below.",
       );
       return;
     }
@@ -223,7 +223,7 @@ export function DirectoryPage() {
                   setUidQuery(event.target.value);
                   setUidError("");
                 }}
-                placeholder="Enter UID, e.g. SH26000"
+                placeholder="Enter UID, e.g. SPK-SH-001"
                 aria-label="Student UID"
                 aria-describedby="uid-help"
                 aria-invalid={uidError ? true : undefined}
@@ -237,7 +237,7 @@ export function DirectoryPage() {
             </span>
           </label>
           <p className="uid-help" id="uid-help">
-            UIDs look like SH26000. UID lookup ignores the browse filters below; use the
+            UIDs look like SPK-SH-001. UID lookup ignores the browse filters below; use the
             name filter to browse.
           </p>
         </form>

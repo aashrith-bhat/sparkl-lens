@@ -1,6 +1,6 @@
 # Project SparkL Lens — Student, Skill Educator & Centre Records
 
-A React 19 + TypeScript + Vite workspace for Project SparkL staff, backed locally by a private Python/SQLite service. It displays the NGO's imported Shankara child records, subject sections, Skill Grade & Stage baselines and quarterly academic reports, alongside the remaining simulated demo centres until their real workbooks are imported.
+A React 19 + TypeScript + Vite workspace for Project SparkL staff, backed locally by a private Python/SQLite service. It displays anonymized Shankara child records (fictional names, UIDs and dates of birth), subject sections, Skill Grade & Stage baselines and quarterly academic reports, alongside the remaining simulated demo centres.
 
 > **Local prototype security.** The Python backend and SQLite database are local and private, not production infrastructure. Staff sign in with the shared password (`sparkl` by default; set `SPARKL_STAFF_PASSWORD` to change it). Real child records are kept server-side in `server/data/sparkl.sqlite` (excluded from git), never in the frontend bundle or browser storage. Before production, move to individual Google Workspace sign-in, hosted private storage, audit logging, consent/retention policies and India data-residency review.
 
@@ -60,7 +60,7 @@ Imported previews, applied changes and successful imports are logged in `import_
 
 ## Website behaviour
 
-- **Student directory**: UID-first lookup, dynamic sample UIDs, filters for name, centre, academic year and Actual Grade. Shankara's duplicate simulated records are replaced by backend records (11 real children at time of writing).
+- **Student directory**: UID-first lookup, dynamic sample UIDs, filters for name, centre, academic year and Actual Grade. Shankara's duplicate simulated records are replaced by anonymized backend records (11 children with fictional names, UIDs and dates of birth).
 - **Student profile (imported records)**: UID, Actual Grade, enrolment, DOB, gender and centre; Quarterly subject reports with academic-year and subject dropdowns; click any Q1-Q4 block in Attendance or Skill progress on a subject card to switch that quarter across all subjects; Remarks keeps independent academic-year, quarter and subject dropdowns. Each subject strip has Actual Grade at top right, a 0-100 total performance bar (gray for Absent/0, orange below 35%, green from 35%), a Q1-Q4 attendance bar (Present/Absent/Not reported as recorded in the report), and a tested stage per quarter aligned to Q1-Q4. A separate **Remarks** section with its own academic-year, quarter and subject dropdowns holds the complete subject remarks. The Observations section has been removed from student profiles.
 - **Centre profile**: snapshot, subject sections by Skill Grade & Stage with member children, quarterly report table (quarter/subject switcher, NGO columns and row order, colour bands, long remarks), students by Actual Grade, Skill Educators and gallery.
 - **Skill Educator profile**: imported staff (from the Sections sheet) get assigned-section cards and linked student caseloads; unsupplied fields are shown as not recorded.
@@ -94,6 +94,6 @@ Static build only; in local development/preview `/api` is proxied to the local P
 
 ## Netlify deployment (safe public demo)
 
-`netlify.toml` at the repository root deploys `datahub/dist` and the serverless function `netlify/functions/api.mjs` to the `sparkl-lens` Netlify site. The function provides sign-in and a read-only empty backend dataset so the public site can run the simulated demo records. It contains no real child data. Workbook import endpoints return a clear "available only in the local private backend" message.
+`netlify.toml` at the repository root deploys `datahub/dist` and the serverless function `netlify/functions/api.mjs` to the `sparkl-lens` Netlify site. The function serves the same anonymized dataset as the local app (`netlify/functions/dataset.mjs`), with fictional student names, UIDs, dates of birth and educator names/IDs, so quarterly subject reports and remarks look the same on Netlify and locally. Workbook import endpoints return a clear "available only in the local private backend" message.
 
-Real Shankara records remain in the local private Python/SQLite backend and are not uploaded to Netlify. A public demo-mode banner is shown automatically when the Netlify function returns `meta.demoMode = true`. To host real child data online, a proper private backend/database and the NGO's security, consent, retention and India data-residency requirements must be agreed first.
+Identifiable workbook records are not uploaded to Netlify. A public demo-mode banner is shown automatically when the Netlify function returns `meta.demoMode = true`. To handle identifiable child data online, a proper private backend/database and the NGO's security, consent, retention and India data-residency requirements must be agreed first.

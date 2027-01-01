@@ -234,7 +234,7 @@ export function EducatorDirectoryPage() {
                   setIdQuery(event.target.value);
                   setIdError("");
                 }}
-                placeholder="Enter ID, e.g. SH-EDU-001"
+                placeholder="Enter ID, e.g. SPK-EDU-201"
                 aria-label="Skill Educator ID"
                 aria-describedby="educator-id-help"
                 aria-invalid={idError ? true : undefined}
@@ -248,7 +248,7 @@ export function EducatorDirectoryPage() {
             </span>
           </label>
           <p className="uid-help" id="educator-id-help">
-            IDs look like SH-EDU-001 for imported staff or SPK-EDU-001 for simulated
+            IDs look like SPK-EDU-201 for imported staff or SPK-EDU-001 for simulated
             records.
           </p>
         </form>

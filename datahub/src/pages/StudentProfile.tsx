@@ -144,7 +144,7 @@ export function StudentProfilePage({ uid }: { uid: string }) {
             <h2>UID not in the directory</h2>
             <p>
               Check the UID and try the UID lookup again. NGO UIDs in this workspace look like
-              SH26000, and a valid UID opens the student profile directly.
+              SPK-SH-001, and a valid UID opens the student profile directly.
             </p>
             <div className="empty-actions">
               <a className="btn btn-primary" href="#/students">

@@ -96,22 +96,23 @@ export function DataNotesPage() {
               <div>
                 <h2 id="records-source-title">Where these records come from</h2>
                 <p className="section-sub">
-                  Real workbook records live on the private backend; other centres remain simulated
-                  demo records.
+                  Anonymized workbook records use fictional names, UIDs and dates of birth; other centres
+                  remain simulated demo records.
                 </p>
               </div>
               <span className="year-count">{plural(students.length, "student")} in workspace</span>
             </div>
             <ul className="note-list">
               <li>
-                <strong>Private backend records:</strong> {plural(importedStudents.length, "student")} imported from NGO
-                workbooks, stored server-side in <code>datahub/server/data/sparkl.sqlite</code> and served only to
-                signed-in staff through the authenticated <code>/api</code>. Real child data is not embedded in the
-                public JavaScript bundle and is not saved in browser storage.
+                <strong>Anonymized backend records:</strong> {plural(importedStudents.length, "student")} from the
+                Shankara workbooks, stored server-side in <code>datahub/server/data/sparkl.sqlite</code> and served
+                only to signed-in staff through the authenticated <code>/api</code>. Student names, UIDs and dates of
+                birth, and the two Skill Educator names and IDs, are replaced with fictional values. Report grades,
+                skills, performance, attendance and remarks are retained for the anonymized demo copy.
               </li>
               <li>
                 <strong>Simulated demo records:</strong> {plural(simulatedStudents, "student")} for the other partner
-                homes. Where a real centre has been imported (currently Shankara), its duplicate simulated students,
+                homes. Where an imported centre exists (currently Shankara), its duplicate simulated students,
                 educators and baseline records are replaced by the backend data.
               </li>
               <li>
@@ -308,9 +309,11 @@ export function DataNotesPage() {
             </div>
             <ul className="note-list">
               <li>
-                <strong>Where real data lives:</strong> server-side SQLite at{" "}
-                <code>datahub/server/data/sparkl.sqlite</code>, excluded from git by <code>.gitignore</code>.
-                The frontend fetches it after sign-in and keeps it in memory only.
+                <strong>Where the dataset lives:</strong> the anonymized local dataset is in server-side SQLite at{" "}
+                <code>datahub/server/data/sparkl.sqlite</code>, excluded from git by <code>.gitignore</code>. The
+                Netlify function serves a copy of the same anonymized dataset so both versions show the same
+                quarterly reports. Identifiable source records are not embedded in the frontend bundle or browser
+                storage.
               </li>
               <li>
                 <strong>Staff access:</strong> the local backend verifies the staff password and issues an opaque
@@ -331,10 +334,17 @@ export function DataNotesPage() {
                 the data; the preview flags them for NGO review.
               </li>
               <li>
-                <strong>Not production security yet:</strong> the shared password and local SQLite file are for
-                this local prototype. Before storing real child data in production, move to the NGO-approved
-                Google Workspace sign-in, hosted private database/storage, audit logging, encryption, access
-                review, retention policy, consent handling and India data-residency requirements.
+                <strong>Anonymization scope:</strong> all 11 child names, UIDs and dates of birth and both Skill
+                Educator names and IDs were changed. The centre name, grades, skill stages, performance, attendance
+                flags, sections and qualitative remarks are kept so the reports display normally. Narrative remarks
+                can still contain contextual details, so treat this copy as sensitive and keep the shared login.
+              </li>
+              <li>
+                <strong>Not production security yet:</strong> the shared password, local SQLite file and public
+                Netlify demo function are for this prototype. Before handling identifiable child data in
+                production, move to the NGO-approved Google Workspace sign-in, hosted private database/storage,
+                audit logging, encryption, access review, retention policy, consent handling and India
+                data-residency requirements.
               </li>
             </ul>
             <p className="source-foot">

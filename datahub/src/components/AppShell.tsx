@@ -22,7 +22,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const demoNote =
     typeof backend.dataset.meta?.demoNote === "string"
       ? backend.dataset.meta.demoNote
-      : "Public demo: showing simulated records only. Real child workbook data stays on the private local backend.";
+      : "Public demo: anonymized records use fictional names, UIDs and dates of birth.";
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {

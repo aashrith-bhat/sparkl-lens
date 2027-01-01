@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { demoDataset } from "./dataset.mjs";
 
 /**
  * Public Netlify demo API.
@@ -15,7 +16,7 @@ const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
 const VALID_ROLES = new Set(["head", "educator"]);
 
 const DEMO_NOTE =
-  "Public Netlify demo: showing simulated records only. Real workbook data stays on the private local backend.";
+  "Public demo: anonymized records use fictional names, UIDs and dates of birth.";
 
 function json(status, body) {
   return new Response(JSON.stringify(body), {
@@ -91,15 +92,14 @@ function routePath(request) {
   return path;
 }
 
-function emptyDataset(role) {
+function demoDatasetFor(role) {
   return {
-    students: [],
-    centres: [],
-    educators: [],
-    sections: [],
-    reports: [],
-    rubrics: [],
-    meta: { demoMode: true, demoNote: DEMO_NOTE },
+    ...demoDataset,
+    meta: {
+      ...(demoDataset.meta || {}),
+      demoMode: true,
+      demoNote: DEMO_NOTE,
+    },
     updatedAt: new Date().toISOString(),
     importLog: [],
     role,
@@ -177,7 +177,7 @@ export default async function handler(request) {
   if (path === "/api/dataset") {
     const auth = authorized(request);
     if (auth.error) return auth.error;
-    return json(200, emptyDataset(auth.session.role));
+    return json(200, demoDatasetFor(auth.session.role));
   }
 
   if (

@@ -119,7 +119,7 @@ export function EducatorProfilePage({ educatorId }: { educatorId: string }) {
             </span>
             <h2>Skill Educator ID not in the directory</h2>
             <p>
-              Check the Skill Educator ID and try the lookup again. Skill Educator IDs look like SPK-EDU-001.
+              Check the Skill Educator ID and try the lookup again. Skill Educator IDs look like SPK-EDU-201 or SPK-EDU-001.
             </p>
             <div className="empty-actions">
               <a className="btn btn-primary" href="#/educators">

@@ -94,6 +94,6 @@ Static build only; in local development/preview `/api` is proxied to the local P
 
 ## Netlify deployment (safe public demo)
 
-`netlify.toml` at the repository root deploys `datahub/dist` and the serverless function `netlify/functions/api.mjs` to the `sparkl-lens` Netlify site. The function serves the same anonymized dataset as the local app (`netlify/functions/dataset.mjs`), with fictional student names, UIDs, dates of birth and educator names/IDs, so quarterly subject reports and remarks look the same on Netlify and locally. Workbook import endpoints return a clear "available only in the local private backend" message.
+`netlify.toml` at the repository root deploys `datahub/dist` and the serverless function `netlify/functions/api.mjs` to the `sparkl-lens` Netlify site. The function serves the same anonymized dataset as the local app (`netlify/lib/dataset.mjs`), with fictional student names, UIDs, dates of birth and educator names/IDs, so quarterly subject reports and remarks look the same on Netlify and locally. Workbook import endpoints return a clear "available only in the local private backend" message.
 
 Identifiable workbook records are not uploaded to Netlify. A public demo-mode banner is shown automatically when the Netlify function returns `meta.demoMode = true`. To handle identifiable child data online, a proper private backend/database and the NGO's security, consent, retention and India data-residency requirements must be agreed first.

@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { demoDataset } from "./dataset.mjs";
+import { demoDataset } from "../lib/dataset.mjs";
 
 /**
  * Public Netlify demo API.
